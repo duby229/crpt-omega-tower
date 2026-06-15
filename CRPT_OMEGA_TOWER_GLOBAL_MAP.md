@@ -7,7 +7,7 @@
 
 ## Overview: What Is This Document?
 
-This document provides a **unified map** of the entire ω-tower specification (L0–Lω). It shows:
+This document provides a **unified map** of the entire ω-tower specification (R0–Rω). It shows:
 - **What each level does** (purpose, scope, dependencies)
 - **How levels depend on each other** (formal dependency graph)
 - **What symbols recur across levels** (cross-level glossary)
@@ -17,270 +17,270 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 ---
 
-## L1.1. The Ten Levels: One-Line Descriptions
+## R1.1. The Ten Levels: One-Line Descriptions
 
 | Level | Purpose | Dependence |
 |-------|---------|-----------|
-| **L0** | Universal projection framework (π-systems, fibers, observability) | None |
-| **L1–L2** | CRPT substrate instantiation + regime partition (convergent/persistent) | L0 |
-| **L3–L4** | Horizon predicates (H_S, H_I, H_O) + observer architecture (six-class partition) | L1–L2 |
-| **L5–L6** | Model algebra and homomorphism theory | L1–L4 |
-| **L7** | Categorical collapse operator and functoriality | L5–L6 |
-| **L8** | Tower construction (Lift operator) and horizontal-vertical duality | L1–L7 |
-| **Lω** | Meta-application: CRPT applied to itself as a model | L0–L8 |
+| **R0** | Universal projection framework (π-systems, fibers, observability) | None |
+| **R1** | CRPT substrate instantiation + regime partition (convergent/persistent) | R0 |
+| **R2–R3** | Horizon predicates (H_S, H_I, H_O) + observer architecture (six-class partition) | R1 |
+| **R4–R5** | Model algebra and homomorphism theory | R1–R3 |
+| **R6** | Categorical collapse operator and functoriality | R4–R5 |
+| **R6** | Tower construction (Lift operator) and horizontal-vertical duality | R1–R6 |
+| **Rω** | Meta-application: CRPT applied to itself as a model | R0–R6 |
 
 ---
 
-## L1.2–L1.5. Dependency Graph (DAG Structure)
+## R1.2–R1.5. Dependency Graph (DAG Structure)
 
 ```
-                    L0 (Universal Framework)
+                    R0 (Universal Framework)
                     |
         ____________|_____________
         |                         |
-        L1                       [Instance]
+        R1                       [Instance]
         |
     ____|____
     |       |
-    L2      L3-L4
+    R1      R2-R3
     |       |
     |_______|
         |
     ____|____
     |       |
-    L5     [Horizons]
+    R4     [Horizons]
     |
-    L6
+    R5
     |
-    L7
+    R6
     |
-    L8 (Tower)
+    R6 (Tower)
     |
-    Lω (Meta-CRPT)
+    Rω (Meta-CRPT)
 ```
 
 **Legend:**
 - Solid line: logical dependency (must define before use)
 - Vertical: sequential (need L_n to understand L_{n+1})
-- [Instance]: CRPT is an instance of L0 framework; both are presented at L1
+- [Instance]: CRPT is an instance of R0 framework; both are presented at R1
 
 ---
 
-## L2.1. Cross-Level Glossary of Recurring Symbols
+## R1.8. Cross-Level Glossary of Recurring Symbols
 
 ### Universal & Model-Independent Symbols
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| 𝒰 | Universe of elements | L0 | L0–Lω |
-| π | Projection map (universal) | L0 | L0–L8 |
-| CNF_π | Canonical form under π | L0 | L0–L8 |
-| L_π(x) | Fiber of x under π | L0 | L0–L3 |
-| ≃_π | Observable equivalence (universal) | L0 | L0–L8 |
-| Fix(π) | Fixed-point set | L0 | L0–Lω |
+| 𝒰 | Universe of elements | R0 | R0–Rω |
+| π | Projection map (universal) | R0 | R0–R6 |
+| CNF_π | Canonical form under π | R0 | R0–R6 |
+| L_π(x) | Fiber of x under π | R0 | R0–R2 |
+| ≃_π | Observable equivalence (universal) | R0 | R0–R6 |
+| Fix(π) | Fixed-point set | R0 | R0–Rω |
 
 ### CRPT Model-Specific Symbols
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| →_ρ | Reduction relation | L1 | L1–Lω |
-| →_σ | Structural relation | L1 | L1–Lω |
-| ρ_M | Projection operator of model M | L1 | L1–Lω |
-| CNF_M | Canonical normal form in M | L2 | L2–Lω |
-| CFix(ρ_M) | Canonical fixpoint | L2 | L2–Lω |
-| NFC_M(f) | Normal-form fiber | L2 | L2–Lω |
-| ≃_M | Observable equivalence in M | L2 | L2–Lω |
-| ↓_M | Convergent regime | L2 | L2–Lω |
-| ∞_M | Persistent regime | L2 | L2–Lω |
-| d_M(x) | Derivation height | L2 | L2–Lω |
+| →_ρ | Reduction relation | R1 | R1–Rω |
+| →_σ | Structural relation | R1 | R1–Rω |
+| ρ_M | Projection operator of model M | R1 | R1–Rω |
+| CNF_M | Canonical normal form in M | R1 | R1–Rω |
+| CFix(ρ_M) | Canonical fixpoint | R1 | R1–Rω |
+| NFC_M(f) | Normal-form fiber | R1 | R1–Rω |
+| ≃_M | Observable equivalence in M | R1 | R1–Rω |
+| ↓_M | Convergent regime | R1 | R1–Rω |
+| ∞_M | Persistent regime | R1 | R1–Rω |
+| d_M(x) | Derivation height | R1 | R1–Rω |
 
 ### Horizon Predicates & Observer
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| H_S(x) | Structural horizon | L3 | L3–Lω |
-| H_I(x) | Invariant horizon | L3 | L3–Lω |
-| H_O(x) | Depth horizon (boundary) | L3 | L3–L8 |
-| sig_M(x) | Signature (H_I classifier) | L3 | L3–Lω |
-| O_M | observable triple | L4 | L4–Lω |
-| Gate_M | Gateway (O_M component) | L4 | L4–L8 |
+| H_S(x) | Structural horizon | R2 | R2–Rω |
+| H_I(x) | Invariant horizon | R2 | R2–Rω |
+| H_O(x) | Depth horizon (boundary) | R2 | R2–R6 |
+| sig_M(x) | Signature (H_I classifier) | R2 | R2–Rω |
+| O_M | observable triple | R3 | R3–Rω |
+| Gate_M | Gateway (O_M component) | R3 | R3–R6 |
 
 ### Model Algebra & Categories
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| Mod_CRPT | Category of CRPT models | L5 | L5–Lω |
-| Φ | Model homomorphism | L5 | L5–Lω |
-| Collapse(M) | Quotient by observable equivalence | L7 | L7–Lω |
-| κ_M | Collapse map to fixpoints | L7 | L7–Lω |
+| Mod_CRPT | Category of CRPT models | R4 | R4–Rω |
+| Φ | Model homomorphism | R4 | R4–Rω |
+| Collapse(M) | Quotient by observable equivalence | R6 | R6–Rω |
+| κ_M | Collapse map to fixpoints | R6 | R6–Rω |
 
 ### Tower & Lift
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| Lift(M) | Free lift to FMA level | L8 | L8–Lω |
-| FMA(Q_M) | Free monoidal algebra on Q_M | L8 | L8–Lω |
-| Q_M | Abstraction quotient (queries) | L8 | L8–Lω |
-| M_n | Tower level n = Lift^n(M_0) | L8 | L8–Lω |
-| ρ_Lift | Projection operator on Lift(M) | L8 | L8–Lω |
+| Lift(M) | Free lift to FMA level | R6 | R6–Rω |
+| FMA(Q_M) | Free monoidal algebra on Q_M | R6 | R6–Rω |
+| Q_M | Abstraction quotient (queries) | R6 | R6–Rω |
+| M_n | Tower level n = Lift^n(M_0) | R6 | R6–Rω |
+| ρ_Lift | Projection operator on Lift(M) | R6 | R6–Rω |
 
-### Meta-Level (Lω)
+### Meta-Level (Rω)
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| 𝒰_CRPT | Self-substrate (all constructs) | Lω | Lω |
-| →_ρ_CRPT | Logical dependency in CRPT | Lω | Lω |
-| ρ_CRPT | Immediate dependency operator | Lω | Lω |
-| Self_CRPT | CRPT as its own model | Lω | Lω |
+| 𝒰_CRPT | Self-substrate (all constructs) | Rω | Rω |
+| →_ρ_CRPT | Logical dependency in CRPT | Rω | Rω |
+| ρ_CRPT | Immediate dependency operator | Rω | Rω |
+| Self_CRPT | CRPT as its own model | Rω | Rω |
 
 ---
 
-## L2.2. Theorem Index by Topic
+## R1.9. Theorem Index by Topic
 
-### Projection & Observability (L0)
+### Projection & Observability (R0)
 
-- **L0.1.T1 [Fiber-Compl]:** Fiber completeness—fiber is complete cert of observability boundary
-- **L0.1.T2 [Lift-Mono]:** Lift monotonicity—finer projections yield smaller lifts
-- **L0.1.T3 [Univ-Ind]:** H_S, H_I, H_O as universal indicators (L0 framework applies everywhere)
+- **R0.1.T1 [Fiber-Compl]:** Fiber completeness—fiber is complete cert of observability boundary
+- **R0.1.T2 [Lift-Mono]:** Lift monotonicity—finer projections yield smaller lifts
+- **R0.1.T3 [Univ-Ind]:** H_S, H_I, H_O as universal indicators (R0 framework applies everywhere)
 
-### CRPT Substrate & Regimes (L1–L2)
+### CRPT Substrate & Regimes (R1)
 
-- **L1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-Fix)
-- **L2.2.T1 [Regime-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into regimes)
-- **L2.2.T2 [Regime-Prop]:** Regime properties (disjointness, exhaustiveness)
-- **L2.3.T1 [Depth-Dec]:** Derivation height decreases under ρ_M iteration
+- **R1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-Fix)
+- **R1.9.T1 [Regime-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into regimes)
+- **R1.9.T2 [Regime-Prop]:** Regime properties (disjointness, exhaustiveness)
+- **R1.10.T1 [Depth-Dec]:** Derivation height decreases under ρ_M iteration
 
-### Horizons & Observability (L3)
+### Horizons & Observability (R2)
 
-- **L3.1.T1 [H_S-Ramif]:** H_S defines ramification locus of ρ_M
-- **L3.1.T2 [H_I-Kernel-Local]:** H_I is kernel-local (respects observable equivalence)
-- **L3.1.T3 [H_O-Boundary]:** H_O marks boundary layer (depth = 1)
+- **R2.1.T1 [H_S-Ramif]:** H_S defines ramification locus of ρ_M
+- **R2.1.T2 [H_I-Kernel-Local]:** H_I is kernel-local (respects observable equivalence)
+- **R2.1.T3 [H_O-Boundary]:** H_O marks boundary layer (depth = 1)
 
-### Six-Class Partition (L4)
+### Six-Class Partition (R3)
 
-- **L4.1.T1 [Six-Class]:** Six-class partition {A,B,C,D,E,F} (Boolean lattice structure)
-- **L4.2.T1 [No-F]:** Class F is empty in deterministic models
-- **L4.3.T1 [Observer-Preserv]:** observable triple preserves partition under homomorphisms
+- **R3.1.T1 [Six-Class]:** Six-class partition {A,B,C,D,E,F} (Boolean lattice structure)
+- **R3.2.T1 [No-F]:** Class F is empty in deterministic models
+- **R3.3.T1 [Observer-Preserv]:** observable triple preserves partition under homomorphisms
 
-### Model Algebra (L5)
+### Model Algebra (R4)
 
-- **L5.2.T1 [Mod-Cat]:** Mod_CRPT forms a category (objects=models, morphisms=homomorphisms)
-- **L5.2.T1 [Iso-Hor]:** Regime-restricted isomorphisms preserve horizons
-- **L5.4.T1 [Hom-Compose]:** Homomorphism composition is associative
+- **R4.2.T1 [Mod-Cat]:** Mod_CRPT forms a category (objects=models, morphisms=homomorphisms)
+- **R4.2.T1 [Iso-Hor]:** Regime-restricted isomorphisms preserve horizons
+- **R4.4.T1 [Hom-Compose]:** Homomorphism composition is associative
 
-### Collapse & Functoriality (L7)
+### Collapse & Functoriality (R6)
 
-- **L7.1.T4 [Collapse-Model]:** Collapse(M) remains a CRPT model
-- **L7.2.T4 [Lift⊣Coll]:** Collapse has left adjoint (Lift)
-- **L7.3.T1 [F-Func]:** F is a functor Mod_CRPT → ωCat (the tower functor)
+- **R6.1.T4 [Collapse-Model]:** Collapse(M) remains a CRPT model
+- **R6.2.T4 [Lift⊣Coll]:** Collapse has left adjoint (Lift)
+- **R6.3.T1 [F-Func]:** F is a functor Mod_CRPT → ωCat (the tower functor)
 
-### Tower & Lift (L8)
+### Tower & Lift (R6)
 
-- **L8.1.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Lift(M_n)}
-- **L8.1.T2 [Query-Stabil]:** Q_{M_n} = Q_{M_0} (query signature invariant)
-- **L8.1.T3 [Tower-Inf]:** Tower is infinite in height
-- **L8.2.T1 [Lift-Mech]:** Lift operator mechanics and properties
-- **L8.3.T1 [HV-Duality]:** Horizontal-vertical duality (width vs. depth in tower)
+- **R6.4.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Lift(M_n)}
+- **R6.4.T2 [Query-Stabil]:** Q_{M_n} = Q_{M_0} (query signature invariant)
+- **R6.4.T3 [Tower-Inf]:** Tower is infinite in height
+- **R6.5.T1 [Lift-Mech]:** Lift operator mechanics and properties
+- **R6.6.T1 [HV-Duality]:** Horizontal-vertical duality (width vs. depth in tower)
 
-### Meta-Application (Lω)
+### Meta-Application (Rω)
 
-- **Lω.1.T1 [Self-Model]:** Self_CRPT is a CRPT model
-- **Lω.2.T1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
-- **Lω.3.T1 [CRPT-WF]:** Self_CRPT is pure well-founded (∞_CRPT = ∅)
-- **Lω.4.T1 [Lω-FixedPt]:** Lω is fixed point of Lift operator
-- **Lω.5.T1 [Lω-Unique]:** Lω is unique fixed point (self-application is unambiguous)
-
----
-
-## L2.3. Definitions Index by Topic
-
-### Universal Framework (L0)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| Projection system | Π | L0.1.D1 |
-| Fiber | L_π(x) | L0.1.D2 |
-| Observable equivalence | ≃_π | L0.1.D2 |
-| Observability | Obs_π(I,x) | L0.1.D3 |
-| Convergent regime | Conv(π) | L0.2.D1 |
-| Persistent regime | Pers(π) | L0.2.D2 |
-
-### CRPT Instantiation (L1–L2)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| CRPT model | M | L1.1.D1 |
-| Reduction relation | →_ρ | L1.1.D1 |
-| Structural relation | →_σ | L1.1.D1 |
-| Projection operator | ρ_M | L2.1.D1 |
-| Regime partition | ↓_M, ∞_M | L2.2.D1, L2.2.D2 |
-| Derivation height | d_M(x) | L2.3.D1 |
-| Canonical normal form | CNF_M(x) | L2.1.D1 |
-| Canonical fixpoint | CFix(ρ_M)(x) | L2.1.D1 |
-| Normal-form fiber | NFC_M(f) | L2.2.D2 |
-
-### Horizons & Observer (L3–L4)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| Structural horizon | H_S(x) | L3.1.D1 |
-| Invariant horizon | H_I(x) | L3.1.D2 |
-| Depth horizon | H_O(x) | L3.1.D3 |
-| Signature | sig_M(x) | L3.1.D5 |
-| observable triple | O_M | L4.1.D1 |
-| Gateway | Gate_M | L4.2.D1 |
-
-### Collapse & Functoriality (L5–L7)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| Model category | Mod_CRPT | L5.1.D1 |
-| Model homomorphism | Φ: M₁→M₂ | L5.2.D1 |
-| Model isomorphism | M₁ ≅ M₂ | L5.4.D1 |
-| Collapse operator | Collapse(M) | L7.1.D4 |
-| Collapse quotient map | κ_M | L7.1.D4 |
-
-### Tower & Lift (L8)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| Free monoidal algebra | FMA(A) | L8.1.D1 |
-| Abstraction quotient | Q_M | L8.1.D2 |
-| Lift operator | Lift(M) | L8.2.D1 |
-| Tower sequence | M_n, T(M_0) | L8.1.D3 |
-| Tower level | M_n = Lift^n(M_0) | L8.1.D3 |
-
-### Meta-Application (Lω)
-
-| Definition | Notation | First Use |
-|-----------|----------|-----------|
-| Self-substrate | 𝒰_CRPT | Lω.1.D1 |
-| Logical dependency | →_ρ_CRPT | Lω.1.D1 |
-| Dependency operator | ρ_CRPT | Lω.1.D2 |
-| CRPT as model | Self_CRPT | Lω.1.D3 |
+- **Rω.1.T1 [Self-Model]:** Self_CRPT is a CRPT model
+- **Rω.2.T1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
+- **Rω.3.T1 [CRPT-WF]:** Self_CRPT is pure well-founded (∞_CRPT = ∅)
+- **Rω.4.T1 [Rω-FixedPt]:** Rω is fixed point of Lift operator
+- **Rω.5.T1 [Rω-Unique]:** Rω is unique fixed point (self-application is unambiguous)
 
 ---
 
-## L2.4. How to Navigate This Tower
+## R1.10. Definitions Index by Topic
+
+### Universal Framework (R0)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| Projection system | Π | R0.1.D1 |
+| Fiber | L_π(x) | R0.1.D2 |
+| Observable equivalence | ≃_π | R0.1.D2 |
+| Observability | Obs_π(I,x) | R0.1.D3 |
+| Convergent regime | Conv(π) | R0.2.D1 |
+| Persistent regime | Pers(π) | R0.2.D2 |
+
+### CRPT Instantiation (R1)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| CRPT model | M | R1.1.D1 |
+| Reduction relation | →_ρ | R1.1.D1 |
+| Structural relation | →_σ | R1.1.D1 |
+| Projection operator | ρ_M | R1.8.D1 |
+| Regime partition | ↓_M, ∞_M | R1.9.D1, R1.9.D2 |
+| Derivation height | d_M(x) | R1.10.D1 |
+| Canonical normal form | CNF_M(x) | R1.8.D1 |
+| Canonical fixpoint | CFix(ρ_M)(x) | R1.8.D1 |
+| Normal-form fiber | NFC_M(f) | R1.9.D2 |
+
+### Horizons & Observer (R2–R3)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| Structural horizon | H_S(x) | R2.1.D1 |
+| Invariant horizon | H_I(x) | R2.1.D2 |
+| Depth horizon | H_O(x) | R2.1.D3 |
+| Signature | sig_M(x) | R2.1.D5 |
+| observable triple | O_M | R3.1.D1 |
+| Gateway | Gate_M | R3.2.D1 |
+
+### Collapse & Functoriality (R4–R6)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| Model category | Mod_CRPT | R4.1.D1 |
+| Model homomorphism | Φ: M₁→M₂ | R4.2.D1 |
+| Model isomorphism | M₁ ≅ M₂ | R4.4.D1 |
+| Collapse operator | Collapse(M) | R6.1.D4 |
+| Collapse quotient map | κ_M | R6.1.D4 |
+
+### Tower & Lift (R6)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| Free monoidal algebra | FMA(A) | R6.4.D1 |
+| Abstraction quotient | Q_M | R6.4.D2 |
+| Lift operator | Lift(M) | R6.5.D1 |
+| Tower sequence | M_n, T(M_0) | R6.4.D3 |
+| Tower level | M_n = Lift^n(M_0) | R6.4.D3 |
+
+### Meta-Application (Rω)
+
+| Definition | Notation | First Use |
+|-----------|----------|-----------|
+| Self-substrate | 𝒰_CRPT | Rω.1.D1 |
+| Logical dependency | →_ρ_CRPT | Rω.1.D1 |
+| Dependency operator | ρ_CRPT | Rω.1.D2 |
+| CRPT as model | Self_CRPT | Rω.1.D3 |
+
+---
+
+## R1.11. How to Navigate This Tower
 
 **Starting Points:**
 
-- **I want to understand what CRPT is:** Read PREFACE (conceptual), then L0–L2 (formal foundation)
-- **I need to find a specific theorem:** See Theorem Index (L2.2 above) by topic
-- **I need to find a definition:** See Definitions Index (L2.3 above)
-- **I am lost on dependencies:** See Dependency Graph (L1.2–L1.5 above)
-- **I need to know what symbols mean:** See Glossary (L2.1 above)
+- **I want to understand what CRPT is:** Read PREFACE (conceptual), then R0–R1 (formal foundation)
+- **I need to find a specific theorem:** See Theorem Index (R1.9 above) by topic
+- **I need to find a definition:** See Definitions Index (R1.10 above)
+- **I am lost on dependencies:** See Dependency Graph (R1.2–R1.5 above)
+- **I need to know what symbols mean:** See Glossary (R1.8 above)
 
 **Reading Paths:**
 
-- **Path A (Pure Mathematician):** L0 → L1–L2 → L3–L4 → L5–L7 → L8 → Lω (complete formal tower)
-- **Path B (Type Theorist):** L0, L5, L7, L8, Lω (category-theoretic view)
-- **Path C (Computer Scientist):** L0, L1–L4, L6–L8 (fixpoint/orbit/algorithm view)
-- **Path D (Logician):** L0–L2, Lω (foundation + self-application)
+- **Path A (Pure Mathematician):** R0 → R1 → R2–R3 → R4–R6 → R6 → Rω (complete formal tower)
+- **Path B (Type Theorist):** R0, R4, R6, Rω (category-theoretic view)
+- **Path C (Computer Scientist):** R0, R1–R3, R5–R6 (fixpoint/orbit/algorithm view)
+- **Path D (Logician):** R0–R1, Rω (foundation + self-application)
 
 ---
 
-## L2.5. Citation Guide for Academic Use
+## R1.12. Citation Guide for Academic Use
 
 **For the ω-tower specification, cite:**
 
@@ -292,21 +292,21 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
   institution={CRPT Project},
   year={2026},
   month={May},
-  note={Levels L0--L$\omega$ with formal proofs}
+  note={Levels R0--L$\omega$ with formal proofs}
 }
 ```
 
 **For specific levels, cite the level and theorem:**
 
 ```
-Example: "By Theorem L4.2.T1 [No-F] (CRPT2026), Class F is empty..."
+Example: "By Theorem R3.2.T1 [No-F] (CRPT2026), Class F is empty..."
 ```
 
 **For imported results, cite the original:**
 
 ```
 Example: "By Park [1981] Theorem 2.3 (bisimulation determinism), 
-as applied in Theorem L2.1.T2..."
+as applied in Theorem R1.8.T2..."
 ```
 
 ---

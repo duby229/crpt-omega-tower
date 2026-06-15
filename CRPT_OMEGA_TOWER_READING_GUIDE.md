@@ -7,9 +7,9 @@
 ## Quick Orientation
 
 **The tower has 11 files:**
-- L0 (Universal projection framework)
-- L1–L8 (Compositional Recursive Projection Theory instantiation and tower construction)
-- Lω (Meta-application: CRPT applied to itself)
+- R0 (Universal projection framework)
+- R1–R6 (Compositional Recursive Projection Theory instantiation and tower construction)
+- Rω (Meta-application: CRPT applied to itself)
 - INDEX (cross-references)
 
 **Total reading time:** 4–6 hours (complete), 1–2 hours (targeted path)
@@ -25,50 +25,50 @@
 ### Reading Sequence
 
 1. **PREFACE** (15 min) – Conceptual overview
-2. **L0** (60 min) – Universal projection framework
+2. **R0** (60 min) – Universal projection framework
    - Start with summary
-   - Read L0.1 (projection systems, fibers, observability)
-   - Work through L0.2 (regimes and depth characterization)
-   - Study all three theorems with proofs: L0.1.T1–T3
-3. **L1–L2** (75 min) – CRPT substrate
-   - L1.1–L1.3: Define CRPT model, reduction, projection
-   - L1.T1: Complete PA-WN, PA-Conf, PA-Fix axioms
-   - L2.1: Canonical normal form and convergence
-   - L2.2–L2.3: Regimes and derivation height
-4. **L3–L4** (60 min) – Horizons and observer
-   - L3.1–L3.3: Three horizon predicates and their properties
-   - L3.T1–T3: Horizon theorems (ramification, kernel-locality, boundary)
-   - L4.1–L4.2: Six-class partition and non-emptiness of F
-   - L4.T1–T2: Partition theorems
-5. **L5–L6** (45 min) – Model algebra
-   - L5.1: Category Mod_CRPT definition
-   - L5.2–L5.3: Homomorphisms, isomorphisms, composition
-   - L5.T1–T3: Category theoretic properties
-   - L6.1–L6.2: Quotients, free constructions
-6. **L7** (30 min) – Collapse and functoriality
-   - L7.1–L7.2: Collapse operator definition and properties
-   - L7.T1–T3: Collapse is functor, has adjoint (sketch of Lift connection)
-7. **L8** (45 min) – Tower and Lift
-   - L8.1: Free monoidal algebra (FMA) and tower definition
-   - L8.2: Lift operator mechanics
-   - L8.T1–T3: Tower properties (infinite height, invariant queries, mechanics)
-   - L8.3: Horizontal-vertical duality
-8. **Lω** (30 min) – Meta-application
-   - Lω.1: Self-substrate definition (𝒰_CRPT)
-   - Lω.T1–T5: Self-model, acyclicity, well-foundedness, fixed-point, uniqueness
+   - Read R0.1 (projection systems, fibers, observability)
+   - Work through R0.2 (regimes and depth characterization)
+   - Study all three theorems with proofs: R0.1.T1–T3
+3. **R1** (75 min) – CRPT substrate
+   - R1.1–R1.3: Define CRPT model, reduction, projection
+   - R1.T1: Complete PA-WN, PA-Conf, PA-Fix axioms
+   - R1.8: Canonical normal form and convergence
+   - R1.9–R1.10: Regimes and derivation height
+4. **R2–R3** (60 min) – Horizons and observer
+   - R2.1–R2.3: Three horizon predicates and their properties
+   - R2.T1–T3: Horizon theorems (ramification, kernel-locality, boundary)
+   - R3.1–R3.2: Six-class partition and non-emptiness of F
+   - R3.T1–T2: Partition theorems
+5. **R4–R5** (45 min) – Model algebra
+   - R4.1: Category Mod_CRPT definition
+   - R4.2–R4.3: Homomorphisms, isomorphisms, composition
+   - R4.T1–T3: Category theoretic properties
+   - R5.1–R5.2: Quotients, free constructions
+6. **R6** (30 min) – Collapse and functoriality
+   - R6.1–R6.2: Collapse operator definition and properties
+   - R6.T1–T3: Collapse is functor, has adjoint (sketch of Lift connection)
+7. **R6** (45 min) – Tower and Lift
+   - R6.4: Free monoidal algebra (FMA) and tower definition
+   - R6.5: Lift operator mechanics
+   - R6.T1–T3: Tower properties (infinite height, invariant queries, mechanics)
+   - R6.6: Horizontal-vertical duality
+8. **Rω** (30 min) – Meta-application
+   - Rω.1: Self-substrate definition (𝒰_CRPT)
+   - Rω.T1–T5: Self-model, acyclicity, well-foundedness, fixed-point, uniqueness
    - Reflection on what it means for CRPT to observe itself
 9. **GLOBAL_MAP + INDEX** (10 min) – Cross-reference and consolidate
 
 ### Questions to Ask Yourself
 
 After each level, ask:
-- **L0:** What is observable equivalence? Why define it?
-- **L1–L2:** What are the PA-* axioms and why are they independent?
-- **L3–L4:** Why do horizons matter? What is the geometric interpretation of the six-class partition?
-- **L5–L6:** How does model homomorphism preserve structure?
-- **L7:** Why is Collapse functorial? What does the adjoint (Lift) do?
-- **L8:** Why is the tower infinite? What makes queries invariant?
-- **Lω:** Is CRPT internally consistent? What is the fixed-point interpretation?
+- **R0:** What is observable equivalence? Why define it?
+- **R1:** What are the PA-* axioms and why are they independent?
+- **R2–R3:** Why do horizons matter? What is the geometric interpretation of the six-class partition?
+- **R4–R5:** How does model homomorphism preserve structure?
+- **R6:** Why is Collapse functorial? What does the adjoint (Lift) do?
+- **R6:** Why is the tower infinite? What makes queries invariant?
+- **Rω:** Is CRPT internally consistent? What is the fixed-point interpretation?
 
 ---
 
@@ -81,31 +81,31 @@ After each level, ask:
 ### Reading Sequence
 
 1. **PREFACE** (15 min) – Skim for context
-2. **L0** (30 min) – *skim*
-   - Focus on: L0.1.D1–D3 (projection system, fiber, observable equivalence)
-   - Skim: L0.2 (regimes) and proofs
-3. **L5** (30 min) – *careful read*
-   - L5.1.D1–D2: Formal definition of Mod_CRPT as a category
-   - L5.2: Morphisms (homomorphisms) preserve structure
-   - L5.T1–T3: Categorical properties
-4. **L7** (20 min) – *careful read*
-   - L7.1: Collapse operator definition
-   - L7.T1–T3: Functoriality and adjoint to Lift
-   - This is where L8's Lift emerges as the left adjoint
-5. **L8** (20 min) – *skim tower def, focus on mechanics*
-   - L8.1.D1: Free monoidal algebra (reference to Mac Lane)
-   - L8.1.D3: Tower definition M_n = Lift^n(M_0)
-   - L8.2.D1: Lift operator as adjoint to Collapse (connecting to L7)
-   - L8.3: Horizontal-vertical duality (universal property)
-6. **Lω.1** (5 min) – Meta-commentary
-   - Lω.1.T1: CRPT as its own model (fixed point of Lift)
+2. **R0** (30 min) – *skim*
+   - Focus on: R0.1.D1–D3 (projection system, fiber, observable equivalence)
+   - Skim: R0.2 (regimes) and proofs
+3. **R4** (30 min) – *careful read*
+   - R4.1.D1–D2: Formal definition of Mod_CRPT as a category
+   - R4.2: Morphisms (homomorphisms) preserve structure
+   - R4.T1–T3: Categorical properties
+4. **R6** (20 min) – *careful read*
+   - R6.1: Collapse operator definition
+   - R6.T1–T3: Functoriality and adjoint to Lift
+   - This is where R6's Lift emerges as the left adjoint
+5. **R6** (20 min) – *skim tower def, focus on mechanics*
+   - R6.4.D1: Free monoidal algebra (reference to Mac Lane)
+   - R6.4.D3: Tower definition M_n = Lift^n(M_0)
+   - R6.5.D1: Lift operator as adjoint to Collapse (connecting to R6)
+   - R6.6: Horizontal-vertical duality (universal property)
+6. **Rω.1** (5 min) – Meta-commentary
+   - Rω.1.T1: CRPT as its own model (fixed point of Lift)
 
 ### Questions to Ask Yourself
 
-- **L5:** How does Mod_CRPT relate to familiar categories (Set, Top, Grp)?
-- **L7:** What is the geometric or logical meaning of the Collapse-Lift adjunction?
-- **L8:** How do infinite towers arise from free constructions?
-- **Lω:** Is the fixed-point Lω unique? How does this compare to other self-referential constructions?
+- **R4:** How does Mod_CRPT relate to familiar categories (Set, Top, Grp)?
+- **R6:** What is the geometric or logical meaning of the Collapse-Lift adjunction?
+- **R6:** How do infinite towers arise from free constructions?
+- **Rω:** Is the fixed-point Rω unique? How does this compare to other self-referential constructions?
 
 ---
 
@@ -118,36 +118,36 @@ After each level, ask:
 ### Reading Sequence
 
 1. **PREFACE** (15 min) – Read fully
-2. **L0** (30 min) – *focus on intuition*
-   - L0.1.D1–D3: What does projection mean computationally?
-   - Skim proofs; focus on L0.1.T1 statement (fiber completely characterizes boundary)
-3. **L1** (40 min) – *careful read: this is the core*
-   - L1.1.D1: What is a CRPT model? (reduction, structure, projection)
-   - L1.1.T1: PA-* axioms (well-nededness, confluence, fixpoint stability)
-   - L1.2: Projection as "reachability" or "dependency"
-4. **L2** (35 min) – *careful read*
-   - L2.1: Canonical normal form (algorithm-relevant)
-   - L2.2–L2.3: Regimes and derivation height
-   - L2.T1–T2: Partition theorems and depth properties
-5. **L3–L4** (45 min) – *careful read: this is the safety part*
-   - L3.1–L3.3: Horizons as boundaries of computation
-   - L3.T1–T3: Theorems on horizon properties
-   - L4.1–L4.2: Observer triple and six-class partition (what can an external observer do?)
-   - L4.T1: Why is Class F empty in deterministic systems? (implications for safety)
-6. **L6** (20 min) – *skim*
+2. **R0** (30 min) – *focus on intuition*
+   - R0.1.D1–D3: What does projection mean computationally?
+   - Skim proofs; focus on R0.1.T1 statement (fiber completely characterizes boundary)
+3. **R1** (40 min) – *careful read: this is the core*
+   - R1.1.D1: What is a CRPT model? (reduction, structure, projection)
+   - R1.1.T1: PA-* axioms (well-nededness, confluence, fixpoint stability)
+   - R1.2: Projection as "reachability" or "dependency"
+4. **R1** (35 min) – *careful read*
+   - R1.8: Canonical normal form (algorithm-relevant)
+   - R1.9–R1.10: Regimes and derivation height
+   - R1.T1–T2: Partition theorems and depth properties
+5. **R2–R3** (45 min) – *careful read: this is the safety part*
+   - R2.1–R2.3: Horizons as boundaries of computation
+   - R2.T1–T3: Theorems on horizon properties
+   - R3.1–R3.2: Observer triple and six-class partition (what can an external observer do?)
+   - R3.T1: Why is Class F empty in deterministic systems? (implications for safety)
+6. **R5** (20 min) – *skim*
    - Quotients and compositions (how do we combine models?)
-7. **L8** (30 min) – *careful read: the tower construction*
-   - L8.1.D1–D3: Free monoidal algebra and Lift operator
-   - L8.1.T1–T3: Tower properties (infinite, queries invariant, deterministic mechanics)
-   - L8.2: Lift operator (the key construction)
+7. **R6** (30 min) – *careful read: the tower construction*
+   - R6.4.D1–D3: Free monoidal algebra and Lift operator
+   - R6.4.T1–T3: Tower properties (infinite, queries invariant, deterministic mechanics)
+   - R6.5: Lift operator (the key construction)
 8. **COMMON_PITFALLS** (10 min) – Key misconceptions
 
 ### Questions to Ask Yourself
 
-- **L1–L2:** How do PA-* axioms correspond to standard properties in programming languages (termination, determinism, fixpoint semantics)?
-- **L3–L4:** If a mutation is "inside H_O," can an external observer detect it? (Safety property)
-- **L6:** Can I compose two program components and predict their behavior?
-- **L8:** Why is the tower infinite? What does each level represent computationally?
+- **R1:** How do PA-* axioms correspond to standard properties in programming languages (termination, determinism, fixpoint semantics)?
+- **R2–R3:** If a mutation is "inside H_O," can an external observer detect it? (Safety property)
+- **R5:** Can I compose two program components and predict their behavior?
+- **R6:** Why is the tower infinite? What does each level represent computationally?
 
 ---
 
@@ -160,54 +160,54 @@ After each level, ask:
 ### Reading Sequence
 
 1. **PREFACE** (20 min) – Read fully, focus on analogies
-2. **L0** (25 min) – *focus on regimes and depth*
-   - L0.1: Observable equivalence (think: symmetry of observer)
-   - L0.2: Convergent vs. persistent regimes (think: stability/chaos)
-3. **L1–L2** (45 min) – *focus on dynamics*
-   - L1: Reduction relation (vector field)
-   - L2: Regimes (basins of attraction)
+2. **R0** (25 min) – *focus on regimes and depth*
+   - R0.1: Observable equivalence (think: symmetry of observer)
+   - R0.2: Convergent vs. persistent regimes (think: stability/chaos)
+3. **R1** (45 min) – *focus on dynamics*
+   - R1: Reduction relation (vector field)
+   - R1: Regimes (basins of attraction)
    - Derivation height (Lyapunov-like function)
-4. **L3–L4** (30 min) – *focus on boundaries and structure*
-   - L3: Horizons as critical surfaces
-   - L4: Observer as symmetry group acting on system
-5. **L8** (30 min) – *focus on tower and self-similarity*
-   - L8.1: Tower as levels of granularity
-   - L8.3: Horizontal-vertical duality (think: coarse-graining + refinement)
-6. **Lω** (20 min) – *focus on self-application*
-   - Lω.1: CRPT applied to itself (self-consistent description)
-   - Lω.T1–T5: Self-reference and uniqueness
+4. **R2–R3** (30 min) – *focus on boundaries and structure*
+   - R2: Horizons as critical surfaces
+   - R3: Observer as symmetry group acting on system
+5. **R6** (30 min) – *focus on tower and self-similarity*
+   - R6.4: Tower as levels of granularity
+   - R6.6: Horizontal-vertical duality (think: coarse-graining + refinement)
+6. **Rω** (20 min) – *focus on self-application*
+   - Rω.1: CRPT applied to itself (self-consistent description)
+   - Rω.T1–T5: Self-reference and uniqueness
 
 ### Questions to Ask Yourself
 
-- **L0:** What is the analog of "observable equivalence" in my physical system?
-- **L2:** Which components of my system are in convergent regimes vs. persistent?
-- **L3–L4:** Where are the "boundaries" in my system dynamics?
-- **L8:** Why is the tower infinite? Is there a renormalization-group interpretation?
-- **Lω:** Can I describe my physical theory as observing itself?
+- **R0:** What is the analog of "observable equivalence" in my physical system?
+- **R1:** Which components of my system are in convergent regimes vs. persistent?
+- **R2–R3:** Where are the "boundaries" in my system dynamics?
+- **R6:** Why is the tower infinite? Is there a renormalization-group interpretation?
+- **Rω:** Can I describe my physical theory as observing itself?
 
 ---
 
 ## Reading Prerequisite Diagram
 
 ```
-                         L0
+                         R0
                          |
         _________________|_________________
         |                 |                |
         v                 v                v
-        L1                L1              L1
+        R1                R1              R1
         |                 |                |
         v                 v                v
-    L2+L3,L4           L2+L3+L4         L2+L3+L4
+    R1+R2,R3           R1+R2+R3         R1+R2+R3
         |                 |                |
         v                 v                v
-    L5+L6+L7           L5+L7           [Skip L5-L6]
+    R4+R5+R6           R4+R6           [Skip R4-R5]
         |                 |                |
         v                 v                v
-        L8                L8               L8
+        R6                R6               R6
         |                 |                |
         v                 v                v
-        Lω                Lω               Lω
+        Rω                Rω               Rω
 
     (Pure Math)       (Categorist)   (Comp. Sci.)
 ```
@@ -216,22 +216,22 @@ After each level, ask:
 
 ## Depth Levels & Difficulty
 
-**Tier 1 (Introductory):** PREFACE, L0.overview, L1.intro
+**Tier 1 (Introductory):** PREFACE, R0.overview, R1.intro
 - No proofs required
 - Intuitive explanations
 - ∼1 hour
 
-**Tier 2 (Intermediate):** L0.full, L1–L2.full, L3–L4.intro
+**Tier 2 (Intermediate):** R0.full, R1.full, R2–R3.intro
 - Begin reading proofs
 - Key theorems identified
 - ∼2 hours
 
-**Tier 3 (Advanced):** L5–L7.full, L8.full
+**Tier 3 (Advanced):** R4–R6.full, R6.full
 - All proofs expected to be read
 - Advanced category theory or fixpoint theory
 - ∼1.5 hours
 
-**Tier 4 (Expert):** Lω, interaction proofs, meta-theorems
+**Tier 4 (Expert):** Rω, interaction proofs, meta-theorems
 - Self-reference and circularity handled formally
 - ∼1 hour
 
@@ -239,9 +239,9 @@ After each level, ask:
 
 ## Study Tips
 
-1. **Draw diagrams** – Especially for L3 (horizons), L4 (partition), L8 (tower)
+1. **Draw diagrams** – Especially for R2 (horizons), R3 (partition), R6 (tower)
 2. **Work through examples** – See domain-specific instantiations in 2_instantiation/
-3. **Compare to related work** – L0 imports Lawvere/Schanuel; L5 uses Mac Lane; L1–L2 use ARS theory
+3. **Compare to related work** – R0 imports Lawvere/Schanuel; R4 uses Mac Lane; R1 use ARS theory
 4. **Prove small lemmas** – Don't just read; try to prove horizon properties yourself
 5. **Use the glossary** – GLOBAL_MAP.md has all symbols cross-referenced
 
@@ -250,26 +250,26 @@ After each level, ask:
 ## Common Shortcuts
 
 **"I just want the executive summary":**
-Read PREFACE + L1 + L8 (∼1 hour). You'll understand what CRPT is and why the tower exists.
+Read PREFACE + R1 + R6 (∼1 hour). You'll understand what CRPT is and why the tower exists.
 
 **"I want the category-theoretic essence":**
-Do Path B (1.5 hours). Focus on Mod_CRPT (L5) and functoriality (L7).
+Do Path B (1.5 hours). Focus on Mod_CRPT (R4) and functoriality (R6).
 
 **"I need to apply this to my domain":**
-Read the domain instantiation guide in 2_instantiation/ first, then read towers L0–L2 + relevant sections.
+Read the domain instantiation guide in 2_instantiation/ first, then read towers R0–R1 + relevant sections.
 
 **"I'm skeptical; prove to me CRPT is sound":**
-Read L1 (PA-* axioms), L4.T2 (partition property), and Lω.T5 (uniqueness of fixed point).
+Read R1 (PA-* axioms), R3.T2 (partition property), and Rω.T5 (uniqueness of fixed point).
 
 ---
 
 ## Interaction Between Paths
 
 **If you finish Path B and want to understand Lift operationally:**
-- Return to L8.2 and L8.T1 (the computational definition of Lift)
+- Return to R6.5 and R6.T1 (the computational definition of Lift)
 
 **If you finish Path C and want CRPT's categorical structure:**
-- Return to L5 (Mod_CRPT) and L7 (CRPT's own structure shown categorical)
+- Return to R4 (Mod_CRPT) and R6 (CRPT's own structure shown categorical)
 
 **If you finish Path A and want applications:**
 - Move to 2_instantiation/ (cognitive, physical, mathematical domains)
@@ -280,10 +280,10 @@ Read L1 (PA-* axioms), L4.T2 (partition property), and Lω.T5 (uniqueness of fix
 
 **Time allocation for collaborative reading:**
 
-- **Week 1:** L0, L1 (foundations)
-- **Week 2:** L2, L3, L4 (regimes and horizons)
-- **Week 3:** L5, L6, L7 (algebra and functoriality)
-- **Week 4:** L8, Lω (tower and meta-application)
+- **Week 1:** R0, R1 (foundations)
+- **Week 2:** R1, R2, R3 (regimes and horizons)
+- **Week 3:** R4, R5, R6 (algebra and functoriality)
+- **Week 4:** R6, Rω (tower and meta-application)
 
 **Group meetings:**
 - 60 min: Lecture on next level concept

@@ -2,7 +2,7 @@
 
 **Status:** CRPT ω-Tower  
 **Date:**   
-**Coverage:** All notation introduced in L0–L8, Lω
+**Coverage:** All notation introduced in R0–R6, Rω
 
 ---
 
@@ -10,65 +10,65 @@
 
 | Symbol | Meaning | First Defined | Level | Notes |
 |--------|---------|---------------|-------|-------|
-| 𝒰 | Universe of elements (L0 universal) | L0.1.D1 | L0 | General projection framework |
-| 𝒰_M | Universe of model M | L1.1.D1 | L1 | CRPT instantiation |
-| 𝒰_CRPT | Universe of the self-application | Lω.1.D1 | Lω | All labeled anchor constructs |
-| π | Projection map (L0 universal) | L0.1.D1 | L0 | π : 𝒰 → 𝒰 |
-| ρ_M | Projection operator of model M | L2.1.D1 | L2 | ρ_M : 𝒰_M → 𝒰_M, deterministic |
-| ρ_{Lift(M)} | Projection of lifted model | L8.2.D2 | L8 | Operates on FMA(Q_M) |
-| ρ_CRPT | Self-projection on 𝒰_CRPT | Lω.1.D1 | Lω | Dependency-based |
-| →_ρ | Reduction relation | L1.1.D1 | L1 | Subscript required |
-| →_ρ* | Reflexive-transitive closure of →_ρ | L1.1.D4 | L1 | Write as →_ρ*, not →ρ* |
-| →_ρ^n | n-Step reduction | L1.1.D3 | L1 | n-fold iteration |
-| →_ρ^{Lift} | Reduction in Lift(M) | L8.2.D2 | L8 | Superscript Lift |
-| →_{ρ_CRPT} | Reduction in self-application | Lω.1.D1 | Lω | Dependency direction |
-| →_σ | Structural relation | L1.1.D1 | L1 | →_ρ ⊆ →_σ always |
-| →_σ^{Lift} | Structural relation in Lift(M) | L8.2.D2 | L8 | Includes commutativity |
-| ≃_π | Observable equivalence (L0) | L0.1.D2 | L0 | w.r.t. projection π |
-| ≃_M | Observable equivalence of model M | L2.1.D1 | L2 | Subscript always present |
-| ≃_CRPT | Observable equivalence of self-application | Lω.1.D1 | Lω | |
-| ≈ | Bisimilarity relation | L1.1.D7 | L1 | Coinductive greatest fixed point |
-| ≈_CRPT | Bisimilarity in self-application | Lω.1.D1 | Lω | |
+| 𝒰 | Universe of elements (R0 universal) | R0.1.D1 | R0 | General projection framework |
+| 𝒰_M | Universe of model M | R1.1.D1 | R1 | CRPT instantiation |
+| 𝒰_CRPT | Universe of the self-application | Rω.1.D1 | Rω | All labeled anchor constructs |
+| π | Projection map (R0 universal) | R0.1.D1 | R0 | π : 𝒰 → 𝒰 |
+| ρ_M | Projection operator of model M | R1.8.D1 | R1 | ρ_M : 𝒰_M → 𝒰_M, deterministic |
+| ρ_{Lift(M)} | Projection of lifted model | R6.5.D2 | R6 | Operates on FMA(Q_M) |
+| ρ_CRPT | Self-projection on 𝒰_CRPT | Rω.1.D1 | Rω | Dependency-based |
+| →_ρ | Reduction relation | R1.1.D1 | R1 | Subscript required |
+| →_ρ* | Reflexive-transitive closure of →_ρ | R1.1.D4 | R1 | Write as →_ρ*, not →ρ* |
+| →_ρ^n | n-Step reduction | R1.1.D3 | R1 | n-fold iteration |
+| →_ρ^{Lift} | Reduction in Lift(M) | R6.5.D2 | R6 | Superscript Lift |
+| →_{ρ_CRPT} | Reduction in self-application | Rω.1.D1 | Rω | Dependency direction |
+| →_σ | Structural relation | R1.1.D1 | R1 | →_ρ ⊆ →_σ always |
+| →_σ^{Lift} | Structural relation in Lift(M) | R6.5.D2 | R6 | Includes commutativity |
+| ≃_π | Observable equivalence (R0) | R0.1.D2 | R0 | w.r.t. projection π |
+| ≃_M | Observable equivalence of model M | R1.8.D1 | R1 | Subscript always present |
+| ≃_CRPT | Observable equivalence of self-application | Rω.1.D1 | Rω | |
+| ≈ | Bisimilarity relation | R1.1.D7 | R1 | Coinductive greatest fixed point |
+| ≈_CRPT | Bisimilarity in self-application | Rω.1.D1 | Rω | |
 | = | Mathematical identity | (standard) | All | Distinct from ≃_M |
-| Fix(ρ_M) | Fixed-point set of ρ_M | L2.1.D3 | L2 | {x \| ρ_M(x) = x} |
-| CNF_M(x) | Canonical normal form of x in M | L2.4.D1 | L2 | Endpoint of ρ_M-orbit |
-| CFix(ρ_M)(x) | Canonical fixpoint of x | L2.1.D4 | L2 | = CNF_M(x) in deterministic case |
-| NFC_M(f) | Normal-form fiber of f in M | L2.5.D1 | L2 | {x ∈ 𝒰_M \| CNF_M(x) = f} |
-| L_π(x) | Fiber of x under π (L0 context) | L0.1.D2 | L0 | {z \| π(z) = π(x)} |
-| ↓_M | Convergent regime | L2.2.D4 | L2 | Elements reaching Fix(ρ_M) |
-| ∞_M | Persistent (non-convergent) regime | L2.2.D5 | L2 | 𝒰_M \ ↓_M |
-| d_M(x) | Derivation height of x | L2.3.D2 | L2 | Rank in ρ_M-poset; defined for x ∈ ↓_M |
-| H_S(x) | Structural horizon predicate | L3.1.D1 | L3 | Multiple ρ_M-preimages? |
-| H_I(x) | Invariant horizon predicate | L3.1.D2 | L3 | Uniform signatures on preimages? |
-| H_O(x) | Depth horizon predicate | L3.1.D4 | L3 | d_M(x) = 1 (boundary layer) |
-| H_S^π | Universal H_S (L0 form) | L0.3.D1 | L0 | w.r.t. projection π |
-| H_I^π | Universal H_I (L0 form) | L0.3.D1 | L0 | w.r.t. projection π |
-| H_O^π | Universal H_O (L0 form) | L0.3.D1 | L0 | w.r.t. projection π |
-| sig_M(x) | Orbit signature of x | L3.1.D5 | L3 | Classifies preimage uniformity |
-| HP_M(x) | Horizon predicate | L3.1.D6 | L3 | Combined horizon indicator |
-| 𝒪_M | observable triple (O_M, Gate_M, sig_M) | L4.1.D5 | L4 | Formal observability characterization |
-| GW(x) | Gateway predicate | L4.2.D1 | L4 | Regime connectivity |
-| CPD(σ) | Canonical period | L4.5.D2 | L4 | For NWF elements |
-| ker(ρ_M, y) | Kernel congruence at y | L3.1.D3 | L3 | {x \| ρ_M(x) = y} |
-| Q_M | Abstraction quotient / query signature | L8.2.D1 | L8 | ↓_M / ≃_M = {NFC_M(f) \| f ∈ Fix(ρ_M)} |
-| Q_M^* | NWF abstraction quotient | L8.5.D1 | L8 | For persistent orbits |
-| FMA(A) | Free monoidal algebra on A | L8.1.D1 | L8 | Free monoid of finite words over A |
-| Lift(M) | Lifted model | L8.2.D2 | L8 | (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)}) |
-| Lift*(M) | NWF-Extended Lift | L8.5.D2 | L8 | Admits persistent orbits |
-| ι_M | Canonical inclusion Q_M ↪ 𝒰_{Lift(M)} | L8.2.D3 | L8 | Sends q ↦ atom(q) |
-| Tower(M) | CRPT tower generated by M | L8.4.D1 | L8 | {M₀, M₁=Lift(M₀), M₂, ...} |
-| M_n | n-th tower level | L8.4.D1 | L8 | M_n = Lift^n(M₀) |
-| Collapse(M) | Quotient model by ≃_M | L7.2.D5 | L7 | 𝒰_M / ≃_M with inherited structure |
-| π_M | Quotient projection 𝒰_M → Q_M | L7.1.D2 | L7 | x ↦ [x]_{≃_M} |
-| Mod_CRPT | Category of CRPT models | L7.2.D1 | L7 | Objects = CRPT models; morphisms = homomorphisms |
-| Hom(M₁, M₂) | Set of homomorphisms M₁ → M₂ | L5.2.D3 | L5 | Satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA |
-| μT_{ρ,M} | Reachability poset of M | L2.3.D2 | L2 | (↓_M, ≤_ρ) |
-| CNF∞_M | Persistent canonical form | L3.3.D6 | L3 | For ∞_M elements |
-| ω_≈(x) | ω-Limit set of x | L3.3.D7 | L3 | Limit points of ρ_M-orbit in persistent regime |
-| OT(x) | Orbit type of x | L6.1.D1 | L6 | AP / EP / P |
-| SC-1...SC-4 | Scope conditions | L3.3.D2–D5 | L3 | Regularity conditions on persistent orbits |
-| m_CRPT(X) | Rank of construct X in self-application | Lω.3.D1 | Lω | Level index of X in L0–Lω |
-| Self_CRPT | 𝒰_CRPT as CRPT model | Lω.1.D1 | Lω | The self-application model |
+| Fix(ρ_M) | Fixed-point set of ρ_M | R1.8.D3 | R1 | {x \| ρ_M(x) = x} |
+| CNF_M(x) | Canonical normal form of x in M | R1.11.D1 | R1 | Endpoint of ρ_M-orbit |
+| CFix(ρ_M)(x) | Canonical fixpoint of x | R1.8.D4 | R1 | = CNF_M(x) in deterministic case |
+| NFC_M(f) | Normal-form fiber of f in M | R1.12.D1 | R1 | {x ∈ 𝒰_M \| CNF_M(x) = f} |
+| L_π(x) | Fiber of x under π (R0 context) | R0.1.D2 | R0 | {z \| π(z) = π(x)} |
+| ↓_M | Convergent regime | R1.9.D4 | R1 | Elements reaching Fix(ρ_M) |
+| ∞_M | Persistent (non-convergent) regime | R1.9.D5 | R1 | 𝒰_M \ ↓_M |
+| d_M(x) | Derivation height of x | R1.10.D2 | R1 | Rank in ρ_M-poset; defined for x ∈ ↓_M |
+| H_S(x) | Structural horizon predicate | R2.1.D1 | R2 | Multiple ρ_M-preimages? |
+| H_I(x) | Invariant horizon predicate | R2.1.D2 | R2 | Uniform signatures on preimages? |
+| H_O(x) | Depth horizon predicate | R2.1.D4 | R2 | d_M(x) = 1 (boundary layer) |
+| H_S^π | Universal H_S (R0 form) | R0.3.D1 | R0 | w.r.t. projection π |
+| H_I^π | Universal H_I (R0 form) | R0.3.D1 | R0 | w.r.t. projection π |
+| H_O^π | Universal H_O (R0 form) | R0.3.D1 | R0 | w.r.t. projection π |
+| sig_M(x) | Orbit signature of x | R2.1.D5 | R2 | Classifies preimage uniformity |
+| HP_M(x) | Horizon predicate | R2.1.D6 | R2 | Combined horizon indicator |
+| 𝒪_M | observable triple (O_M, Gate_M, sig_M) | R3.1.D5 | R3 | Formal observability characterization |
+| GW(x) | Gateway predicate | R3.2.D1 | R3 | Regime connectivity |
+| CPD(σ) | Canonical period | R3.5.D2 | R3 | For NWF elements |
+| ker(ρ_M, y) | Kernel congruence at y | R2.1.D3 | R2 | {x \| ρ_M(x) = y} |
+| Q_M | Abstraction quotient / query signature | R6.5.D1 | R6 | ↓_M / ≃_M = {NFC_M(f) \| f ∈ Fix(ρ_M)} |
+| Q_M^* | NWF abstraction quotient | R6.8.D1 | R6 | For persistent orbits |
+| FMA(A) | Free monoidal algebra on A | R6.4.D1 | R6 | Free monoid of finite words over A |
+| Lift(M) | Lifted model | R6.5.D2 | R6 | (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)}) |
+| Lift*(M) | NWF-Extended Lift | R6.8.D2 | R6 | Admits persistent orbits |
+| ι_M | Canonical inclusion Q_M ↪ 𝒰_{Lift(M)} | R6.5.D3 | R6 | Sends q ↦ atom(q) |
+| Tower(M) | CRPT tower generated by M | R6.7.D1 | R6 | {M₀, M₁=Lift(M₀), M₂, ...} |
+| M_n | n-th tower level | R6.7.D1 | R6 | M_n = Lift^n(M₀) |
+| Collapse(M) | Quotient model by ≃_M | R6.2.D5 | R6 | 𝒰_M / ≃_M with inherited structure |
+| π_M | Quotient projection 𝒰_M → Q_M | R6.1.D2 | R6 | x ↦ [x]_{≃_M} |
+| Mod_CRPT | Category of CRPT models | R6.2.D1 | R6 | Objects = CRPT models; morphisms = homomorphisms |
+| Hom(M₁, M₂) | Set of homomorphisms M₁ → M₂ | R4.2.D3 | R4 | Satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA |
+| μT_{ρ,M} | Reachability poset of M | R1.10.D2 | R1 | (↓_M, ≤_ρ) |
+| CNF∞_M | Persistent canonical form | R2.3.D6 | R2 | For ∞_M elements |
+| ω_≈(x) | ω-Limit set of x | R2.3.D7 | R2 | Limit points of ρ_M-orbit in persistent regime |
+| OT(x) | Orbit type of x | R5.1.D1 | R5 | AP / EP / P |
+| SC-1...SC-4 | Scope conditions | R2.3.D2–D5 | R2 | Regularity conditions on persistent orbits |
+| m_CRPT(X) | Rank of construct X in self-application | Rω.3.D1 | Rω | Level index of X in R0–Rω |
+| Self_CRPT | 𝒰_CRPT as CRPT model | Rω.1.D1 | Rω | The self-application model |
 
 ---
 
@@ -84,7 +84,7 @@ All files in the ω-tower conform to these notation rules.
 | →_ρ* | Reflexive-transitive closure | Write as →_ρ* not →_ρ^* |
 | →_ρ^n | n-step reduction | Superscript n |
 | →_ρ^{Lift} | Reduction in Lift(M) | Superscript Lift (not subscript) |
-| →_{ρ,M} | When model must be disambiguated | Used in L5+ when multiple models in scope |
+| →_{ρ,M} | When model must be disambiguated | Used in R4+ when multiple models in scope |
 | →_σ | Structural relation | Never mix with →_ρ |
 | →_σ^{Lift} | Structural relation in Lift(M) | = →_ρ^{Lift} ∪ {commutativity} |
 
@@ -92,8 +92,8 @@ All files in the ω-tower conform to these notation rules.
 
 | Form | Usage | Notes |
 |------|-------|-------|
-| ρ | L0 only — universal framework, no model | Never unsubscripted in L1+ |
-| ρ_M | L1+ — projection of model M | Always subscript _M |
+| ρ | R0 only — universal framework, no model | Never unsubscripted in R1+ |
+| ρ_M | R1+ — projection of model M | Always subscript _M |
 | ρ_{Lift(M)} | Projection of Lift(M) | Not ρ_Lift or ρ^{Lift} |
 | ρ_{M_n} | Projection of n-th tower level | Not ρ_M^n (which means iteration) |
 | ρ_M^n | n-fold composition of ρ_M | Superscript n = iteration count |
@@ -109,8 +109,8 @@ All files in the ω-tower conform to these notation rules.
 
 | Form | Usage | Notes |
 |------|-------|-------|
-| ≃_π | L0 universal framework | w.r.t. projection π |
-| ≃_M | L1+ CRPT models | Subscript _M always |
+| ≃_π | R0 universal framework | w.r.t. projection π |
+| ≃_M | R1+ CRPT models | Subscript _M always |
 | ≃ | Never bare | Always subscripted |
 | ≡ | Never used for observable equivalence | Reserved for definitional equality if needed |
 | = | Mathematical identity | Distinct from ≃_M |
@@ -122,39 +122,39 @@ All files in the ω-tower conform to these notation rules.
 Key definitions and what they require:
 
 ```
-L0.1.D1 (ProjSys: Π = (𝒰, π, →_σ))
-  └─ L0.1.D2 (Fiber L_π(x), ≃_π)
-      └─ L0.3.D1 (H_S^π, H_I^π, H_O^π)
+R0.1.D1 (ProjSys: Π = (𝒰, π, →_σ))
+  └─ R0.1.D2 (Fiber L_π(x), ≃_π)
+      └─ R0.3.D1 (H_S^π, H_I^π, H_O^π)
 
-L1.1.D1 (Sub: (𝒰_M, →_ρ, →_σ, 𝒯))    [instantiates L0.1.D1]
-  ├─ L1.1.D6 (Bisim)
-  │     └─ L1.1.D7 (Bisimilarity ≈)
-  └─ L2.1.D1 (ρ_M)                       [requires Sub + C1, C2]
-        ├─ L2.1.D3 (Fix(ρ_M))
-        │     └─ L2.4.D1 (CNF_M)
-        │           └─ L2.5.D1 (NFC_M(f))
-        ├─ L2.2.D4 (↓_M), L2.2.D5 (∞_M)
-        └─ L2.3.D2 (d_M)                 [requires ↓_M]
+R1.1.D1 (Sub: (𝒰_M, →_ρ, →_σ, 𝒯))    [instantiates R0.1.D1]
+  ├─ R1.1.D6 (Bisim)
+  │     └─ R1.1.D7 (Bisimilarity ≈)
+  └─ R1.8.D1 (ρ_M)                       [requires Sub + C1, C2]
+        ├─ R1.8.D3 (Fix(ρ_M))
+        │     └─ R1.11.D1 (CNF_M)
+        │           └─ R1.12.D1 (NFC_M(f))
+        ├─ R1.9.D4 (↓_M), R1.9.D5 (∞_M)
+        └─ R1.10.D2 (d_M)                 [requires ↓_M]
 
-L3.1.D1 (H_S), L3.1.D2 (H_I)           [require ρ_M, ≃_M, sig_M]
-  └─ L3.1.D5 (sig_M)                    [mutually defined with H_I]
-        └─ L3.2.T1 (6-Part)             [requires H_S, H_I, H_O]
+R2.1.D1 (H_S), R2.1.D2 (H_I)           [require ρ_M, ≃_M, sig_M]
+  └─ R2.1.D5 (sig_M)                    [mutually defined with H_I]
+        └─ R2.2.T1 (6-Part)             [requires H_S, H_I, H_O]
 
-L5.2.D3 (Hom)                            [requires Sub × 2 + ≃_M × 2]
-  └─ L7.2.D1 (Mod_CRPT)               [requires Hom + composition]
+R4.2.D3 (Hom)                            [requires Sub × 2 + ≃_M × 2]
+  └─ R6.2.D1 (Mod_CRPT)               [requires Hom + composition]
 
-L8.1.D1 (FMA)                          [free algebra, imported]
-  └─ L8.2.D2 (Lift(M))               [requires FMA + Q_M]
-        └─ L8.4.D1 (Tower(M))         [requires Lift]
-              └─ Lω.1.D1 (Self_CRPT)   [requires Tower + all L0–L8]
+R6.4.D1 (FMA)                          [free algebra, imported]
+  └─ R6.5.D2 (Lift(M))               [requires FMA + Q_M]
+        └─ R6.7.D1 (Tower(M))         [requires Lift]
+              └─ Rω.1.D1 (Self_CRPT)   [requires Tower + all R0–R6]
 ```
 
 ---
 
 ## Part IV — Axiom Profiles Quick Reference
 
-The canonical axiom system has nine projection axioms (L1.2–L1.3). WF-side orbit
-canonicalization (WF-Canon) is a theorem (L2), not an axiom.
+The canonical axiom system has nine projection axioms (R1.2–R1.3). WF-side orbit
+canonicalization (WF-Canon) is a theorem (R1), not an axiom.
 
 | Profile | Required Axioms | Typical Use |
 |---------|----------------|-------------|
