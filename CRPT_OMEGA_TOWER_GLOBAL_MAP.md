@@ -24,10 +24,10 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | **R0** | Universal projection framework (π-systems, fibers, observability) | None |
 | **R1** | CRPT substrate instantiation + aspect partition (convergent/persistent) | R0 |
 | **R2–R3** | Horizon predicates (H_S, H_I, H_O) + observer architecture (six-class partition) | R1 |
-| **R4–R5** | Model algebra and homomorphism theory | R1–R3 |
+| **R4–R5** | Instance algebra and homomorphism theory | R1–R3 |
 | **R6** | Categorical collapse operator and functoriality | R4–R5 |
 | **R6** | Tower construction (Lift operator) and horizontal-vertical duality | R1–R6 |
-| **Rω** | Meta-application: CRPT applied to itself as a model | R0–R6 |
+| **Rω** | Meta-application: CRPT applied to itself as an instance | R0–R6 |
 
 ---
 
@@ -68,7 +68,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 ## R1.8. Cross-Level Glossary of Recurring Symbols
 
-### Universal & Model-Independent Symbols
+### Universal & Instance-Independent Symbols
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
@@ -79,13 +79,13 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | ≃_π | Observable equivalence (universal) | R0 | R0–R6 |
 | Fix(π) | Fixed-point set | R0 | R0–Rω |
 
-### CRPT Model-Specific Symbols
+### CRPT Instance-Specific Symbols
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
 | →_ρ | Reduction relation | R1 | R1–Rω |
 | →_σ | Structural relation | R1 | R1–Rω |
-| ρ_M | Projection operator of model M | R1 | R1–Rω |
+| ρ_M | Projection operator of instance M | R1 | R1–Rω |
 | CNF_M | Canonical normal form in M | R1 | R1–Rω |
 | CFix(ρ_M) | Canonical fixpoint | R1 | R1–Rω |
 | NFC_M(f) | Normal-form fiber | R1 | R1–Rω |
@@ -105,12 +105,12 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | O_M | observable triple | R3 | R3–Rω |
 | Gate_M | Gateway (O_M component) | R3 | R3–R6 |
 
-### Model Algebra & Categories
+### Instance Algebra & Categories
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| Mod_CRPT | Category of CRPT models | R4 | R4–Rω |
-| Φ | Model homomorphism | R4 | R4–Rω |
+| Inst_CRPT | Category of CRPT instances | R4 | R4–Rω |
+| Φ | Instance homomorphism | R4 | R4–Rω |
 | Collapse(M) | Quotient by observable equivalence | R6 | R6–Rω |
 | κ_M | Collapse map to fixpoints | R6 | R6–Rω |
 
@@ -131,7 +131,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | 𝒰_CRPT | Self-substrate (all constructs) | Rω | Rω |
 | →_ρ_CRPT | Logical dependency in CRPT | Rω | Rω |
 | ρ_CRPT | Immediate dependency operator | Rω | Rω |
-| Self_CRPT | CRPT as its own model | Rω | Rω |
+| Self_CRPT | CRPT as its own instance | Rω | Rω |
 
 ---
 
@@ -159,20 +159,20 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Six-Class Partition (R3)
 
 - **R3.1.T1 [Six-Class]:** Six-class partition {A,B,C,D,E,F} (Boolean lattice structure)
-- **R3.2.T1 [No-F]:** Class F is empty in deterministic models
+- **R3.2.T1 [No-F]:** Class F is empty in deterministic instances
 - **R3.3.T1 [Observer-Preserv]:** observable triple preserves partition under homomorphisms
 
-### Model Algebra (R4)
+### Instance Algebra (R4)
 
-- **R4.2.T1 [Mod-Cat]:** Mod_CRPT forms a category (objects=models, morphisms=homomorphisms)
+- **R4.2.T1 [Inst-Cat]:** Inst_CRPT forms a category (objects=instances, morphisms=homomorphisms)
 - **R4.2.T1 [Iso-Hor]:** Aspect-restricted isomorphisms preserve horizons
 - **R4.4.T1 [Hom-Compose]:** Homomorphism composition is associative
 
 ### Collapse & Functoriality (R6)
 
-- **R6.1.T4 [Collapse-Model]:** Collapse(M) remains a CRPT model
+- **R6.1.T4 [Collapse-Instance]:** Collapse(M) remains a CRPT instance
 - **R6.2.T4 [Lift⊣Coll]:** Collapse has left adjoint (Lift)
-- **R6.3.T1 [F-Func]:** F is a functor Mod_CRPT → ωCat (the tower functor)
+- **R6.3.T1 [F-Func]:** F is a functor Inst_CRPT → ωCat (the tower functor)
 
 ### Tower & Lift (R6)
 
@@ -184,7 +184,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 ### Meta-Application (Rω)
 
-- **Rω.1.T1 [Self-Model]:** Self_CRPT is a CRPT model
+- **Rω.1.T1 [Self-Model]:** Self_CRPT is a CRPT instance
 - **Rω.2.T1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
 - **Rω.3.T1 [CRPT-WF]:** Self_CRPT is pure well-founded (∞_CRPT = ∅)
 - **Rω.4.T1 [Rω-FixedPt]:** Rω is fixed point of Lift operator
@@ -209,7 +209,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 | Definition | Notation | First Use |
 |-----------|----------|-----------|
-| CRPT model | M | R1.1.D1 |
+| CRPT instance | M | R1.1.D1 |
 | Reduction relation | →_ρ | R1.1.D1 |
 | Structural relation | →_σ | R1.1.D1 |
 | Projection operator | ρ_M | R1.8.D1 |
@@ -234,9 +234,9 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 | Definition | Notation | First Use |
 |-----------|----------|-----------|
-| Model category | Mod_CRPT | R4.1.D1 |
-| Model homomorphism | Φ: M₁→M₂ | R4.2.D1 |
-| Model isomorphism | M₁ ≅ M₂ | R4.4.D1 |
+| Instance category | Inst_CRPT | R4.1.D1 |
+| Instance homomorphism | Φ: M₁→M₂ | R4.2.D1 |
+| Instance isomorphism | M₁ ≅ M₂ | R4.4.D1 |
 | Collapse operator | Collapse(M) | R6.1.D4 |
 | Collapse quotient map | κ_M | R6.1.D4 |
 
@@ -257,7 +257,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Self-substrate | 𝒰_CRPT | Rω.1.D1 |
 | Logical dependency | →_ρ_CRPT | Rω.1.D1 |
 | Dependency operator | ρ_CRPT | Rω.1.D2 |
-| CRPT as model | Self_CRPT | Rω.1.D3 |
+| CRPT as instance | Self_CRPT | Rω.1.D3 |
 
 ---
 

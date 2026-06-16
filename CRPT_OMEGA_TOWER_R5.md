@@ -278,7 +278,7 @@ and orbit trace, regardless of whether PA-WN_top or any SC conditions hold.
 This tier applies to **Types P and EP** only.
 
 **Tier 3 — Topological Convergence (PA-WN_top holds):**
-- **CFix(ρ_M) on ∞_M:** lim_{n→∞} ρ_M^n(x) exists in the model topology ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) native form).
+- **CFix(ρ_M) on ∞_M:** lim_{n→∞} ρ_M^n(x) exists in the instance topology ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) native form).
 - **Topological Horizons:** H_S^{top}, H_I^{top} (Definitions 9.3.1–9.3.2).
 - **Twelve-Class Partition A_∞–F_∞:** (R2.2) classifies ∞_M elements by topological horizon structure.
 - **Full orbit signature on ∞_M:** sig_M(x) = (∞, [OT^obs_M(x)]_{∼tail}) ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form) native form); where PA-WN_top holds the trace's tail class determines the limit point.
@@ -889,7 +889,7 @@ AOI₁ is a *finer* invariant than CNF∞: it distinguishes orbits that CNF∞ c
 There exist x, y ∈ ∞_M with AOI₁(x) ≠ AOI₁(y) but where neither has a
 well-defined CNF∞ (both are aperiodic).
 
-*Proof.* (Constructive — stream model.)
+*Proof.* (Constructive — stream instance.)
 
 Let α = ℕ (natural numbers as stream alphabet). Consider:
 
@@ -1878,7 +1878,7 @@ stabilisation points of each component). ∎
 
 ---
 
-## CONCRETE model VERIFICATIONS
+## CONCRETE instance VERIFICATIONS
 
 ### Streams (DOM-STRM)
 
@@ -1910,8 +1910,8 @@ persistent orbits:
 (a) AOI₁ is always well-defined ([`AOI₁-WD` (R5.3.T2)](CRPT_OMEGA_TOWER_R5.md#aoi₁-is-well-defined)). AOI₃ is always well-defined
 ([`OC-WD` (R5.3.T10)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity-is-well-defined-and-bisimulation-invariant)). Both apply to streams as a special case. ✓
 
-(b) In the stream model, [tail^n(σ)]_≈ = {tail^n(σ)} (bisimulation classes are
-singletons under PA-Bisim + IC_Proc in the stream model). So the orbit trace
+(b) In the stream instance, [tail^n(σ)]_≈ = {tail^n(σ)} (bisimulation classes are
+singletons under PA-Bisim + IC_Proc in the stream instance). So the orbit trace
 OT(σ) is essentially the sequence of tails of σ. The visit frequency of a class
 [tail^n(σ)]_≈ is determined by how often a particular tail recurs — which for
 streams over a finite alphabet is related to normality. 
@@ -1995,7 +1995,7 @@ recurrence — a precise characterization of "maximally chaotic" orbits.
 
 ### Coalgebra (DOM-CA)
 
-The coalgebra model in this anchor inherits the stream AOI directly:
+The coalgebra instance in this anchor inherits the stream AOI directly:
 coalgebra orbits are stream-like sequences under the terminal coalgebra construction.
 All results from R5.3 apply to the coalgebra substrate mutatis mutandis.
 
@@ -2092,7 +2092,7 @@ positively**. The resolution consists of:
    and under which the hierarchy terminates at ω ([`AOI-ω` (R5.3.T18)](CRPT_OMEGA_TOWER_R5.md#aoi-hierarchy-terminates-at-ω-for-sc--orbits)).
 
 5. **Concrete verifications** in the stream (R5.3), ℕ-chain (R5.3), and coalgebra
-   (R5.3) model examples.
+   (R5.3) instance examples.
 
 6. **Complete classification table** (R5.3) covering all persistent orbit types.
 
@@ -2237,13 +2237,13 @@ of the substrate (𝒰_M, →_ρ, →_σ, ρ_M), not a choice.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R5.5.T1 | `ATD-Det` | | **Novel** |
-**Synopsis:** The aspect type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile.
+**Synopsis:** The aspect type of an instance is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile.
 
 **Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
 
-*Novelty Note.* **Basis (credited):** [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** The aspect type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** The aspect type of an instance is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The aspect type of a model is
+The aspect type of an instance is
 determined by its substrate: whether ρ_M-orbits terminate (WF), all diverge (NWF),
 or some do each (Mixed) is fixed by ρ_M and the reduction relation, not by the axiom family assumed.
 
@@ -2334,10 +2334,10 @@ for infinite substrates). An encoding of E inside 𝒰_{M₀} via Enc carries on
 syntactic structure, not the semantic orbit structure. So ATD's universality cannot be
 recovered from Enc alone.
 
-**Step 4 (Conclusion).** The ATD quantifies over all substrates — a model beyond any
+**Step 4 (Conclusion).** The ATD quantifies over all substrates — an instance beyond any
 fixed instantiation. No fixed logical language ℒ_{M₀} with fixed universe 𝒰_{M₀} can express
 this universality. ATD is a schema in the meta-language (the language we use here, in
-this document, which quantifies over all CRPT models simultaneously). ∎
+this document, which quantifies over all CRPT instances simultaneously). ∎
 
 ### Aspect-Type Trichotomy
 | Type | Label | Tag | Notation | Status |
@@ -2359,12 +2359,12 @@ emptiness conditions (↓_M = ∅?, ∞_M = ∅?):
 - (↓_M≠∅, ∞_M=∅): WF
 - (↓_M=∅, ∞_M≠∅): NWF
 - (↓_M≠∅, ∞_M≠∅): Mixed
-The case (↓_M=∅, ∞_M=∅) is impossible since 𝒰_M = ↓_M ∐ ∞_M and models under
+The case (↓_M=∅, ∞_M=∅) is impossible since 𝒰_M = ↓_M ∐ ∞_M and instances under
 discussion have non-empty universe. Hence exactly three aspect types exist. ∎
 
-## R5.6 — Model Classification and Degeneracy
+## R5.6 — Instance Classification and Degeneracy
 
-*Purpose.* Degeneracy. This section defines and classifies degenerate CRPT models — those in which the six-class partition collapses to fewer active classes. Degeneracy is structurally permitted and does not violate any axiom; the Classification Metatheorem proves that every CRPT model has a well-defined (possibly degenerate) partition.*
+*Purpose.* Degeneracy. This section defines and classifies degenerate CRPT instances — those in which the six-class partition collapses to fewer active classes. Degeneracy is structurally permitted and does not violate any axiom; the Classification Metatheorem proves that every CRPT instance has a well-defined (possibly degenerate) partition.*
 
 
 ### The classification instrument
@@ -2378,8 +2378,8 @@ discussion have non-empty universe. Hence exactly three aspect types exist. ∎
 *Derivation:* composed from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification); no content beyond the composition.
 
 The constructs of §R1.8–23 constitute
-a complete classification instrument for CRPT models. Applying this instrument to any
-model M yields its *degeneracy profile*: for each anchor invariant (derivation height, CFix(ρ_M),
+a complete classification instrument for CRPT instances. Applying this instrument to any
+instance M yields its *degeneracy profile*: for each anchor invariant (derivation height, CFix(ρ_M),
 NFC partition, six-class partition, the orbit signature, CNF∞_M), the profile records whether the
 invariant is trivial or non-trivial in M.
 
@@ -2387,18 +2387,18 @@ invariant is trivial or non-trivial in M.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.6.D1 | `Dege-Inv` | | **Novel** |
-**Synopsis:** The Degeneracy Invariant: a CRPT model M is degenerate when its six-class partition has fewer than five non-empty classes. Degeneracy arises when structural constraints force some horizon predicates to be constant across 𝒰_M (e.g., if the projection operator is injective everywhere, H_S = ⊥ globally, leaving only Classes A and D).
+**Synopsis:** The Degeneracy Invariant: a CRPT instance M is degenerate when its six-class partition has fewer than five non-empty classes. Degeneracy arises when structural constraints force some horizon predicates to be constant across 𝒰_M (e.g., if the projection operator is injective everywhere, H_S = ⊥ globally, leaving only Classes A and D).
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`HP` (R2.1.D6)](CRPT_OMEGA_TOWER_R2.md#horizon-profile-and-class).
 
-*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`HP` (R2.1.D6)](CRPT_OMEGA_TOWER_R2.md#horizon-profile-and-class). **New:** The Degeneracy Invariant: a CRPT model M is degenerate when its six-class partition has fewer than five non-empty classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`HP` (R2.1.D6)](CRPT_OMEGA_TOWER_R2.md#horizon-profile-and-class). **New:** The Degeneracy Invariant: a CRPT instance M is degenerate when its six-class partition has fewer than five non-empty classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 An anchor invariant I_M is *degenerate*
-in model M if I_M carries no discriminating information in M. The precise conditions
+in instance M if I_M carries no discriminating information in M. The precise conditions
 for each invariant are:
 
-- *PA-X is degenerate:* PA-X is a theorem of the model structure alone (not a
- genuine constraint); its negation cannot be realised in any sub-model of M.
+- *PA-X is degenerate:* PA-X is a theorem of the instance structure alone (not a
+ genuine constraint); its negation cannot be realised in any sub-instance of M.
 - *NFC partition is degenerate:* |NF(→_ρ)| = 1, so NFC_M(CFix(ρ_M)) = ↓_M and
  ≃_M is the total relation on ↓_M.
 - *the orbit signature is degenerate:* Either the orbit signature is injective on ↓_M (every element has a unique
@@ -2413,19 +2413,19 @@ for each invariant are:
 - *CNF∞_M is degenerate:* ∞_M = ∅ (not applicable) or every x ∈ ∞_M is its own
  CNF∞ class (trivial quotient at the NWF level).
 - *Axiom profile is degenerate:* PA-Profile_M assigns `Global` to all nine PA-*
- axioms and LA_M = ∅ — the model requires no scope restrictions and no local axioms
+ axioms and LA_M = ∅ — the instance requires no scope restrictions and no local axioms
  to be a valid CRPT instantiation. (This is the "cleanest" case, not a failure.)
-- *LA_M is degenerate:* LA_M = ∅ — the model introduces no local structure beyond
+- *LA_M is degenerate:* LA_M = ∅ — the instance introduces no local structure beyond
  the PA-* system.
 - *PA-* scope is degenerate:* Every PA-* axiom is declared `Global` or `Vacuous`;
  no axiom is `Scoped(S)` for proper S ⊊ 𝒰_M. Scope restriction carries no
- discriminating information about the model's internal structure.
+ discriminating information about the instance's internal structure.
 
 ### Degeneracy is not failure
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R5.6.R2 | `Deg-OK` | | **Novel** |
-**Synopsis:** Degeneracy is structurally permitted: no axiom in the PA-* system requires all five classes to be non-empty. A model where ρ_M is globally injective (H_S = ⊥ throughout) satisfies all nine PA-* axioms and is simply a degenerate CRPT model with only two active classes.
+**Synopsis:** Degeneracy is structurally permitted: no axiom in the PA-* system requires all five classes to be non-empty. An instance where ρ_M is globally injective (H_S = ⊥ throughout) satisfies all nine PA-* axioms and is simply a degenerate CRPT instance with only two active classes.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant).
 
@@ -2433,7 +2433,7 @@ for each invariant are:
 
 A degenerate invariant in M does not
 mean M is wrong or incomplete. It means M has a structural property that makes that
-invariant carry less information than in a maximally non-degenerate model. The
+invariant carry less information than in a maximally non-degenerate instance. The
 classification identifies *where* the anchor's machinery is doing work in M and where
 it is idle.
 
@@ -2441,28 +2441,28 @@ it is idle.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R5.6.R3 | `Emp-Status` | | **Novel** |
-**Synopsis:** The empty-class status remark: a class is empty in model M when no element of 𝒰_M satisfies its defining combination of horizon predicates. Class emptiness is a model-specific property, not a logical impossibility (except for Class F, which is empty in every deterministic CRPT model by the NO-F theorem).
+**Synopsis:** The empty-class status remark: a class is empty in instance M when no element of 𝒰_M satisfies its defining combination of horizon predicates. Class emptiness is an instance-specific property, not a logical impossibility (except for Class F, which is empty in every deterministic CRPT instance by the NO-F theorem).
 
-**Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model).
+**Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model). **New:** The empty-class status remark: a class is empty in model M when no element of 𝒰_M satisfies its defining combination of horizon predicates. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance). **New:** The empty-class status remark: a class is empty in instance M when no element of 𝒰_M satisfies its defining combination of horizon predicates. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The existence or non-existence of a model that is non-degenerate for every anchor
+The existence or non-existence of an instance that is non-degenerate for every anchor
 invariant is not used as a premise in this anchor. Classification results in R5.4 are
-model-by-model and remain valid independently of any global existence claim.
+instance-by-instance and remain valid independently of any global existence claim.
 
 ### Classification is meta-level
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R5.6.T1 | `Class-Meta` | | **Novel** |
-**Synopsis:** The Classification Metatheorem: every CRPT model M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties.
+**Synopsis:** The Classification Metatheorem: every CRPT instance M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability).
 
-*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability). **New:** The Classification Metatheorem: every CRPT model M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability). **New:** The Classification Metatheorem: every CRPT instance M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The degeneracy profile of any
-model M — computed by applying §R1.8–23 to M — is a *meta-level* object. No model M
+instance M — computed by applying §R1.8–23 to M — is a *meta-level* object. No instance M
 can compute its own complete degeneracy profile from within its own internal structure.
 This is the ATD Non-Internalisability theorem ([`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability)) applied to the
 classification instrument.
@@ -2473,7 +2473,7 @@ I_M is trivial or non-trivial in M ([`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.m
 (b) comparing the result against the "trivial case" standard defined in R5.4.
 Step (a) requires quantifying over M as a mathematical object — a perspective
 available only from the meta-level (the language of this document, which ranges
-over all models). Step (b) requires knowing what "trivial" means for each
+over all instances). Step (b) requires knowing what "trivial" means for each
 invariant, which is defined in R5.4 using the full anchor machinery. By [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability)
 (ATD Non-Internalisability), no fixed instantiation M can internally express
 statements ranging over all possible substrates. The degeneracy profile inherits
@@ -2485,13 +2485,13 @@ within M. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R5.6.C1 | `ClassTable-Meta` | | **Derived** |
-**Synopsis:** The full model-classification table is a meta-level artifact: it classifies instantiations from outside, and by the degenerate-invariant result no single instantiation can generate the full table from within itself.
+**Synopsis:** The full instance-classification table is a meta-level artifact: it classifies instantiations from outside, and by the degenerate-invariant result no single instantiation can generate the full table from within itself.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant).
 
 *Derivation:* composed from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant); no content beyond the composition.
 
-The full model classification table is a meta-level artifact
+The full instance classification table is a meta-level artifact
 derived from this anchor. It classifies implementations and instantiations; no
 implementation or instantiation can produce the full table from within itself.
 
@@ -2507,6 +2507,6 @@ implementation or instantiation can produce the full table from within itself.
 
 *Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o). **New:** The Classification Refinement remark: the six-class partition can be refined by adding more horizon predicates (e.g., the ω-limit set, the orbit spectrum) to produce finer classifications with more classes. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The full degeneracy profile of known CRPT models is computed using only the constructs
+The full degeneracy profile of known CRPT instances is computed using only the constructs
 of this document. It is a derived meta-level artifact for understanding degeneracy
-patterns across model families.
+patterns across instance families.

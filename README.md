@@ -2,16 +2,16 @@
 
 A self-contained formal development of **CRPT** (Compositional Recursive Projection Theory):
 a projection-axiom framework over a two-aspect substrate (convergent ↓_M and persistent
-∞_M), with canonical-form theory, horizon classification, an observer architecture, model
+∞_M), with canonical-form theory, horizon classification, an observer architecture, instance
 algebra, a categorical self-structure, the Lift/Tower construction, and a self-application
 level (Rω) in which the theory is applied to itself.
 
 ## Status
 
-**v1.0.0-rc7** — release candidate. rc7 resolves the external-review findings: the tower-growth trichotomy (`Twr-Growth`), the completed axiom matrix, the repaired model algebra (partial meet; honest product; composition deleted), the scoped observer naturality with its preservation profile, the five-status provenance system, the PA-namespace discipline, the rank stratification and the ranks-versus-levels duality (`Rank-vs-Level`), and the text-artifact repairs (mojibake, tildes, R0 anchors). rc6: The projection-axiom basis, the WF/NWF duality, and the
+**v1.0.0-rc7** — release candidate. rc7 resolves the external-review findings: the tower-growth trichotomy (`Twr-Growth`), the completed axiom matrix, the repaired instance algebra (partial meet; honest product; composition deleted), the scoped observer naturality with its preservation profile, the five-status provenance system, the PA-namespace discipline, the rank stratification and the ranks-versus-levels duality (`Rank-vs-Level`), and the text-artifact repairs (mojibake, tildes, R0 anchors). rc6: The projection-axiom basis, the WF/NWF duality, and the
 categorical self-structure are audited for internal consistency (cross-references, labelling,
 axiom-count, and proof rigor). rc6 applies CRPT to its own specification: the new
-Self-Sectioning theory (Rω.8) reads the spec as a pure-WF CRPT model whose sections are
+Self-Sectioning theory (Rω.8) reads the spec as a pure-WF CRPT instance whose sections are
 fibers of the Source-anchor projection, with boundary soundness decided by the theory's own
 horizon predicates and reprise sections emptied by `F=∅`; the section set is re-drawn
 accordingly (new topology-interface section R1.7; R3.8 retired; R4.5's category laws proved;
@@ -20,7 +20,7 @@ cross-reference is a validated hyperlink, and a final correctness audit supplied
 proofs, sources, and synopses. rc4 derived the observation labelling from PA-Prod, restated
 PA-Reach as its meaning with realization theorems, and resolved the two-mode question. rc3
 and rc2 established the labelled bisimilarity, aspect-aware equivalences, rendering, and the
-model-neutral, legacy-free, engine-free presentation.
+instance-neutral, legacy-free, engine-free presentation.
 
 ## Reading order
 

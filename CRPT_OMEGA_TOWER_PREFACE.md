@@ -10,7 +10,7 @@ This document is the official **Preface** to the CRPT ω-Tower Specification (CR
 
 **CRPT** is an acronym for the **Compositional Recursive Projection Theory**—a unified mathematical framework for understanding how *systems* exhibit internal structure through *projection* and *observation*.
 
-The central insight: Any computational or logical system can be decomposed into layers, each layer a "level" of the tower, where each level is a **CRPT model** and each level is built from the previous by a **Lift operator** that introduces new complexity.
+The central insight: Any computational or logical system can be decomposed into layers, each layer a "level" of the tower, where each level is a **CRPT instance** and each level is built from the previous by a **Lift operator** that introduces new complexity.
 
 ### Core Intuition
 
@@ -25,15 +25,15 @@ CRPT answers: Two states are observationally equivalent (≃_M) if no finite red
 
 ### The Tower Insight
 
-But here's the key: Once you have the notion of observable equivalence, you can **abstract it**. Instead of asking "what can we observe in M?", ask "what are all the possible observables in M?" Those observables form a new universe the query signature, which is itself a **model** (the abstract model). This new model is Lift(M).
+But here's the key: Once you have the notion of observable equivalence, you can **abstract it**. Instead of asking "what can we observe in M?", ask "what are all the possible observables in M?" Those observables form a new universe the query signature, which is itself a **instance** (the abstract instance). This new instance is Lift(M).
 
-Repeat: Lift(Lift(M)) is another model, introducing yet more layers. The sequence M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ... is the **ω-tower**.
+Repeat: Lift(Lift(M)) is another instance, introducing yet more layers. The sequence M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ... is the **ω-tower**.
 
 **Key property:** The tower is **infinite**, but its structure is **uniform**. Each level follows the same rules. This is why ω (omega) appears in the name—the tower has an infinite sequence.
 
 ### What Makes CRPT Different?
 
-Many formalisms have fixpoints, projections, or model hierarchies. Three things set CRPT apart:
+Many formalisms have fixpoints, projections, or instance hierarchies. Three things set CRPT apart:
 
 1. **Projection-first:** CRPT starts from the universal principle that *everything* can be projected (R0), then instantiates CRPT itself as a special case (R1). This is a **generative architecture**.
 
@@ -68,7 +68,7 @@ Key definitions:
 
 **Purpose:** Specify CRPT as a concrete instantiation of the R0 projection framework.
 
-R1 defines what a **CRPT model** is:
+R1 defines what a **CRPT instance** is:
 - A universe 𝒰_M
 - A reduction relation →_ρ (how elements reduce)
 - A structural relation →_σ (cross-reference links)
@@ -100,7 +100,7 @@ R2 introduces three **horizon predicates**:
 
 These partition the universe into regions. An observer looking from outside can **only safely interact** at the horizon boundary, not deep inside.
 
-R3 introduces the **observable triple O_M** and the **six-class partition**: The interaction between the model and the external world can be classified into 6 categories (Boolean lattice: each state either is/isn't in each of three key sets). In deterministic models, one class (F) is always empty.
+R3 introduces the **observable triple O_M** and the **six-class partition**: The interaction between the instance and the external world can be classified into 6 categories (Boolean lattice: each state either is/isn't in each of three key sets). In deterministic instances, one class (F) is always empty.
 
 **Why matters:**
 - For *safety* (formal verification): horizons tell us which internal states are "hidden" from an observer
@@ -110,31 +110,31 @@ R3 introduces the **observable triple O_M** and the **six-class partition**: The
 
 ---
 
-### R1.9. Algebra: R4–R5 (Model Theory & Homomorphisms)
+### R1.9. Algebra: R4–R5 (Instance Theory & Homomorphisms)
 
-**Purpose:** Define how models relate to each other.
+**Purpose:** Define how instances relate to each other.
 
-R4 defines **Mod_CRPT**, the category of all CRPT models with homomorphisms (model preserving maps) as morphisms.
+R4 defines **Inst_CRPT**, the category of all CRPT instances with homomorphisms (instance preserving maps) as morphisms.
 
 Key definitions:
-- **Model homomorphism Φ: M₁ → M₂** – a map that preserves reduction, structure, and observable equivalence
-- **Model isomorphism** – bijective homomorphism (two models are "really the same")
+- **Instance homomorphism Φ: M₁ → M₂** – a map that preserves reduction, structure, and observable equivalence
+- **Instance isomorphism** – bijective homomorphism (two instances are "really the same")
 
-Think of it like group theory: a homomorphism respects the group operation; a model homomorphism respects reduction and observables.
+Think of it like group theory: a homomorphism respects the group operation; an instance homomorphism respects reduction and observables.
 
 R5 develops the algebraic structure: composition of homomorphisms, isomorphism classes, quotients, etc.
 
-**Authority:** CRPT's model algebra is built from CRPT models and homomorphisms; Mac Lane [1998] supplies only the standard names (homomorphism, quotient, composition) for the structure CRPT produces — it is not imported as a foundation.
+**Authority:** CRPT's instance algebra is built from CRPT instances and homomorphisms; Mac Lane [1998] supplies only the standard names (homomorphism, quotient, composition) for the structure CRPT produces — it is not imported as a foundation.
 
 ---
 
 ### R1.10. Functoriality: R6 (Collapse & Categorical Structure)
 
-**Purpose:** Show that CRPT's own structure is categorical — its operations are functorial and its models, homomorphisms, and projection-derived operators assemble into a category.
+**Purpose:** Show that CRPT's own structure is categorical — its operations are functorial and its instances, homomorphisms, and projection-derived operators assemble into a category.
 
-R6 defines the **Collapse operator**—given a model M, create a new (smaller) model Collapse(M) by quotienting by observable equivalence. This "hides internal structure" and leaves only the observable core.
+R6 defines the **Collapse operator**—given an instance M, create a new (smaller) instance Collapse(M) by quotienting by observable equivalence. This "hides internal structure" and leaves only the observable core.
 
-**Key theorem:** Collapse is functorial, meaning it respects model homomorphisms (if Φ: M₁ → M₂ is a homomorphism, then Collapse(M₁) → Collapse(M₂) is too).
+**Key theorem:** Collapse is functorial, meaning it respects instance homomorphisms (if Φ: M₁ → M₂ is a homomorphism, then Collapse(M₁) → Collapse(M₂) is too).
 
 Moreover, Collapse has a **left adjoint** – and that adjoint is (roughly) the **Lift operator** defined in R6.
 
@@ -146,11 +146,11 @@ Moreover, Collapse has a **left adjoint** – and that adjoint is (roughly) the 
 
 **Purpose:** Formalizes the key operation that generates the tower.
 
-R6 defines **Lift(M)**, the operator that takes a model M and produces a "lifted" version with more structure:
+R6 defines **Lift(M)**, the operator that takes an instance M and produces a "lifted" version with more structure:
 
-1. Extract the set the query signature of all observable queries (abstract the model)
+1. Extract the set the query signature of all observable queries (abstract the instance)
 2. Build FMA(Q_M), the free monoidal algebra over the query signature (free structure with no constraint except monoidal laws)
-3. Relax the constraints to get Lift(M): a new CRPT model where all queries become first-class elements, accessible as part of the next level
+3. Relax the constraints to get Lift(M): a new CRPT instance where all queries become first-class elements, accessible as part of the next level
 
 The **tower sequence** is: M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ...
 
@@ -159,7 +159,7 @@ The **tower sequence** is: M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ...
 - Query signature is **invariant** (Q_M_n = Q_M_0 for all n)
 - Lift is a **determined operation** (Lift-Mech: the mechanics are specified precisely)
 
-**Also in R6:** The **horizontal-vertical duality**, which says that the tower structure (vertical: levels stacking) is dual to the model algebra structure (horizontal: homomorphisms between models at the same level).
+**Also in R6:** The **horizontal-vertical duality**, which says that the tower structure (vertical: levels stacking) is dual to the instance algebra structure (horizontal: homomorphisms between instances at the same level).
 
 **Authority:** Lift construction is novel to CRPT, grounded in free algebra constructions (Def 1.1 in Mac Lane [1998] §XI.1).
 
@@ -175,14 +175,14 @@ The reduction relation →_ρ_CRPT is **logical dependency**: A depends on B if 
 
 The projection operator ρ_CRPT extracts immediate dependencies: the direct prerequisites for computing A.
 
-**Key question:** Is CRPT itself a CRPT model? The answer is **yes** (Rω.1.T1).
+**Key question:** Is CRPT itself a CRPT instance? The answer is **yes** (Rω.1.T1).
 
 **Key insights:**
 - CRPT is **acyclic** (no circular dependencies in proofs)
 - CRPT is **pure well-founded** (no infinite proof chains)
 - Rω is the **fixed point** of Lift: Lift(Rω) ≅ Rω (self-application is self-contained)
 
-**Interpretation:** This is the deepest claim CRPT makes. It's saying that the formal theory can observe itself as a model. This is analogous to Gödel's self-reference in logic, but for the tower architecture rather than for truth/provability.
+**Interpretation:** This is the deepest claim CRPT makes. It's saying that the formal theory can observe itself as an instance. This is analogous to Gödel's self-reference in logic, but for the tower architecture rather than for truth/provability.
 
 ---
 
@@ -207,7 +207,7 @@ You are interested in the categorical structure and universal properties.
 Read: R0, R4, R6.
 
 - R0 gives you the projection framework (general universals)
-- R4 shows Mod_CRPT as a concrete category
+- R4 shows Inst_CRPT as a concrete category
 - R6 introduces functoriality and adjoints
 - R6 explains the tower as a universal construction
 
@@ -219,14 +219,14 @@ Skip R1–R3 and R5 for now (they develop CRPT concretely, which you can pick up
 
 **3. Computer Scientists & Formal Verification Researchers**
 
-You want to understand the computational interpretation: models, reduction, fixpoints, horizons.
+You want to understand the computational interpretation: instances, reduction, fixpoints, horizons.
 
 Read: R0, R1–R3, R5, R6.
 
 - R0: projection (abstract observability)
-- R1: CRPT models and aspects (concrete systems)
+- R1: CRPT instances and aspects (concrete systems)
 - R2–R3: horizons and observer safety (boundaries of what's observable)
-- R5: model algebra (composing systems)
+- R5: instance algebra (composing systems)
 - R6: tower (iterated abstraction)
 
 Skip R4 and R6 for now (they emphasize categorical structure; come back when you need functoriality).
@@ -240,7 +240,7 @@ Skip R4 and R6 for now (they emphasize categorical structure; come back when you
 - **After R0:** You understand the universal principle (projection)
 - **After R1:** You understand what CRPT is (an instantiation of projection theory)
 - **After R3:** You understand the boundary (`horizons) and observer architecture
-- **After R4:** You understand model-to-model relationships
+- **After R4:** You understand instance-to-instance relationships
 - **After R6:** You understand the full tower and its invariants
 - **After Rω:** You understand that CRPT is self-contained and self-aware
 
@@ -262,7 +262,7 @@ Skip R4 and R6 for now (they emphasize categorical structure; come back when you
 
 **If you don't have this background:**
 
-Read R0 and R1 slowly. They establish the vocabulary. Once you've internalized "projection," "convergence," "horizon," and "CRPT model," the rest flows naturally.
+Read R0 and R1 slowly. They establish the vocabulary. Once you've internalized "projection," "convergence," "horizon," and "CRPT instance," the rest flows naturally.
 
 ---
 
@@ -286,7 +286,7 @@ Status:
 Known limitations (acknowledged, not errors):
 - Categorical diagrams (8 total) are in ASCII format; graphical rendering deferred to future work
 - Implementation in Lean 4 in progress (current status: R0–R4 formalized, R5–Rω in progress)
-- Instantiation examples for specific domains are developed separately (instantiation track), keeping this tower abstract and model-neutral
+- Instantiation examples for specific domains are developed separately (instantiation track), keeping this tower abstract and instance-neutral
 
 ---
 

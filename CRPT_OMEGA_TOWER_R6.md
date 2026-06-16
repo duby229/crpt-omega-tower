@@ -32,7 +32,7 @@ The pair (α_M, γ_M) is a **Galois insertion** between (↓_M, ≤_ρ) and (Fix
 where the abstraction function α is surjective. The ambient posets are (↓_M, ≤_ρ) on
 the concrete side and (Fix(ρ_M), =) on the abstract side — both defined from ρ_M and
 the PA-* derived machinery, with no new structure introduced. The specialization from the
-general order-theoretic setting is required because the posets are the model-specific
+general order-theoretic setting is required because the posets are the instance-specific
 ρ_M-reachability order and the degenerate equality order on fixpoints.
 
 ### Galois Connection — Full Biconditional
@@ -156,7 +156,7 @@ F ∈ Q_M, there exists x ∈ ↓_M with π_M(x) = F (choose any x ∈ F).
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.1.T2 | `Ker-Fib` | | **Novel** |
-**Synopsis:** The Kernel Fibration theorem establishes that the kernel of the quotient projection π_M — the equivalence relation ker(π_M) = {(x,y) | π_M(x) = π_M(y)} = ≃_M — is a CRPT fibration: the canonical projection on fibers is itself a CRPT projection operator on the quotient. This makes the quotient structure a genuine CRPT model.
+**Synopsis:** The Kernel Fibration theorem establishes that the kernel of the quotient projection π_M — the equivalence relation ker(π_M) = {(x,y) | π_M(x) = π_M(y)} = ≃_M — is a CRPT fibration: the canonical projection on fibers is itself a CRPT projection operator on the quotient. This makes the quotient structure a genuine CRPT instance.
 
 **Source:** CRPT; from [`Quot-Proj` (R6.1.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-epimorphism--quotient-projection) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 
@@ -201,11 +201,11 @@ consisting of all convergent elements with the same canonical abstraction f.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.1.T3 | `Abs-Coll` | | **Novel** |
-**Synopsis:** The Abstraction-Collapse Duality theorem: Collapse(M) is the model whose universe is Q_M with the quotient projection as its projection operator, and the Galois insertion α_M ⊣ γ_M realises the duality α_M = π_M (abstraction = collapse) and γ_M = canonical section (concretisation = section of π_M).
+**Synopsis:** The Abstraction-Collapse Duality theorem: Collapse(M) is the instance whose universe is Q_M with the quotient projection as its projection operator, and the Galois insertion α_M ⊣ γ_M realises the duality α_M = π_M (abstraction = collapse) and γ_M = canonical section (concretisation = section of π_M).
 
 **Source:** CRPT; from [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) + [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional).
 
-*Novelty Note.* **Basis (credited):** [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) + [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional). **New:** The Abstraction-Collapse Duality theorem: Collapse(M) is the model whose universe is Q_M with the quotient projection as its projection operator, and the Galois insertion α_M ⊣ γ_M realises the duality α_M = π_M (abstraction = collapse) and γ_M = canonical section (concretisation = section of π_M). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) + [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional). **New:** The Abstraction-Collapse Duality theorem: Collapse(M) is the instance whose universe is Q_M with the quotient projection as its projection operator, and the Galois insertion α_M ⊣ γ_M realises the duality α_M = π_M (abstraction = collapse) and γ_M = canonical section (concretisation = section of π_M). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The abstraction function α_M and collapse map π_M are complementary descriptions 
 of the same quotient structure:
@@ -287,21 +287,21 @@ equivalence ≃_M together induce a unique quotient structure. The six-class par
 ## Collapse Operator and Well-Formedness
 
 *Purpose.* This subsection establishes that the collapse operator (quotient construction)
-from the abstraction-collapse duality preserves CRPT model status. That is, collapsing
-a CRPT model by its observable equivalence yields another valid CRPT model.
+from the abstraction-collapse duality preserves CRPT instance status. That is, collapsing
+a CRPT instance by its observable equivalence yields another valid CRPT instance.
 
 ### Collapse Operator Definition
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.1.D4 | `Collapse-Def` | Collapse(M) | **Novel** |
-**Synopsis:** The Collapse operator at R6: Collapse(M) is the CRPT model with universe 𝒰_M/≃_M (its convergent part is the abstraction quotient Q_M = ↓_M/≃_M), projection operator ρ_{Collapse(M)} = [ρ_M(−)] (the quotient of ρ_M), and structural relation →_σ^{Collapse} = [→_σ] (the quotient of →_σ). Collapse is the categorical left adjoint to the canonical inclusion Mod_{CRPT,WF} ↪ Mod_CRPT.
+**Synopsis:** The Collapse operator at R6: Collapse(M) is the CRPT instance with universe 𝒰_M/≃_M (its convergent part is the abstraction quotient Q_M = ↓_M/≃_M), projection operator ρ_{Collapse(M)} = [ρ_M(−)] (the quotient of ρ_M), and structural relation →_σ^{Collapse} = [→_σ] (the quotient of →_σ). Collapse is the categorical left adjoint to the canonical inclusion Mod_{CRPT,WF} ↪ Inst_CRPT.
 
-**Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Mod-/` (R4.1.D4)](CRPT_OMEGA_TOWER_R4.md#model-quotient-m₁).
+**Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Inst-/` (R4.1.D4)](CRPT_OMEGA_TOWER_R4.md#instance-quotient-m₁).
 
-*Novelty Note.* **Basis (credited):** [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Mod-/` (R4.1.D4)](CRPT_OMEGA_TOWER_R4.md#model-quotient-m₁). **New:** The Collapse operator at R6: Collapse(M) is the CRPT model with universe 𝒰_M/≃_M (its convergent part is the abstraction quotient Q_M = ↓_M/≃_M), projection operator ρ_{Collapse(M)} = [ρ_M(−)] (the quotient of ρ_M), and structural relation →_σ^{Collapse} = [→_σ] (the quotient of →_σ). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Inst-/` (R4.1.D4)](CRPT_OMEGA_TOWER_R4.md#instance-quotient-m₁). **New:** The Collapse operator at R6: Collapse(M) is the CRPT instance with universe 𝒰_M/≃_M (its convergent part is the abstraction quotient Q_M = ↓_M/≃_M), projection operator ρ_{Collapse(M)} = [ρ_M(−)] (the quotient of ρ_M), and structural relation →_σ^{Collapse} = [→_σ] (the quotient of →_σ). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-For a CRPT model M, define the **collapse** of M by observable equivalence as:
+For a CRPT instance M, define the **collapse** of M by observable equivalence as:
 ```
 Collapse(M) := (𝒰_M / ≃_M, →_ρ^{Collapse}, ρ_{Collapse})
 ```
@@ -323,20 +323,20 @@ abstraction is ≃∞ (the ω-limit set, [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R
 insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ); the aspect-aware *complete* observable abstraction is the
 semantic projection π_sem onto Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)). Collapse (via ≃_M) is
 the topological-mode realisation of that complete abstraction; in all cases the result is
-pure-WF ([`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model)).
+pure-WF ([`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance)).
 
-### Collapse is a CRPT Model
+### Collapse is a CRPT Instance
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T4 | `Collapse-Model` | | **Novel** |
-**Synopsis:** The Collapse Model theorem: Collapse(M) is a valid CRPT model, and it is a **pure-WF** one — every ≃_M-class is a fixpoint and ρ_{Collapse} = id. This is forced, not optional: ρ_M always preserves the canonical form / limit (ρ_M(x) ≃_M x), so the induced operator on ≃_M-classes is the identity. Collapse(M) is therefore the discrete model of M's canonical observables — the reflector onto pure-WF models ([`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)). The persistent dynamics of M are not lost but *relocated* to the persistent abstraction Q∞_M via the dual Galois insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
+| **Theorem** | R6.1.T4 | `Collapse-Instance` | | **Novel** |
+**Synopsis:** The Collapse Instance theorem: Collapse(M) is a valid CRPT instance, and it is a **pure-WF** one — every ≃_M-class is a fixpoint and ρ_{Collapse} = id. This is forced, not optional: ρ_M always preserves the canonical form / limit (ρ_M(x) ≃_M x), so the induced operator on ≃_M-classes is the identity. Collapse(M) is therefore the discrete instance of M's canonical observables — the reflector onto pure-WF instances ([`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)). The persistent dynamics of M are not lost but *relocated* to the persistent abstraction Q∞_M via the dual Galois insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
 
 **Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
 
-*Novelty Note.* **Basis (credited):** [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). **New:** The Collapse Model theorem: Collapse(M) is a valid CRPT model, and it is a **pure-WF** one — every ≃_M-class is a fixpoint and ρ_{Collapse} = id. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). **New:** The Collapse Instance theorem: Collapse(M) is a valid CRPT instance, and it is a **pure-WF** one — every ≃_M-class is a fixpoint and ρ_{Collapse} = id. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-If M is a CRPT model, then Collapse(M) is a CRPT model, and it is pure-WF
+If M is a CRPT instance, then Collapse(M) is a CRPT instance, and it is pure-WF
 (∞_{Collapse(M)} = ∅).
 
 **Proof.**
@@ -356,9 +356,9 @@ has the same orbit tail, hence the same topological limit ([`CFix-NM` (R1.11.D1)
   fixpoint of ρ_{Collapse} = id, i.e. a normal form — and Collapse(M) is **discrete**
   (no reduction edges, not even self-loops). A reduction step of M maps under κ to an
   *equality* of classes, not an edge; this is why κ is a homomorphism only in the
-  ≃-quotient category Mod_CRPT_≃ ([`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-a-model-homomorphism)). ✓
+  ≃-quotient category Inst_CRPT_≃ ([`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-an-instance-homomorphism)). ✓
 
-**Step 2: Collapse(M) is a pure-WF CRPT model.** With ρ_{Collapse} = id, every class is a
+**Step 2: Collapse(M) is a pure-WF CRPT instance.** With ρ_{Collapse} = id, every class is a
 fixpoint and a normal form: Fix(ρ_{Collapse}) = NF(→_ρ^{Collapse}) = Q_M = 𝒰_{Collapse(M)}.
 
 (i) **PA-WN.** Every element is already its own normal form: ρ_{Collapse}^0([x]_≃) =
@@ -372,8 +372,8 @@ Fix(ρ_{Collapse}) = NF(→_ρ^{Collapse}) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWE
 non-terminating orbit: ∞_{Collapse(M)} = ∅. Collapse abstracts *every* orbit —
 convergent or persistent — to its canonical observable (its ≃_M-class), so Collapse(M)
 is **pure-WF**. This is exactly the reflector property of [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition):
-Collapse is left adjoint to the inclusion Mod_{CRPT,WF} ↪ Mod_CRPT, hence valued in
-pure-WF models. The persistent content of M is *relocated*, not destroyed: it is recorded
+Collapse is left adjoint to the inclusion Mod_{CRPT,WF} ↪ Inst_CRPT, hence valued in
+pure-WF instances. The persistent content of M is *relocated*, not destroyed: it is recorded
 in the persistent abstraction Q∞_M ([`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m)) through the dual Galois insertion
 [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ), and the complete observable abstraction of M is the aspect-aware
 semantic projection onto Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)).
@@ -384,7 +384,7 @@ it follows from PA-NWF's vacuous truth via [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER
 ρ_{Collapse} = id, bisimilarity ≈ coincides with class equality = ≃_{Collapse}, so
 x ≈ y ⟹ x ≃_{Collapse} y trivially. ✓
 
-Therefore Collapse(M) is a CRPT model, and a pure-WF one. ∎
+Therefore Collapse(M) is a CRPT instance, and a pure-WF one. ∎
 
 ### Degenerate Horizons of the Collapse
 
@@ -393,9 +393,9 @@ Therefore Collapse(M) is a CRPT model, and a pure-WF one. ∎
 | **Remark** | R6.1.R3 | `Collapse-DegHor` | | **Derived** |
 **Synopsis:** Why Collapse(M) has degenerate (Class E only) horizons.
 
-**Source:** CRPT; from [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) + [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
+**Source:** CRPT; from [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
 
-*Derivation:* composed from [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) + [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ); no content beyond the composition.
+*Derivation:* composed from [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ); no content beyond the composition.
 
 Because Collapse(M) is discrete
 (every class an isolated fixpoint), its horizon structure is degenerate: the six-class
@@ -405,26 +405,26 @@ discards all orbit dynamics. The discarded orbit/horizon information of M is pre
 elsewhere: in Sem(M) ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)) and, for the persistent aspect, in the AOI
 hierarchy ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)).
 
-### Quotient Projection is a Model Homomorphism
+### Quotient Projection is an Instance Homomorphism
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R6.1.C4 | `Collapse-Hom` | | **Derived** |
-**Synopsis:** The Collapse Homomorphism theorem: the quotient map κ : 𝒰_M → Q_M is a CRPT homomorphism from M to Collapse(M) **in the ≃-quotient category Mod_CRPT_≃** ([`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets)), where Φ_R is interpreted up to ≃. Since Collapse(M) is discrete (ρ_{Collapse} = id, no reduction edges), a reduction step x →_ρ y maps to the *equality* κ(x) = κ(y) — because y ≃_M x — which satisfies Φ_R up to ≃ without requiring a literal edge. κ is the canonical surjective collapse homomorphism.
+**Synopsis:** The Collapse Homomorphism theorem: the quotient map κ : 𝒰_M → Q_M is a CRPT homomorphism from M to Collapse(M) **in the ≃-quotient category Inst_CRPT_≃** ([`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets)), where Φ_R is interpreted up to ≃. Since Collapse(M) is discrete (ρ_{Collapse} = id, no reduction edges), a reduction step x →_ρ y maps to the *equality* κ(x) = κ(y) — because y ≃_M x — which satisfies Φ_R up to ≃ without requiring a literal edge. κ is the canonical surjective collapse homomorphism.
 
-**Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets).
+**Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets).
 
-*Derivation:* composed from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets); no content beyond the composition.
+*Derivation:* composed from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets); no content beyond the composition.
 
-The quotient projection κ : M → Collapse(M), κ(x) = [x]_{≃_M}, is a morphism in Mod_CRPT_≃.
+The quotient projection κ : M → Collapse(M), κ(x) = [x]_{≃_M}, is a morphism in Inst_CRPT_≃.
 
-**Proof (in Mod_CRPT_≃, [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets), where the morphism conditions are read up to ≃).**
-- **(κ_R, up to ≃):** If x →_ρ y in M, then y ≃_M x (the reduct lies on x's orbit to the same canonical form, under PA-Conf / orbit confluence), so κ(x) = [x]_≃ = [y]_≃ = κ(y). The up-to-≃ relation-preservation condition — κ(x) →_ρ^{Collapse} κ(y) **or** κ(x) ≃_{Collapse} κ(y) — holds because κ(x) = κ(y). (Collapse(M) is discrete: ρ_{Collapse} = id and there are no literal →_ρ^{Collapse} edges, so Φ_R can only be met up to ≃, the morphism-equality convention of [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets).)
+**Proof (in Inst_CRPT_≃, [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets), where the morphism conditions are read up to ≃).**
+- **(κ_R, up to ≃):** If x →_ρ y in M, then y ≃_M x (the reduct lies on x's orbit to the same canonical form, under PA-Conf / orbit confluence), so κ(x) = [x]_≃ = [y]_≃ = κ(y). The up-to-≃ relation-preservation condition — κ(x) →_ρ^{Collapse} κ(y) **or** κ(x) ≃_{Collapse} κ(y) — holds because κ(x) = κ(y). (Collapse(M) is discrete: ρ_{Collapse} = id and there are no literal →_ρ^{Collapse} edges, so Φ_R can only be met up to ≃, the morphism-equality convention of [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets).)
 - **(κ_E):** If x ≃_M y, then [x]_≃ = [y]_≃ in Collapse(M) — trivially ≃_{Collapse}-equivalent. ✓
 - **(κ_ρ):** κ(ρ_M(x)) = [ρ_M(x)]_≃ = [x]_≃ = ρ_{Collapse}([x]_≃) = ρ_{Collapse}(κ(x)) (using ρ_M(x) ≃_M x and ρ_{Collapse} = id). ✓
 - **(κ_LA):** the image of each local axiom of M is consistent with the local-axiom set of the discrete Collapse(M). ✓
 
-Hence κ is a morphism in Mod_CRPT_≃ — the canonical surjective collapse homomorphism. The strict-Φ_R reading is recovered only on the trivial part (classes with no internal reduction); on classes that absorb a reduction step, Φ_R holds up to ≃, never as a literal self-loop. ∎
+Hence κ is a morphism in Inst_CRPT_≃ — the canonical surjective collapse homomorphism. The strict-Φ_R reading is recovered only on the trivial part (classes with no internal reduction); on classes that absorb a reduction step, Φ_R holds up to ≃, never as a literal self-loop. ∎
 
 ### Persistent Galois Insertion
 
@@ -503,56 +503,56 @@ insertion on the convergent side, a graded family on the persistent side.
 ## R6.2 — CRPT's Own Structure is Categorical
 
 This section is a **self-application**: it turns CRPT's own machinery on CRPT itself. The
-objects are CRPT models, the morphisms are CRPT homomorphisms, and the operators are CRPT's
+objects are CRPT instances, the morphisms are CRPT homomorphisms, and the operators are CRPT's
 own projection-derived constructs — `ρ_M`, Collapse (the ≃_M-quotient), and Lift (the free
 extension). We show that *these* assemble, with no imported structure, into a category
-(`Mod_CRPT`), an ω-category (the tower), an adjoint pair (`Lift ⊣ Collapse`), and a functor
+(`Inst_CRPT`), an ω-category (the tower), an adjoint pair (`Lift ⊣ Collapse`), and a functor
 (`F`). The conclusion is that CRPT is **intrinsically categorical**: its categoricity is a
 theorem *about* CRPT, generated by recursive projection, not a foundation CRPT is built upon.
 
 The category-theoretic vocabulary (Mac Lane, Cousot, Ore, Birkhoff) is used only to *name*
 the structures ρ_M already produces — it supplies standard terminology, not authority or
-prior assumptions. (Exhibiting category theory itself as a CRPT *model* is a separate
+prior assumptions. (Exhibiting category theory itself as a CRPT *instance* is a separate
 matter, handled by instantiation, not here; R6's claim is solely about CRPT's own structure.)
 
-### The Category of CRPT Models
+### The Category of CRPT Instances
 
-### Category Mod_CRPT
+### Category Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D1 | `Mod_CRPT` | Mod_CRPT | **Novel** |
-**Synopsis:** The category Mod_CRPT at R6: objects are CRPT models (substrates satisfying the PA-* axioms), morphisms are CRPT homomorphisms (functions satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA). The categorical structure — identity, composition, associativity — is verified here using the Galois insertion and quotient constructions of R6.1.
+| **Definition** | R6.2.D1 | `Inst_CRPT` | Inst_CRPT | **Novel** |
+**Synopsis:** The category Inst_CRPT at R6: objects are CRPT instances (substrates satisfying the PA-* axioms), morphisms are CRPT homomorphisms (functions satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA). The categorical structure — identity, composition, associativity — is verified here using the Galois insertion and quotient constructions of R6.1.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model). **New:** The category Mod_CRPT at R6: objects are CRPT models (substrates satisfying the PA-* axioms), morphisms are CRPT homomorphisms (functions satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance). **New:** The category Inst_CRPT at R6: objects are CRPT instances (substrates satisfying the PA-* axioms), morphisms are CRPT homomorphisms (functions satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-The category Mod_CRPT has:
+The category Inst_CRPT has:
 
-A model may satisfy any subset of {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}, or none.
+An instance may satisfy any subset of {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}, or none.
 
-**Morphisms:** A model homomorphism Φ : M₁ → M₂ is exactly a CRPT homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) — a function Φ : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions:
+**Morphisms:** An instance homomorphism Φ : M₁ → M₂ is exactly a CRPT homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) — a function Φ : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions:
 - **Φ_R (Relation preservation):** x →_ρ y ⟹ Φ(x) →_ρ Φ(y)
 - **Φ_E (Equivalence preservation):** x ≃_{M₁} y ⟹ Φ(x) ≃_{M₂} Φ(y)
 - **Φ_ρ (Strategy compatibility):** Φ(ρ_{M₁}(x)) ≃_{M₂} ρ_{M₂}(Φ(x))
-- **Φ_LA (Local-axiom compatibility):** the pushforward of each local axiom of M₁ is consistent with LA_{M₂} ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂))
+- **Φ_LA (Local-axiom compatibility):** the pushforward of each local axiom of M₁ is consistent with LA_{M₂} ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂))
 
 (The canonical homomorphism imposes no separate →_σ-preservation condition.)
 
 **Composition:** (Ψ ∘ Φ)(x) := Ψ(Φ(x)) 
 **Identity:** id_M(x) := x
 
-### Mod_CRPT is a Category (with ≃-Quotient Hom-Sets)
+### Inst_CRPT is a Category (with ≃-Quotient Hom-Sets)
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.2.T1 | `Mod-Cat-Q` |  | **Novel** |
-**Synopsis:** That Mod_CRPT is a category — objects CRPT models, morphisms CRPT homomorphisms, with identities, associativity, and closure under composition — is proved in full at [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) and is not repeated here. R6's added content is the morphism-equality convention the functorial layer requires: hom-sets are taken up to ≃-pointwise equality (Φ ≈ Φ′ iff Φ(x) ≃ Φ′(x) for all x). This relation is a congruence for composition (via Φ_E), so it yields a well-defined quotient category Mod_CRPT_≃ in which ρ-preservation (Φ_ρ) and the Lift ⊣ Collapse triangle identities ([`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair)) hold as strict equalities, not merely up to ≃.
+| **Theorem** | R6.2.T1 | `Inst-Cat-Q` |  | **Novel** |
+**Synopsis:** That Inst_CRPT is a category — objects CRPT instances, morphisms CRPT homomorphisms, with identities, associativity, and closure under composition — is proved in full at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) and is not repeated here. R6's added content is the morphism-equality convention the functorial layer requires: hom-sets are taken up to ≃-pointwise equality (Φ ≈ Φ′ iff Φ(x) ≃ Φ′(x) for all x). This relation is a congruence for composition (via Φ_E), so it yields a well-defined quotient category Inst_CRPT_≃ in which ρ-preservation (Φ_ρ) and the Lift ⊣ Collapse triangle identities ([`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair)) hold as strict equalities, not merely up to ≃.
 
-**Source:** CRPT; from [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
+**Source:** CRPT; from [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 
-*Novelty Note.* **Basis (credited):** [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** That Mod_CRPT is a category — objects CRPT models, morphisms CRPT homomorphisms, with identities, associativity, and closure under composition — is proved in full at [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) and is not repeated here. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** That Inst_CRPT is a category — objects CRPT instances, morphisms CRPT homomorphisms, with identities, associativity, and closure under composition — is proved in full at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) and is not repeated here. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-That Mod_CRPT is a category — identities, closure under composition, associativity — is established with full proof at [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) (the category laws verified there directly from Φ_R, Φ_E, Φ_ρ, Φ_LA). We do not duplicate it. What the categorical layer of R6 additionally needs is that the hom-sets carry a well-behaved equivalence under which the projection-compatibility condition Φ_ρ — stated only up to ≃ — and the adjunction of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) become strict. That is the content established here.
+That Inst_CRPT is a category — identities, closure under composition, associativity — is established with full proof at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) (the category laws verified there directly from Φ_R, Φ_E, Φ_ρ, Φ_LA). We do not duplicate it. What the categorical layer of R6 additionally needs is that the hom-sets carry a well-behaved equivalence under which the projection-compatibility condition Φ_ρ — stated only up to ≃ — and the adjunction of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) become strict. That is the content established here.
 
 **Morphism equality up to ≃.** For homomorphisms Φ, Φ′ : M₁ → M₂ define
 ```
@@ -563,9 +563,9 @@ That Mod_CRPT is a category — identities, closure under composition, associati
 - Ψ(Φ(x)) ≃_{M₃} Ψ(Φ′(x)), applying Ψ's equivalence-preservation Φ_E to Φ(x) ≃_{M₂} Φ′(x);
 - Ψ(Φ′(x)) ≃_{M₃} Ψ′(Φ′(x)), by Ψ ≈ Ψ′ instantiated at the point Φ′(x).
 
-By transitivity of ≃_{M₃}, Ψ(Φ(x)) ≃_{M₃} Ψ′(Φ′(x)); since x was arbitrary, Ψ ∘ Φ ≈ Ψ′ ∘ Φ′. Hence ≈ descends to composition, and the quotient category **Mod_CRPT_≃** — same objects, hom-sets Hom(M₁,M₂)/≈ — is well-defined. ∎
+By transitivity of ≃_{M₃}, Ψ(Φ(x)) ≃_{M₃} Ψ′(Φ′(x)); since x was arbitrary, Ψ ∘ Φ ≈ Ψ′ ∘ Φ′. Hence ≈ descends to composition, and the quotient category **Inst_CRPT_≃** — same objects, hom-sets Hom(M₁,M₂)/≈ — is well-defined. ∎
 
-*Consequence.* In Mod_CRPT_≃, Φ_ρ reads ρ̄_{M₂} ∘ Φ̄ = Φ̄ ∘ ρ̄_{M₁} as a strict equality of morphisms (the witnessing ≃ is quotiented away), and the unit/counit triangle identities of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) hold as equalities. Mod_CRPT_≃ is the category in which the functorial results of R6.2–R6.3 are stated.
+*Consequence.* In Inst_CRPT_≃, Φ_ρ reads ρ̄_{M₂} ∘ Φ̄ = Φ̄ ∘ ρ̄_{M₁} as a strict equality of morphisms (the witnessing ≃ is quotiented away), and the unit/counit triangle identities of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) hold as equalities. Inst_CRPT_≃ is the category in which the functorial results of R6.2–R6.3 are stated.
 
 ### ω-Categories and Natural Transformations
 
@@ -581,7 +581,7 @@ An ω-category is a sequence:
 ```
 C = (D⁰, D¹, D², ..., {F_n : D_n → D_{n+1}}_{n≥0})
 ```
-where each Dⁿ is a model, each F_n : Dⁿ → Dⁿ⁺¹ is a model homomorphism, and the sequence extends infinitely for all n ∈ ℕ.
+where each Dⁿ is an instance, each F_n : Dⁿ → Dⁿ⁺¹ is an instance homomorphism, and the sequence extends infinitely for all n ∈ ℕ.
 
 The Dⁿ are the **layers** or **dimensions** of the ω-category (corresponding to rank levels in the Free Lift tower).
 
@@ -589,11 +589,11 @@ The Dⁿ are the **layers** or **dimensions** of the ω-category (corresponding 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.2.D3 | `η-Nat` | η: F₁→F₂ | **Imported** |
-**Synopsis:** A natural transformation η : F ⟹ G between CRPT functors assigns to each CRPT model M a CRPT homomorphism η_M : F(M) → G(M) such that for every CRPT homomorphism φ : M → N, G(φ) ∘ η_M = η_N ∘ F(φ). Natural transformations are the 2-cells of the ω-category structure on the tower.
+**Synopsis:** A natural transformation η : F ⟹ G between CRPT functors assigns to each CRPT instance M a CRPT homomorphism η_M : F(M) → G(M) such that for every CRPT homomorphism φ : M → N, G(φ) ∘ η_M = η_N ∘ F(φ). Natural transformations are the 2-cells of the ω-category structure on the tower.
 
 **Source:** Mac Lane [1998] *Categories for the Working Mathematician* §II.4 — natural transformations.
 
-Given ω-categories C and C', a natural transformation η : C ⇒ C' is a family {η_n : M^n → M'^n}_{n≥0} of model homomorphisms such that for all n ≥ 0, the following diagrams commute (up to ≃ equivalence):
+Given ω-categories C and C', a natural transformation η : C ⇒ C' is a family {η_n : M^n → M'^n}_{n≥0} of instance homomorphisms such that for all n ≥ 0, the following diagrams commute (up to ≃ equivalence):
 
 ```
 M^n ----F_n----> M^{n+1}
@@ -615,21 +615,21 @@ That is: η_{n+1} ∘ F_n ≃ F'_n ∘ η_n.
 
 If η : C ⇒ C' and μ : C' ⇒ C'' are natural transformations between ω-categories, then (μ ∘ η)_n := μ_n ∘ η_n : M^n → M''^n is a natural transformation C ⇒ C''.
 
-*Proof.* Naturality of each component follows from composition of model homomorphisms. ✓ ∎
+*Proof.* Naturality of each component follows from composition of instance homomorphisms. ✓ ∎
 
 ### The Free Lift as a Functor
 
-### Free Lift Functor Lift : Mod_CRPT → Mod_CRPT
+### Free Lift Functor Lift : Inst_CRPT → Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.2.D4 | `Lift-F` | Lift | **Novel** |
-**Synopsis:** The Lift Functor at R6: the Lift operator is an endofunctor on Mod_CRPT mapping each model M to Lift(M) and each homomorphism φ : M₁ → M₂ to Lift(φ) : Lift(M₁) → Lift(M₂). Functoriality — Lift(id) = id and Lift(ψ ∘ φ) = Lift(ψ) ∘ Lift(φ) — is verified from the free monoidal algebra construction.
+**Synopsis:** The Lift Functor at R6: the Lift operator is an endofunctor on Inst_CRPT mapping each instance M to Lift(M) and each homomorphism φ : M₁ → M₂ to Lift(φ) : Lift(M₁) → Lift(M₂). Functoriality — Lift(id) = id and Lift(ψ ∘ φ) = Lift(ψ) ∘ Lift(φ) — is verified from the free monoidal algebra construction.
 
 **Source:** CRPT; from [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
 
-*Novelty Note.* **Basis (credited):** [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The Lift Functor at R6: the Lift operator is an endofunctor on Mod_CRPT mapping each model M to Lift(M) and each homomorphism φ : M₁ → M₂ to Lift(φ) : Lift(M₁) → Lift(M₂). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The Lift Functor at R6: the Lift operator is an endofunctor on Inst_CRPT mapping each instance M to Lift(M) and each homomorphism φ : M₁ → M₂ to Lift(φ) : Lift(M₁) → Lift(M₂). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-For a model M = (𝒰_M, →_ρ, →_σ, ρ_M), the **free lift** is:
+For an instance M = (𝒰_M, →_ρ, →_σ, ρ_M), the **free lift** is:
 
 ```
 Lift(M) := (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)})
@@ -644,22 +644,22 @@ where:
 
 (Full definition: see R6.3–27.4.)
 
-### Lift is an Endofunctor on Mod_CRPT
+### Lift is an Endofunctor on Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.2.T3 | `Lift-Endo` | | **Novel** |
-**Synopsis:** The Lift operator is an endofunctor on Mod_CRPT: it maps models to models (proved in R6.6) and maps CRPT homomorphisms φ : M₁ → M₂ to CRPT homomorphisms Lift(φ) : Lift(M₁) → Lift(M₂) by acting on the free monoidal algebra generators. Functoriality (Lift(id) = id, Lift(ψ ∘ φ) = Lift(ψ) ∘ Lift(φ)) is verified.
+**Synopsis:** The Lift operator is an endofunctor on Inst_CRPT: it maps instances to instances (proved in R6.6) and maps CRPT homomorphisms φ : M₁ → M₂ to CRPT homomorphisms Lift(φ) : Lift(M₁) → Lift(M₂) by acting on the free monoidal algebra generators. Functoriality (Lift(id) = id, Lift(ψ ∘ φ) = Lift(ψ) ∘ Lift(φ)) is verified.
 
-**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa).
+**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa).
 
-*Novelty Note.* **Basis (credited):** [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa). **New:** The Lift operator is an endofunctor on Mod_CRPT: it maps models to models (proved in R6.6) and maps CRPT homomorphisms φ : M₁ → M₂ to CRPT homomorphisms Lift(φ) : Lift(M₁) → Lift(M₂) by acting on the free monoidal algebra generators. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa). **New:** The Lift operator is an endofunctor on Inst_CRPT: it maps instances to instances (proved in R6.6) and maps CRPT homomorphisms φ : M₁ → M₂ to CRPT homomorphisms Lift(φ) : Lift(M₁) → Lift(M₂) by acting on the free monoidal algebra generators. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-For any model M ∈ Ob(Mod_CRPT), we have Lift(M) ∈ Ob(Mod_CRPT). Moreover, Lift extends to morphisms: if Φ : M₁ → M₂, then Lift(Φ) : Lift(M₁) → Lift(M₂) defined by:
+For any instance M ∈ Ob(Inst_CRPT), we have Lift(M) ∈ Ob(Inst_CRPT). Moreover, Lift extends to morphisms: if Φ : M₁ → M₂, then Lift(Φ) : Lift(M₁) → Lift(M₂) defined by:
 ```
 Lift(Φ)(a) := atom(Φ(a)) [for atomic a ∈ Q_{M₁}]
 Lift(Φ)(t₁ · t₂) := Lift(Φ)(t₁) · Lift(Φ)(t₂) [for composites]
 ```
-is a model homomorphism, with Lift(id_M) = id_{Lift(M)} and Lift(Ψ ∘ Φ) = Lift(Ψ) ∘ Lift(Φ).
+is an instance homomorphism, with Lift(id_M) = id_{Lift(M)} and Lift(Ψ ∘ Φ) = Lift(Ψ) ∘ Lift(Φ).
 
 *Proof.* 
 - FMA(Q_{M₁}) is inductively generated; extension by structure-recursion is well-defined.
@@ -669,21 +669,21 @@ is a model homomorphism, with Lift(id_M) = id_{Lift(M)} and Lift(Ψ ∘ Φ) = Li
 
 ### The Collapse Functor and Adjoint Pair
 
-### Collapse Functor Collapse : Mod_CRPT → Mod_CRPT
+### Collapse Functor Collapse : Inst_CRPT → Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.2.D5 | `Coll-F` | Collapse | **Novel** |
-**Synopsis:** The Collapse functor maps each CRPT model M to its collapsed model Collapse(M) = Q_M (the abstraction quotient with quotient projection as projection operator) and maps each CRPT homomorphism φ : M₁ → M₂ to the induced map Collapse(φ) : Q_{M₁} → Q_{M₂}. Collapse is the right adjoint to Lift in the Lift ⊣ Collapse adjunction.
+**Synopsis:** The Collapse functor maps each CRPT instance M to its collapsed instance Collapse(M) = Q_M (the abstraction quotient with quotient projection as projection operator) and maps each CRPT homomorphism φ : M₁ → M₂ to the induced map Collapse(φ) : Q_{M₁} → Q_{M₂}. Collapse is the right adjoint to Lift in the Lift ⊣ Collapse adjunction.
 
 **Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition).
 
-*Novelty Note.* **Basis (credited):** [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition). **New:** The Collapse functor maps each CRPT model M to its collapsed model Collapse(M) = Q_M (the abstraction quotient with quotient projection as projection operator) and maps each CRPT homomorphism φ : M₁ → M₂ to the induced map Collapse(φ) : Q_{M₁} → Q_{M₂}. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition). **New:** The Collapse functor maps each CRPT instance M to its collapsed instance Collapse(M) = Q_M (the abstraction quotient with quotient projection as projection operator) and maps each CRPT homomorphism φ : M₁ → M₂ to the induced map Collapse(φ) : Q_{M₁} → Q_{M₂}. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-For a model M:
+For an instance M:
 ```
 Collapse(M) := M / ≃_M
 ```
-the quotient model obtained by identifying all ρ_M-equivalent elements into equivalence classes.
+the quotient instance obtained by identifying all ρ_M-equivalent elements into equivalence classes.
 
 Formally: 𝒰_{Collapse(M)} := {[x]_{≃_M} : x ∈ 𝒰_M}; [x] →_ρ [y] iff ∃x' ∈ [x], y' ∈ [y] : x' →_ρ y'; ρ_{Collapse(M)}([x]) := [ρ_M(x)].
 
@@ -691,16 +691,16 @@ Formally: 𝒰_{Collapse(M)} := {[x]_{≃_M} : x ∈ 𝒰_M}; [x] →_ρ [y] iff
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.2.T4 | `Lift⊣Coll` |  | **Derived** |
-**Synopsis:** Lift ⊣ Collapse adjunction: the free-lift functor is left adjoint to the collapse functor, with natural bijection Mod_CRPT(Lift(M), M′) ≅ Mod_CRPT(M, Collapse(M′)). Lifting then collapsing recovers the original model up to observational equivalence.
+**Synopsis:** Lift ⊣ Collapse adjunction: the free-lift functor is left adjoint to the collapse functor, with natural bijection Inst_CRPT(Lift(M), M′) ≅ Inst_CRPT(M, Collapse(M′)). Lifting then collapsing recovers the original instance up to observational equivalence.
 
-**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--mod_crpt--mod_crpt).
+**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt).
 
-*Derivation:* composed from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--mod_crpt--mod_crpt); no content beyond the composition.
+*Derivation:* composed from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt); no content beyond the composition.
 
 The functors Lift and Collapse form an adjoint pair Lift ⊣ Collapse, with natural bijection:
 
 ```
-Mod_CRPT(M, Collapse(M')) ≅ Mod_CRPT(Lift(M), M')
+Inst_CRPT(M, Collapse(M')) ≅ Inst_CRPT(Lift(M), M')
 ```
 
 natural in both M and M'.
@@ -715,7 +715,7 @@ natural in both M and M'.
 
 Well-definedness on equivalence classes follows from the fact that all representatives of [x] are ≃-equivalent.
 
-**Triangle identities:** (These are stated in the quotient category Mod_CRPT_≃ of [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets), where hom-sets are taken up to ≃-pointwise equality. There the identities hold as strict equalities of morphisms, using CFix(ρ_M)(x) ≃_M x — equivalently [CFix(ρ_M)(x)]_{≃_M} = [x]_{≃_M}.)
+**Triangle identities:** (These are stated in the quotient category Inst_CRPT_≃ of [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets), where hom-sets are taken up to ≃-pointwise equality. There the identities hold as strict equalities of morphisms, using CFix(ρ_M)(x) ≃_M x — equivalently [CFix(ρ_M)(x)]_{≃_M} = [x]_{≃_M}.)
 
 1. **Left triangle:** ε_M ∘ Lift(η_M) = id_M.
  - For x ∈ 𝒰_M: Lift(η_M)(atom(x)) = atom(η_M(x)) = atom([atom(CFix(ρ_M)(x))])
@@ -735,28 +735,28 @@ Therefore Lift ⊣ Collapse. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.2.R1 | `Coll-Adj-Scope` |  | **Novel** |
-**Synopsis:** Collapse carries two compatible adjoint roles, stated precisely. It is the *reflector* onto pure-WF models (Collapse ⊣ ι, left adjoint to the inclusion Mod_{CRPT,WF} ↪ Mod_CRPT, [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)) and the *right* adjoint of the free-lift functor (Lift ⊣ Collapse, [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair)). A functor may be simultaneously a left and a right adjoint to different functors; there is no conflict. Both adjunctions are stated in the ≃-quotient category Mod_CRPT_≃ ([`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets)), where the triangle identities are strict.
+**Synopsis:** Collapse carries two compatible adjoint roles, stated precisely. It is the *reflector* onto pure-WF instances (Collapse ⊣ ι, left adjoint to the inclusion Mod_{CRPT,WF} ↪ Inst_CRPT, [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)) and the *right* adjoint of the free-lift functor (Lift ⊣ Collapse, [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair)). A functor may be simultaneously a left and a right adjoint to different functors; there is no conflict. Both adjunctions are stated in the ≃-quotient category Inst_CRPT_≃ ([`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets)), where the triangle identities are strict.
 
-**Source:** CRPT; from [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) + [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) + [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets).
+**Source:** CRPT; from [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets).
 
-*Novelty Note.* **Basis (credited):** [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) + [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) + [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets). **New:** Collapse carries two compatible adjoint roles, stated precisely. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets). **New:** Collapse carries two compatible adjoint roles, stated precisely. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 Three points make the categorical placement exact:
 
-1. **Corestriction.** By [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) every Collapse(M) is pure-WF, so Collapse
-factors through the inclusion as a functor Collapse : Mod_CRPT_≃ → Mod_{CRPT,WF}. The
+1. **Corestriction.** By [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) every Collapse(M) is pure-WF, so Collapse
+factors through the inclusion as a functor Collapse : Inst_CRPT_≃ → Mod_{CRPT,WF}. The
 adjunction [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) is the **free ⊣ forgetful** adjunction for this
 corestriction: Lift(M) = FMA(Q_M) is free on the observables Q_M, and Collapse forgets a
-model to its observable (pure-WF) reflection. The natural bijection
+instance to its observable (pure-WF) reflection. The natural bijection
 Mod(Lift M, M′) ≅ Mod(M, Collapse M′) is freeness of FMA composed with the discreteness of
 Collapse M′.
 
-2. **Reflection.** The same Collapse, viewed as Mod_CRPT_≃ → Mod_{CRPT,WF} ↪ Mod_CRPT, is the
-reflector Collapse ⊣ ι: the unit κ : M → Collapse(M) ([`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-a-model-homomorphism)) is the
-universal arrow to a pure-WF model. Left-adjoint-to-ι and right-adjoint-to-Lift are distinct
+2. **Reflection.** The same Collapse, viewed as Inst_CRPT_≃ → Mod_{CRPT,WF} ↪ Inst_CRPT, is the
+reflector Collapse ⊣ ι: the unit κ : M → Collapse(M) ([`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-an-instance-homomorphism)) is the
+universal arrow to a pure-WF instance. Left-adjoint-to-ι and right-adjoint-to-Lift are distinct
 statements about distinct functor pairs, both true.
 
-3. **Strictness.** Both adjunctions live in Mod_CRPT_≃ ([`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets)); the
+3. **Strictness.** Both adjunctions live in Inst_CRPT_≃ ([`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets)); the
 up-to-≃ unit/counit of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) are equalities there, so the triangle
 identities are strict and the adjunctions are honest (not merely bicategorical). ∎
 
@@ -764,7 +764,7 @@ identities are strict and the adjunctions are honest (not merely bicategorical).
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.2.R2 | `Asp-Inv` |  | **Novel** |
-**Synopsis:** The Lift ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. The adjunction is aspect-invariant: whether models have persistent elements or not, the unit and counit of the adjunction are defined the same way and satisfy the triangle identities. The categorical machinery of R6.2 is aspect-oblivious.
+**Synopsis:** The Lift ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. The adjunction is aspect-invariant: whether instances have persistent elements or not, the unit and counit of the adjunction are defined the same way and satisfy the triangle identities. The categorical machinery of R6.2 is aspect-oblivious.
 
 **Source:** CRPT; from [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair).
 
@@ -774,11 +774,11 @@ identities are strict and the adjunctions are honest (not merely bicategorical).
 The functorial structures (adjoints, natural transformations, ω-categories) are aspect-invariant in the native framework:
 
 - **Lift functor:** Preserve aspect partition. If M = ↓_M ∐ ∞_M, then Lift(M) = ↓_{Lift(M)} ∐ ∞_{Lift(M)} with canonical maps between aspects.
-- **Collapse functor:** Aspect-*aware* abstraction (not aspect-preserving). Collapse applies the ≃_M-quotient uniformly across ↓_M and ∞_M, abstracting convergent orbits to fixpoints (α_M) and persistent orbits to their ω-limit classes (α∞, [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ)); the result Collapse(M) is itself **pure-WF** ([`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model)). The persistent content is retained in Q∞_M / Sem(M), not in Collapse(M)'s dynamics.
+- **Collapse functor:** Aspect-*aware* abstraction (not aspect-preserving). Collapse applies the ≃_M-quotient uniformly across ↓_M and ∞_M, abstracting convergent orbits to fixpoints (α_M) and persistent orbits to their ω-limit classes (α∞, [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ)); the result Collapse(M) is itself **pure-WF** ([`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance)). The persistent content is retained in Q∞_M / Sem(M), not in Collapse(M)'s dynamics.
 - **Adjoint pair:** The adjunction Lift ⊣ Collapse holds in the native setting whether elements are finitely convergent or topologically persistent.
 - **Natural transformations:** Unit η and counit ε are aspect-agnostic; they commute with projection to/from ↓_M and ∞_M.
 
-This means the categorical machinery (§R6.1–30) operates identically regardless of whether models include a topological component or not. The tower (R6.4) is aspect-oblivious: it automatically handles both classical and analytic models without modification.
+This means the categorical machinery (§R6.1–30) operates identically regardless of whether instances include a topological component or not. The tower (R6.4) is aspect-oblivious: it automatically handles both classical and analytic instances without modification.
 
 ---
 
@@ -790,40 +790,40 @@ This means the categorical machinery (§R6.1–30) operates identically regardle
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.3.D1 | `F-CRPT` | F | **Novel** |
-**Synopsis:** The CRPT functor F : Mod_CRPT → ω-Cat sends each CRPT model M to its tower Tower(M) viewed as an ω-category (with Lift maps as 1-cells, natural transformations as 2-cells, etc.) and sends each CRPT homomorphism φ : M₁ → M₂ to the tower-level-wise induced functor Tower(φ).
+**Synopsis:** The CRPT functor F : Inst_CRPT → ω-Cat sends each CRPT instance M to its tower Tower(M) viewed as an ω-category (with Lift maps as 1-cells, natural transformations as 2-cells, etc.) and sends each CRPT homomorphism φ : M₁ → M₂ to the tower-level-wise induced functor Tower(φ).
 
-**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`ω-Cat` (R6.2.D2)](CRPT_OMEGA_TOWER_R6.md#ω-category-in-crpt).
+**Source:** CRPT; from [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`ω-Cat` (R6.2.D2)](CRPT_OMEGA_TOWER_R6.md#ω-category-in-crpt).
 
-*Novelty Note.* **Basis (credited):** [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt) + [`ω-Cat` (R6.2.D2)](CRPT_OMEGA_TOWER_R6.md#ω-category-in-crpt). **New:** The CRPT functor F : Mod_CRPT → ω-Cat sends each CRPT model M to its tower Tower(M) viewed as an ω-category (with Lift maps as 1-cells, natural transformations as 2-cells, etc.) and sends each CRPT homomorphism φ : M₁ → M₂ to the tower-level-wise induced functor Tower(φ). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt) + [`ω-Cat` (R6.2.D2)](CRPT_OMEGA_TOWER_R6.md#ω-category-in-crpt). **New:** The CRPT functor F : Inst_CRPT → ω-Cat sends each CRPT instance M to its tower Tower(M) viewed as an ω-category (with Lift maps as 1-cells, natural transformations as 2-cells, etc.) and sends each CRPT homomorphism φ : M₁ → M₂ to the tower-level-wise induced functor Tower(φ). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-Define F : Mod_CRPT → ωCat (where ωCat is the category of ω-categories with natural transformations) as:
+Define F : Inst_CRPT → ωCat (where ωCat is the category of ω-categories with natural transformations) as:
 
-**On objects:** For M ∈ Ob(Mod_CRPT):
+**On objects:** For M ∈ Ob(Inst_CRPT):
 ```
 F(M) := (M, Lift(M), Lift²(M), Lift³(M), ..., {Lift : Lift^n(M) → Lift^{n+1}(M)}_{n≥0})
 ```
 the **tower** (infinite sequence) generated by iterated application of Lift.
 
-**On morphisms:** For a model homomorphism Φ : M₁ → M₂, define the natural transformation:
+**On morphisms:** For an instance homomorphism Φ : M₁ → M₂, define the natural transformation:
 ```
 F(Φ) : F(M₁) ⇒ F(M₂)
 ```
 with components F(Φ)_n := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂) (iterated application of Lift to Φ).
 
-### F is a Functor Mod_CRPT → ωCat
+### F is a Functor Inst_CRPT → ωCat
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.3.T1 | `F-Func` | | **Novel** |
-**Synopsis:** The CRPT functor F : Mod_CRPT → ω-Cat is a genuine functor — it preserves identities (F(id_M) = id) and composition (F(ψ ∘ φ) = F(ψ) ∘ F(φ)), which follows from the levelwise functoriality of Lift on the tower.
+**Synopsis:** The CRPT functor F : Inst_CRPT → ω-Cat is a genuine functor — it preserves identities (F(id_M) = id) and composition (F(ψ ∘ φ) = F(ψ) ∘ F(φ)), which follows from the levelwise functoriality of Lift on the tower.
 
-**Source:** CRPT; from [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f) + [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt).
+**Source:** CRPT; from [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f) + [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt).
 
-*Novelty Note.* **Basis (credited):** [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f) + [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt). **New:** The CRPT functor F : Mod_CRPT → ω-Cat is a genuine functor — it preserves identities (F(id_M) = id) and composition (F(ψ ∘ φ) = F(ψ) ∘ F(φ)), which follows from the levelwise functoriality of Lift on the tower. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f) + [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt). **New:** The CRPT functor F : Inst_CRPT → ω-Cat is a genuine functor — it preserves identities (F(id_M) = id) and composition (F(ψ ∘ φ) = F(ψ) ∘ F(φ)), which follows from the levelwise functoriality of Lift on the tower. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The assignment F : M ↦ F(M) and Φ ↦ F(Φ) defines a functor.
 
 *Proof.*
-- **F(M) is an ω-category:** Each F(M) is an ordered sequence of models with morphisms Lift^n : Lift^n(M) → Lift^{n+1}(M). ✓
+- **F(M) is an ω-category:** Each F(M) is an ordered sequence of instances with morphisms Lift^n : Lift^n(M) → Lift^{n+1}(M). ✓
 
 - **F(Φ) is a natural transformation:** For each n, the diagrams commute:
  ```
@@ -839,7 +839,7 @@ The assignment F : M ↦ F(M) and Φ ↦ F(Φ) defines a functor.
  - F(id_M)_n = Lift^n(id_M) = id_{Lift^n(M)}. ✓
  - F(Ψ ∘ Φ)_n = Lift^n(Ψ ∘ Φ) = Lift^n(Ψ) ∘ Lift^n(Φ) = F(Ψ)_n ∘ F(Φ)_n. ✓
 
-Therefore F : Mod_CRPT → ωCat is a functor. ∎
+Therefore F : Inst_CRPT → ωCat is a functor. ∎
 
 ### Tower Functoriality: Morphisms Induce Natural Transformations
 
@@ -847,46 +847,46 @@ Therefore F : Mod_CRPT → ωCat is a functor. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.3.T2 | `Twr-Func` |  | **Novel** |
-**Synopsis:** Tower functoriality: if Φ : M₁ → M₂ is a CRPT homomorphism, the induced maps Φₙ := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂) form a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the tower ω-categories. The tower construction is functorial: it commutes with model homomorphisms.
+**Synopsis:** Tower functoriality: if Φ : M₁ → M₂ is a CRPT homomorphism, the induced maps Φₙ := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂) form a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the tower ω-categories. The tower construction is functorial: it commutes with instance homomorphisms.
 
-**Source:** CRPT; from [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt).
+**Source:** CRPT; from [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt). **New:** Tower functoriality: if Φ : M₁ → M₂ is a CRPT homomorphism, the induced maps Φₙ := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂) form a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the tower ω-categories. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt). **New:** Tower functoriality: if Φ : M₁ → M₂ is a CRPT homomorphism, the induced maps Φₙ := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂) form a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the tower ω-categories. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let Φ : M₁ → M₂ be a model homomorphism. Then the family {Φ_n := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂)}_{n≥0} forms a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the ω-categories F(M₁) and F(M₂).
+Let Φ : M₁ → M₂ be an instance homomorphism. Then the family {Φ_n := Lift^n(Φ) : Lift^n(M₁) → Lift^n(M₂)}_{n≥0} forms a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the ω-categories F(M₁) and F(M₂).
 
-*Proof.* Each Φ_n is a model homomorphism (by [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt)). Naturality (commutativity of tower diagrams) follows from functoriality of Lift. ✓ ∎
+*Proof.* Each Φ_n is an instance homomorphism (by [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt)). Naturality (commutativity of tower diagrams) follows from functoriality of Lift. ✓ ∎
 
-### Model Isomorphisms Induce Omega-Category Isomorphisms
+### Instance Isomorphisms Induce Omega-Category Isomorphisms
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R6.3.C1 | `Iso-ωCat` |  | **Derived** |
-**Synopsis:** Tower isomorphism corollary: if Φ : M₁ → M₂ is a CRPT model isomorphism, then F(Φ) : F(M₁) → F(M₂) is an isomorphism of tower ω-categories. Isomorphic base models produce isomorphic towers. This confirms that the tower invariants are genuine model invariants.
+**Synopsis:** Tower isomorphism corollary: if Φ : M₁ → M₂ is a CRPT instance isomorphism, then F(Φ) : F(M₁) → F(M₂) is an isomorphism of tower ω-categories. Isomorphic base instances produce isomorphic towers. This confirms that the tower invariants are genuine instance invariants.
 
 **Source:** CRPT; corollary of [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality).
 
 *Derivation:* composed from [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality); no content beyond the composition.
 
-If Φ : M₁ → M₂ is a model isomorphism (bijective, with Φ_R, Φ_E, Φ_ρ as equalities), then F(Φ) : F(M₁) → F(M₂) is an isomorphism of ω-categories (each component Φ_n is a model isomorphism).
+If Φ : M₁ → M₂ is an instance isomorphism (bijective, with Φ_R, Φ_E, Φ_ρ as equalities), then F(Φ) : F(M₁) → F(M₂) is an isomorphism of ω-categories (each component Φ_n is an instance isomorphism).
 
 *Proof.* Bijectivity of Φ is preserved under Lift: Lift(Φ) is bijective iff Φ is bijective (FMA structure is preserved). By induction, all Φ_n are bijective. The preservation conditions are inherited through functoriality. ✓ ∎
 
-**Application.** The model isomorphisms of R4.2 are established only on the finite/discrete
-restricted models — [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted): ZFC_finite ≅ Cat_discrete, [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted):
+**Application.** The instance isomorphisms of R4.2 are established only on the finite/discrete
+restricted instances — [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted): ZFC_finite ≅ Cat_discrete, [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted):
 Cat_discrete ≅ HoTT_discrete, and their composite [`Φ_ZH` (R4.2.T4)](CRPT_OMEGA_TOWER_R4.md#φ_zh-by-composition): ZFC_finite ≅
 HoTT_discrete. Applying the corollary to exactly those isomorphisms gives tower isomorphisms
-over the restricted models:
+over the restricted instances:
 ```
 F(Φ_ZC) : Tower(ZFC_finite)  ≅ Tower(Cat_discrete)
 F(Φ_CH) : Tower(Cat_discrete) ≅ Tower(HoTT_discrete)
 F(Φ_ZH) : Tower(ZFC_finite)  ≅ Tower(HoTT_discrete)
 ```
 So the finite/discrete fragments of these foundations generate isomorphic towers level by
-level, not merely isomorphic base models. This is *not* a claim about the unrestricted
+level, not merely isomorphic base instances. This is *not* a claim about the unrestricted
 foundational systems: extending it to full ZFC, full category theory, or full HoTT requires
-each as a complete CRPT tower model, which is separate work and is not assumed here. (In
+each as a complete CRPT tower instance, which is separate work and is not assumed here. (In
 particular Cat_discrete is the discrete-category fragment that R4.2.T2 constructs — not the
-full category-theory model.)
+full category-theory instance.)
 
 ### Self-Application and Consistency
 
@@ -894,67 +894,67 @@ full category-theory model.)
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.3.T3 | `Self-App` |  | **Novel** |
-**Synopsis:** The CRPT functor F is self-applicable: F can be applied to the meta-model Mod_CRPT itself (treating Mod_CRPT as a CRPT model under its dependency structure) to produce F(Mod_CRPT), an ω-category of increasingly abstract model categorisations. No circularity arises because the dependency structure is acyclic and well-founded.
+**Synopsis:** The CRPT functor F is self-applicable: F can be applied to the meta-instance Inst_CRPT itself (treating Inst_CRPT as a CRPT instance under its dependency structure) to produce F(Inst_CRPT), an ω-category of increasingly abstract instance categorisations. No circularity arises because the dependency structure is acyclic and well-founded.
 
-**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat) + acyclicity/well-foundedness of the dependency relation (cf. [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)).
+**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + acyclicity/well-foundedness of the dependency relation (cf. [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)).
 
-*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat) + [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic). **New:** The CRPT functor F is self-applicable: F can be applied to the meta-model Mod_CRPT itself (treating Mod_CRPT as a CRPT model under its dependency structure) to produce F(Mod_CRPT), an ω-category of increasingly abstract model categorisations. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic). **New:** The CRPT functor F is self-applicable: F can be applied to the meta-instance Inst_CRPT itself (treating Inst_CRPT as a CRPT instance under its dependency structure) to produce F(Inst_CRPT), an ω-category of increasingly abstract instance categorisations. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The category Mod_CRPT itself may be viewed as a meta-model. When F is applied to this meta-model, F(Mod_CRPT) generates a well-defined ω-category of increasingly abstract categorizations of models.
+The category Inst_CRPT itself may be viewed as a meta-instance. When F is applied to this meta-instance, F(Inst_CRPT) generates a well-defined ω-category of increasingly abstract categorizations of instances.
 
 This self-application creates no circularity because:
 
-1. **Rank separation:** The category Mod_CRPT itself occupies rank 0 of the meta-hierarchy. Lift(Mod_CRPT) is at rank 1, etc.
+1. **Rank separation:** The category Inst_CRPT itself occupies rank 0 of the meta-hierarchy. Lift(Inst_CRPT) is at rank 1, etc.
 
-2. **Acyclicity:** The dependency relation on 𝒰_{Mod_CRPT} is acyclic—every element ultimately depends on primitive axioms and definitions, not on itself.
+2. **Acyclicity:** The dependency relation on 𝒰_{Inst_CRPT} is acyclic—every element ultimately depends on primitive axioms and definitions, not on itself.
 
-3. **Termination:** Every element of 𝒰_{Mod_CRPT} reaches a canonical normal form in finitely many ρ_M-steps under the meta-reduction relation.
+3. **Termination:** Every element of 𝒰_{Inst_CRPT} reaches a canonical normal form in finitely many ρ_M-steps under the meta-reduction relation.
 
 *Proof.* Items (1)–(3) are exactly the well-foundedness and non-circularity conditions
-required for self-application of F to define a valid higher-level model category.
+required for self-application of F to define a valid higher-level instance category.
 Hence self-application is consistent under these conditions. ✓ ∎
 
-### Model Theories as Fibers of a Fibration
+### Instance Theories as Fibers of a Fibration
 
-### Model Theory Fibration
+### Instance Theory Fibration
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.3.D2 | `Mod-Fib` | π_CRPT | **Novel** |
-**Synopsis:** The model-theory fibration: the CRPT functor F is a fibration over ω-Cat. The fiber over a tower ω-category T is the class of all CRPT models M with F(M) ≅ T. Different domain instantiations (set theory, type theory, process algebra) are different fibers of the same fibration — they have the same tower structure but different base models.
+| **Definition** | R6.3.D2 | `Inst-Fib` | π_CRPT | **Novel** |
+**Synopsis:** The instance-theory fibration: the CRPT functor F is a fibration over ω-Cat. The fiber over a tower ω-category T is the class of all CRPT instances M with F(M) ≅ T. Different domain instantiations (set theory, type theory, process algebra) are different fibers of the same fibration — they have the same tower structure but different base instances.
 
-**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat).
+**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
 
-*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat). **New:** The model-theory fibration: the CRPT functor F is a fibration over ω-Cat. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat). **New:** The instance-theory fibration: the CRPT functor F is a fibration over ω-Cat. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-Consider the category Base of specific CRPT models to be classified. The CRPT functor induces a **fibration**:
+Consider the category Base of specific CRPT instances to be classified. The CRPT functor induces a **fibration**:
 
 ```
 π : ωCat_CRPT → Base
 ```
 
-where ωCat_CRPT is the full subcategory of ωCat consisting of towers generated by F instantiated on base models.
+where ωCat_CRPT is the full subcategory of ωCat consisting of towers generated by F instantiated on base instances.
 
 The **fiber over a point M ∈ Base** is:
 ```
 π⁻¹(M) := {F(M), and all compatible towers}
 ```
-the collection of all ω-categories related to the instantiation of CRPT on model M.
+the collection of all ω-categories related to the instantiation of CRPT on instance M.
 
-### Model Theories as Fiber Objects
+### Instance Theories as Fiber Objects
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.3.T4 | `Mod-Fib-T` |  | **Novel** |
-**Synopsis:** The fibration theorem: each model instantiation Φ : M₁ → M₂ (a homomorphism between instantiations) is a fiber map in the model-theory fibration. The natural transformation F(Φ) : F(M₁) ⇒ F(M₂) witnesses the fact that different domain theories with compatible reduction structures share tower-level structure.
+| **Theorem** | R6.3.T4 | `Inst-Fib-T` |  | **Novel** |
+**Synopsis:** The fibration theorem: each instance instantiation Φ : M₁ → M₂ (a homomorphism between instantiations) is a fiber map in the instance-theory fibration. The natural transformation F(Φ) : F(M₁) ⇒ F(M₂) witnesses the fact that different domain theories with compatible reduction structures share tower-level structure.
 
-**Source:** CRPT; from [`Mod-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#model-theory-fibration) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat).
+**Source:** CRPT; from [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
 
-*Novelty Note.* **Basis (credited):** [`Mod-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#model-theory-fibration) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat). **New:** The fibration theorem: each model instantiation Φ : M₁ → M₂ (a homomorphism between instantiations) is a fiber map in the model-theory fibration. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat). **New:** The fibration theorem: each instance instantiation Φ : M₁ → M₂ (a homomorphism between instantiations) is a fiber map in the instance-theory fibration. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Each model instantiation is not a separate theoretical framework—it is the **fiber F(M)** where M is the specific model.
+Each instance instantiation is not a separate theoretical framework—it is the **fiber F(M)** where M is the specific instance.
 
-Multiple model instantiations are **related by natural transformations**: if Φ : M₁ → M₂ is a model homomorphism (relating two instantiations via a common reduction structure), then F(Φ) : F(M₁) ⇒ F(M₂) is a natural transformation at all levels of the respective towers.
+Multiple instance instantiations are **related by natural transformations**: if Φ : M₁ → M₂ is an instance homomorphism (relating two instantiations via a common reduction structure), then F(Φ) : F(M₁) ⇒ F(M₂) is a natural transformation at all levels of the respective towers.
 
-*Proof.* Immediate from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat) and [`Mod-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#model-theory-fibration). ✓ ∎
+*Proof.* Immediate from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) and [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration). ✓ ∎
 
 ### Unified Architecture
 | Type | Label | Tag | Notation | Status |
@@ -966,15 +966,15 @@ Multiple model instantiations are **related by natural transformations**: if Φ 
 
 *Novelty Note.* **Basis (credited):** [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f). **New:** The self-application of the CRPT functor at the meta-level anticipates Rω: applying F to the self-substrate 𝒰_CRPT (the collection of all tower constructs under their dependency relation) produces a tower whose fixed point is 𝒰_CRPT itself. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-All model instantiations follow the **same pattern** (apply the same functor F). All relationships are captured by **natural transformations** (model homomorphisms inducing morphisms of towers). The theoretical machinery is **unified**: one functor F.
+All instance instantiations follow the **same pattern** (apply the same functor F). All relationships are captured by **natural transformations** (instance homomorphisms inducing morphisms of towers). The theoretical machinery is **unified**: one functor F.
 
-To instantiate CRPT to a new model M, one provides:
-1. An encoding of M as a model (define 𝒰_M, →_ρ, →_σ, ρ_M)
+To instantiate CRPT to a new instance M, one provides:
+1. An encoding of M as an instance (define 𝒰_M, →_ρ, →_σ, ρ_M)
 2. Verification of any desired axioms (PA-WN, PA-Conf, etc.)
 3. Identification of key reduction relations and normal forms
 4. The tower F(M) and its classification (six-class partition, observable triple, etc.) follow automatically.
 
-This is theoretically more elegant and computationally more systematic than maintaining separate model-specific theories.
+This is theoretically more elegant and computationally more systematic than maintaining separate instance-specific theories.
 
 ---
 
@@ -1036,7 +1036,7 @@ a unique pair (t₁, t₂) with t = (t₁ · t₂). *Proof.* By the inductive de
 *Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The canonical projection on FMA(Q_M) is defined by: atoms map to themselves (fixed points), and a non-atomic word maps to the word with its **last** atom stripped, so iterating converges to the **first** (leftmost) atom. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 *ARS standard name:* reduction strategy (Baader & Nipkow R1.2 Def. 2.1.19); proved
-to be the abstraction function on FMA(A) in [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible) below.
+to be the abstraction function on FMA(A) in [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible) below.
 ```
 ρ_FMA : FMA(A) → FMA(A)
 ρ_FMA(a) := a                      for a ∈ A (atom: already a fixpoint)
@@ -1074,7 +1074,7 @@ for all a ∈ A = Fix(ρ_MMA). ✓ ∎
 *Novelty Note.* **Basis (credited):** [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set). **New:** The abstraction quotient Q_M = ↓_M/≃_M at R6: this is the same object as R6.1.D3 (Ab-Quot), restated at R6 for use in the Lift definition. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 For a
-model M satisfying PA-WN + PA-Conf:
+instance M satisfying PA-WN + PA-Conf:
 ```
 Q_M := ↓_M/≃_M = { NFC_M(f) | f ∈ Fix(ρ_M) }
 ```
@@ -1087,14 +1087,14 @@ domain is Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unif
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.5.D2 | `Lift-Def` | Lift(M) | **Novel** |
-**Synopsis:** The Lift operator takes a CRPT model M and constructs a new, strictly richer CRPT model Lift(M) whose universe is FMA(Q_M) — the free monoidal algebra on M's query signature. Lift does not step inside M; it ascends above M, treating M's canonical equivalence classes as atomic generators and building all formal compositions thereof. Repeating Lift produces the tower Tower(M) = {M, Lift(M), Lift²(M), …}.
+**Synopsis:** The Lift operator takes a CRPT instance M and constructs a new, strictly richer CRPT instance Lift(M) whose universe is FMA(Q_M) — the free monoidal algebra on M's query signature. Lift does not step inside M; it ascends above M, treating M's canonical equivalence classes as atomic generators and building all formal compositions thereof. Repeating Lift produces the tower Tower(M) = {M, Lift(M), Lift²(M), …}.
 
 **Source:** CRPT; from [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space).
 
-*Novelty Note.* **Basis (credited):** [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space). **New:** The Lift operator takes a CRPT model M and constructs a new, strictly richer CRPT model Lift(M) whose universe is FMA(Q_M) — the free monoidal algebra on M's query signature. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space). **New:** The Lift operator takes a CRPT instance M and constructs a new, strictly richer CRPT instance Lift(M) whose universe is FMA(Q_M) — the free monoidal algebra on M's query signature. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
-The *free lift* of M is the model:
+The *free lift* of M is the instance:
 ```
 Lift(M) := (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)})
 ```
@@ -1109,7 +1109,7 @@ where:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.5.D3 | `Can-Incl` | | **Novel** |
-**Synopsis:** The canonical inclusion ι_M : Q_M ↪ FMA(Q_M) sends each fiber equivalence class q ∈ Q_M to the one-atom word 'q' in FMA(Q_M). This makes Q_M a subset of the universe of Lift(M), identifying M's canonical observables as atomic generators of the lifted model.
+**Synopsis:** The canonical inclusion ι_M : Q_M ↪ FMA(Q_M) sends each fiber equivalence class q ∈ Q_M to the one-atom word 'q' in FMA(Q_M). This makes Q_M a subset of the universe of Lift(M), identifying M's canonical observables as atomic generators of the lifted instance.
 
 **Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
 
@@ -1219,7 +1219,7 @@ are from §R1.12–8 (NFC fibers, horizons) and R6.5 (Fixpoints-to-Basics). No n
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.5.T2 | `Hor-Lift` | | **Novel** |
-**Synopsis:** Horizon Inheritance under Lift: the horizon class of a word in Lift(M) is determined by the horizon class of the word's first atom in M. Specifically, a word w has H_S = ⊤ in Lift(M) if and only if its first atom has H_S = ⊤ in M. This means the tower inherits the complete horizon structure from the base model.
+**Synopsis:** Horizon Inheritance under Lift: the horizon class of a word in Lift(M) is determined by the horizon class of the word's first atom in M. Specifically, a word w has H_S = ⊤ in Lift(M) if and only if its first atom has H_S = ⊤ in M. This means the tower inherits the complete horizon structure from the base instance.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
 
@@ -1273,7 +1273,7 @@ equivalence class maps to a single atom a_f ∈ 𝒰_{M^{(k+1)}}. Therefore:
 [`Hor-Lift` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-lift) establishes
 a **one-way gate** in the tower: once elements become H_I-indiscernible at level k,
 they are permanently identified at all subsequent levels k+1, k+2, .... This is
-because the Lift is functorial ([`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt)): if two elements map to the same atom
+because the Lift is functorial ([`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt)): if two elements map to the same atom
 at level k+1, they remain the same element through all subsequent lifts. The
 H_I-horizon thus marks a **permanent loss of discernibility** — a structural point
 of no return in the tower.
@@ -1333,11 +1333,11 @@ reductions (Graph Rewriting R1.8, Proof Nets R1.8). ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.6.T3 | `Lift-WFCanon` | | **Novel** |
-**Synopsis:** Lift preserves the WF-Canon structure: if M is a WF-Canon model (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Lift(M) is also a WF-Canon model. All three axioms are verified for the free monoidal algebra with its canonical projection.
+**Synopsis:** Lift preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Lift(M) is also a WF-Canon instance. All three axioms are verified for the free monoidal algebra with its canonical projection.
 
 **Source:** CRPT; from [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf).
 
-*Novelty Note.* **Basis (credited):** [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf). **New:** Lift preserves the WF-Canon structure: if M is a WF-Canon model (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Lift(M) is also a WF-Canon model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf). **New:** Lift preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Lift(M) is also a WF-Canon instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 If M satisfies PA-WN, PA-Conf, and PA-Fix (hence WF-Canon hypotheses), Lift(M)
 preserves the WF canonicalization structure on its WF stratum.
@@ -1349,15 +1349,15 @@ Since the reduction eventually reduces any term to its leftmost (first) atom,
 every WF-term in Lift(M) reaches a canonical fixpoint representative. This preserves
 WF-Canon-1/2 behavior under Lift on the WF stratum. ✓ ∎
 
-### Lift of a CRPT model is CRPT-compatible
+### Lift of a CRPT instance is CRPT-compatible
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.6.T4 | `Lift-Compat` | | **Novel** |
-**Synopsis:** Lift compatibility asserts that Lift(M) is itself a valid CRPT model — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. This is the theorem that makes the tower well-formed: each level is a genuine CRPT model, not merely a set with some inherited notation.
+**Synopsis:** Lift compatibility asserts that Lift(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. This is the theorem that makes the tower well-formed: each level is a genuine CRPT instance, not merely a set with some inherited notation.
 
 **Source:** CRPT; from [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) + [`Lift-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-wf-canon-structure-on-the-wf-stratum).
 
-*Novelty Note.* **Basis (credited):** [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) + [`Lift-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-wf-canon-structure-on-the-wf-stratum). **New:** Lift compatibility asserts that Lift(M) is itself a valid CRPT model — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) + [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) + [`Lift-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-wf-canon-structure-on-the-wf-stratum). **New:** Lift compatibility asserts that Lift(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
 
@@ -1371,9 +1371,9 @@ WF-Canon-1/2 behavior under Lift on the WF stratum. ✓ ∎
 | **Definition** | R6.7.D1 | `Tower` | Tower(M) | **Novel** |
 **Synopsis:** The tower Tower(M₀) = (M₀, M₁, M₂, …) where Mₙ₊₁ = Lift(Mₙ) is the central object of R6. Each level properly embeds in the next — growth in the embedding order, never surjective — while from level 1 onward the isomorphism type stabilizes ([`Twr-Growth` (R6.7.T4)](CRPT_OMEGA_TOWER_R6.md#tower-growth-resolution)): the tower grows in embedding structure and compositional depth, not in isomorphism type, with the same observational vocabulary at every level (Q_{Mₙ} ≅ Q_{M₀} by R6.7.T2). The tower is infinite (R6.13.T2) and fractal (R6.12.T2): its tail is self-similar to the whole.
 
-**Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible).
+**Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible). **New:** The tower Tower(M₀) = (M₀, M₁, M₂, …) where Mₙ₊₁ = Lift(Mₙ) is the central object of R6. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible). **New:** The tower Tower(M₀) = (M₀, M₁, M₂, …) where Mₙ₊₁ = Lift(Mₙ) is the central object of R6. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
 For M₀ satisfying PA-WN + PA-Conf:
@@ -1386,11 +1386,11 @@ where Mₙ₊₁ := Lift(Mₙ), with canonical inclusions ι_n : Q_{Mₙ} ↪ �
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.7.T1 | `Twr-Ex` | | **Novel** |
-**Synopsis:** Tower Existence: for any CRPT model M₀, the tower Tower(M₀) = (M₀, M₁, M₂, ...) with M_{n+1} = Lift(Mₙ) exists as a well-defined infinite sequence of CRPT models. Each level is a valid CRPT model by the Lift Compatibility theorem (R6.6.T4), and the sequence is infinite by the Tower Infiniteness theorem (R6.13.T2).
+**Synopsis:** Tower Existence: for any CRPT instance M₀, the tower Tower(M₀) = (M₀, M₁, M₂, ...) with M_{n+1} = Lift(Mₙ) exists as a well-defined infinite sequence of CRPT instances. Each level is a valid CRPT instance by the Lift Compatibility theorem (R6.6.T4), and the sequence is infinite by the Tower Infiniteness theorem (R6.13.T2).
 
-**Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible).
+**Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible).
 
-*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible). **New:** Tower Existence: for any CRPT model M₀, the tower Tower(M₀) = (M₀, M₁, M₂, ...) with M_{n+1} = Lift(Mₙ) exists as a well-defined infinite sequence of CRPT models. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible). **New:** Tower Existence: for any CRPT instance M₀, the tower Tower(M₀) = (M₀, M₁, M₂, ...) with M_{n+1} = Lift(Mₙ) exists as a well-defined infinite sequence of CRPT instances. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 From any M₀ satisfying PA-WN + PA-Conf,
 Tower(M₀) is well-defined and every level Mₙ satisfies PA-WN + PA-Conf.
@@ -1423,14 +1423,14 @@ By induction: Q_{Mₙ} ≅ Q_{M₀} for all n. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.7.R1 | `FiberCount-Interp` | | **Novel** |
-**Synopsis:** The fiber count is a base-model invariant: tower levels never add or remove abstraction fibers; what changes between levels is the composition structure built over them.
+**Synopsis:** The fiber count is a base-instance invariant: tower levels never add or remove abstraction fibers; what changes between levels is the composition structure built over them.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
 
-*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m). **New:** The fiber count is a base-model invariant: tower levels never add or remove abstraction fibers; what changes between levels is the composition structure built over them. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m). **New:** The fiber count is a base-instance invariant: tower levels never add or remove abstraction fibers; what changes between levels is the composition structure built over them. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 The number of abstraction fibers is fixed by the base
-model M₀. What changes between tower levels is the *composition structure* of those
+instance M₀. What changes between tower levels is the *composition structure* of those
 fibers: Mₙ encodes all depth-n compositions of the base fibers.
 
 ### Faithful Embedding of Levels
@@ -1439,20 +1439,20 @@ fibers: Mₙ encodes all depth-n compositions of the base fibers.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.7.T3 | `Faith-Emb` | ι_{0→n} | **Reframed** |
-**Synopsis:** The faithful embedding theorem: for each n, the canonical inclusion ι_{M_n} : Q_{M_n} ↪ 𝒰_{M_{n+1}} is a faithful CRPT homomorphism — it preserves all four substrate components and is injective. This means each tower level embeds into the next as an observationally distinguishable sub-model.
+**Synopsis:** The faithful embedding theorem: for each n, the canonical inclusion ι_{M_n} : Q_{M_n} ↪ 𝒰_{M_{n+1}} is a faithful CRPT homomorphism — it preserves all four substrate components and is injective. This means each tower level embeds into the next as an observationally distinguishable sub-instance.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician* §I.3 — faithful embedding functor, reframed for tower-level embeddings; proof CRPT-original.
 
-*Reframing Note.* **Source form:** faithful embedding functor (Mac Lane §I.3). **CRPT form:** the canonical tower inclusions ι_{0→n} as faithful model homomorphisms. **The delta:** faithfulness is established for the concrete tower maps with the four [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) conditions as the preserved structure; the proof is CRPT-original. **Justification:** mathematical — this is the embedding order in which the tower genuinely grows ([`Twr-Growth` (R6.7.T4)](CRPT_OMEGA_TOWER_R6.md#tower-growth-resolution)(i)).
+*Reframing Note.* **Source form:** faithful embedding functor (Mac Lane §I.3). **CRPT form:** the canonical tower inclusions ι_{0→n} as faithful instance homomorphisms. **The delta:** faithfulness is established for the concrete tower maps with the four [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) conditions as the preserved structure; the proof is CRPT-original. **Justification:** mathematical — this is the embedding order in which the tower genuinely grows ([`Twr-Growth` (R6.7.T4)](CRPT_OMEGA_TOWER_R6.md#tower-growth-resolution)(i)).
 
 For each n, the inclusion ι_{0→n} : Q_{M₀} ↪ 𝒰_{Mₙ} (the
-composition of n embedding maps) is a faithful model homomorphism.
+composition of n embedding maps) is a faithful instance homomorphism.
 
 *Proof.* Induction on n. Base (n=1): ι_0 : Q_{M₀} ↪ FMA(Q_{M₀}) maps distinct
 generators to distinct atoms ([`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition): atom(q₁) = atom(q₂) ⟹ q₁ = q₂). Step:
 ι_{0→n+1} = ι_n ∘ ι_{0→n} is a composition of injections, hence injective.
 
-Preservation of the model homomorphism conditions ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)):
+Preservation of the instance homomorphism conditions ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂)):
 - **Φ_R:** ι maps fixpoints of level 0 to fixpoints of level n ([`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) i). ✓
 - **Φ_E:** ι_{0→n}(q₁) ≃_{Mₙ} ι_{0→n}(q₂) iff q₁ = q₂ (injectivity). ✓
 - **Φ_ρ:** ρ_{Mₙ}(ι_{0→n}(q)) = ι_{0→n}(q) (fixpoints are fixed). ✓ ∎
@@ -1461,11 +1461,11 @@ Preservation of the model homomorphism conditions ([`Hom` (R4.2.D1)](CRPT_OMEGA_
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.7.T4 | `Twr-Growth` | | **Novel** |
-**Synopsis:** The tower-growth trichotomy: (i) every level properly embeds in the next — the canonical inclusion is injective and never surjective, so the tower grows strictly in the embedding order at every step; (ii) the isomorphism type stabilizes after one Lift — Mₙ₊₁ ≅ Mₙ for all n ≥ 1, the element-wise form of tail self-similarity; (iii) at the base, M₀ ≅ M₁ exactly when M₀ is itself free on its own query signature — in particular every finite model has M₀ ≇ M₁. Consequently there is no strictness theorem Mₙ ≇ Mₙ₊₁ for n ≥ 1: its negation is a theorem, and "growth" means embedding structure and compositional depth, never cardinality or isomorphism type.
+**Synopsis:** The tower-growth trichotomy: (i) every level properly embeds in the next — the canonical inclusion is injective and never surjective, so the tower grows strictly in the embedding order at every step; (ii) the isomorphism type stabilizes after one Lift — Mₙ₊₁ ≅ Mₙ for all n ≥ 1, the element-wise form of tail self-similarity; (iii) at the base, M₀ ≅ M₁ exactly when M₀ is itself free on its own query signature — in particular every finite instance has M₀ ≇ M₁. Consequently there is no strictness theorem Mₙ ≇ Mₙ₊₁ for n ≥ 1: its negation is a theorem, and "growth" means embedding structure and compositional depth, never cardinality or isomorphism type.
 
 **Source:** CRPT; from [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) + [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion).
 
-*Novelty Note.* **Basis (credited):** [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) + [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion). **New:** The tower-growth trichotomy: (i) every level properly embeds in the next — the canonical inclusion is injective and never surjective, so the tower grows strictly in the embedding order at every step; (ii) the isomorphism type stabilizes after one Lift — Mₙ₊₁ ≅ Mₙ for all n ≥ 1, the element-wise form of tail self-similarity; (iii) at the base, M₀ ≅ M₁ exactly when M₀ is itself free on its own query signature — in particular every finite model has M₀ ≇ M₁. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) + [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion). **New:** The tower-growth trichotomy: (i) every level properly embeds in the next — the canonical inclusion is injective and never surjective, so the tower grows strictly in the embedding order at every step; (ii) the isomorphism type stabilizes after one Lift — Mₙ₊₁ ≅ Mₙ for all n ≥ 1, the element-wise form of tail self-similarity; (iii) at the base, M₀ ≅ M₁ exactly when M₀ is itself free on its own query signature — in particular every finite instance has M₀ ≇ M₁. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For Tower(M₀) with Mₙ₊₁ = Lift(Mₙ) = FMA(Q_{Mₙ}):
 
@@ -1479,7 +1479,7 @@ Mₙ₊₁ ≅ Mₙ     (indeed Mₙ ≅ M₁ for all n ≥ 1)
 ```
 
 **(iii) Base dichotomy.** M₀ ≅ M₁ iff M₀ is itself free on its own query signature
-(M₀ ≅ FMA(Q_{M₀}) as CRPT models). In particular, every **finite** model with Q_{M₀} ≠ ∅
+(M₀ ≅ FMA(Q_{M₀}) as CRPT instances). In particular, every **finite** instance with Q_{M₀} ≠ ∅
 has M₀ ≇ M₁, since FMA(Q_{M₀}) is countably infinite.
 
 *Proof.* **(i)** Injectivity is [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) (distinct atoms decompose distinctly).
@@ -1513,7 +1513,7 @@ what fractality requires.
 
 *Novelty Note.* **Basis (credited):** [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent aspect: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
-For a mixed model M (satisfying all
+For a mixed instance M (satisfying all
 9 PA-* axioms including PA-NWF), the *NWF abstraction quotient* is the
 SC-4-restricted subquotient of the persistent orbit quotient [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m):
 ```
@@ -1523,20 +1523,20 @@ the set of ≃∞ equivalence classes arising from SC-4 (eventually-periodic) or
 
 *Relationship to Q∞_M:* Q_M^* ⊆ Q∞_M = ∞_M/≃∞ ([`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m)). Q_M^* is the
 constructively tractable sub-quotient used to build [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift); Q∞_M is the
-proper universal persistent quotient. In models where all ∞_M elements satisfy SC-4,
+proper universal persistent quotient. In instances where all ∞_M elements satisfy SC-4,
 Q_M^* = Q∞_M.
 
 ### NWF-Extended Lift
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.8.D2 | `Lift∞` | Lift∞(M) | **Novel** |
-**Synopsis:** The NWF-extended Lift Lift∞(M) has universe FMA(Q_M ⊔ Q_M^*), where Q_M^* is the persistent abstraction quotient. Atoms from Q_M are fixed points of the projection operator; atoms from Q_M^* generate periodic orbits of period CPD(σ). Lift∞(M) is the CRPT model that admits genuine non-well-founded persistent structure by design.
+**Synopsis:** The NWF-extended Lift Lift∞(M) has universe FMA(Q_M ⊔ Q_M^*), where Q_M^* is the persistent abstraction quotient. Atoms from Q_M are fixed points of the projection operator; atoms from Q_M^* generate periodic orbits of period CPD(σ). Lift∞(M) is the CRPT instance that admits genuine non-well-founded persistent structure by design.
 
 **Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m); cofree coalgebra after Rutten [2000].
 
 *Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m). **New:** The NWF-extended Lift Lift∞(M) has universe FMA(Q_M ⊔ Q_M^*), where Q_M^* is the persistent abstraction quotient. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-For a mixed model M:
+For a mixed instance M:
 ```
 Lift^*(M) := (FMA(Q_M) ∪ FMA_∞(Q_M^*), →_ρ^{Lift^*}, →_σ^{Lift^*}, ρ_{Lift^*(M)})
 ```
@@ -1549,7 +1549,7 @@ with minimal period CPD(σ) (as defined in [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.8.T1 | `NWF-Per` | | **Novel** |
-**Synopsis:** The NWF Periodicity theorem: for each persistent orbit class σ ∈ Q_M^*, the corresponding element ι^*_M(σ) ∈ 𝒰_{Lift*(M)} has a periodic projection orbit with period exactly CPD(σ). The extended lift faithfully represents the periodic structure of persistent orbits as actual periodicity in the lifted model.
+**Synopsis:** The NWF Periodicity theorem: for each persistent orbit class σ ∈ Q_M^*, the corresponding element ι^*_M(σ) ∈ 𝒰_{Lift*(M)} has a periodic projection orbit with period exactly CPD(σ). The extended lift faithfully represents the periodic structure of persistent orbits as actual periodicity in the lifted instance.
 
 **Source:** CRPT; from [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd); cofree coalgebra after Rutten [2000], Jacobs [2016].
 
@@ -1576,7 +1576,7 @@ construction (Rutten 2000; Jacobs 2016 R2.2) guarantees this. ✓ ∎
 
 *Novelty Note.* **Basis (credited):** [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** Lift∞(M) satisfies PA-NWF: its persistent aspect ∞_{Lift∞(M)} is non-empty. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-For any mixed model M satisfying PA-WN + PA-Conf + PA-Fix + PA-NWF + PA-CoInd:
+For any mixed instance M satisfying PA-WN + PA-Conf + PA-Fix + PA-NWF + PA-CoInd:
 ```
 ∞_{Lift^*(M)}  ≠  ∅
 ```
@@ -1592,7 +1592,7 @@ periodic with period CPD(σ) ≥ 1, hence infinite. 𝒪_{Lift^*(M)} ≠ ∅. PA
 
 ## R6.9 — Horizontal-Vertical Duality
 
-*Purpose.* This section establishes the horizontal-vertical duality of the tower: moving upward (Lift) and moving sideways within a level (following the structural relation) are dual. Information lost by horizontal projection within Mₙ is recoverable by ascending to Mₙ₊₁. Discriminability, information loss, and the tower abstraction thesis are proved here. **Scope criterion:** sibling of R6.5/R6.13 over the Lift carrier — this section owns the **duality consequences** of the construction (`Twr-Img`, `HV-Dual`, `Info-Loss`, `σ-Not3rd`, the abstraction thesis). It is the tower-level theory of the duality whose universal template is R0.6 and whose model-level statement is [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).*
+*Purpose.* This section establishes the horizontal-vertical duality of the tower: moving upward (Lift) and moving sideways within a level (following the structural relation) are dual. Information lost by horizontal projection within Mₙ is recoverable by ascending to Mₙ₊₁. Discriminability, information loss, and the tower abstraction thesis are proved here. **Scope criterion:** sibling of R6.5/R6.13 over the Lift carrier — this section owns the **duality consequences** of the construction (`Twr-Img`, `HV-Dual`, `Info-Loss`, `σ-Not3rd`, the abstraction thesis). It is the tower-level theory of the duality whose universal template is R0.6 and whose instance-level statement is [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).*
 
 
 **Provenance.** All theorems in this section are original to CRPT, building on the constructs
@@ -1625,7 +1625,7 @@ d_{Lift(M)}(t) = (number of fiber-factors in t's minimal decomposition) − 1
 H_S^{Lift(M)}(ι_M(q)) = ⊤ for all q ∈ Q_M whenever |Q_M| ≥ 2 (which holds
 whenever M has at least two distinct ≃_M-classes, i.e., |Fix(ρ_M)/=| ≥ 2 — a
 condition on the orbit structure of ρ_M established directly from the substrate
-definition, not from any model-completeness property), since multiple
+definition, not from any instance-completeness property), since multiple
 fiber-composition terms {ι_M(q)·r | r ∈ 𝒰_{Lift(M)}} all map to ι_M(q)
 under ρ_{Lift(M)}.
 
@@ -1676,9 +1676,9 @@ in Lift) are dual facets of the same construction:
 | **Theorem** | R6.9.T2 | `Twr-Hor` |  | **Novel** |
 **Synopsis:** The Tower Horizon Characterization: an element x ∈ Mₙ is at the tower horizon if and only if it is at the H_O boundary layer (d_{M_n}(x) = 1) of Mₙ. Tower-horizon elements are exactly those one step from the fixed points of Mₙ — these fixed points become the atoms of Mₙ₊₁.
 
-**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s).
+**Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s).
 
-*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s). **New:** The Tower Horizon Characterization: an element x ∈ Mₙ is at the tower horizon if and only if it is at the H_O boundary layer (d_{M_n}(x) = 1) of Mₙ. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s). **New:** The Tower Horizon Characterization: an element x ∈ Mₙ is at the tower horizon if and only if it is at the H_O boundary layer (d_{M_n}(x) = 1) of Mₙ. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The
 tower horizon points of level n are characterized by Fix ∧ H_S:
@@ -1689,7 +1689,7 @@ x ∈ 𝒰_{Mₙ} : x is a tower horizon point of level n
 These are the fixpoints (d_{Mₙ}(x) = 0) at which the collapse map is non-injective.
 
 *Proof.* The tower horizon points of level n are exactly the elements of
-Hor_n := Fix(ρ_{Mₙ}) ∩ {x | H_S^{Mₙ}(x) = ⊤}. By [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat): all elements of
+Hor_n := Fix(ρ_{Mₙ}) ∩ {x | H_S^{Mₙ}(x) = ⊤}. By [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat): all elements of
 Fix(ρ_{Mₙ}) arise as ι_{n-1}(NFC_{Mₙ₋₁}(f)) for some f, and have H_S = ⊤ when
 |Q_{Mₙ₋₁}| ≥ 2 ([`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality) iii). ✓ ∎
 
@@ -1733,13 +1733,13 @@ is not expressible in 𝒰_{Mₙ₊₁}. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.9.T4 | `σ-Not3rd` |  | **Novel** |
-**Synopsis:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT model. They are part of the existing aspect structure — specifically, they are elements in the same fiber (H_S = ⊤) but on different 'branches' of the fiber.
+**Synopsis:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT instance. They are part of the existing aspect structure — specifically, they are elements in the same fiber (H_S = ⊤) but on different 'branches' of the fiber.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon).
 
-*Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let M be a CRPT model. Let x ∈ ↓_M with CFix(ρ_M)(x) = f, and
+Let M be a CRPT instance. Let x ∈ ↓_M with CFix(ρ_M)(x) = f, and
 suppose there exist infinite σ-paths within the normal-form fiber NFC_M(f): sequences
 ```
 y₀ →_σ y₁ →_σ y₂ →_σ ...
@@ -1821,26 +1821,26 @@ tower unfolds ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.9.T5 | `Lift-Min` |  | **Novel** |
-**Synopsis:** The free lift is categorically minimal among CRPT-compatible enriched lifts: any enriched lift either equals the free lift or adds model-specific data that the next tower level discards.
+**Synopsis:** The free lift is categorically minimal among CRPT-compatible enriched lifts: any enriched lift either equals the free lift or adds instance-specific data that the next tower level discards.
 
 **Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The free lift is categorically minimal among CRPT-compatible enriched lifts: any enriched lift either equals the free lift or adds model-specific data that the next tower level discards. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The free lift is categorically minimal among CRPT-compatible enriched lifts: any enriched lift either equals the free lift or adds instance-specific data that the next tower level discards. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let M be a CRPT model satisfying PA-WN + PA-Conf. Define an *enriched lift*
-of M to be any model Lift*(M) together with a map ι* : Q_M → 𝒰_{Lift*(M)} such that:
+Let M be a CRPT instance satisfying PA-WN + PA-Conf. Define an *enriched lift*
+of M to be any instance Lift*(M) together with a map ι* : Q_M → 𝒰_{Lift*(M)} such that:
 
 (E1) Lift*(M) satisfies PA-WN + PA-Conf (CRPT compatibility at the next level),
 (E2) ι* is injective and ι*(Q_M) = Fix(ρ_{Lift*(M)}) (fixpoints = atoms, as in the free lift),
-(E3) Lift*(M) admits a model homomorphism Φ : Lift*(M) → Lift(M) (comparison to the free lift).
+(E3) Lift*(M) admits an instance homomorphism Φ : Lift*(M) → Lift(M) (comparison to the free lift).
 
 Then:
 
 **(i) Universality:** The free lift Lift(M) ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m)) is initial among enriched lifts:
-for every enriched lift (Lift*(M), ι*) satisfying (E1)–(E3), there exists a unique model
+for every enriched lift (Lift*(M), ι*) satisfying (E1)–(E3), there exists a unique instance
 morphism Ψ : Lift(M) → Lift*(M) such that Ψ ∘ ι_M = ι* (the atom embeddings agree).
 
-**(ii) σ-Structure requires model-specific data:** Any enriched lift Lift*(M) that retains
+**(ii) σ-Structure requires instance-specific data:** Any enriched lift Lift*(M) that retains
 intra-fiber σ-morphisms as non-trivial structure at the next level must specify a choice
 function selecting which σ-paths within the normal-form fiber NFC_M(f) become generators, relations,
 or cells in 𝒰_{Lift*(M)}. This choice function is not determined by the
@@ -1867,7 +1867,7 @@ the same atom ι_M(NFC_M(f)), so these paths have no representation in FMA(Q_M).
 them, one must specify: (a) which σ-paths to preserve (all? a generating set?), (b) how
 they interact with the monoidal product at the new level, and (c) what ρ_{Lift*(M)} does
 to them. None of (a)–(c) is determined by the abstract axioms PA-WN, PA-Conf, or the
-substrate definition. They require model-specific data (e.g., a canonical σ-decomposition
+substrate definition. They require instance-specific data (e.g., a canonical σ-decomposition
 of the fiber the normal-form fiber NFC_M(f)), which varies by instantiation. ✓
 
 **(iii)** By (E1), Lift*(M) satisfies PA-WN + PA-Conf. Therefore every element of Lift*(M)
@@ -1893,11 +1893,11 @@ enriched lift question raised in this section. The free lift Lift(M) is not mere
 convenient choice — it is the categorically minimal (initial) lift satisfying CRPT
 compatibility. Any enriched lift either:
 - is isomorphic to the free lift (if it adds no σ-structure), or
-- requires model-specific selection data not available at the abstract level, and
+- requires instance-specific selection data not available at the abstract level, and
 - any enriched structure it adds is transient: collapsed at the next tower level.
 
 The correct perspective is: the free lift IS the canonical lift for the abstract theory.
-Model-specific enriched lifts may be defined at instantiation time (using model
+Instance-specific enriched lifts may be defined at instantiation time (using instance
 knowledge to select which σ-paths to preserve), but these are instantiation choices,
 not abstract-level constructions. The abstract tower (R6.4–R6.9) uses only the free lift.
 
@@ -1912,7 +1912,7 @@ established in prior sections. No new axioms.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.9.D1 | `Twr-Img` | TwrImg(M₀) | **Novel** |
-**Synopsis:** The tower image Img_n(M₀) is the image of the n-th canonical inclusion ι_{M_0} ∘ ... ∘ ι_{M_{n-1}}: Q_{M₀} ↪ 𝒰_{M_n}. It captures which elements of Mₙ directly represent observables of the base model M₀. The tower image grows sparser at each level as the universe expands.
+**Synopsis:** The tower image Img_n(M₀) is the image of the n-th canonical inclusion ι_{M_0} ∘ ... ∘ ι_{M_{n-1}}: Q_{M₀} ↪ 𝒰_{M_n}. It captures which elements of Mₙ directly represent observables of the base instance M₀. The tower image grows sparser at each level as the universe expands.
 
 **Source:** CRPT; from [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion) + [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
 
@@ -1976,9 +1976,9 @@ Let x, y ∈ 𝒰^{(0)}. For each k ≥ 0:
 | **Theorem** | R6.9.T6 | `Disc-Surv` |  | **Novel** |
 **Synopsis:** Discriminability Survival: if two elements are distinguishable at level Mₙ, they remain distinguishable at all higher levels Mₖ (k > n). The tower never collapses distinctions — it can only create new distinctions. The tower's discriminability is monotone increasing.
 
-**Source:** CRPT; from [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant).
+**Source:** CRPT; from [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant). **New:** Discriminability Survival: if two elements are distinguishable at level Mₙ, they remain distinguishable at all higher levels Mₖ (k > n). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant). **New:** Discriminability Survival: if two elements are distinguishable at level Mₙ, they remain distinguishable at all higher levels Mₖ (k > n). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For x, y ∈ 𝒰^{(0)}:
 
@@ -1998,7 +1998,7 @@ x^{(k)} and y^{(k)} are not bisimilar. Since ≈^{(k)} is the largest bisimulati
 (𝒰^{(k)}, →_ρ^{(k)}) ([`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity)), this means x^{(k)} and y^{(k)} exhibit
 different behavioral patterns under ρ^{(k)}.
 
-**Persistence by functoriality:** By [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt) (Lift is an endofunctor on Mod_CRPT),
+**Persistence by functoriality:** By [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt) (Lift is an endofunctor on Inst_CRPT),
 Lift preserves the structural data of M^{(k)}. Specifically: if
 CNF_{M^{(k)}}(x^{(k)}) ≠ CNF_{M^{(k)}}(y^{(k)}), then x^{(k)} and y^{(k)} belong to
 different NFC fibers, hence map to different atoms in M^{(k+1)} ([`Twr-Img` (R6.9.D1)](CRPT_OMEGA_TOWER_R6.md#tower-image)).
@@ -2024,7 +2024,7 @@ structure at any level separates them. ✓ ∎
 
 *Novelty Note.* **Basis (credited):** [`Disc-Surv` (R6.9.T6)](CRPT_OMEGA_TOWER_R6.md#discernibility-as-survival-under-recursive-projection-and-lift). **New:** The Tower Abstraction Thesis: every structural distinction between elements that is expressible in the language of CRPT is eventually made visible at some tower level. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let M be a CRPT model
+Let M be a CRPT instance
 with tower Tower(M) = (M^{(k)})_{k≥0}. Then:
 
 **(1)** (*Within each level*) For every k ≥ 0, abstraction in M^{(k)} is exactly
@@ -2085,7 +2085,7 @@ abstractly meaningful.
 
 ## R6.10 — The Tower as a Strict ω-Category
 
-*Purpose.* PA-* Preservation under Lift. This section proves that Lift preserves the four core axiom profiles: PA-WN, PA-Conf, WF-Canon, and full CRPT compatibility. Every tower level inherits the axiomatic structure of the base model.*
+*Purpose.* PA-* Preservation under Lift. This section proves that Lift preserves the four core axiom profiles: PA-WN, PA-Conf, WF-Canon, and full CRPT compatibility. Every tower level inherits the axiomatic structure of the base instance.*
 
 
 **Provenance.** The definition of strict ω-category is [Formalized — Street 1987;
@@ -2110,11 +2110,11 @@ satisfying globularity, associativity, unit, and interchange axioms (Street [198
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.10.D2 | `Twr-ωCat` | 𝒞^Twr | **Novel** |
-**Synopsis:** The tower ω-category is the ω-dimensional categorical structure whose n-cells are the n-natural-transformations between n-1-functors between tower-level models. It organises all the tower's Lift maps, natural transformations, and higher coherence data into a single coherent object.
+**Synopsis:** The tower ω-category is the ω-dimensional categorical structure whose n-cells are the n-natural-transformations between n-1-functors between tower-level instances. It organises all the tower's Lift maps, natural transformations, and higher coherence data into a single coherent object.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`ω-Cat-Str` (R6.10.D1)](CRPT_OMEGA_TOWER_R6.md#strict-ω-category).
 
-*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`ω-Cat-Str` (R6.10.D1)](CRPT_OMEGA_TOWER_R6.md#strict-ω-category). **New:** The tower ω-category is the ω-dimensional categorical structure whose n-cells are the n-natural-transformations between n-1-functors between tower-level models. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`ω-Cat-Str` (R6.10.D1)](CRPT_OMEGA_TOWER_R6.md#strict-ω-category). **New:** The tower ω-category is the ω-dimensional categorical structure whose n-cells are the n-natural-transformations between n-1-functors between tower-level instances. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 Given Tower(M₀):
 - **n-cells:** elements of 𝒰_{Mₙ}
@@ -2155,14 +2155,14 @@ Given Tower(M₀):
 (paths are finite sequences). Horizontal: uses free algebra composition, which is
 strictly associative by the inductive structure of FMA(Q_M). No coherence maps needed.✓
 
-**Units:** id_n(x) = ι_n(x) ∈ Fix(ρ_{Mₙ₊₁}) by [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat). Composing with a
+**Units:** id_n(x) = ι_n(x) ∈ Fix(ρ_{Mₙ₊₁}) by [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat). Composing with a
 fixpoint on either side of a reduction path leaves the path unchanged. ✓
 
 **Interchange law (Street [1987] §1.1) — on the realizable horizontal fragment:**
 *In-level (left whiskering):* (u ⋆ φ) ∘ (u ⋆ ψ) = u ⋆ (φ ∘ ψ) — the prefix u is never
 touched by strip-last reduction (ρ(u·w) = u·ρ(w), [`Twr-ωCat` (R6.10.D2)](CRPT_OMEGA_TOWER_R6.md#tower-ω-category-𝒞tower_m₀)), so whiskering
 then composing equals composing then whiskering. *Cross-level (through ι):* a reduction
-within Mₙ is invisible from Mₙ₊₁ (only the NFC class is preserved, by [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat)
+within Mₙ is invisible from Mₙ₊₁ (only the NFC class is preserved, by [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat)
 and the collapse map): for x ≃_{Mₙ} y, ι_n(NFC_{Mₙ}(x)) = ι_n(NFC_{Mₙ}(y)) in 𝒰_{Mₙ₊₁},
 and the embedded cells are atoms whose free concatenation satisfies interchange by
 freeness of FMA (no imposed equations, [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa)). *Scope:* general in-level
@@ -2208,9 +2208,9 @@ scheme below is a valid coarsening of this tower:
 Category Ranks Content
 ──────────────────────────────────────────────────────────
 Anchor 0 – 7 Substrate through CNF∞ and deep theorems
-Implementation 8A Concrete models: ZFA+AFA, CIC, HoTT
-Instantiation 8B Model realisations: 11 mathematical models
-Meta 9 – 10 Cross-model analysis, self-horizon
+Implementation 8A Concrete instances: ZFA+AFA, CIC, HoTT
+Instantiation 8B Instance realisations: 11 mathematical instances
+Meta 9 – 10 Cross-instance analysis, self-horizon
 ```
 
 This coarsening is valid (preserves the dependency ordering) but strictly coarser than
@@ -2245,14 +2245,14 @@ R6:
 | π_M | Collapse map | R6.1 |
 | Q_M | Abstraction quotient ↓_M/≃_M | R6.1, R6.5 |
 | FMA(A) | Free monoidal algebra over A | R6.4 |
-| Lift(M) | Free lift of model M | R6.5 |
+| Lift(M) | Free lift of instance M | R6.5 |
 | ι_M | Canonical inclusion Q_M ↪ 𝒰_{Lift(M)} | R6.5 |
 | Tower(M₀) | Tower generated by M₀ | R6.7 |
 | Q_M^* | NWF abstraction quotient | R6.8 |
 | FMA_∞(Q_M^*) | Coinductive NWF extension | R6.8 |
 | Lift^*(M) | NWF-extended free lift | R6.8 |
 | 𝒞^Tower_{M₀} | Tower ω-category | R6.10 |
-which anchor invariants are trivial or non-trivial in each model.
+which anchor invariants are trivial or non-trivial in each instance.
 
 ---
 
@@ -2269,11 +2269,11 @@ The preceding sections (§R1.1–30) develop the native CRPT framework stratifie
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.11.T1 | `Ax-CC` |  | **Novel** |
-**Synopsis:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT model has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). The tower is axiomatically conservative over the base theory.
+**Synopsis:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT instance has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). The tower is axiomatically conservative over the base theory.
 
 **Source:** CRPT; from [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
 
-*Novelty Note.* **Basis (credited):** [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification). **New:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT model has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification). **New:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT instance has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let M = (𝒰, →_ρ, →_σ, 𝒯) be a substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate)). Let the native axiom system comprise:
 - PA-WN (global finitary weak normalisation; scope-sensitive use on ↓_M)
@@ -2308,7 +2308,7 @@ Then:
 ```
 where the union is disjoint and exhaustive.
 
-**(iv) WF Specialization:** For any pure WF model M with ∞_M = ∅:
+**(iv) WF Specialization:** For any pure WF instance M with ∞_M = ∅:
 ```
 - Axioms reduce to standard CRPT: PA-WN + PA-Conf only
 - All definitions in §R1.8–9 reduce to their WF-specialized forms
@@ -2319,13 +2319,13 @@ where the union is disjoint and exhaustive.
 
 *Proof.* This theorem collects results already established in the anchor; we cite each.
 
-(i) *Non-contradiction:* [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) exhibits a concrete model (𝒰 = ℕ ∪ (0,1]) satisfying all nine PA axioms simultaneously. A model exists, so the axiom system is consistent. ✓
+(i) *Non-contradiction:* [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) exhibits a concrete instance (𝒰 = ℕ ∪ (0,1]) satisfying all nine PA axioms simultaneously. An instance exists, so the axiom system is consistent. ✓
 
 (ii) *Aspect-stratified completeness:* By [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification), 𝒰 = ↓_M ∐ ∞_M. For x ∈ ↓_M, CFix(ρ_M)(x) exists by PA-WN + PA-Conf ([`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence), [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness)). For x ∈ ∞_M with PA-WN_top, CFix(ρ_M)(x) = lim_{n→∞} ρ_M^n(x) exists by PA-WN_top and is unique by [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. the explicit TopSep(𝒯) separation assumption required by PA-WN_top. Without PA-WN_top, CFix(ρ_M) is not defined on ∞_M, but the orbit trace OT(x) is unconditionally well-defined (R5.1). ✓
 
 (iii) *Classification completeness (tiered):* (iii-a) By [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification), classes A–F partition ↓_M. By [`OT-Part` (R5.2.T1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-partition-of-_m--unconditional), orbit types P/EP/AP partition ∞_M unconditionally. Together they partition 𝒰. (iii-b) Under PA-WN_top, [`12-Part-EE` (R2.2.T3)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition-exhaustive--exclusive-on-𝒰) provides the full twelve-class partition. ✓
 
-(iv) *WF specialization:* Pure WF models satisfy ∞_M = ∅ by [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). When ∞_M = ∅:
+(iv) *WF specialization:* Pure WF instances satisfy ∞_M = ∅ by [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). When ∞_M = ∅:
 - No element belongs to ∞_M, so PA-WN_top is vacuously true
 - Aspect partition reduces to ↓_M = 𝒰, ∞_M = ∅
 - CFix(ρ_M) reduces to finitary form: CFix(ρ_M)(x) = ρ_M^{d_M(x)}(x) for all x
@@ -2334,9 +2334,9 @@ where the union is disjoint and exhaustive.
  WF-Canon remains theorem-level over ↓_M with the same proof pattern when ∞_M = ∅
 - By [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness), all existing CRPT theorems continue to hold
 
-Thus the native system is a **conservative extension** of the pure-WF profile: it adds new aspects and classes for topological models, while preserving theorems of the pure-WF profile. ✓ ∎
+Thus the native system is a **conservative extension** of the pure-WF profile: it adds new aspects and classes for topological instances, while preserving theorems of the pure-WF profile. ✓ ∎
 
-### Model Instantiation Validation
+### Instance Instantiation Validation
 
 ### Hybrid Framework Covers OR-5 Test Cases
 | Type | Label | Tag | Notation | Status |
@@ -2348,21 +2348,21 @@ Thus the native system is a **conservative extension** of the pure-WF profile: i
 
 *Novelty Note.* **Basis (credited):** [`Ax-CC` (R6.11.T1)](CRPT_OMEGA_TOWER_R6.md#native-axiom-system-consistency-and-completeness). **New:** OR5 Coverage: the five Observational Requirement 5 conditions (the tower must (1) be infinite, (2) preserve the query signature, (3) embed faithfully, (4) resolve horizontal ambiguity, and (5) be self-similar) are all satisfied by the CRPT tower. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The three analytic models from the OR-5 test-instantiation suite satisfy the hybrid axiom system:
+The three analytic instances from the OR-5 test-instantiation suite satisfy the hybrid axiom system:
 
-**(i) REAL_ANALYSIS model (real numbers ℝ with limit operations):**
+**(i) REAL_ANALYSIS instance (real numbers ℝ with limit operations):**
 - Substrate: 𝒰 = ℝ, →_ρ = defined via supremum iterations, →_σ = supremum lattice
 - Topology: 𝒯 = standard Euclidean topology on ℝ
 - Aspect partition: ↓_M = algebraic reals, ∞_M = transcendental/analytic completion
 - Satisfies: PA-WN (global; scoped use on ↓_M), PA-WN_top on ∞_M with Bolzano-Weierstrass completeness, PA-Conf by chain rule, all other axioms ✓
 
-**(ii) METRIC_SPACES model (complete metric spaces X with limits):**
+**(ii) METRIC_SPACES instance (complete metric spaces X with limits):**
 - Substrate: 𝒰 = compact metric space, →_ρ = contraction mappings, →_σ = supremum-reachability
 - Topology: 𝒯 = metric topology
 - Aspect partition: ↓_M = fixed-point iterates of contractions, ∞_M = limit accumulation sets
 - Satisfies: PA-WN (global; Banach fixed-point behavior on ↓_M), PA-WN_top on ∞_M (metric completeness), PA-Conf by metric uniqueness, all other axioms ✓
 
-**(iii) FUNCTIONAL_ANALYSIS model (Banach spaces 𝔹 with operator spectra):**
+**(iii) FUNCTIONAL_ANALYSIS instance (Banach spaces 𝔹 with operator spectra):**
 - Substrate: 𝒰 = linear operators, →_ρ = power iteration, →_σ = operator composition
 - Topology: 𝒯 = operator norm topology
 - Aspect partition: ↓_M = operators with finite spectral radius, ∞_M = essential spectrum 
@@ -2370,9 +2370,9 @@ The three analytic models from the OR-5 test-instantiation suite satisfy the hyb
 
 *Proof.* We verify the hybrid axiom family
 {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-Bisim,
-PA-Reach, PA-WN_top(on ∞_M)} model-by-model.
+PA-Reach, PA-WN_top(on ∞_M)} instance-by-instance.
 
-**(i) REAL_ANALYSIS (ℝ model).**
+**(i) REAL_ANALYSIS (ℝ instance).**
 - PA-WN: each algebraic-stage iterate has a terminating reduction path; on ↓_M this yields finite canonical representatives by construction of the algebraic stratum.
 - PA-Conf: the reduction update is functional at each stage (single ρ_M successor), so branching joins are unique.
 - PA-Fix: fixed points of ρ_M are exactly normal forms in the algebraic layer.
@@ -2381,9 +2381,9 @@ PA-Reach, PA-WN_top(on ∞_M)} model-by-model.
 - PA-Prod: every non-fixpoint step changes analytic approximation data, hence is observable.
 - PA-Bisim: bisimilar orbit behaviors induce equal abstraction class under CFix(ρ_M).
 - PA-Reach: persistent analytic orbits (∞_M) exhibit stable orbit signatures under projection to their canonical representatives in the supremum-lattice topology; the projection operator reaches and stabilizes the horizon structure classifying each persistent state.
-- PA-WN_top on ∞_M: persistent orbits converge in Euclidean topology by completeness of the construction and Bolzano-Weierstrass/monotone bounded convergence mechanisms used by the model.
+- PA-WN_top on ∞_M: persistent orbits converge in Euclidean topology by completeness of the construction and Bolzano-Weierstrass/monotone bounded convergence mechanisms used by the instance.
 
-**(ii) METRIC_SPACES (compact metric model).**
+**(ii) METRIC_SPACES (compact metric instance).**
 - PA-WN: contraction-driven convergent aspect admits finite-step canonicalization on ↓_M-designated points.
 - PA-Conf: deterministic contraction update gives unique joins.
 - PA-Fix: strategy fixed points are exactly metric normal forms (fixed points of the contraction stage map).
@@ -2394,7 +2394,7 @@ PA-Reach, PA-WN_top(on ∞_M)} model-by-model.
 - PA-Reach: persistent orbits in the accumulation aspect (∞_M) reach and stabilize a orbit signature that is invariant under further metric contraction; the recursive projection to this signature is the metric analog of the condensation point.
 - PA-WN_top on ∞_M: metric completeness gives limit existence for persistent ρ_M-orbits.
 
-**(iii) FUNCTIONAL_ANALYSIS (Banach/operator model).**
+**(iii) FUNCTIONAL_ANALYSIS (Banach/operator instance).**
 - PA-WN: finite-radius operator stratum is canonically reduced in finitely many designated projection stages.
 - PA-Conf: operator update is deterministic, so confluence holds.
 - PA-Fix: ρ_M-fixpoints coincide with operator normal forms in the convergent stratum.
@@ -2405,24 +2405,24 @@ PA-Reach, PA-WN_top(on ∞_M)} model-by-model.
 - PA-Reach: the essential-spectrum persistent aspect (∞_M) admits recursively-determined stable spectral invariants; projection to the canonical representative reaches a horizon-characterized boundary defined by stable spectral signature.
 - PA-WN_top on ∞_M: completeness of Banach/operator-norm setting yields topological limit behavior for persistent sequences.
 
-Therefore each of the three OR-5 test models satisfies the hybrid axiom system, so `OR5-Cover` holds. ∎
+Therefore each of the three OR-5 test instances satisfies the hybrid axiom system, so `OR5-Cover` holds. ∎
 
 ### Structural Invariance: Functoriality and Naturality
 
-### Hybrid Framework is Functorial on Mod_CRPT
+### Hybrid Framework is Functorial on Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.11.T3 | `OR5-Func` |  | **Novel** |
 **Synopsis:** OR5 Functoriality: the five OR5 coverage conditions are preserved under CRPT homomorphisms — if φ : M₁ → M₂ is a CRPT homomorphism, the induced tower map Tower(φ) : Tower(M₁) → Tower(M₂) satisfies all five OR5 conditions component-wise.
 
-**Source:** CRPT; from [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat).
+**Source:** CRPT; from [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
 
-*Novelty Note.* **Basis (credited):** [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat). **New:** OR5 Functoriality: the five OR5 coverage conditions are preserved under CRPT homomorphisms — if φ : M₁ → M₂ is a CRPT homomorphism, the induced tower map Tower(φ) : Tower(M₁) → Tower(M₂) satisfies all five OR5 conditions component-wise. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat). **New:** OR5 Functoriality: the five OR5 coverage conditions are preserved under CRPT homomorphisms — if φ : M₁ → M₂ is a CRPT homomorphism, the induced tower map Tower(φ) : Tower(M₁) → Tower(M₂) satisfies all five OR5 conditions component-wise. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The hybrid CRPT framework extends to a functor from the category Mod_CRPT_hybrid (CRPT models with topological structure) to the category Mod_CRPT (models of the hybrid axiom system):
+The hybrid CRPT framework extends to a functor from the category Mod_CRPT_hybrid (CRPT instances with topological structure) to the category Inst_CRPT (instances of the hybrid axiom system):
 
 ```
-F_hyb : Mod_CRPT_hybrid → Mod_CRPT
+F_hyb : Mod_CRPT_hybrid → Inst_CRPT
  M ↦ (𝒰_M, →_ρ, →_σ, 𝒯_M, ↓_M, ∞_M, CFix(ρ_M), sig_M, Classes_M)
 ```
 
@@ -2430,9 +2430,9 @@ The functor preserves:
 - Aspect partition (↓_M ∐ ∞_M)
 - Twelve-class structure
 - All defining relations and axioms
-- WF specialization behavior (sends pure WF models to the pure-WF CRPT profile)
+- WF specialization behavior (sends pure WF instances to the pure-WF CRPT profile)
 
-*Proof.* The definitions of CFix(ρ_M) ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection)-hybrid), the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)-hybrid), and class membership (R2.2–9.3) are natural with respect to model homomorphisms Φ : M₁ → M₂. Given Φ, the hybrid invariants transfer: CNF_{M₂}(Φ(x)) = Φ(CNF_{M₁}(x)), etc. By [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) together with [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat), the framework is functorial. ✓ ∎
+*Proof.* The definitions of CFix(ρ_M) ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection)-hybrid), the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)-hybrid), and class membership (R2.2–9.3) are natural with respect to instance homomorphisms Φ : M₁ → M₂. Given Φ, the hybrid invariants transfer: CNF_{M₂}(Φ(x)) = Φ(CNF_{M₁}(x)), etc. By [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) together with [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat), the framework is functorial. ✓ ∎
 
 ### Naturality of Aspect Partition
 | Type | Label | Tag | Notation | Status |
@@ -2440,17 +2440,17 @@ The functor preserves:
 | **Corollary** | R6.11.C1 | `Asp-Nat` |  | **Derived** |
 **Synopsis:** Aspect Naturality corollary: the aspect partition ↓_M ⊔ ∞_M is natural in M — for every CRPT homomorphism φ : M₁ → M₂, φ maps ↓_{M₁} into ↓_{M₂} and ∞_{M₁} into ∞_{M₂}. The aspect assignment is a natural transformation from the identity functor to itself.
 
-**Source:** CRPT; corollary of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt).
+**Source:** CRPT; corollary of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-inst_crpt).
 
-*Derivation:* composed from [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt); no content beyond the composition.
+*Derivation:* composed from [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-inst_crpt); no content beyond the composition.
 
-The aspect partition functor (↓_M, ∞_M for each M) commutes with model homomorphisms:
+The aspect partition functor (↓_M, ∞_M for each M) commutes with instance homomorphisms:
 ```
 Φ(↓_{M₁}) ⊆ ↓_{M₂} and Φ(∞_{M₁}) ⊆ ∞_{M₂}
 ```
 for any morphism Φ : M₁ → M₂ (or are isomorphic under PA-Conf). This ensures the hybrid framework respects structural homomorphisms.
 
-*Proof.* Convergent preservation: for x ∈ ↓_{M₁} with f := ρ_{M₁}^{d}(x) ∈ Fix(ρ_{M₁}), iterating Φ_ρ gives Φ(f) ≃_{M₂} ρ_{M₂}^{d}(Φ(x)), and Φ_ρ at f gives Φ(f) ≃_{M₂} ρ_{M₂}(Φ(f)) — the orbit of Φ(x) reaches the fixpoint class of Φ(f) ([`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable)), so Φ(x) ∈ ↓_{M₂}. Persistent preservation is the aspect-partition clause of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt): the hybrid functor transports ↓ ⊔ ∞ componentwise, with the PA-Conf isomorphism noted covering the quotient case. ∎
+*Proof.* Convergent preservation: for x ∈ ↓_{M₁} with f := ρ_{M₁}^{d}(x) ∈ Fix(ρ_{M₁}), iterating Φ_ρ gives Φ(f) ≃_{M₂} ρ_{M₂}^{d}(Φ(x)), and Φ_ρ at f gives Φ(f) ≃_{M₂} ρ_{M₂}(Φ(f)) — the orbit of Φ(x) reaches the fixpoint class of Φ(f) ([`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable)), so Φ(x) ∈ ↓_{M₂}. Persistent preservation is the aspect-partition clause of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-inst_crpt): the hybrid functor transports ↓ ⊔ ∞ componentwise, with the PA-Conf isomorphism noted covering the quotient case. ∎
 
 ### Summary: Integrated Components
 
@@ -2465,7 +2465,7 @@ The hybrid CRPT framework (Phases 1–7, across R1–R6) specifies:
 - **H_I well-definedness** (R2.1, [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem)): kernel-based statement for arbitrary cardinality.
 - **Hybrid orbit invariants** (R2.3, Remark R2.3.R1): CFix(ρ_M) expressed across both aspects.
 - **Compatibility statement** ([`Twr-AThesis` (R6.9.T7)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-abstraction-thesis), clause (iv)): pure WF specialization preserves classical WF statements.
-- **Functorial structure** ([`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt)): naturality with respect to model homomorphisms and tower lifting.
+- **Functorial structure** ([`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-inst_crpt)): naturality with respect to instance homomorphisms and tower lifting.
 - **Abstraction as recursive projection** (R1.11, [`Abs=RP` (R1.11.T4)](CRPT_OMEGA_TOWER_R1.md#abstraction--recursive-projection)): CFix(ρ_M) characterized by iterated ρ_M-projection.
 - **Horizons as abstraction limits** (R2.3, [`Hor-Abs` (R2.1.T3)](CRPT_OMEGA_TOWER_R2.md#horizons-as-abstraction-limits)): H_S, H_I, H_O expressed as limit-structured observables.
 - **Horizon inheritance** (R6.5, [`Hor-Lift` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-lift)): H_I-indiscernibilities persist under Lift.
@@ -2510,7 +2510,7 @@ horizon invariants proved above.
 
 ### R6.12.D1 — Tower Tail
 
-*Purpose.* Fractal Structure of the Tower. This section proves that every CRPT tower is fractal: the tail Tower(M₀) starting from any level Mₙ is isomorphic (as a sequence of CRPT models) to Tower(M₀) itself. The tower is self-similar under the Lift operation.*
+*Purpose.* Fractal Structure of the Tower. This section proves that every CRPT tower is fractal: the tail Tower(M₀) starting from any level Mₙ is isomorphic (as a sequence of CRPT instances) to Tower(M₀) itself. The tower is self-similar under the Lift operation.*
 
 ### Tower Tail
 
@@ -2532,17 +2532,17 @@ with the inherited transition maps Lift : M_{k+i} → M_{k+i+1}.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.12.T1 | `Twr-Tail-Sim` | | **Novel** |
-**Synopsis:** The Tower Tail Self-Similarity theorem: for any n ≥ 0, the tower tail (Mₙ, Mₙ₊₁, Mₙ₊₂, ...) is isomorphic to the original tower (M₀, M₁, M₂, ...) as a sequence of CRPT models. This makes every tower level the 'starting level' of a tower isomorphic to the whole.
+**Synopsis:** The Tower Tail Self-Similarity theorem: for any n ≥ 0, the tower tail (Mₙ, Mₙ₊₁, Mₙ₊₂, ...) is isomorphic to the original tower (M₀, M₁, M₂, ...) as a sequence of CRPT instances. This makes every tower level the 'starting level' of a tower isomorphic to the whole.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Twr-Tail` (R6.12.D1)](CRPT_OMEGA_TOWER_R6.md#tower-tail).
 
-*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Twr-Tail` (R6.12.D1)](CRPT_OMEGA_TOWER_R6.md#tower-tail). **New:** The Tower Tail Self-Similarity theorem: for any n ≥ 0, the tower tail (Mₙ, Mₙ₊₁, Mₙ₊₂, ...) is isomorphic to the original tower (M₀, M₁, M₂, ...) as a sequence of CRPT models. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Twr-Tail` (R6.12.D1)](CRPT_OMEGA_TOWER_R6.md#tower-tail). **New:** The Tower Tail Self-Similarity theorem: for any n ≥ 0, the tower tail (Mₙ, Mₙ₊₁, Mₙ₊₂, ...) is isomorphic to the original tower (M₀, M₁, M₂, ...) as a sequence of CRPT instances. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*For any CRPT model M₀ for which Tower(M₀) is defined, and for every k ∈ ℕ:*
+*For any CRPT instance M₀ for which Tower(M₀) is defined, and for every k ∈ ℕ:*
 ```
 Tower(M_k)  ≅  Tail_k(Tower(M₀))
 ```
-*as ω-indexed diagrams of CRPT models and Lift morphisms. If both sides are
+*as ω-indexed diagrams of CRPT instances and Lift morphisms. If both sides are
 constructed by the same recursive definition, the isomorphism is componentwise
 identity.*
 
@@ -2575,12 +2575,12 @@ maps, giving an isomorphism of ω-indexed diagrams. ∎
 
 *Novelty Note.* **Basis (credited):** [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant). **New:** A CRPT-Fractal projection system is a projection system in which the tower construction produces a tail-self-similar tower. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A CRPT model M is a *CRPT-fractal projection system* iff its generated tower
+A CRPT instance M is a *CRPT-fractal projection system* iff its generated tower
 Tower(M) satisfies all four conditions:
 
 ```
 (F1) Lift-closure:
-     ∀n ∈ ℕ, M_n ∈ Mod_CRPT.
+     ∀n ∈ ℕ, M_n ∈ Inst_CRPT.
 
 (F2) Tail self-similarity:
      ∀k ∈ ℕ, Tower(M_k) ≅ Tail_k(Tower(M)).
@@ -2608,7 +2608,7 @@ This definition adds no axiom to CRPT. It names the joint content of Lift closur
 *Novelty Note.* **Basis (credited):** [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) + [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity). **New:** Every CRPT tower is fractal in the precise sense that the query signature and the structural relations of Lift(M) mirror those of M — the tower's local structure at any level replicates the structure of the base. **Why it does not follow:** the dual side lacks the original's machinery, so the duality is constructed rather than transported; the proof in the body builds the replacement.
 
 
-*For every CRPT model M for which Tower(M) is defined, M is a CRPT-fractal
+*For every CRPT instance M for which Tower(M) is defined, M is a CRPT-fractal
 projection system:*
 ```
 Frac(M)
@@ -2616,9 +2616,9 @@ Frac(M)
 
 *Proof.* We verify the four clauses of [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system).
 
-(F1) Lift-closure. By [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible), if M_n ∈ Mod_CRPT then
-Lift(M_n) ∈ Mod_CRPT. Since M₀ = M ∈ Mod_CRPT, induction on n gives
-M_n ∈ Mod_CRPT for all n. ✓
+(F1) Lift-closure. By [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible), if M_n ∈ Inst_CRPT then
+Lift(M_n) ∈ Inst_CRPT. Since M₀ = M ∈ Inst_CRPT, induction on n gives
+M_n ∈ Inst_CRPT for all n. ✓
 
 (F2) Tail self-similarity. This is exactly [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity). ✓
 
@@ -2664,7 +2664,7 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ### R6.13.L1 — Prop-σ-Lift: Properties of →_σ^{Lift}
 
-*Purpose.* Supplementary Structural Lemmas. This section provides formal proofs of structural properties that complete the tower theory: the properties of →_σ^{Lift}, the inclusion →_ρ ⊆ →_σ for lifted models, the pure well-foundedness of every Lift(M), the strict infiniteness of the tower, and the cardinality analysis of the query signature.*
+*Purpose.* Supplementary Structural Lemmas. This section provides formal proofs of structural properties that complete the tower theory: the properties of →_σ^{Lift}, the inclusion →_ρ ⊆ →_σ for lifted instances, the pure well-foundedness of every Lift(M), the strict infiniteness of the tower, and the cardinality analysis of the query signature.*
 
 ### Properties of →_σ^{Lift}
 
@@ -2711,11 +2711,11 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.13.T1 | `Lift-Red-Struc` | | **Novel** |
-**Synopsis:** The inclusion →_ρ^{Lift} ⊆ →_σ^{Lift} for the lifted model mirrors the fundamental substrate requirement →_ρ ⊆ →_σ of R1.1.D1. Every reduction step in Lift(M) is also a structural connection. This confirms that the Lift operator respects the two-relation architecture of CRPT and does not accidentally merge the distinct roles of projection and observation.
+**Synopsis:** The inclusion →_ρ^{Lift} ⊆ →_σ^{Lift} for the lifted instance mirrors the fundamental substrate requirement →_ρ ⊆ →_σ of R1.1.D1. Every reduction step in Lift(M) is also a structural connection. This confirms that the Lift operator respects the two-relation architecture of CRPT and does not accidentally merge the distinct roles of projection and observation.
 
 **Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m); mirrors substrate inclusion →_ρ ⊆ →_σ (R1.1.D1).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The inclusion →_ρ^{Lift} ⊆ →_σ^{Lift} for the lifted model mirrors the fundamental substrate requirement →_ρ ⊆ →_σ of R1.1.D1. **Why it does not follow:** the dual side lacks the original's machinery, so the duality is constructed rather than transported; the proof in the body builds the replacement.
+*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The inclusion →_ρ^{Lift} ⊆ →_σ^{Lift} for the lifted instance mirrors the fundamental substrate requirement →_ρ ⊆ →_σ of R1.1.D1. **Why it does not follow:** the dual side lacks the original's machinery, so the duality is constructed rather than transported; the proof in the body builds the replacement.
 
 
 *For Lift(M):*
@@ -2723,7 +2723,7 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 →_ρ^{Lift}  ⊆  →_σ^{Lift}
 ```
 
-*This mirrors the substrate-level condition (R1.1.D1) that requires →_ρ ⊆ →_σ, now instantiated at the lifted model.*
+*This mirrors the substrate-level condition (R1.1.D1) that requires →_ρ ⊆ →_σ, now instantiated at the lifted instance.*
 
 **Proof.** This is clause (d) of Lemma [`Prop-σ-Lift` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σlift). Let (f₁,f₂) ∈ →_ρ^{Lift}. By definition of set union, (f₁,f₂) ∈ →_ρ^{Lift} ∪ {((t₁·t₂),(t₂·t₁))} = →_σ^{Lift}. ✓  ∎
 
@@ -2731,25 +2731,25 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ---
 
-### Lift Creates Pure Well-Founded Models
+### Lift Creates Pure Well-Founded Instances
 
-### R6.13.C1 — Lift-Pure-WF: Lift of Any Model is Pure WF
+### R6.13.C1 — Lift-Pure-WF: Lift of Any Instance is Pure WF
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R6.13.C1 | `Lift-Pure-WF` | | **Derived** |
-**Synopsis:** Regardless of whether the base model M has a non-empty persistent aspect (∞_M ≠ ∅), its lift Lift(M) is always pure well-founded: ∞_{Lift(M)} = ∅. The reason is that FMA(Q_M) contains only finite words, and ρ_{Lift(M)} strictly decreases word length at each step until reaching atoms (the query signature). There are no infinite FMA-words, so no persistent orbits arise. The NWF theory of the base is absorbed into the atom set Q_M.
+**Synopsis:** Regardless of whether the base instance M has a non-empty persistent aspect (∞_M ≠ ∅), its lift Lift(M) is always pure well-founded: ∞_{Lift(M)} = ∅. The reason is that FMA(Q_M) contains only finite words, and ρ_{Lift(M)} strictly decreases word length at each step until reaching atoms (the query signature). There are no infinite FMA-words, so no persistent orbits arise. The NWF theory of the base is absorbed into the atom set Q_M.
 
 **Source:** CRPT; from [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) + [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn).
 
 *Derivation:* composed from [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) + [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn); no content beyond the composition.
 
 
-*For any CRPT model M (regardless of whether ∞_M = ∅ or ∞_M ≠ ∅):*
+*For any CRPT instance M (regardless of whether ∞_M = ∅ or ∞_M ≠ ∅):*
 ```
 ∞_{Lift(M)}  =  ∅
 ```
-*That is, Lift(M) is a pure well-founded CRPT model.*
+*That is, Lift(M) is a pure well-founded CRPT instance.*
 
 **Proof.**
 
@@ -2765,16 +2765,16 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 (6) Hence ∞_{Lift(M)} := 𝒰_{Lift(M)} \ ↓_{Lift(M)} = ∅. ✓  ∎
 
-### NWF Base Models
+### NWF Base Instances
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.13.R1 | `Lift-NWFbase` | | **Novel** |
 **Synopsis:** Lift discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock.
 
-**Source:** CRPT; from [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf).
+**Source:** CRPT; from [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-instance-is-pure-wf).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf). **New:** Lift discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-instance-is-pure-wf). **New:** Lift discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 Even when M is non-well-founded (∞_M ≠ ∅), Lift(M) discards the persistent aspect by construction: Q_M := ↓_M/≃_M uses only the convergent stratum. The NWF stratum is handled separately by the extended lift Lift*(M) (R6.8, R6.4.7), which does admit a persistent aspect by design.
 
@@ -2787,14 +2787,14 @@ Even when M is non-well-founded (∞_M ≠ ∅), Lift(M) discards the persistent
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.13.T2 | `Tower-Inf` | | **Novel** |
-**Synopsis:** The tower Tower(M₀) is strictly infinite: no two distinct levels Mₙ and Mₖ (n ≠ k) are isomorphic as CRPT models. The proof is by cardinality: 𝒰_{Lift(M)} = FMA(Q_M) is strictly larger than 𝒰_M when |Q_M| ≥ 2, because FMA contains all finite compositions of the query signature elements, not just the query signature itself. The tower never 'loops back' to a previously seen level.
+**Synopsis:** The tower Tower(M₀) is strictly infinite: no two distinct levels Mₙ and Mₖ (n ≠ k) are isomorphic as CRPT instances. The proof is by cardinality: 𝒰_{Lift(M)} = FMA(Q_M) is strictly larger than 𝒰_M when |Q_M| ≥ 2, because FMA contains all finite compositions of the query signature elements, not just the query signature itself. The tower never 'loops back' to a previously seen level.
 
 **Source:** CRPT; from [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) + free-monoid cardinality.
 
-*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The tower Tower(M₀) is strictly infinite: no two distinct levels Mₙ and Mₖ (n ≠ k) are isomorphic as CRPT models. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The tower Tower(M₀) is strictly infinite: no two distinct levels Mₙ and Mₖ (n ≠ k) are isomorphic as CRPT instances. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
-*For any CRPT base model M₀ with non-trivial query signature (|Q_{M₀}| ≥ 2):*
+*For any CRPT base instance M₀ with non-trivial query signature (|Q_{M₀}| ≥ 2):*
 ```
 Tower(M₀)  =  {M₀, M₁, M₂, ...}  is a strictly infinite sequence.
 ```
@@ -2821,13 +2821,13 @@ Therefore the tower is strictly infinite. ✓  ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.13.R2 | `Lift-TrivialQ` | | **Novel** |
-**Synopsis:** Degenerate base: with a single abstraction class, FMA(Q) ≅ ℕ and the lift is isomorphic to the successor model — the tower is non-trivial exactly when |Q| ≥ 2.
+**Synopsis:** Degenerate base: with a single abstraction class, FMA(Q) ≅ ℕ and the lift is isomorphic to the successor instance — the tower is non-trivial exactly when |Q| ≥ 2.
 
 **Source:** CRPT; from [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite).
 
-*Novelty Note.* **Basis (credited):** [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite). **New:** Degenerate base: with a single abstraction class, FMA(Q) ≅ ℕ and the lift is isomorphic to the successor model — the tower is non-trivial exactly when |Q| ≥ 2. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite). **New:** Degenerate base: with a single abstraction class, FMA(Q) ≅ ℕ and the lift is isomorphic to the successor instance — the tower is non-trivial exactly when |Q| ≥ 2. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-If |Q_{M₀}| = 1 (single-query model), then FMA(Q_{M₀}) ≅ ℕ (the free monoid on one generator), and Lift(M₀) is isomorphic to ℕ with successor, which is isomorphic to M₀ in the degenerate case. This is a degenerate model; all non-degenerate CRPT models have |Q_{M₀}| ≥ 2.
+If |Q_{M₀}| = 1 (single-query instance), then FMA(Q_{M₀}) ≅ ℕ (the free monoid on one generator), and Lift(M₀) is isomorphic to ℕ with successor, which is isomorphic to M₀ in the degenerate case. This is a degenerate instance; all non-degenerate CRPT instances have |Q_{M₀}| ≥ 2.
 
 ---
 
@@ -2846,13 +2846,13 @@ If |Q_{M₀}| = 1 (single-query model), then FMA(Q_{M₀}) ≅ ℕ (the free mon
 
 The query signature Q_M (defined in R6.5.D1 as Q_M := ↓_M/≃_M = {NFC_M(f) | f ∈ Fix(ρ_M)}) may have varying cardinality. The cardinality of Q_M determines the scale of the tower but not its existence or structural properties:
 
-**(a) Finite Q_M (|Q_M| < ω):** The most common case in instantiated CRPT models (e.g., ZFC: Q_M ≈ {∅, non-∅}; Boolean algebras: Q_M finite). Consequence: FMA(Q_M) is countably infinite. The tower grows but remains countable at every level.
+**(a) Finite Q_M (|Q_M| < ω):** The most common case in instantiated CRPT instances (e.g., ZFC: Q_M ≈ {∅, non-∅}; Boolean algebras: Q_M finite). Consequence: FMA(Q_M) is countably infinite. The tower grows but remains countable at every level.
 
 **(b) Countably infinite Q_M (|Q_M| = ℵ₀):** Arises when Fix(ρ_M) is countably infinite (e.g., M₀ = ℕ with decrement, Q_M = ℕ). Consequence: FMA(Q_M) is countably infinite (countable generators give a countable free monoid). Tower remains countable.
 
 **(c) Uncountable Q_M (|Q_M| > ℵ₀):** Possible in set-theoretic instantiations with uncountable fixpoint sets. Consequence: FMA(Q_M) is uncountable; tower grows rapidly in cardinality. All structural properties (`Tower-Inf`, `NFC-TInv`, `Lift-Pure-WF`) continue to hold regardless of cardinality.
 
-In all cases: Tower(M₀) is well-defined, strictly infinite (when |Q_M| ≥ 2), and satisfies the CRPT-Fractal property [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality). The cardinality of Q_M is a **model parameter** that affects tower scale only.
+In all cases: Tower(M₀) is well-defined, strictly infinite (when |Q_M| ≥ 2), and satisfies the CRPT-Fractal property [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality). The cardinality of Q_M is a **instance parameter** that affects tower scale only.
 
 ---
 

@@ -19,13 +19,13 @@ This is the canonical multi-file specification for the CRPT ω-indexed tower. Ea
 - [# R3 — Observer, Gateway, Valuation, Duality, Self-Projection, and Perturbation](CRPT_OMEGA_TOWER_R3.md)
   *The Observable Triple 𝒪 (R3.1), Gateway / PA-Reach (R3.2), Projection Valuation (R3.3), the five Duality theorems (R3.4), Inversion Horizon / CPD / CIH (R3.5), Self-Projection (R3.6), and Coherent Perturbation (R3.7).*
 
-- [# R4 — Model Algebra, Model Theory, Homomorphisms, and Model Order](CRPT_OMEGA_TOWER_R4.md)
-  *Model Algebra (R3.8/R4.1), Homomorphisms and Mod_CRPT (R4.2), the CRPT formal theory T_CRPT / Σ_CRPT (R4.2–R4.2) including Mod-Corr (R4.3.T1), Cat-Eq (R4.3.T3), Scope Boundaries (R4.2), and FOL-Fin (R4.3.T4). Model Order (R4.3).*
+- [# R4 — Instance Algebra, Model Theory, Homomorphisms, and Instance Order](CRPT_OMEGA_TOWER_R4.md)
+  *Instance Algebra (R3.8/R4.1), Homomorphisms and Inst_CRPT (R4.2), the CRPT formal theory T_CRPT / Σ_CRPT (R4.2–R4.2) including Mod-Corr (R4.3.T1), Cat-Eq (R4.3.T3), Scope Boundaries (R4.2), and FOL-Fin (R4.3.T4). Instance Order (R4.3).*
 
 - [# R5 — Persistent Orbit Invariants, NWF Horizons, Aspect-Type Determinacy, and Degeneracy](CRPT_OMEGA_TOWER_R5.md)
   *Asymptotic orbit invariants (R5.1), orbit-type three-tier framework (R5.2), full AOI proofs including SC-Imp (R5.3), NWF horizon partition A*–F* (R5.4), aspect-type determinacy (R5.5), and degeneracy (R5.6).*
 
-- [# R6 — Categorical Collapse, Functoriality, and Model-Theory Fibration](CRPT_OMEGA_TOWER_R6.md)
+- [# R6 — Categorical Collapse, Functoriality, and Instance-Theory Fibration](CRPT_OMEGA_TOWER_R6.md)
   *Abstraction as epimorphism / Galois insertion (R6.1), CRPT's own structure shown categorical by self-application (R6.2), and the CRPT functor (R6.3).*
 
 - [# R6 — Tower, Horizontal-Vertical Duality, Fractality, and Strict Omega-Categories](CRPT_OMEGA_TOWER_R6.md)

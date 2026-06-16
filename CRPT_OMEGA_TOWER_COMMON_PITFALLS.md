@@ -25,7 +25,7 @@ Readers are encouraged to read this section before diving into R1–R3, where ma
 **Why two relations exist:**  
 To keep projection (→_ρ) semantically distinct from observation/connectivity (→_σ). Under a single relation, bisimulation-equivariance plus confluence (PA-Conf) would force every non-fixpoint to have a unique successor, trivializing PA-NWF and collapsing the persistent aspect. The structural relation →_σ also carries cross-aspect connectivity — the Gateway structure (R3.2) — that the reduction strategy →_ρ alone cannot express. (PA-Reach itself is a projection property on ∞_M, not a connectivity axiom; see R1.3.)
 
-**Key invariant:** →_ρ ⊆ →_σ always (every reduction step is also a structural connection). Proved in R6.9.T1 (`Lift-Red-Struc`) for Lift(M), and required by R1.1.D1 for all models.
+**Key invariant:** →_ρ ⊆ →_σ always (every reduction step is also a structural connection). Proved in R6.9.T1 (`Lift-Red-Struc`) for Lift(M), and required by R1.1.D1 for all instances.
 
 **Correct usage:**
 - Algorithms and iterative computations use →_ρ (it's the strategy).
@@ -44,7 +44,7 @@ To keep projection (→_ρ) semantically distinct from observation/connectivity 
 - `x ≃_M y`: Observable equivalence — x and y are indistinguishable by any query in the query signature (they project to the same canonical form under ρ_M).
 
 **Example:**  
-In a CRPT model M with universe {a, b, c} where ρ_M(a) = ρ_M(b) = c and ρ_M(c) = c:
+In a CRPT instance M with universe {a, b, c} where ρ_M(a) = ρ_M(b) = c and ρ_M(c) = c:
 - a ≠ b (distinct elements), but a ≃_M b (same observable class — both canonicalize to c).
 - c = c trivially, and ρ_M(c) = c so c ≃_M c.
 
@@ -53,7 +53,7 @@ In a CRPT model M with universe {a, b, c} where ρ_M(a) = ρ_M(b) = c and ρ_M(c
 
 **Notation discipline (by level):**
 - R0: `≃_π` (equivalence w.r.t. projection π in the universal framework)
-- R1 onward: `≃_M` (equivalence w.r.t. model M's structure, subscript always present)
+- R1 onward: `≃_M` (equivalence w.r.t. instance M's structure, subscript always present)
 - Never: bare `≃` without subscript (ambiguous)
 
 **Where this matters:** R1.2 (definition), R2 (horizon analysis), R3 (observer), all quotient constructions.
@@ -94,7 +94,7 @@ This is the *rank* of x in the deterministic ρ_M-induced well-founded order —
 - d_M(x) is NOT the diameter of x's reachability graph.
 - d_M(x) is only well-defined for x ∈ ↓_M. For x ∈ ∞_M, d_M is undefined (or d_M = ∞ by convention).
 
-**Where this matters:** R1 (depth definition), R2 (H_O uses derivation height = 1), R4–R6 (model algebra), R6 (tower depth reasoning).
+**Where this matters:** R1 (depth definition), R2 (H_O uses derivation height = 1), R4–R6 (instance algebra), R6 (tower depth reasoning).
 
 ---
 
@@ -112,7 +112,7 @@ This is the *rank* of x in the deterministic ρ_M-induced well-founded order —
 - H_O is a convenience predicate (shorthand for derivation height = 1); it is **not** a primary horizon. H_S and H_I are the fundamental ones.
 
 **Boolean structure:**  
-Of the 2³ = 8 boolean combinations of (H_S, H_I, H_O), only 5 non-empty classes appear in deterministic CRPT models. Class F (H_S = ⊥ ∧ H_I = ⊤ ∧ H_O = ⊥, roughly) is provably empty by [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model).
+Of the 2³ = 8 boolean combinations of (H_S, H_I, H_O), only 5 non-empty classes appear in deterministic CRPT instances. Class F (H_S = ⊥ ∧ H_I = ⊤ ∧ H_O = ⊥, roughly) is provably empty by [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
 
 **Correct usage:**
 - Always check H_S first; proceed to H_I only if H_S = ⊤.
@@ -124,40 +124,40 @@ Of the 2³ = 8 boolean combinations of (H_S, H_I, H_O), only 5 non-empty classes
 
 ## R1.11. The observable triple Is an Analytical Tool, Not a Measurement Agent
 
-**Pitfall:** Thinking of the observable triple (𝒪_M = (O_M, Gate_M, the orbit signature)) as an agent that "observes" elements in real time or changes the model structure.
+**Pitfall:** Thinking of the observable triple (𝒪_M = (O_M, Gate_M, the orbit signature)) as an agent that "observes" elements in real time or changes the instance structure.
 
 **What it does** (R3.3):  
-The observable triple is a **formal characterization** of the observability structure of model M. It classifies elements into classes A–E based on:
+The observable triple is a **formal characterization** of the observability structure of instance M. It classifies elements into classes A–E based on:
 - Gate_M: which elements are "visible" to the observer.
 - the orbit signature: the signature function that distinguishes observable elements.
 - O_M: the overall observer structure combining the above.
 
 **What it does NOT do:**
 - Does NOT apply an external measurement.
-- Does NOT change 𝒰_M, →_ρ, or any other model component.
+- Does NOT change 𝒰_M, →_ρ, or any other instance component.
 - Does NOT "observe in time" — it is a static classification.
 
 The observable triple reveals the **inherent observability architecture** of M as it already is; it does not impose or alter that architecture.
 
-**Where this matters:** R3 (observer definition), R4 (model algebra with homomorphisms), R5 (persistent orbits and observability).
+**Where this matters:** R3 (observer definition), R4 (instance algebra with homomorphisms), R5 (persistent orbits and observability).
 
 ---
 
-## R1.12. Lift(M) Creates a New Model; It Does Not Step Within One
+## R1.12. Lift(M) Creates a New Instance; It Does Not Step Within One
 
 **Pitfall:** Treating Lift(M) as "taking one step" in M, as ρ_M does, or as a quotient that collapses M.
 
 **What Lift does** (R6.4.2):  
 `Lift(M) := (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)})`  
-Lift **constructs a brand-new CRPT model** whose universe is the free monoidal algebra FMA(Q_M) — an entirely different mathematical object from 𝒰_M.
+Lift **constructs a brand-new CRPT instance** whose universe is the free monoidal algebra FMA(Q_M) — an entirely different mathematical object from 𝒰_M.
 
 **What Lift does NOT do:**
 - Lift(M) is NOT ρ_M applied to M (not a single step in M's evolution).
 - Lift(M) is NOT Collapse(M) or a quotient — it is the *opposite* operation: it expands by building formal compositions of observables.
-- Lift(M) is NOT a sub-model of M.
+- Lift(M) is NOT a sub-instance of M.
 
 **The tower context:**  
-Think of Lift as an *ascent* operator: it builds a new level above M. The tower M₀, Lift(M₀), Lift²(M₀), ... is a sequence of distinct models, each containing the previous level's observables as its atoms.
+Think of Lift as an *ascent* operator: it builds a new level above M. The tower M₀, Lift(M₀), Lift²(M₀), ... is a sequence of distinct instances, each containing the previous level's observables as its atoms.
 
 **The adjunction:**  
 Lift ⊣ Collapse (proved in R6.2.4, `Lift-Endo` R6.2, and `Coll-Adj` R6.2). Lift and Collapse are adjoint: Collapse is the "inverse" direction (quotient), and the two together form a Galois connection between M and its abstraction.
@@ -172,15 +172,15 @@ Lift ⊣ Collapse (proved in R6.2.4, `Lift-Endo` R6.2, and `Coll-Adj` R6.2). Lif
 
 **What they are:**
 - CNF_M(x) ([`CFix-NM` (R1.11.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-normal-form-map--native-form)): The **canonical normal form** of x — the element that ρ_M^n(x) reaches as n → ∞ (the endpoint of the ρ_M-orbit from x). Defined for x ∈ ↓_M.
-- `CFix(ρ_M)(x)`: The **canonical fixpoint** of x — explicitly the element f ∈ Fix(ρ_M) such that ρ_M^{d_M(x)}(x) = f. In deterministic models, CNF_M(x) = CFix(ρ_M)(x) always (they coincide).
+- `CFix(ρ_M)(x)`: The **canonical fixpoint** of x — explicitly the element f ∈ Fix(ρ_M) such that ρ_M^{d_M(x)}(x) = f. In deterministic instances, CNF_M(x) = CFix(ρ_M)(x) always (they coincide).
 - `the normal-form fiber NFC_M(f)` (R1.8.D1 / R1.12.D1): The **normal-form fiber** of f — the set of all elements in 𝒰_M that canonicalize to f:
   ```
   NFC_M(f)  :=  { x ∈ 𝒰_M | CNF_M(x) = f }
   ```
-  Always model-indexed: `the normal-form fiber NFC_M(f)`, never bare `NFC(f)`.
+  Always instance-indexed: `the normal-form fiber NFC_M(f)`, never bare `NFC(f)`.
 
 **Common error:**  
-Writing NFC(f) without a model subscript — this is ambiguous (which model's canonical forms?). The formal anchor always uses the normal-form fiber NFC_M(f).
+Writing NFC(f) without an instance subscript — this is ambiguous (which instance's canonical forms?). The formal anchor always uses the normal-form fiber NFC_M(f).
 
 **Another common error:**  
 Confusing "the fiber of x" (L_π(x) in R0's universal framework — elements sharing x's projection image) with "the NFC fiber of f" (all elements whose CNF is f). In R0, L_π(x) = {z | π(z) = π(x)}; in R1+, the normal-form fiber NFC_M(f) = {x | CNF_M(x) = f}. These coincide when π = the canonical form map, but the notations are distinct.
@@ -189,21 +189,21 @@ Confusing "the fiber of x" (L_π(x) in R0's universal framework — elements sha
 
 ---
 
-## R2.4. PA-* Axioms Select Model Classes; They Are Not Derived Truths
+## R2.4. PA-* Axioms Select Instance Classes; They Are Not Derived Truths
 
 **Pitfall:** Thinking that PA-WN, PA-Conf, PA-Fix, etc., are "universally true in all of mathematics" or that they must be derived from the substrate definition.
 
 **What the axioms do** (R1.2):  
-The PA-* axiom family (PA-WN through PA-CoInd) defines **what it means to be a CRPT model of a particular profile**. A substrate (𝒰, →_ρ, →_σ, 𝒯) satisfying PA-WN is called a "WF-compatible" model; one additionally satisfying PA-Conf is "confluently WF," and so on.
+The PA-* axiom family (PA-WN through PA-CoInd) defines **what it means to be a CRPT instance of a particular profile**. A substrate (𝒰, →_ρ, →_σ, 𝒯) satisfying PA-WN is called a "WF-compatible" instance; one additionally satisfying PA-Conf is "confluently WF," and so on.
 
 **NOT universal requirements:**  
-A general substrate need not satisfy any PA-* axiom. PA-WN ("all elements eventually reach a fixpoint") is false in substrates with cycles. PA-Conf ("all reduction paths from x converge") is false in non-confluent systems. The axioms are **model selection criteria**, not theorems to be proved from the substrate definition alone.
+A general substrate need not satisfy any PA-* axiom. PA-WN ("all elements eventually reach a fixpoint") is false in substrates with cycles. PA-Conf ("all reduction paths from x converge") is false in non-confluent systems. The axioms are **instance selection criteria**, not theorems to be proved from the substrate definition alone.
 
 **Correct language:**
-- "Let M be a CRPT model satisfying PA-WN and PA-Conf" (specifying the profile).
-- NOT: "By PA-WN, …" as if it were universally given (it is given only for models in the stated profile).
+- "Let M be a CRPT instance satisfying PA-WN and PA-Conf" (specifying the profile).
+- NOT: "By PA-WN, …" as if it were universally given (it is given only for instances in the stated profile).
 
-**Where this matters:** R1 (axioms), all subsequent levels (model theory), R6 (tower construction assumes PA-WN of base model).
+**Where this matters:** R1 (axioms), all subsequent levels (instance theory), R6 (tower construction assumes PA-WN of base instance).
 
 ---
 
@@ -218,7 +218,7 @@ PA-WN says every element has *at least one* terminating reduction path. PA-Conf 
 Suppose f →_ρ g →_ρ f (a cycle) but also f →_ρ h where h is a normal form. Then f ∈ ↓_M (it has the terminating path f → h), but f also has the infinite path f → g → f → g → .... This is PA-WN + PA-Conf (since all terminating paths reach h) but NOT SN.
 
 **Aspect interpretation:**  
-In such a model, f ∈ ↓_M (because CNF_M(f) = h exists), but the existence of the cycle is a structural feature captured by ∞_M and the horizon predicates — not a violation of the axioms.
+In such an instance, f ∈ ↓_M (because CNF_M(f) = h exists), but the existence of the cycle is a structural feature captured by ∞_M and the horizon predicates — not a violation of the axioms.
 
 **Deterministic ρ_M:**  
 The projection operator ρ_M selects *one* successor deterministically (C1, C2). If ρ_M always selects the terminating path, then ρ_M-orbits always terminate even if other →_ρ-paths do not. CRPT's derivation height and CNF are defined via ρ_M, not via all possible →_ρ-paths.
@@ -255,7 +255,7 @@ Lift(M) can ask all the same queries as M (same the query signature), but it doe
 Rω applies CRPT's machinery — the HOA, horizon predicates, six-class partition — to the collection of anchor constructs 𝒰_CRPT as *objects*, using the dependency relation as →_{ρ_CRPT}. This is **not** circular: 𝒰_CRPT is a well-defined finite set of labeled constructs, and the dependency relation is an acyclic DAG (`CRPT-Acyclic`, Rω.7.L1).
 
 **Why there is no regress:**  
-Applying CRPT to itself yields a finite, pure-WF model (∞_{CRPT} = ∅, `CRPT-WF` Rω.7.T1). The self-application *terminates* — it does not require a "meta-CRPT" to classify the result. The output of the self-application (the level structure and class assignments) is exactly the level structure already present, confirming the fixed-point property (`Self-FP`, Rω.5.T1).
+Applying CRPT to itself yields a finite, pure-WF instance (∞_{CRPT} = ∅, `CRPT-WF` Rω.7.T1). The self-application *terminates* — it does not require a "meta-CRPT" to classify the result. The output of the self-application (the level structure and class assignments) is exactly the level structure already present, confirming the fixed-point property (`Self-FP`, Rω.5.T1).
 
 **The fixed point closes the loop without infinite regress:**  
 Lift(Self_CRPT) ≅ Self_CRPT (proved in Rω.5.T1). The tower of Self_CRPT is self-similar from the first level — no new structure is added by further lifting.

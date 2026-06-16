@@ -2,7 +2,7 @@
 
 ## R1.1 — The Substrate
 
-*Purpose.* The CRPT Substrate. This section introduces the four-component substrate (𝒰_M, →_ρ, →_σ, 𝒯) that every CRPT model inhabits, together with the derived notions — normal forms, iterated reduction, bisimulation — that all subsequent theory presupposes. Everything in R1–Rω depends on this definition.*
+*Purpose.* The CRPT Substrate. This section introduces the four-component substrate (𝒰_M, →_ρ, →_σ, 𝒯) that every CRPT instance inhabits, together with the derived notions — normal forms, iterated reduction, bisimulation — that all subsequent theory presupposes. Everything in R1–Rω depends on this definition.*
 
 
 The substrate is the axiom-free base. Every construct here is a definition.
@@ -14,7 +14,7 @@ No axioms are assumed in R1.1.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.1.D1 | `Sub` | (𝒰, →_ρ, →_σ, 𝒯) | **Novel** |
-**Synopsis:** The CRPT substrate is the minimal mathematical environment in which projection theory operates. It consists of four components: a universe 𝒰_M of elements, a reduction relation encoding the projection strategy, a structural relation encoding observational connectivity, and a topology 𝒯 for limiting behaviour. Every CRPT model lives inside a substrate; the axiom system (R1.2–R1.5) then selects which substrates qualify as genuine CRPT models.
+**Synopsis:** The CRPT substrate is the minimal mathematical environment in which projection theory operates. It consists of four components: a universe 𝒰_M of elements, a reduction relation encoding the projection strategy, a structural relation encoding observational connectivity, and a topology 𝒯 for limiting behaviour. Every CRPT instance lives inside a substrate; the axiom system (R1.2–R1.5) then selects which substrates qualify as genuine CRPT instances.
 
 **Source:** CRPT; from abstract reduction systems (Baader & Nipkow [1998] §2.1) + topological spaces (Munkres [2000]).
 
@@ -136,7 +136,7 @@ substrate. It depends on axioms added at R1.2–R1.5.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.1.D6 | `Bisim` | | **Imported** |
-**Synopsis:** Bisimilarity ≈ is the largest bisimulation on the substrate read as a *labelled* transition system: each element carries its observable content, with the anchoring that distinct normal forms are distinct observables. Two elements are bisimilar exactly when no combination of observation and reduction distinguishes them. Because ≈ respects observation, it refines observable equivalence — so `PA-Bisim` is non-vacuous and models with many normal forms exist.
+**Synopsis:** Bisimilarity ≈ is the largest bisimulation on the substrate read as a *labelled* transition system: each element carries its observable content, with the anchoring that distinct normal forms are distinct observables. Two elements are bisimilar exactly when no combination of observation and reduction distinguishes them. Because ≈ respects observation, it refines observable equivalence — so `PA-Bisim` is non-vacuous and instances with many normal forms exist.
 
 **Source:** Park [1981] *Concurrency and Automata on Infinite Sequences*, LNCS 104, pp. 167–183; Milner [1989] *Communication and Concurrency* — bisimulation.
 
@@ -222,7 +222,7 @@ The observation labelling obs of [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#ob
 
 (iii) **No silent labels (productivity):** for every x ∉ Fix(ρ_M), obs(x) ≠ 0; the labels of (𝒰, →_ρ, obs) are exactly the PA-Prod emissions.
 
-(iv) **Definability:** obs is Σ_CRPT-definable ([`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt)); no sort or symbol is added, and model-hood-as-satisfaction ([`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence)) is well-posed for [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
+(iv) **Definability:** obs is Σ_CRPT-definable ([`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt)); no sort or symbol is added, and instance-hood-as-satisfaction ([`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence)) is well-posed for [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
 
 *Proof.* (i), (ii): immediate from the case split of [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) — the first branch is the identity embedding NF(→_ρ) ↪ NF(→_ρ) ⊔ O_M (injective), and the two branches land in disjoint summands of the codomain. (iii): for x ∉ Fix(ρ_M), PA-Prod gives Observable(ρ_M(x)) ≠ 0 (OC-1 via the axiom), so obs(x) ≠ 0; OC-2 further ties the emission to a non-zero step weight w(x →_ρ ρ_M(x)) ≠ 0_V. (iv): the case split "x ∈ Fix" is the Σ_CRPT relation Fix, and both branches are Σ_CRPT-terms — the identity and Observable ∘ ρ — using only symbols already carried by Σ_CRPT ([`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt)). PA-Bisim therefore reads only derived structure. ∎
 
@@ -396,7 +396,7 @@ All →_ρ-paths from the same element converge:
 *Standard name:* Church-Rosser property / confluence of →_ρ (Church & Rosser [1936]; Baader & Nipkow [1998] §2.1, Def. 2.1.11).
 
 *Logical Status:*
-- **All models:** Globally satisfied, or declared `Scoped(ρ_M-orbits)` when only orbit-level confluence is needed (see [`SC-Orb` (R1.5.D5)](CRPT_OMEGA_TOWER_R1.md#scoped-confluence-along-ρ_m-orbits) and [`Scope-Suf` (R1.5.T2)](CRPT_OMEGA_TOWER_R1.md#scope-sufficiency-for-cfixρ_m)).
+- **All instances:** Globally satisfied, or declared `Scoped(ρ_M-orbits)` when only orbit-level confluence is needed (see [`SC-Orb` (R1.5.D5)](CRPT_OMEGA_TOWER_R1.md#scoped-confluence-along-ρ_m-orbits) and [`Scope-Suf` (R1.5.T2)](CRPT_OMEGA_TOWER_R1.md#scope-sufficiency-for-cfixρ_m)).
 
 *What it adds:* Without PA-Conf, different →_ρ-paths from the same element may reach different normal forms. Together with PA-WN, guarantees unique canonical abstraction CFix(ρ_M) in ↓_M.
 
@@ -404,11 +404,11 @@ All →_ρ-paths from the same element converge:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Axiom** | R1.2.Ax3 | `PA-Fix` | | **Novel** |
-**Synopsis:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. This pins Fix(ρ_M) as the canonical terminal stratum of projection dynamics, preventing degenerate models where projection-fixpoints and reduction-normal-forms diverge.
+**Synopsis:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. This pins Fix(ρ_M) as the canonical terminal stratum of projection dynamics, preventing degenerate instances where projection-fixpoints and reduction-normal-forms diverge.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the countermodel recorded in the matrix of R1.6.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
 
 Fixpoints of the projection strategy coincide with reduction normal forms:
 ```
@@ -416,7 +416,7 @@ Fixpoints of the projection strategy coincide with reduction normal forms:
 ```
 
 *Logical Status:*
-- **All models:** Global scope over 𝒰.
+- **All instances:** Global scope over 𝒰.
 
 *What it adds:* A projection-level fixpoint boundary used by CFix and aspect semantics. WF-Canon (R1) is theorem-level content over this boundary.
 
@@ -424,13 +424,13 @@ Fixpoints of the projection strategy coincide with reduction normal forms:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.2.R2 | `Ax-NS` | | **Novel** |
-**Synopsis:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as a model-local axiom, so neither occupies a PA-* slot.
+**Synopsis:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as an instance-local axiom, so neither occupies a PA-* slot.
 
 **Source:** CRPT; from the PA-* axiom system (R1.2, R1.3, R1.7).
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as a model-local axiom, so neither occupies a PA-* slot. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as an instance-local axiom, so neither occupies a PA-* slot. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The PA-* namespace is reserved exclusively for Projection Axioms (nine total: the six aspect-local step axioms PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod of R1.2; the topology-interface axiom PA-WN_top of R1.7; the two aspect-universal orbit axioms PA-Bisim, PA-Reach of R1.3 — the namespace spans its sections; each axiom lives in its carrier's fiber). **Namespace discipline:** no tag other than these nine may begin with "PA-". Meta-constructs *about* the axiom system use the "Ax-" prefix (`Ax-NS`, [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#model-axiom-profile), [`Ax-Lat` (R4.4.T3)](CRPT_OMEGA_TOWER_R4.md#pa--profile-lattice), [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); theorems and remarks about a *specific* axiom drop the prefix and keep the mnemonic ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), [`Prod-Conn` (R3.1.R1)](CRPT_OMEGA_TOWER_R3.md#connection-to-pa-prod-observable)). Axioms are cited without backticks — [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) — distinguishing axiom citations from tag citations at sight. WF-side orbit canonicalization is placed as a theorem (WF-Canon, at R1), not an axiom. Existential richness is placed as a model-local axiom (LA-Rich(M)), not a PA axiom.
+The PA-* namespace is reserved exclusively for Projection Axioms (nine total: the six aspect-local step axioms PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod of R1.2; the topology-interface axiom PA-WN_top of R1.7; the two aspect-universal orbit axioms PA-Bisim, PA-Reach of R1.3 — the namespace spans its sections; each axiom lives in its carrier's fiber). **Namespace discipline:** no tag other than these nine may begin with "PA-". Meta-constructs *about* the axiom system use the "Ax-" prefix (`Ax-NS`, [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile), [`Ax-Lat` (R4.4.T3)](CRPT_OMEGA_TOWER_R4.md#pa--profile-lattice), [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); theorems and remarks about a *specific* axiom drop the prefix and keep the mnemonic ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), [`Prod-Conn` (R3.1.R1)](CRPT_OMEGA_TOWER_R3.md#connection-to-pa-prod-observable)). Axioms are cited without backticks — [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) — distinguishing axiom citations from tag citations at sight. WF-side orbit canonicalization is placed as a theorem (WF-Canon, at R1), not an axiom. Existential richness is placed as an instance-local axiom (LA-Rich(M)), not a PA axiom.
 
 ---
 
@@ -442,7 +442,7 @@ These axioms govern the persistent aspect ∞_M where elements never reach fixpo
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Axiom** | R1.2.Ax4 | `PA-NWF` | | **Imported** |
-**Synopsis:** PA-NWF (Non-Well-Foundedness) asserts that the substrate admits elements whose ρ_M-orbit never reaches a fixpoint — the persistent aspect ∞_M is non-empty. This is the foundational topological-mode axiom and the dual of PA-WN under the WF/NWF duality. In pure WF models it is false; in native stratified models it asserts ∞_M ≠ ∅.
+**Synopsis:** PA-NWF (Non-Well-Foundedness) asserts that the substrate admits elements whose ρ_M-orbit never reaches a fixpoint — the persistent aspect ∞_M is non-empty. This is the foundational topological-mode axiom and the dual of PA-WN under the WF/NWF duality. In pure WF instances it is false; in native stratified instances it asserts ∞_M ≠ ∅.
 
 **Source:** Aczel [1988] *Non-Well-Founded Sets* Ch. 1; Forti & Honsell [1983] — non-well-foundedness (divergence existence).
 
@@ -454,11 +454,11 @@ The substrate admits elements that never reach a fixpoint:
 *Standard Name:* Non-well-foundedness (Aczel [1988]; Milner [1980]). PA-NWF asserts the deterministic strategy ρ_M has a non-terminating orbit, not merely that some →_ρ-path is infinite — those are distinct conditions.
 
 *Logical Status:*
-- **Pure WF (∞_M = ∅):** Not satisfied. Mutually exclusive with PA-WN (global) in pure models. In native stratified models, PA-WN is scoped to ↓_M and PA-NWF governs ∞_M; they coexist without contradiction ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage)).
+- **Pure WF (∞_M = ∅):** Not satisfied. Mutually exclusive with PA-WN (global) in pure instances. In native stratified instances, PA-WN is scoped to ↓_M and PA-NWF governs ∞_M; they coexist without contradiction ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage)).
 - **Native Stratified:** Satisfied. Asserts ∞_M ≠ ∅.
 - **Pure NWF:** Satisfied.
 
-*What it adds:* Without PA-NWF in native models, there would be no persistent aspect. PA-NWF is the dual of PA-WN.
+*What it adds:* Without PA-NWF in native instances, there would be no persistent aspect. PA-NWF is the dual of PA-WN.
 
 ### PA-CoInd — Co-Induction / Park's Lemma / Greatest Fixed-Point Reasoning
 | Type | Label | Tag | Notation | Status |
@@ -476,7 +476,7 @@ Every predicate closed under the co-induction functional is contained in the gre
 *Standard Name:* Park's Lemma (Park [1981]; Milner [1980] §4). Greatest fixed-point coinduction principle.
 
 *Logical Status:*
-- **All models:** Globally satisfied. Enables coinductive proofs over ∞_M.
+- **All instances:** Globally satisfied. Enables coinductive proofs over ∞_M.
 - **Full SOL:** Derivable from PA-NWF (proved at [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)). Not an independent basis axiom in full second-order semantics.
 - **Schema/Henkin modes:** Retained as an explicit axiom for proof-system portability.
 
@@ -490,14 +490,14 @@ Every predicate closed under the co-induction functional is contained in the gre
 
 **Source:** CRPT; from guardedness/productivity (Coquand [1994]; Sangiorgi [2011] §1.3); the Observable Contract (OC-1, OC-2) is CRPT-original.
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** PA-Prod (Productivity) requires that persistent elements produce observable content at every step of their orbit: each projection step must yield a new element satisfying the Observable Contract conditions OC-1 and OC-2. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the countermodel recorded in the matrix of R1.6.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** PA-Prod (Productivity) requires that persistent elements produce observable content at every step of their orbit: each projection step must yield a new element satisfying the Observable Contract conditions OC-1 and OC-2. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
 
 Every non-fixpoint element produces observable content at its ρ_M-successor:
 ```
 ∀x ∈ 𝒰 : (x ∉ Fix(ρ_M)) ⟹ Observable(ρ_M(x)) ≠ 0
 ```
 
-where Observable is a model-specific observable-content function (defined at instantiation) satisfying:
+where Observable is an instance-specific observable-content function (defined at instantiation) satisfying:
 
 **Observable Contract (OC).** Every instantiation must define Observable : 𝒰_M → O_M, where (O_M, 0) is a *pointed set of observable contents* — 0 is the distinguished "no content" value, and the two-element instance O_M = {⊤, ⊥} with 0 = ⊥ is the minimal form, recovering Observable as a predicate — such that:
 ```
@@ -526,10 +526,10 @@ emissions, so productivity is the axiom that makes the labelled reading non-dege
 
 Condition (OC-1) means PA-Prod is non-trivial only
 when ρ_M(x) ∈ Fix(ρ_M) — i.e., when x is exactly one step from a fixpoint. In
-models where Observable is trivially true for all elements (Lambda Calculus, Streams,
-ZFA), PA-Prod holds vacuously. In models where fixpoints lack observable content
+instances where Observable is trivially true for all elements (Lambda Calculus, Streams,
+ZFA), PA-Prod holds vacuously. In instances where fixpoints lack observable content
 (QG: β(g*) = 0), the instantiation must handle the fixpoint-endpoint case explicitly
-(via the model's Observable contract, [`OC-LA_M` (R1.5.R3)](CRPT_OMEGA_TOWER_R1.md#observable-contract-as-proto-la_m)). Condition (OC-2) connects Observable to the
+(via the instance's Observable contract, [`OC-LA_M` (R1.5.R3)](CRPT_OMEGA_TOWER_R1.md#observable-contract-as-proto-la_m)). Condition (OC-2) connects Observable to the
 observable triple (R3.1): Observable is the minimal boolean predicate ensuring the
 PV trajectory observable has no zero factors at non-fixpoint steps, so the behavioral
 signature is well-defined and non-degenerate at every step of the ρ_M-orbit.
@@ -563,7 +563,7 @@ preserves the axiom's logical content for downstream uses ([`Obs-Const`
 *Standard Name:* Productivity / guardedness condition (Milner [1980] §2.3).
 
 *Logical Status:*
-- **All models:** Globally satisfied. Every non-fixpoint ρ_M-step produces observable content; diverging elements produce observables infinitely often (by induction).
+- **All instances:** Globally satisfied. Every non-fixpoint ρ_M-step produces observable content; diverging elements produce observables infinitely often (by induction).
 
 *What it adds:* Excludes "silent divergence" where an element diverges without producing observables. Ensures ∞_M elements are actually productive. On ↓_M, ensures every intermediate ρ_M-step before reaching Fix(ρ_M) produces observable output.
 
@@ -600,7 +600,7 @@ where ≃_M is the abstraction equivalence relation ([`NFC-NM` (R1.12.D1)](CRPT_
 *Standard Name:* Bisimulation congruence (Milner [1980], Park [1981]).
 
 *Logical Status:*
-- **All models:** Global scope over all 𝒰. Required universally.
+- **All instances:** Global scope over all 𝒰. Required universally.
 
 *What it adds:* Connects bisimilarity to ρ-equivalence. Without it, bisimilar elements need not be orbit-equivalent.
 
@@ -612,7 +612,7 @@ where ≃_M is the abstraction equivalence relation ([`NFC-NM` (R1.12.D1)](CRPT_
 
 **Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence).
 
-*Novelty Note.* **Basis (credited):** [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-Reach (Recursive Projection Horizon Stabilization) is the meaning itself, stated once: every persistent orbit has a **canonically representable asymptotic destination** — the ω-limit set of its ≈-class orbit is non-empty, finite, ρ_M-closed, and attracts the orbit — and CPer_M(x) is that destination's canonical representative. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the countermodel recorded in the matrix of R1.6.
+*Novelty Note.* **Basis (credited):** [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-Reach (Recursive Projection Horizon Stabilization) is the meaning itself, stated once: every persistent orbit has a **canonically representable asymptotic destination** — the ω-limit set of its ≈-class orbit is non-empty, finite, ρ_M-closed, and attracts the orbit — and CPer_M(x) is that destination's canonical representative. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
 
 For x ∈ ∞_M, the **asymptotic destination** of x is the ω-limit set of its ≈-class orbit:
 ```
@@ -840,17 +840,17 @@ phase subsequences ρ_M^{pn+i}(x), each converging by attraction and finiteness)
 p = 1 this is exactly the pure convergence realization. (iii) By the definition of
 ω_≈(x): accumulation is cofinal visiting or 𝒯-accumulation; there is no third clause. ∎
 
-### PA-Reach Independence: Witness Model
+### PA-Reach Independence: Witness Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.3.R2 | `Reach-Indep` | | **Novel** |
-**Synopsis:** PA-Reach is independent of the remaining eight PA-* axioms: there exists a model M_Reach satisfying all other axioms but not PA-Reach. This witness model has a persistent element with **no asymptotic destination**: its orbit visits pairwise distinct classes, each exactly once, with no 𝒯-accumulation — ω_≈ = ∅, violating (R1).
+**Synopsis:** PA-Reach is independent of the remaining eight PA-* axioms: there exists an instance M_Reach satisfying all other axioms but not PA-Reach. This witness instance has a persistent element with **no asymptotic destination**: its orbit visits pairwise distinct classes, each exactly once, with no 𝒯-accumulation — ω_≈ = ∅, violating (R1).
 
-**Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization); independence via the M_Reach countermodel.
+**Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization); independence via the M_Reach counterinstance.
 
-*Novelty Note.* **Basis (credited):** [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** PA-Reach is independent of the remaining eight PA-* axioms: there exists a model M_Reach satisfying all other axioms but not PA-Reach. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** PA-Reach is independent of the remaining eight PA-* axioms: there exists an instance M_Reach satisfying all other axioms but not PA-Reach. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-To verify PA-Reach is independent (not derived from other axioms), a witness model M_Reach is constructed. This is a native stratified model where:
+To verify PA-Reach is independent (not derived from other axioms), a witness instance M_Reach is constructed. This is a native stratified instance where:
 - PA-WN, PA-Conf, PA-Fix hold (core finitary axioms)
 - PA-NWF, PA-Prod, PA-Bisim hold (core NWF axioms)
 - PA-Reach fails: there exists x ∈ ∞_M whose asymptotic destination ω_≈(x) is empty
@@ -941,7 +941,7 @@ Consequently **aspect ≠ mode**: both axes are two-valued but classify differen
 *Novelty Note.* **Basis (credited):** [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** Aspect coexistence: the WF and NWF axiom profiles are jointly consistent because they govern the disjoint aspects ↓_M and ∞_M, licensing the partition 𝒰_M = ↓_M ⊔ ∞_M and the aspect-stratified proof methods. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
-In a model M with aspect partition 𝒰 = ↓_M ∐ ∞_M:
+In an instance M with aspect partition 𝒰 = ↓_M ∐ ∞_M:
 
 **(i) Mode Coverage:** Every element's orbit reaches its canonical object by an applicable mode ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)):
 ```
@@ -970,11 +970,11 @@ In a model M with aspect partition 𝒰 = ↓_M ∐ ∞_M:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.4.T2 | `Nat-CC` | | **Novel** |
-**Synopsis:** Native Structure Consistency: the nine PA-* axioms are mutually consistent, witnessed by the model ℕ ∪ (0,1] with the decrement operator (convergent on ℕ, topologically persistent on (0,1]). Native Completeness: the axiom system is aspect-stratified-complete — it proves all true first-order statements about the aspect structure.
+**Synopsis:** Native Structure Consistency: the nine PA-* axioms are mutually consistent, witnessed by the instance ℕ ∪ (0,1] with the decrement operator (convergent on ℕ, topologically persistent on (0,1]). Native Completeness: the axiom system is aspect-stratified-complete — it proves all true first-order statements about the aspect structure.
 
-**Source:** CRPT; from the nine PA-* axioms (R1.2–R1.3); consistency witnessed by the ℕ ∪ (0,1] model.
+**Source:** CRPT; from the nine PA-* axioms (R1.2–R1.3); consistency witnessed by the ℕ ∪ (0,1] instance.
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** Native Structure Consistency: the nine PA-* axioms are mutually consistent, witnessed by the model ℕ ∪ (0,1] with the decrement operator (convergent on ℕ, topologically persistent on (0,1]). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** Native Structure Consistency: the nine PA-* axioms are mutually consistent, witnessed by the instance ℕ ∪ (0,1] with the decrement operator (convergent on ℕ, topologically persistent on (0,1]). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The projection-axiom system:
 ```
@@ -983,7 +983,7 @@ The projection-axiom system:
 
 possesses the following properties:
 
-**(i) Consistency:** The axiom system is non-contradictory. There exist models satisfying all nine PA axioms.
+**(i) Consistency:** The axiom system is non-contradictory. There exist instances satisfying all nine PA axioms.
 
 **(ii) Completeness (Aspect-Stratified):** For every element x ∈ 𝒰, a unique canonical abstraction CFix(ρ_M)(x) exists:
 ```
@@ -991,17 +991,17 @@ x ∈ ↓_M ⟹ CFix(ρ_M)(x) ∈ Fix(ρ_M) ∧ x →_ρ* CFix(ρ_M)(x) (finitar
  x ∈ ∞_M ⟹ CFix(ρ_M)(x) = lim_{n→∞} ρ_M^n(x) (topological case; existence by PA-WN_top, uniqueness by `TopSep-Uniq` (R1.7.T1) which requires TopSep(𝒯) — the Hausdorff separation condition now formally required by PA-WN_top)
 ```
 
-**(iii) WF-Specialization:** When ∞_M = ∅ (pure WF model), the native system reduces exactly to the pure-WF CRPT profile with 8 of the 9 axioms (PA-WN_top is vacuous when ∞_M = ∅). All established theorems and proofs remain unchanged.
+**(iii) WF-Specialization:** When ∞_M = ∅ (pure WF instance), the native system reduces exactly to the pure-WF CRPT profile with 8 of the 9 axioms (PA-WN_top is vacuous when ∞_M = ∅). All established theorems and proofs remain unchanged.
 
 *Proof.*
-- (i) **Consistency:** We exhibit a concrete model satisfying all nine PA axioms. Let 𝒰 = ℕ ∪ (0, 1] with ↓_M = ℕ and ∞_M = (0, 1]. Define ρ_M(n) = max(n−1, 0) for n ∈ ℕ, and ρ_M(x) = x/2 for x ∈ (0, 1]. Define →_ρ = {(n, n−1) | n ≥ 1} ∪ {(x, x/2) | x ∈ (0, 1]}. Define →_σ = →_ρ ∪ {(n, x) | n ≥ 1, x ∈ (0, 1]} (gateway paths from non-fixpoint convergent elements to the persistent aspect). Let 𝒯 be the topology on 𝒰 generated by: {n} is open for each n ∈ ℕ (discrete on ℕ), and the Euclidean subspace topology on [0, 1] restricted to {0} ∪ (0, 1], with 0 ∈ ℕ identified with the limit point 0 ∈ [0, 1]. In this topology, ρ_M^n(x) = x/2^n → 0 ∈ 𝒰 for all x ∈ (0, 1], and every natural number is an isolated point. Verification:
+- (i) **Consistency:** We exhibit a concrete instance satisfying all nine PA axioms. Let 𝒰 = ℕ ∪ (0, 1] with ↓_M = ℕ and ∞_M = (0, 1]. Define ρ_M(n) = max(n−1, 0) for n ∈ ℕ, and ρ_M(x) = x/2 for x ∈ (0, 1]. Define →_ρ = {(n, n−1) | n ≥ 1} ∪ {(x, x/2) | x ∈ (0, 1]}. Define →_σ = →_ρ ∪ {(n, x) | n ≥ 1, x ∈ (0, 1]} (gateway paths from non-fixpoint convergent elements to the persistent aspect). Let 𝒯 be the topology on 𝒰 generated by: {n} is open for each n ∈ ℕ (discrete on ℕ), and the Euclidean subspace topology on [0, 1] restricted to {0} ∪ (0, 1], with 0 ∈ ℕ identified with the limit point 0 ∈ [0, 1]. In this topology, ρ_M^n(x) = x/2^n → 0 ∈ 𝒰 for all x ∈ (0, 1], and every natural number is an isolated point. Verification:
  - **PA-WN:** For each n ∈ ℕ, there exists a finite →_ρ-path n →_ρ* 0 with NF(0). ✓
  - **PA-NWF:** (0, 1] ≠ ∅ and x/2^n > 0 for all n, so no element of ∞_M reaches Fix. ✓
  - **PA-WN_top:** For x ∈ (0, 1]: lim_{n→∞} ρ_M^n(x) = lim x/2^n = 0, and 0 ∈ 𝒰 (since 0 ∈ ℕ ⊂ 𝒰) with the 𝒯-neighborhood basis of 0 given by [0, ε) ∩ 𝒰 for ε > 0. For each such neighborhood, ∃N : ∀n ≥ N, x/2^n < ε. ✓
  - **PA-Conf:** ρ_M is a function (deterministic), so →_ρ is trivially confluent. ✓
  - **PA-Prod:** For x ∉ Fix: ρ_M(x) ≠ x, so each non-fixpoint step produces new content. Define Observable(x) := (x ∉ Fix(ρ_M)). Then ∀x ∉ Fix : Observable(ρ_M(x)) holds since ρ_M(x) ∉ Fix for x ∈ (0, 1] (as x/2 > 0) and ρ_M(n) = n−1 ≠ 0 = Fix for n ≥ 2. ✓
- - **WF-Canon (theorem layer):** For x ∈ ℕ, the orbit ρ_M^k(x) = max(x−k, 0) reaches Fix(ρ_M), proving WF-Canon-1 in the exhibited model; and every fixpoint is inhabited by CFix-image, proving WF-Canon-2. ✓
- - **LA-Rich(M) (model-profile layer):** If existential richness over ≈-invariant formulas is required for this model class, it is declared in LA_M rather than PA-*. ✓
+ - **WF-Canon (theorem layer):** For x ∈ ℕ, the orbit ρ_M^k(x) = max(x−k, 0) reaches Fix(ρ_M), proving WF-Canon-1 in the exhibited instance; and every fixpoint is inhabited by CFix-image, proving WF-Canon-2. ✓
+ - **LA-Rich(M) (instance-profile layer):** If existential richness over ≈-invariant formulas is required for this instance class, it is declared in LA_M rather than PA-*. ✓
  - **PA-CoInd:** Define T^{NWF}(S) = {x ∈ 𝒰 | x ∉ Fix(ρ_M) ∧ ρ_M(x) ∈ S}. Then (0, 1] is a fixed point of T^{NWF}: for x ∈ (0, 1], x ∉ Fix(ρ_M) (since x/2^n > 0 for all n) and ρ_M(x) = x/2 ∈ (0, 1]. Moreover (0, 1] is the greatest such fixed point: if S ⊇ (0, 1] and S ⊆ T^{NWF}(S), then S ∩ ℕ = ∅ (since every n ∈ ℕ eventually reaches Fix), so S = (0, 1]. Thus ∞_M = (0, 1] = νT^{NWF}. ✓
  - **PA-Bisim:** ρ_M deterministic, so bisimilarity = orbit equivalence = ≃_M. ✓
  - **PA-Reach:** For x ∈ ∞_M = (0,1], define sig_M(x) to be constant on (0,1], e.g. sig_M(y) := (H_S = ⊤, H_I = ⊤, H_O = ⊥) for all y ∈ (0,1]. Then for any x ∈ (0,1], taking n = 0: ∀j ≥ 0, sig_M(ρ_M^j(x)) = sig_M(x/2^j) = (⊤, ⊤, ⊥) = constant. PA-Reach is satisfied. ✓
@@ -1058,18 +1058,18 @@ Vertical infinity:    ρ-orbit non-termination (persistent dynamics)
 
 The two exchange roles across tower levels ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality), [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect)): horizontal within-fiber structure at level Mₙ becomes vertical composition depth at Mₙ₊₁, and conversely. This *directional* duality is neither the aspect dichotomy (↓_M / ∞_M) nor the recurrence/convergence mode distinction ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)); identifying it with either is a category error.
 
-## R1.5 — Model Axiom Profiles
+## R1.5 — Instance Axiom Profiles
 
 **Motivation.** The nine PA-* axioms of R1.2–R1.5 define what it means to *engage* with a CRPT
-substrate. But not every model satisfies every axiom globally, and some models require
+substrate. But not every instance satisfies every axiom globally, and some instances require
 axioms beyond the PA-* family to characterise their internal structure fully. This section
-formalises both: the *scope* with which each PA-* axiom applies to a model, and the
-mechanism by which models may introduce *local axioms* not derivable from the PA-* system.
+formalises both: the *scope* with which each PA-* axiom applies to an instance, and the
+mechanism by which instances may introduce *local axioms* not derivable from the PA-* system.
 
 This section formalizes aspect-scoping conventions (e.g. "PA-WN restricted to ↓_M") with
-a first-class formal object — the **model axiom profile** — that is part of the
-definition of a CRPT model. It also resolves, cleanly and without stochastic
-reinterpretation, the compliance status of models (such as CCS and π-calculus) where PA-Conf
+a first-class formal object — the **instance axiom profile** — that is part of the
+definition of a CRPT instance. It also resolves, cleanly and without stochastic
+reinterpretation, the compliance status of instances (such as CCS and π-calculus) where PA-Conf
 fails globally but holds on ρ_M-orbits.
 
 ---
@@ -1080,14 +1080,14 @@ fails globally but holds on ρ_M-orbits.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.5.D1 | `Ax-Scope` | | **Novel** |
-**Synopsis:** The four-valued scope system classifies each PA-* axiom's applicability to a given model: Global (applies to all elements), Scoped(S) (applies precisely to the subset S), Vacuous (hypothesis is never satisfied, so the axiom holds trivially), and Fails (the conclusion fails for some element). This makes the axiom profiles precise rather than binary.
+**Synopsis:** The four-valued scope system classifies each PA-* axiom's applicability to a given instance: Global (applies to all elements), Scoped(S) (applies precisely to the subset S), Vacuous (hypothesis is never satisfied, so the axiom holds trivially), and Fails (the conclusion fails for some element). This makes the axiom profiles precise rather than binary.
 
 **Source:** CRPT; from the PA-* axiom system (R1.2–R1.3).
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The four-valued scope system classifies each PA-* axiom's applicability to a given model: Global (applies to all elements), Scoped(S) (applies precisely to the subset S), Vacuous (hypothesis is never satisfied, so the axiom holds trivially), and Fails (the conclusion fails for some element). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The four-valued scope system classifies each PA-* axiom's applicability to a given instance: Global (applies to all elements), Scoped(S) (applies precisely to the subset S), Vacuous (hypothesis is never satisfied, so the axiom holds trivially), and Fails (the conclusion fails for some element). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 For each PA-* axiom PA-X, a
-model M declares a *scope* — a definable subset S ⊆ 𝒰_M — over which PA-X holds.
+instance M declares a *scope* — a definable subset S ⊆ 𝒰_M — over which PA-X holds.
 The four canonical scope values are:
 
 | Scope | Meaning |
@@ -1134,78 +1134,78 @@ a `Fails` axiom is actively false.
 
 ---
 
-### Model-Local Axioms
+### Instance-Local Axioms
 
-### Model-Local Axiom Schema LA_M
+### Instance-Local Axiom Schema LA_M
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.5.D2 | `LA_M` | LA_M | **Novel** |
-**Synopsis:** The model-local axiom schema LA_M collects all axioms specific to a particular CRPT model M — facts that hold in M but are not consequences of the nine PA-* axioms alone. LA_M is the extension point for domain-specific axiomatizations built on the CRPT foundation.
+**Synopsis:** The instance-local axiom schema LA_M collects all axioms specific to a particular CRPT instance M — facts that hold in M but are not consequences of the nine PA-* axioms alone. LA_M is the extension point for domain-specific axiomatizations built on the CRPT foundation.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + the PA-* axiom system (R1.2–R1.3).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). **New:** The model-local axiom schema LA_M collects all axioms specific to a particular CRPT model M — facts that hold in M but are not consequences of the nine PA-* axioms alone. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). **New:** The instance-local axiom schema LA_M collects all axioms specific to a particular CRPT instance M — facts that hold in M but are not consequences of the nine PA-* axioms alone. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A model M may declare a
+An instance M may declare a
 finite set LA_M of sentences over the extended signature
 
 ```
-Σ_M := (𝒰_M, →_ρ, →_σ, ρ_M, [model-specific primitives])
+Σ_M := (𝒰_M, →_ρ, →_σ, ρ_M, [instance-specific primitives])
 ```
 
-that are not derivable from the PA-* system alone. These are *model-local axioms*.
-They capture genuinely model-specific structure: non-deterministic choice operators,
+that are not derivable from the PA-* system alone. These are *instance-local axioms*.
+They capture genuinely instance-specific structure: non-deterministic choice operators,
 context-dependence, observable-specific predicates, or any other structural commitments
 that have no abstract anchor counterpart.
 
 *Notation.* LA_M = {LA_M^1, LA_M^2, ...} where each LA_M^i is a sentence of L(Σ_M).
-When LA_M = ∅, the model introduces no local axioms (the standard case for pure WF
-and pure NWF foundational models).
+When LA_M = ∅, the instance introduces no local axioms (the standard case for pure WF
+and pure NWF foundational instances).
 
 ### Observable Contract as proto-LA_M
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.5.R3 | `OC-LA_M` | | **Novel** |
-**Synopsis:** The Observable Contract (OC-1, OC-2) from PA-Prod is the prototype for model-local axioms: it is a condition specific to a model's orbit structure that the nine PA-* axioms do not determine. This remark formally recognises it as an instance of the LA_M schema.
+**Synopsis:** The Observable Contract (OC-1, OC-2) from PA-Prod is the prototype for instance-local axioms: it is a condition specific to an instance's orbit structure that the nine PA-* axioms do not determine. This remark formally recognises it as an instance of the LA_M schema.
 
-**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
+**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
 
-*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content). **New:** The Observable Contract (OC-1, OC-2) from PA-Prod is the prototype for model-local axioms: it is a condition specific to a model's orbit structure that the nine PA-* axioms do not determine. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content). **New:** The Observable Contract (OC-1, OC-2) from PA-Prod is the prototype for instance-local axioms: it is a condition specific to an instance's orbit structure that the nine PA-* axioms do not determine. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 The Observable Contract (OC-1,
-OC-2) of [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content) is the existing instance of this pattern: a model-specific
-observable-content function Observable : 𝒰_M → (O_M, 0) (minimal instance {⊤, ⊥}) subject to two local conditions. [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m) generalises this to an arbitrary finite set of such commitments.
+OC-2) of [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content) is the existing instance of this pattern: an instance-specific
+observable-content function Observable : 𝒰_M → (O_M, 0) (minimal instance {⊤, ⊥}) subject to two local conditions. [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) generalises this to an arbitrary finite set of such commitments.
 
 ### IC_M as proto-LA_M
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.5.R4 | `IC_M-LA_M` | | **Novel** |
-**Synopsis:** Model-specific identity conditions IC_M — axioms about which elements are equal — are another instance of LA_M. Different domain models (set theory, type theory, process algebra) have different identity axioms; IC_M collects them as model-local extensions.
+**Synopsis:** Instance-specific identity conditions IC_M — axioms about which elements are equal — are another instance of LA_M. Different domain instances (set theory, type theory, process algebra) have different identity axioms; IC_M collects them as instance-local extensions.
 
-**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m).
+**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
 
-*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m). **New:** Model-specific identity conditions IC_M — axioms about which elements are equal — are another instance of LA_M. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m). **New:** Instance-specific identity conditions IC_M — axioms about which elements are equal — are another instance of LA_M. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The model-specific identity condition IC_M
+The instance-specific identity condition IC_M
 (e.g., IC_ZFC = set extensionality, IC_HoTT = univalence) is likewise a local axiom
-in the sense of [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m). Models that already document IC_M have implicitly
+in the sense of [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m). Instances that already document IC_M have implicitly
 provided their LA_M ⊇ {IC_M}.
 
 ---
 
-### Model Axiom Profiles
+### Instance Axiom Profiles
 
-### Model Axiom Profile
+### Instance Axiom Profile
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.5.D3 | `Ax-Profile` | PA-Profile_M | **Novel** |
-**Synopsis:** The axiom profile Profile(M) = (PA-Profile_M, LA_M) is the complete specification of the axioms that model M satisfies. Treating profiles as mathematical objects (not just as informal descriptions) enables the formal study of profile-preserving maps (homomorphisms) and profile-indexed model classes.
+**Synopsis:** The axiom profile Profile(M) = (PA-Profile_M, LA_M) is the complete specification of the axioms that instance M satisfies. Treating profiles as mathematical objects (not just as informal descriptions) enables the formal study of profile-preserving maps (homomorphisms) and profile-indexed instance classes.
 
-**Source:** CRPT; from [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration) + [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m).
+**Source:** CRPT; from [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration) + [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
 
-*Novelty Note.* **Basis (credited):** [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration) + [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m). **New:** The axiom profile Profile(M) = (PA-Profile_M, LA_M) is the complete specification of the axioms that model M satisfies. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration) + [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m). **New:** The axiom profile Profile(M) = (PA-Profile_M, LA_M) is the complete specification of the axioms that instance M satisfies. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-The *axiom profile* of model M is
+The *axiom profile* of instance M is
 the pair
 
 ```
@@ -1215,29 +1215,29 @@ Profile(M) := (PA-Profile_M, LA_M)
 where:
 - **PA-Profile_M** is a function assigning each of the nine PA-* axioms a scope
  declaration from {Global, Scoped(S), Vacuous, Fails}.
-- **LA_M** is the (possibly empty) set of model-local axioms over Σ_M.
+- **LA_M** is the (possibly empty) set of instance-local axioms over Σ_M.
 
-### CRPT Model
+### CRPT Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D4 | `CRPT-Mod` | | **Novel** |
-**Synopsis:** A CRPT model is a substrate together with an axiom profile satisfying: (1) non-triviality (𝒰_M is non-empty), (2) profile consistency (the profile is satisfiable), and (3) the witness condition (a specific element witnessing the profile exists). This is the official definition of 'model' that the category Mod_CRPT is built from.
+| **Definition** | R1.5.D4 | `CRPT-Inst` | | **Novel** |
+**Synopsis:** A CRPT instance is a substrate together with an axiom profile satisfying: (1) non-triviality (𝒰_M is non-empty), (2) profile consistency (the profile is satisfiable), and (3) the witness condition (a specific element witnessing the profile exists). This is the official definition of 'instance' that the category Inst_CRPT is built from.
 
-**Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#model-axiom-profile).
+**Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#model-axiom-profile). **New:** A CRPT model is a substrate together with an axiom profile satisfying: (1) non-triviality (𝒰_M is non-empty), (2) profile consistency (the profile is satisfiable), and (3) the witness condition (a specific element witnessing the profile exists). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile). **New:** A CRPT instance is a substrate together with an axiom profile satisfying: (1) non-triviality (𝒰_M is non-empty), (2) profile consistency (the profile is satisfiable), and (3) the witness condition (a specific element witnessing the profile exists). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A *CRPT model* M is
+A *CRPT instance* M is
 a substrate (𝒰_M, →_ρ, →_σ, ρ_M) satisfying R1.1 conditions,
 equipped with an axiom profile Profile(M) = (PA-Profile_M, LA_M) such that:
 
 1. **Non-triviality:** At least one PA-* axiom is declared `Global` or `Scoped(S)` for
  non-empty S.
 2. **Consistency:** LA_M ∪ {PA-X restricted to its declared scope | PA-X not Fails} is
- jointly satisfiable — i.e., there exists a model of the substrate satisfying all
- non-failed PA-* scoped commitments and all model-local axioms simultaneously.
-3. **Witness:** The consistency is witnessed by an explicit model (the model itself,
- or a sub-model satisfying the declared scope).
+ jointly satisfiable — i.e., there exists an instance of the substrate satisfying all
+ non-failed PA-* scoped commitments and all instance-local axioms simultaneously.
+3. **Witness:** The consistency is witnessed by an explicit instance (the instance itself,
+ or a sub-instance satisfying the declared scope).
 
 ### Profiles Must Be Jointly Satisfiable
 
@@ -1246,9 +1246,9 @@ equipped with an axiom profile Profile(M) = (PA-Profile_M, LA_M) such that:
 | **Remark** | R1.5.R5 | `Profile-JointSat` | | **Novel** |
 **Synopsis:** Profile consistency requires the full declared axiom profile to be *jointly* satisfiable (Condition 2), with Condition 3 making the check constructive — strictly stronger than satisfying some single axiom.
 
-**Source:** CRPT; from [`CRPT-Mod` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-model).
+**Source:** CRPT; from [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`CRPT-Mod` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-model). **New:** Profile consistency requires the full declared axiom profile to be *jointly* satisfiable (Condition 2), with Condition 3 making the check constructive — strictly stronger than satisfying some single axiom. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance). **New:** Profile consistency requires the full declared axiom profile to be *jointly* satisfiable (Condition 2), with Condition 3 making the check constructive — strictly stronger than satisfying some single axiom. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 Condition 2 is strictly stronger than requiring only that some axiom holds: it requires the full declared profile to be jointly satisfiable. Condition 3 makes the consistency check constructive.
 
@@ -1260,19 +1260,19 @@ Condition 2 is strictly stronger than requiring only that some axiom holds: it r
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.5.T1 | `Prof-CC` | decide(PA-Profile_M) | **Novel** |
-**Synopsis:** Profile consistency is constructively checkable: given a candidate model, one can verify each PA-* axiom against the model's structure in a finite computation (for finite models) or by providing an explicit witness (for infinite models). This makes CRPT model verification a concrete activity.
+**Synopsis:** Profile consistency is constructively checkable: given a candidate instance, one can verify each PA-* axiom against the instance's structure in a finite computation (for finite instances) or by providing an explicit witness (for infinite instances). This makes CRPT instance verification a concrete activity.
 
-**Source:** CRPT; from [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#model-axiom-profile) + [`CRPT-Mod` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-model).
+**Source:** CRPT; from [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile) + [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#model-axiom-profile) + [`CRPT-Mod` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-model). **New:** Profile consistency is constructively checkable: given a candidate model, one can verify each PA-* axiom against the model's structure in a finite computation (for finite models) or by providing an explicit witness (for infinite models). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile) + [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance). **New:** Profile consistency is constructively checkable: given a candidate instance, one can verify each PA-* axiom against the instance's structure in a finite computation (for finite instances) or by providing an explicit witness (for infinite instances). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-For any model M with finite LA_M and a decidable PA-* profile, consistency of
-Profile(M) is verifiable by exhibiting the model itself (or an appropriate
-sub-structure) as the required model.
+For any instance M with finite LA_M and a decidable PA-* profile, consistency of
+Profile(M) is verifiable by exhibiting the instance itself (or an appropriate
+sub-structure) as the required instance.
 
 *Proof.* Take M itself (or the sub-structure witnessing the declared scopes) as the required witness. Each
-PA-X declared `Global` or `Scoped(S)` is verified in M by the model's existing
-theorems. Each LA_M^i is verified in M by the model-specific proof provided at
+PA-X declared `Global` or `Scoped(S)` is verified in M by the instance's existing
+theorems. Each LA_M^i is verified in M by the instance-specific proof provided at
 instantiation. Since M satisfies all non-failed conditions, Profile(M) is consistent.
 Decidability follows from the finite size of both PA-Profile_M (nine entries) and
 LA_M (finite by assumption). ∎
@@ -1301,13 +1301,13 @@ forms. This is a strictly weaker statement than global confluence of →_ρ.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.5.T2 | `Scope-Suf` | | **Novel** |
-**Synopsis:** Scoped projection-orbit confluence is provably sufficient for all theorems in R1–R6 that cite PA-Conf: the canonical form uniqueness, aspect partition, and tower construction all hold under this weaker condition. This means CRPT's results are available even in models where global confluence fails.
+**Synopsis:** Scoped projection-orbit confluence is provably sufficient for all theorems in R1–R6 that cite PA-Conf: the canonical form uniqueness, aspect partition, and tower construction all hold under this weaker condition. This means CRPT's results are available even in instances where global confluence fails.
 
 **Source:** CRPT; from [`SC-Orb` (R1.5.D5)](CRPT_OMEGA_TOWER_R1.md#scoped-confluence-along-ρ_m-orbits) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser).
 
 *Novelty Note.* **Basis (credited):** [`SC-Orb` (R1.5.D5)](CRPT_OMEGA_TOWER_R1.md#scoped-confluence-along-ρ_m-orbits) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser). **New:** Scoped projection-orbit confluence is provably sufficient for all theorems in R1–R6 that cite PA-Conf: the canonical form uniqueness, aspect partition, and tower construction all hold under this weaker condition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Suppose the following hold for a model M:
+Suppose the following hold for an instance M:
 
 - `PA-WN` holds on ↓_M (every x ∈ ↓_M reaches some normal form along a ρ_M-iteration), and
 - `Scoped(ρ_M-orbits)` holds as defined above.
@@ -1334,38 +1334,38 @@ result. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R1.5.C1 | `Proc-Compliant` | | **Derived** |
-**Synopsis:** Deterministic-procedure compliance: a model whose reduction relation is non-confluent but whose projection operator is a total deterministic function satisfying C1–C3 is CRPT-compatible, with PA-Conf declared Scoped(ρ_M-orbits) in its profile — no reinterpretation of the substrate is required.
+**Synopsis:** Deterministic-procedure compliance: an instance whose reduction relation is non-confluent but whose projection operator is a total deterministic function satisfying C1–C3 is CRPT-compatible, with PA-Conf declared Scoped(ρ_M-orbits) in its profile — no reinterpretation of the substrate is required.
 
-**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m).
+**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
 
-*Derivation:* composed from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m); no content beyond the composition.
+*Derivation:* composed from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m); no content beyond the composition.
 
-Any model
+Any instance
 where →_ρ is non-confluent but ρ_M is a total deterministic function satisfying C1–C3
 (R1.8) is CRPT-compatible with PA-Conf declared `Scoped(ρ_M-orbits)`. No stochastic
 reinterpretation is required.
 
-*Proof.* Conditions C1–C3 make the ρ_M-orbit of every element a single determined sequence, so confluence holds trivially along ρ_M-orbits even when →_ρ branches elsewhere. Declaring PA-Conf as Scoped(ρ_M-orbits) in the profile ([`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m)) is therefore sound: every theorem consuming PA-Conf through the orbit reading remains available, and no global confluence of →_ρ is required. ∎
+*Proof.* Conditions C1–C3 make the ρ_M-orbit of every element a single determined sequence, so confluence holds trivially along ρ_M-orbits even when →_ρ branches elsewhere. Declaring PA-Conf as Scoped(ρ_M-orbits) in the profile ([`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m)) is therefore sound: every theorem consuming PA-Conf through the orbit reading remains available, and no global confluence of →_ρ is required. ∎
 
 ### LA_M Independence
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.5.T3 | `LA-Ind` | | **Novel** |
-**Synopsis:** Model-local axioms are independent of the nine PA-* axioms: there exist models where every PA-* axiom holds but the model-local axiom fails, and vice versa. This independence means that LA_M genuinely extends the CRPT foundation rather than being redundant with it.
+**Synopsis:** Instance-local axioms are independent of the nine PA-* axioms: there exist instances where every PA-* axiom holds but the instance-local axiom fails, and vice versa. This independence means that LA_M genuinely extends the CRPT foundation rather than being redundant with it.
 
-**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m) + the PA-* axiom system (R1.2–R1.3).
+**Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) + the PA-* axiom system (R1.2–R1.3).
 
-*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m). **New:** Model-local axioms are independent of the nine PA-* axioms: there exist models where every PA-* axiom holds but the model-local axiom fails, and vice versa. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m). **New:** Instance-local axioms are independent of the nine PA-* axioms: there exist instances where every PA-* axiom holds but the instance-local axiom fails, and vice versa. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Model-local axioms in LA_M neither
+Instance-local axioms in LA_M neither
 strengthen nor weaken any PA-* axiom unless they explicitly reference PA-* constructs
-(ρ_M, CFix(ρ_M), d_M, etc.). An LA_M containing only model-primitive sentences is
+(ρ_M, CFix(ρ_M), d_M, etc.). An LA_M containing only instance-primitive sentences is
 independent of the PA-* system.
 
-*Proof.* By [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#model-local-axiom-schema-la_m), LA_M^i ∈ L(Σ_M). If LA_M^i does not reference any
-PA-* construct symbol, it is a sentence purely about model primitives. Since the
+*Proof.* By [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m), LA_M^i ∈ L(Σ_M). If LA_M^i does not reference any
+PA-* construct symbol, it is a sentence purely about instance primitives. Since the
 PA-* axioms are axioms of the abstract signature (𝒰, →_ρ, →_σ, ρ_M) with no
-model-primitive symbols, no PA-* axiom is derivable from or refutable by LA_M^i.
+instance-primitive symbols, no PA-* axiom is derivable from or refutable by LA_M^i.
 Independence follows. ∎
 
 ---
@@ -1393,7 +1393,7 @@ Profile(M) = {
 ```
 
 The `LA_M` entry uses human-readable axiom names followed by their formal statements.
-Models with LA_M = ∅ may omit the LA_M line.
+Instances with LA_M = ∅ may omit the LA_M line.
 
 ---
 
@@ -1403,29 +1403,29 @@ Models with LA_M = ∅ may omit the LA_M line.
 ## R1.6 — Axiom Minimality and Independence
 
 **The full axiom matrix** — for each of the nine PA-* axioms: whether it is derivable
-from the others, whether it is independent (with the witnessing countermodel), and what
+from the others, whether it is independent (with the witnessing counterinstance), and what
 falls if it is removed:
 
 | Axiom | Derivable? | Independent? (witness) | Removable? — what falls |
 |-------|-----------|------------------------|-------------------------|
 | PA-WN | No | Yes — M_WN: the two-element ≈-cycle a →_ρ b →_ρ a (no fixpoints; all other axioms hold, PA-Reach by recurrence) | Finitary canonicalization on ↓_M: [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), totality of d_M — the convergent canonical theory of R1.11 |
 | PA-Conf | No | Yes — M_Conf (below): one element with two distinct normal forms | Orbit-scoped uniqueness: [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness), [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) — canonical forms exist but stop being unique per ≃-class |
-| PA-Fix | No | Yes — M_Fix (below) | Stability of the fixpoint stratum: [`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable) and the Fix = NF reading degrade to per-model accidents |
-| PA-NWF | No | Yes — M_NWF: any finite pure-WF model (e.g. a →_ρ b, b fixed) satisfies all others, fails PA-NWF | The persistent aspect may be empty: all of R2.3/R5 NWF theory becomes vacuous; [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) loses its persistent leg |
+| PA-Fix | No | Yes — M_Fix (below) | Stability of the fixpoint stratum: [`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable) and the Fix = NF reading degrade to per-instance accidents |
+| PA-NWF | No | Yes — M_NWF: any finite pure-WF instance (e.g. a →_ρ b, b fixed) satisfies all others, fails PA-NWF | The persistent aspect may be empty: all of R2.3/R5 NWF theory becomes vacuous; [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) loses its persistent leg |
 | PA-CoInd | **Yes** — from PA-NWF in full SOL ([`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); not derivable in Henkin/schema semantics | Independent only under Henkin semantics | In full SOL: nothing (retained for portability). Under Henkin semantics: the coinduction proof principle — the proofs of [`AOI-BisInv` (R5.3.T3)](CRPT_OMEGA_TOWER_R5.md#bisimulation-invariance) and the ν-side of [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality) lose their engine |
 | PA-Prod | No | Yes — M_Prod (below): silent step to an unobservable successor | Non-degeneracy of the labelled reading: [`Obs-Lab-WD` (R1.1.T1)](CRPT_OMEGA_TOWER_R1.md#observation-labelling-is-well-defined-and-anchored)(iii) fails (silent labels), and PV weights may vanish on steps (OC-2) |
 | PA-WN_top | No | Yes — M_ind ([`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top)) | The convergence mode on ∞_M: CFix is nowhere total on the persistent aspect; [`Reach-Top` (R1.3.T3)](CRPT_OMEGA_TOWER_R1.md#topological-realization-of-pa-reach) becomes vacuous |
 | PA-Bisim | No | Yes — M_Bisim (below) | The quotient theory: ≈ no longer refines ≃_M, class-orbit functionality fails — [`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach)'s derivation of eventual periodicity and the AOI bisimulation-invariance theorems fall |
-| PA-Reach | No | Yes — M_Reach ([`Reach-Indep` (R1.3.R2)](CRPT_OMEGA_TOWER_R1.md#pa-reach-independence-witness-model)): pairwise-distinct observables on an infinite chain, discrete 𝒯, ω_≈ = ∅ | Totality of the persistent canonical theory: [`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence), n_M, and the observer-extraction principle [`Reach-ObsExt` (R1.3.T1)](CRPT_OMEGA_TOWER_R1.md#pa-reach-closes-the-reachability-gap-observer-extraction-principle) on ∞_M |
+| PA-Reach | No | Yes — M_Reach ([`Reach-Indep` (R1.3.R2)](CRPT_OMEGA_TOWER_R1.md#pa-reach-independence-witness-instance)): pairwise-distinct observables on an infinite chain, discrete 𝒯, ω_≈ = ∅ | Totality of the persistent canonical theory: [`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence), n_M, and the observer-extraction principle [`Reach-ObsExt` (R1.3.T1)](CRPT_OMEGA_TOWER_R1.md#pa-reach-closes-the-reachability-gap-observer-extraction-principle) on ∞_M |
 
 WF-Canon is a theorem ([`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-canon-complete-proof)), not an axiom — derived from PA-WN +
 PA-Conf + definitions; it occupies no PA-* slot ([`Ax-NS` (R1.2.R2)](CRPT_OMEGA_TOWER_R1.md#pa-namespace-discipline)).
 
 **Note on axiom count:** The strict independence basis here has 8 PA axioms
 {PA-WN, PA-NWF, PA-Conf, PA-Fix, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach} — each is
-independent of the conjunction of the other seven (countermodels below, plus
+independent of the conjunction of the other seven (counterinstances below, plus
 M_ind for PA-WN_top at [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top)). PA-WN_top **is** part of the minimal
-basis: its vacuity on pure-WF models (∞_M = ∅) is a *scope* property, not
+basis: its vacuity on pure-WF instances (∞_M = ∅) is a *scope* property, not
 redundancy — it is not derivable from the other axioms (witness M_ind), so any
 minimal basis must contain it. This is the same conditional-scope situation as
 PA-NWF, PA-Prod, and PA-Reach (all vacuous when ∞_M = ∅), which are likewise
@@ -1440,14 +1440,14 @@ as PA axioms.
 (WF extensionality / indiscernibility),
 with proof content represented by [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) and [`GC3` (R6.1.C3)](CRPT_OMEGA_TOWER_R6.md#gc3--preserves-equivalence).
 
-### New Countermodels
+### New Counterinstances
 
-Each countermodel satisfies all PA-* axioms except the targeted one, proving that
+Each counterinstance satisfies all PA-* axioms except the targeted one, proving that
 the targeted axiom is not derivable from the others.
 
 ---
 
-**Countermodel M_Conf (PA-Conf independence)**
+**Counterinstance M_Conf (PA-Conf independence)**
 
 *Target:* Show PA-Conf is not derivable from {PA-WN, PA-Fix, PA-NWF, PA-CoInd,
 PA-Prod, PA-Bisim, PA-Reach}.
@@ -1462,8 +1462,8 @@ PA-Prod, PA-Bisim, PA-Reach}.
 - **PA-WN:** a reaches b₁ in 1 step; b₁, b₂ are fixpoints. ✓
 - **PA-Conf fails:** a →_ρ* b₁ and a →_ρ* b₂, but b₁ and b₂ are distinct normal
   forms with no common reduct. ✗ (PA-Conf violated)
-- **LA-Rich(M_Conf):** not declared (LA_M = ∅); this model is used only for PA-axiom
-  independence and does not require model-local richness assumptions.
+- **LA-Rich(M_Conf):** not declared (LA_M = ∅); this instance is used only for PA-axiom
+  independence and does not require instance-local richness assumptions.
 - **PA-Fix:** Fixpoint structure is explicit (b₁, b₂ are fixpoints). ✓
 - **WF-Ext:** Theorem — automatically satisfied. ✓
 - **PA-NWF:** Does not apply (no infinite paths; ∞_M = ∅). Vacuously consistent. ✓
@@ -1476,7 +1476,7 @@ derivable from the remaining axioms. ∎
 
 ---
 
-**Countermodel M_Fix (PA-Fix independence)**
+**Counterinstance M_Fix (PA-Fix independence)**
 
 *Target:* Show PA-Fix is not derivable from {PA-WN, PA-Conf, PA-NWF,
 PA-CoInd, PA-Prod, PA-Bisim, PA-Reach}.
@@ -1503,7 +1503,7 @@ PA-Fix is independent. ∎
 
 **Namespace placement note.**
 
-Witness-richness requirements are represented by LA-Rich(M) in model profiles,
+Witness-richness requirements are represented by LA-Rich(M) in instance profiles,
 not in PA-*.
 
 ---
@@ -1542,7 +1542,7 @@ below is stated only for the full-SOL basis.
 
 ---
 
-**Countermodel M_Prod (PA-Prod independence)**
+**Counterinstance M_Prod (PA-Prod independence)**
 
 *Target:* Show PA-Prod is not derivable from {PA-WN, PA-Conf, PA-Fix, PA-NWF,
 PA-CoInd, PA-Bisim, PA-Reach}.
@@ -1553,7 +1553,7 @@ The Observable Contract (OC-1) forces Observable(y) = ⊤ for all y ∉ Fix(ρ_M
 Therefore PA-Prod can only fail when ρ_M(x) ∈ Fix(ρ_M) and Observable(ρ_M(x)) = ⊥ —
 i.e., at a convergent element one step from an unobservable fixpoint.
 
-We need a model where PA-NWF holds (infinite paths exist), PA-CoInd holds, PA-Bisim
+We need an instance where PA-NWF holds (infinite paths exist), PA-CoInd holds, PA-Bisim
 holds, PA-Reach holds, but PA-Prod fails at some convergent-to-fixpoint boundary.
 
 Let 𝒰 = {a, b, c, d} with:
@@ -1575,7 +1575,7 @@ Let 𝒰 = {a, b, c, d} with:
   On {c,d}: no non-trivial bisimulation (c → d → d loops, unique behavior). ✓
 - **PA-WN:** c ∈ ↓_M: ρ_M(c) = d ∈ Fix, so d_M(c) = 1. ✓
 - **PA-Conf:** ρ_M is deterministic (total function). ✓
-- **PA-Fix:** Fixpoint stratum is explicit and stable under ρ_M in this finite model. ✓
+- **PA-Fix:** Fixpoint stratum is explicit and stable under ρ_M in this finite instance. ✓
 - **PA-Reach:** For ∞_M = {a, b}, the orbit of a cycles a → b → a → ..., and the orbit of b cycles b → a → b → .... The class orbit is periodic from n = 0 (recurrence realization, [`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), with n_M = 0): the asymptotic destination ω_≈ is the recurrent cycle of classes — non-empty, finite, ρ_M-closed, and the orbit lies in it from the start. PA-Reach is satisfied. ✓
 - **PA-Prod FAILS:** c ∉ Fix(ρ_M), but Observable(ρ_M(c)) = Observable(d) = ⊥. ✗
 
@@ -1585,7 +1585,7 @@ derivable from the remaining axioms. ∎
 
 ---
 
-**Countermodel M_Bisim (PA-Bisim independence)**
+**Counterinstance M_Bisim (PA-Bisim independence)**
 
 *Target:* Show PA-Bisim is not derivable from {PA-WN, PA-Conf, PA-Fix,
 PA-NWF, PA-CoInd, PA-Prod, PA-Reach}.
@@ -1621,7 +1621,7 @@ so PA-Bisim is independent. ∎
 
 ---
 
-**Countermodel M_Reach (PA-Reach independence)**
+**Counterinstance M_Reach (PA-Reach independence)**
 
 *Target:* Show PA-Reach is not derivable from {PA-WN, PA-Conf, PA-Fix,
 PA-NWF, PA-CoInd, PA-Prod, PA-Bisim}.
@@ -1662,12 +1662,12 @@ so PA-Reach is independent. ∎
 
 ### Full Independence Matrix
 
-We now have countermodels separating each non-trivial axiom from the rest:
+We now have counterinstances separating each non-trivial axiom from the rest:
 
-| Axiom | Countermodel | Key feature |
+| Axiom | Counterinstance | Key feature |
 |-------|-------------|-------------|
-| PA-WN | Any NWF-only model (e.g., ℕ with n↦n+1) | No termination |
-| PA-NWF | Any WF-only model (e.g., {0,1,2} with n↦0) | No infinite paths |
+| PA-WN | Any NWF-only instance (e.g., ℕ with n↦n+1) | No termination |
+| PA-NWF | Any WF-only instance (e.g., {0,1,2} with n↦0) | No infinite paths |
 | PA-Conf | M_Conf: {a, b₁, b₂}, a branches to two NFs | Two normal forms reachable from a |
 | PA-Fix | M_Fix: {a,b}, ρ_M(a)=a but a →_ρ b | Fixpoint not equal to normal form |
 | PA-Prod | M_Prod: {a,b,c,d} with c →_ρ d and Observable(d)=⊥ | One-step productivity failure at convergent boundary |
@@ -1679,9 +1679,9 @@ We now have countermodels separating each non-trivial axiom from the rest:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.6.T1 | `Ax-Ind` | | **Novel** |
-**Synopsis:** The full independence matrix for the eight-axiom basis: each of the eight basis axioms is independent of the conjunction of the remaining seven. Six countermodels witness this independence — M_Conf, M_Fix, M_Prod, M_Bisim, M_Reach here, and M_ind for PA-WN_top at [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top) — while PA-WN and PA-NWF are separated by the trivial WF-only / NWF-only duality models. PA-CoInd is the one PA axiom outside the basis: it is derivable from PA-NWF in full second-order logic (Park [1981]).
+**Synopsis:** The full independence matrix for the eight-axiom basis: each of the eight basis axioms is independent of the conjunction of the remaining seven. Six counterinstances witness this independence — M_Conf, M_Fix, M_Prod, M_Bisim, M_Reach here, and M_ind for PA-WN_top at [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top) — while PA-WN and PA-NWF are separated by the trivial WF-only / NWF-only duality instances. PA-CoInd is the one PA axiom outside the basis: it is derivable from PA-NWF in full second-order logic (Park [1981]).
 
-**Source:** CRPT; from the eight-axiom basis (R1.2–R1.3); independence via the countermodel matrix.
+**Source:** CRPT; from the eight-axiom basis (R1.2–R1.3); independence via the counterinstance matrix.
 
 *Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The full independence matrix for the eight-axiom basis: each of the eight basis axioms is independent of the conjunction of the remaining seven. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
@@ -1694,7 +1694,7 @@ the basis.*
 *Proof.*
 
 Independence: for each basis axiom A in the 8-axiom set above, the corresponding
-countermodel listed in the matrix (or M_ind for PA-WN_top, [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top))
+counterinstance listed in the matrix (or M_ind for PA-WN_top, [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top))
 satisfies the other seven basis axioms and fails A.
 By soundness, A is not derivable from the other seven.
 
@@ -1730,7 +1730,7 @@ None of the 8 basis axioms can be profitably split into independent sub-axioms:
   require; but orbit-level local confluence is already sufficient for CFix uniqueness.
 - WF-Canon is theorem-level and should not be split into pseudo-axioms; its clauses
   are jointly tied to PA-WN + PA-Conf and CFix definitions.
-- LA-Rich(M) is model-local schema content in LA_M, outside PA-axiom minimality.
+- LA-Rich(M) is instance-local schema content in LA_M, outside PA-axiom minimality.
 
 PA-CoInd is handled separately from basis minimality in full SOL because it is
 derivable from PA-NWF there; in schema/Henkin modes it may be retained as an
@@ -1791,8 +1791,8 @@ For concrete instantiations:
 
 *Logical Status:*
 - **Pure WF (∞_M = ∅):** Vacuously true. No elements in ∞_M, so the ∀x ∈ ∞_M is satisfied trivially.
-- **Native Stratified:** Substantively true on ∞_M. Required to be explicitly satisfied for topological models (R, metric spaces, etc.).
-- **Pure NWF:** May be true or false depending on whether the model admits a topology with the required convergence property.
+- **Native Stratified:** Substantively true on ∞_M. Required to be explicitly satisfied for topological instances (R, metric spaces, etc.).
+- **Pure NWF:** May be true or false depending on whether the instance admits a topology with the required convergence property.
 
 *Philosophical Meaning:* PA-WN_top is the **topological dual of PA-WN** in finitary aspect:
 - **PA-WN says:** "Finitary iteration converges to fixpoints in ℕ steps"
@@ -1827,7 +1827,7 @@ For n ≥ max(N₁, N₂): ρ_M^n(x) ∈ U₁ ∩ U₂ = ∅. Contradiction. Hen
 
 **Source:** CRPT; from [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + topological convergence (Munkres [2000]); the topological-limit axiom is CRPT-original.
 
-*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN_top (Topological Weak Normalisation) requires that every persistent element has a unique topological limit point in 𝒯. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the countermodel recorded in the matrix of R1.6.
+*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN_top (Topological Weak Normalisation) requires that every persistent element has a unique topological limit point in 𝒯. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
 
 
 *Scope and Interpretation.* This axiom is what certifies the **convergence (topological) mode** ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)): where it holds, persistent elements of ∞_M that do not reach fixpoints finitely nonetheless converge to a limit in a topology 𝒯. It is an optional, independent axiom ([`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top)) — persistent elements for which it fails reach their asymptotic destination by recurrence (or its composite with convergence) instead, per [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). The topology 𝒯 declared as part of the substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate)) for topological-mode use must satisfy the **T₂ (Hausdorff) separation axiom** ([`TopSep` (R1.7.D1)](CRPT_OMEGA_TOWER_R1.md#hausdorff-separation-condition) above). This requirement is essential for uniqueness of topological limits: in a non-Hausdorff space a sequence can converge to multiple distinct limit points simultaneously, rendering CFix(ρ_M) on ∞_M multi-valued.
@@ -1855,35 +1855,35 @@ where 𝒯 is fixed by the substrate Sub = (𝒰, →_ρ, →_σ, 𝒯) and must
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.7.T2 | `WNtop-Ind` | | **Novel** |
-**Synopsis:** PA-WN_top is independent of the remaining axioms, witnessed by the model M_ind = (ℤ, decrement, identity, discrete topology). In M_ind, every element is weakly normalizing (integer decrement terminates at 0 by a separate argument), but no element has a topological limit in the discrete topology.
+**Synopsis:** PA-WN_top is independent of the remaining axioms, witnessed by the instance M_ind = (ℤ, decrement, identity, discrete topology). In M_ind, every element is weakly normalizing (integer decrement terminates at 0 by a separate argument), but no element has a topological limit in the discrete topology.
 
-**Source:** CRPT; from [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence); independence via the M_ind countermodel.
+**Source:** CRPT; from [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence); independence via the M_ind counterinstance.
 
-*Novelty Note.* **Basis (credited):** [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN_top is independent of the remaining axioms, witnessed by the model M_ind = (ℤ, decrement, identity, discrete topology). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN_top is independent of the remaining axioms, witnessed by the instance M_ind = (ℤ, decrement, identity, discrete topology). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 In the native axiom system, the following hold:
 
-**(i) Mutual Exclusivity in Pure Models:**
+**(i) Mutual Exclusivity in Pure Instances:**
 - **Pure WF (∞_M = ∅):** PA-WN globally true; PA-NWF false; PA-WN_top vacuously true.
 - **Pure NWF (↓_M = ∅):** PA-WN false; PA-NWF true; PA-WN_top true (non-vacuous).
 
-**(ii) Complementary Independence in Native Stratified Models (Both aspects):** For native models with ↓_M ≠ ∅ and ∞_M ≠ ∅:
+**(ii) Complementary Independence in Native Stratified Instances (Both aspects):** For native instances with ↓_M ≠ ∅ and ∞_M ≠ ∅:
 - PA-WN (on ↓_M) and PA-NWF (on ∞_M) are **conditionally independent**: both are true but govern disjoint parts of 𝒰.
 - PA-NWF and PA-WN_top are **interdependent**: PA-NWF guarantees ∞_M ≠ ∅; PA-WN_top requires non-empty ∞_M.
 - PA-WN (finitary mode) and PA-WN_top (topological mode) are **mode-independent**: they express convergence in different modes and are compatible.
 
 *Proof.*
 
-**(i)** By definitions of ↓_M and ∞_M, and by mutual exclusivity of PA-WN and PA-NWF on pure models. ✓
+**(i)** By definitions of ↓_M and ∞_M, and by mutual exclusivity of PA-WN and PA-NWF on pure instances. ✓
 
-**(ii)** In native models:
+**(ii)** In native instances:
  - PA-WN restricted to ↓_M is true by definition of ↓_M. PA-NWF on ∞_M is true by definition of ∞_M. They govern disjoint aspects, hence conditionally independent.
  - PA-NWF asserts ∞_M ≠ ∅. PA-WN_top requires ∀x ∈ ∞_M : ∃ limit. If ∞_M = ∅, PA-WN_top is vacuous and PA-NWF is false. Thus they are codependent. ✓
  - PA-WN and PA-WN_top are mode-independent: see the independence witness M_ind below. ✓
 
-**(iii) PA-WN_top Independence Witness.** We exhibit a model satisfying the other projection axioms while failing PA-WN_top, thereby proving PA-WN_top is not entailed by the remaining PA-family.
+**(iii) PA-WN_top Independence Witness.** We exhibit an instance satisfying the other projection axioms while failing PA-WN_top, thereby proving PA-WN_top is not entailed by the remaining PA-family.
 
-**Model M_ind.** Let 𝒰 = ℤ with ↓_M = ℕ and ∞_M = ℤ_{<0} = {z ∈ ℤ | z < 0}. Define:
+**Instance M_ind.** Let 𝒰 = ℤ with ↓_M = ℕ and ∞_M = ℤ_{<0} = {z ∈ ℤ | z < 0}. Define:
 ```
 ρ_M(n) = max(n − 1, 0) for n ∈ ℕ
 ρ_M(z) = z − 1 for z < 0
@@ -1896,7 +1896,7 @@ In the native axiom system, the following hold:
 - **PA-WN (on ↓_M):** For n ∈ ℕ, ρ^n_M(n) = 0 ∈ Fix(ρ_M). ✓
 - **PA-Conf:** ρ_M is a total function, so →_ρ is deterministic, hence trivially confluent. ✓
 - **WF-Canon (theorem layer):** WF-Canon-1 holds on ↓_M since every n ∈ ℕ reaches 0 ∈ Fix(ρ_M) under finite iteration. WF-Canon-2 holds since every fixpoint f ∈ Fix(ρ_M) is inhabited by CFix-image (here Fix(ρ_M) = {0}, witnessed by x = 0). ✓
-- **LA-Rich(M_ind):** not declared (LA_M = ∅) in this witness model; no PA-axiom depends on it. ✓
+- **LA-Rich(M_ind):** not declared (LA_M = ∅) in this witness instance; no PA-axiom depends on it. ✓
 - **PA-NWF:** ∞_M = ℤ_{<0} ≠ ∅. For z < 0: ρ^n_M(z) = z − n < 0, hence ρ^n_M(z) ∉ Fix(ρ_M) = {0} for all n. ✓
 - **PA-CoInd:** ℤ_{<0} = νT^{NWF} (greatest set S with ρ_M(S) ⊆ S and S ∩ Fix(ρ_M) = ∅). Any superset would include some n ∈ ℕ with ρ^n_M(n) = 0 ∈ Fix(ρ_M). ✓
 - **PA-Prod:** For x ≠ 0: ρ_M(x) ≠ x (predecessor on ℕ≥1 and subtraction on ℤ_{<0}). ✓
@@ -2084,7 +2084,7 @@ So x ∈ Fix(ρ_M). ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.8.T2 | `Fix=NF` | | **Novel** |
-**Synopsis:** Under PA-Fix, the converse also holds: every fixed point is a normal form. This axiom closes the equivalence Fix(ρ_M) = NF(→_ρ), making the two notions interchangeable in any CRPT model satisfying PA-Fix.
+**Synopsis:** Under PA-Fix, the converse also holds: every fixed point is a normal form. This axiom closes the equivalence Fix(ρ_M) = NF(→_ρ), making the two notions interchangeable in any CRPT instance satisfying PA-Fix.
 
 **Source:** CRPT; from [PA-Fix (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fix--projection-fixpoint-stratification) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
 
@@ -2401,7 +2401,7 @@ A substrate (𝒰_M, →_ρ, →_σ, ρ_M) satisfies *native aspect stratificati
 
 *Novelty Note.* **Basis (credited):** [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** The aspect partition is not an axiom constraint: ↓_M and ∞_M are definitions, and their exhaustiveness and disjointness are theorem consequences of those definitions. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-This is not a new axiom constraint. The aspect partition is specified by definitions (↓_M and ∞_M), and its exhaustiveness/disjointness are theorem consequences of those definitions. It is essential for native aspect stratification (R1.2–R1.5) but automatically satisfied in pure WF/NWF models.
+This is not a new axiom constraint. The aspect partition is specified by definitions (↓_M and ∞_M), and its exhaustiveness/disjointness are theorem consequences of those definitions. It is essential for native aspect stratification (R1.2–R1.5) but automatically satisfied in pure WF/NWF instances.
 
 ### Fixed-Point Definitions
 
@@ -2409,7 +2409,7 @@ This is not a new axiom constraint. The aspect partition is specified by definit
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.9.D4 | `↓_M` | ↓_M | **Novel** |
-**Synopsis:** The convergent aspect ↓_M contains every element of 𝒰_M whose ρ_M-orbit eventually reaches a fixed point in finitely many steps. Elements in ↓_M are the well-founded part of the model — they have canonical forms, derivation heights, and participate in the six-class partition of R2.
+**Synopsis:** The convergent aspect ↓_M contains every element of 𝒰_M whose ρ_M-orbit eventually reaches a fixed point in finitely many steps. Elements in ↓_M are the well-founded part of the instance — they have canonical forms, derivation heights, and participate in the six-class partition of R2.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set).
 
@@ -2593,7 +2593,7 @@ continuously reveals or cycles through distinctions).
 *Novelty Note.* **Basis (credited):** [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). **New:** Under PA-WN, every element has a terminating path to a normal form. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 On any fixed
-model M with projection operator ρ_M (= abstraction function by [`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction)), there are exactly two abstraction aspects:
+instance M with projection operator ρ_M (= abstraction function by [`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction)), there are exactly two abstraction aspects:
 ↓_M and ∞_M. No third aspect exists.
 
 *Formal statement.* The partition 𝒰_M = ↓_M ∐ ∞_M ([`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition)) is exhaustive and
@@ -2632,7 +2632,7 @@ internal sub-classification of ∞_M by orbit membership — not a new aspect.
 
 In both cases the alleged third class reduces to sub-classification within an
 existing aspect, determined by CFix(ρ_M) (convergent case) or orbit containment
-(persistent case). Therefore exactly two aspects exist on any fixed model M. ∎
+(persistent case). Therefore exactly two aspects exist on any fixed instance M. ∎
 
 ### Aspect Notation - Canonical
 | Type | Label | Tag | Notation | Status |
@@ -2688,7 +2688,7 @@ Elements can be:
 
 **Tower perspective:** By the Information Loss Theorem (R6.5), when Lift(M) is constructed, the entire fiber the normal-form fiber NFC_M(f) — including all its σ-internal structure — is collapsed to a single atom ι_M(the normal-form fiber NFC_M(f)) at the next tower level. The horizontal infinity of σ-structure is invisible to the vertical tower; it is not reflected in the aspect classification at higher levels.
 
-**Why both dimensions matter:** The two-aspect partition (↓_M ∐ ∞_M) captures the essential classification for the ABSTRACT TOWER (vertical dimension). The σ-structure (horizontal dimension) enriches the CONCRETE FIBER within each abstraction level. Together, they give the complete picture: vertical termination (aspects) × horizontal structure (fibers). Neither is a "third aspect"—they are orthogonal dimensions of the model's structure.
+**Why both dimensions matter:** The two-aspect partition (↓_M ∐ ∞_M) captures the essential classification for the ABSTRACT TOWER (vertical dimension). The σ-structure (horizontal dimension) enriches the CONCRETE FIBER within each abstraction level. Together, they give the complete picture: vertical termination (aspects) × horizontal structure (fibers). Neither is a "third aspect"—they are orthogonal dimensions of the instance's structure.
 
 **Precise statement:** There are exactly two aspects (↓_M and ∞_M) because the ρ-reduction relation partitions 𝒰_M exhaustively into convergent and persistent elements. The σ-relation does not introduce a partition; it enriches the structure at each abstraction level. The aspect dichotomy is about VERTICAL infinity; σ-structure is about HORIZONTAL infinity at fixed vertical levels.
 
@@ -2700,13 +2700,13 @@ Elements can be:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.9.T7 | `Inf-Dual` | | **Novel** |
-**Synopsis:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate model. A model with no persistent elements necessarily has trivial fiber structure.
+**Synopsis:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. An instance with no persistent elements necessarily has trivial fiber structure.
 
 **Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
 
-*Novelty Note.* **Basis (credited):** [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Three homes of the duality.* This is the **model-level statement**; its universal
+*Three homes of the duality.* This is the **instance-level statement**; its universal
 template is R0.6, and its tower-level theory is R6.9 — three distinct constructs in
 three strata, ι-related across levels, each owned by its stratum's section.
 
@@ -2882,7 +2882,7 @@ The three categories are exhaustive because every element of 𝒰 is in ↓_M or
 
 *Novelty Note.* **Basis (credited):** [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness). **New:** The no-third-aspect theorem: there is no consistent axiom system that would introduce a third aspect beyond ↓_M and ∞_M. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*A "third model-level paradigm" beyond WF and NWF would require one of:*
+*A "third instance-level paradigm" beyond WF and NWF would require one of:*
 
 1. *A third aspect 𝒫_M ⊆ 𝒰 with 𝒫_M ∩ ↓_M = ∅ and 𝒫_M ∩ ∞_M = ∅ — impossible by [`Asp-Compl` (R1.9.T6)](CRPT_OMEGA_TOWER_R1.md#aspect-completeness--two-aspects-exactly).*
 2. *A substrate with more than two primitive relations — possible in principle, but outside CRPT's substrate interface.*
@@ -2895,15 +2895,15 @@ in neither aspect.
 
 Options (2) and (3) are *logically possible* but require changing the substrate
 interface itself — they are not "third paradigms within CRPT" but "different
-meta-model frameworks." CRPT does not claim to be the unique possible
-meta-model framework; it claims that within its substrate interface
+meta-instance frameworks." CRPT does not claim to be the unique possible
+meta-instance framework; it claims that within its substrate interface
 (𝒰, →_ρ, →_σ, 𝒯) and structural conditions (C1, C2 (Bisimulation Equivariance), C3), WF and NWF are exhaustive.
 
-This distinction is important: "Are there CRPT models beyond WF/NWF?" has two
+This distinction is important: "Are there CRPT instances beyond WF/NWF?" has two
 readings:
 - *Within CRPT:* No, by theorem. The partition is definitional.
 - *Beyond CRPT's substrate interface:* Possible, but this is a question about
-  alternative meta-model frameworks, not about CRPT.
+  alternative meta-instance frameworks, not about CRPT.
 
 Examples of approaches that might not reduce to WF/NWF:
 - **Predicative type theory** (neither fully WF nor NWF; restricted comprehension)
@@ -3045,7 +3045,7 @@ In the native aspect-stratified setting (R1.2–R1.5, [`Asp-Strat` (R1.9.D3)](CR
  ```
  This measures how many ρ_M-iterations are needed to come within ε-distance of the limit point CFix(ρ_M)(x). As ε → 0, derivation height^{top}(x, ε) → ∞ in a controlled way, capturing the convergence rate.
 
-[`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) transfers: derivation height is well-defined on all of 𝒰, with ℕ-values on ↓_M and ∞ on ∞_M. The model includes the persistent aspect via this extension.
+[`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) transfers: derivation height is well-defined on all of 𝒰, with ℕ-values on ↓_M and ∞ on ∞_M. The instance includes the persistent aspect via this extension.
 
 ### d_M is Well-Defined on μT_{ρ,M}
 | Type | Label | Tag | Notation | Status |
@@ -3133,7 +3133,7 @@ CFix(ρ_M)(x) := {
 }
 ```
 
-where the limit for ∞_M elements is taken in the model topology 𝒯 specified as part of the substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate), R1.2).
+where the limit for ∞_M elements is taken in the instance topology 𝒯 specified as part of the substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate), R1.2).
 
 ### Existence and Uniqueness (Native Form)
 
@@ -3156,7 +3156,7 @@ where the limit for ∞_M elements is taken in the model topology 𝒯 specified
 
 The definition unifies both aspects: CFix(ρ_M) is a total function on 𝒰, with finitary normal form on ↓_M and topological limit on ∞_M.
 
-*Standard name.* In standard (pure WF) CRPT: CFix(ρ_M) is the canonical normal-form map (Baader & Nipkow §2.1, Church-Rosser normal form). In native CRPT: CFix(ρ_M) extends to analytic models via topological closure, generalizing the Church-Rosser property to topological limit convergence. Both are called **canonical** because they are unique: finitary uniqueness follows from PA-Conf, while topological uniqueness follows from [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. PA-WN_top together with the explicit TopSep(𝒯) assumption. They represent the maximal abstraction of their fiber.
+*Standard name.* In standard (pure WF) CRPT: CFix(ρ_M) is the canonical normal-form map (Baader & Nipkow §2.1, Church-Rosser normal form). In native CRPT: CFix(ρ_M) extends to analytic instances via topological closure, generalizing the Church-Rosser property to topological limit convergence. Both are called **canonical** because they are unique: finitary uniqueness follows from PA-Conf, while topological uniqueness follows from [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. PA-WN_top together with the explicit TopSep(𝒯) assumption. They represent the maximal abstraction of their fiber.
 
 ### Discernibility: Canonical Form
 
@@ -3302,7 +3302,7 @@ All ingredients are established in §R1.2–R1.5–6. No new axioms are introduc
 
 *Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form). **New:** The abstraction quotient at R1 (restated from R0): the map x ↦ NFC_M(CNF_M(x)) sends each element to its fiber equivalence class. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-Let M be a CRPT model with substrate
+Let M be a CRPT instance with substrate
 (𝒰_M, →_ρ, →_σ), reduction strategy ρ_M, and aspect partition 𝒰 = ↓_M ∐ ∞_M.
 Define the *abstraction* of x ∈ 𝒰_M by:
 ```
@@ -3412,18 +3412,18 @@ Therefore every fixpoint is the CFix-image of itself, witnessed by itself. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.11.R7 | `CFix-Surj` | | **Novel** |
-**Synopsis:** CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective — immediate from Fix(ρ_M) ⊆ ↓_M (fixpoints have depth 0, [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero)), with no model-specific assumptions.
+**Synopsis:** CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective — immediate from Fix(ρ_M) ⊆ ↓_M (fixpoints have depth 0, [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero)), with no instance-specific assumptions.
 
 **Source:** CRPT; from [`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-canon-complete-proof) + [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero).
 
-*Novelty Note.* **Basis (credited):** [`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-canon-complete-proof) + [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero). **New:** CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective — immediate from Fix(ρ_M) ⊆ ↓_M (fixpoints have depth 0, [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero)), with no model-specific assumptions. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-canon-complete-proof) + [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero). **New:** CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective — immediate from Fix(ρ_M) ⊆ ↓_M (fixpoints have depth 0, [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero)), with no instance-specific assumptions. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 WF-Canon-2 shows that CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective (every
-fixpoint is in the range). This is non-trivial only if one imagines models where
+fixpoint is in the range). This is non-trivial only if one imagines instances where
 Fix(ρ_M) ⊄ ↓_M — but in CRPT, Fix(ρ_M) ⊆ ↓_M universally (fixpoints have
 depth 0, hence are convergent), and every fixpoint is trivially its own witness.
 The surjectivity content of WF-Canon-2 is therefore an immediate consequence of
-Fix(ρ_M) ⊆ ↓_M together with [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero). No model-specific assumptions
+Fix(ρ_M) ⊆ ↓_M together with [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero). No instance-specific assumptions
 are required.
 
 ---

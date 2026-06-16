@@ -22,7 +22,7 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R1.2 | The Axiom System | 10 | 3 | 1 | 0–1 |
 | R1.3 | Universal Axioms | 9 | 7 | 1 | 0–2 |
 | R1.4 | Aspects and Canonicalization Modes | 5 | 1 | 3 | 0–5 |
-| R1.5 | Model Axiom Profiles | 14 | 10 | 3 | 0–2 |
+| R1.5 | Instance Axiom Profiles | 14 | 10 | 3 | 0–2 |
 | R1.6 | Axiom Minimality and Independence | 2 | 1 | 0 | 0–1 |
 | R1.7 | The Substrate Topology | 6 | 1 | 2 | 0–2 |
 | R1.8 | The Reduction Strategy ρ_M | 16 | 10 | 3 | 0–4 |
@@ -40,17 +40,17 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R3.5 | Projection Depth and Inversion Horizon | 8 | 3 | 5 | 1–6 |
 | R3.6 | Self-Projection | 5 | 3 | 2 | 2–4 |
 | R3.7 | Coherent Perturbation | 5 | 4 | 1 | 2–4 |
-| R4.1 | Model Algebra | 12 | 3 | 3 | 0–2 |
-| R4.2 | Model Homomorphisms and the Category Mod_CRPT | 16 | 13 | 2 | 0–3 |
+| R4.1 | Instance Algebra | 12 | 3 | 3 | 0–2 |
+| R4.2 | Instance Homomorphisms and the Category Inst_CRPT | 16 | 13 | 2 | 0–3 |
 | R4.3 | The CRPT Theory T_CRPT and Model-Correspondence | 27 | 13 | 4 | 0–4 |
-| R4.4 | Model Order | 6 | 3 | 0 | 0–1 |
-| R4.5 | The Category of CRPT Models | 5 | 1 | 4 | 2–3 |
+| R4.4 | Instance Order | 6 | 3 | 0 | 0–1 |
+| R4.5 | The Category of CRPT Instances | 5 | 1 | 4 | 2–3 |
 | R5.1 | Asymptotic Orbit Invariants (AOI) | 7 | 6 | 1 | 1–3 |
 | R5.2 | Orbit-Type Classification of ∞_M | 7 | 6 | 1 | 2–4 |
 | R5.3 | AOI Full Proofs | 42 | 40 | 2 | 2–6 |
 | R5.4 | NWF Horizon Partition | 5 | 2 | 3 | 1–5 |
 | R5.5 | Aspect-Type Determinacy | 6 | 4 | 2 | 2–4 |
-| R5.6 | Model Classification and Degeneracy | 7 | 4 | 3 | 5–6 |
+| R5.6 | Instance Classification and Degeneracy | 7 | 4 | 3 | 5–6 |
 | R6.1 | Abstraction as Epimorphism / Collapse | 19 | 14 | 4 | 0–6 |
 | R6.2 | CRPT's Own Structure is Categorical | 11 | 3 | 5 | 0–6 |
 | R6.3 | The CRPT Functor and Tower Structure | 8 | 6 | 2 | 2–5 |

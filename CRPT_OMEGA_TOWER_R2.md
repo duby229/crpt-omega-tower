@@ -184,7 +184,7 @@ postulated.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.1.R3 | `sig-Metric` | | **Derived** |
-**Synopsis:** How metric instantiations supply convergence-rate observables: a model with a metric topology codes its rate data (e.g. distance-to-limit observables, Hölder-class data) into the observable codomain O_M, so the observation trace carries the rates. Rate comparison is then trace tail-equivalence — a CRPT-native equality — and no external ordered-field apparatus (ℝ^ℕ profiles, exponent comparison) enters the signature itself.
+**Synopsis:** How metric instantiations supply convergence-rate observables: an instance with a metric topology codes its rate data (e.g. distance-to-limit observables, Hölder-class data) into the observable codomain O_M, so the observation trace carries the rates. Rate comparison is then trace tail-equivalence — a CRPT-native equality — and no external ordered-field apparatus (ℝ^ℕ profiles, exponent comparison) enters the signature itself.
 
 **Source:** CRPT; from [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form) + [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
 
@@ -211,7 +211,7 @@ real sequences or exponents, only traces for equality.
 
 In the native aspect-stratified framework, the orbit signature is aspect-stratified. The H_S and H_I horizons apply to ↓_M elements (finitary branching structure); ∞_M elements instead carry their asymptotic information — the tail class of the observation trace ([`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling)). Both components are observable (orbit-distinguishable) and capture the element's "behavioral signature."
 
-For pure-WF specialization: pure WF models have ∞_M = ∅, so sig_M(x) always takes the first form (↓-aspect, WF horizons).
+For pure-WF specialization: pure WF instances have ∞_M = ∅, so sig_M(x) always takes the first form (↓-aspect, WF horizons).
 
 ### Discernibility: Orbit Signature
 
@@ -415,13 +415,13 @@ Therefore (1a) is the unique consistent solution: H_I(z) = ⊤ for all z ∈ K. 
 - Boolean case analysis (three exhaustive cases: all-⊤, all-⊥, mixed)
 
 No step requires K to be finite or countable. The argument applies identically
-to uncountable kernels (e.g., continuous orbit spaces in topological models). ✓ ∎
+to uncountable kernels (e.g., continuous orbit spaces in topological instances). ✓ ∎
 
 ### H_I Decision Criterion
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R2.1.C1 | `H_I-Dec` | | **Derived** |
-**Synopsis:** H_I is effectively decidable from derivation heights: H_I(x) = ⊤ if and only if all siblings of x have the same d_M value. Comparing natural numbers is simpler than comparing arbitrary signatures. This corollary makes H_I computationally tractable for all finite CRPT models.
+**Synopsis:** H_I is effectively decidable from derivation heights: H_I(x) = ⊤ if and only if all siblings of x have the same d_M value. Comparing natural numbers is simpler than comparing arbitrary signatures. This corollary makes H_I computationally tractable for all finite CRPT instances.
 
 **Source:** CRPT; from [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem).
 
@@ -455,7 +455,7 @@ value of every element is uniquely determined by the non-circular invariants H_S
 and derivation height alone. The seemingly self-referential definition resolves to an explicit,
 non-circular criterion: derivation height-uniformity within the kernel. This resolution holds
 for kernels of any cardinality, including the uncountable preimage structures
-arising in continuous/topological models (e.g., continuous orbit spaces carrying a topology).
+arising in continuous/topological instances (e.g., continuous orbit spaces carrying a topology).
 
 ### What sig_M classifies
 | Type | Label | Tag | Notation | Status |
@@ -487,13 +487,13 @@ imply NFC membership coincidence.
 
 *Novelty Note.* **Basis (credited):** [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form). **New:** The extended orbit signature sig_M^+(x) = (sig_M(x), CNF_M(x)) is a complete invariant: sig_M^+(x) = sig_M^+(y) implies x ≃_M y. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-In any model with a
+In any instance with a
 unique normal form |NF(→_ρ)| = 1 (e.g. ZFC/HF with CNF = ∅; Category Theory with
 CNF = 0_Cat; HoTT with CNF = 𝟘), all convergent elements share the same NFC class
 trivially, and the orbit signature discriminates *within* that single class by horizon type and
-depth. The three primary CRPT instantiations are all of this type. For models with
+depth. The three primary CRPT instantiations are all of this type. For instances with
 multiple normal forms (λ-calculus, abstract algebra), NFC classification requires
-CFix(ρ_M)(x) or model-specific identity conditions beyond the orbit signature.
+CFix(ρ_M)(x) or instance-specific identity conditions beyond the orbit signature.
 
 ### Correct sufficient invariant
 | Type | Label | Tag | Notation | Status |
@@ -821,7 +821,7 @@ The six-class partition classifies each x ∈ μT_{ρ,M} by the value (Q1(x), Q2
 |:-----:|:---:|:---:|:---:|-------------|:--------:|
 | D | ⊤ | ⊥ | N/A | Fixpoint, single preimage (isolated) | (⊤,⊥) |
 | E | ⊤ | ⊤ | ⊥ | Fixpoint, multiple preimages, distinguishable | (⊤,⊤,⊥) |
-| F | ⊤ | ⊤ | ⊤ | Fixpoint, multiple preimages, indistinguishable (**logically defined; proved empty in R2.2 [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model)**) | (⊤,⊤,⊤) |
+| F | ⊤ | ⊤ | ⊤ | Fixpoint, multiple preimages, indistinguishable (**logically defined; proved empty in R2.2 [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)**) | (⊤,⊤,⊤) |
 
 **Non-Fixpoint Classes (Q1 = ⊥):**
 
@@ -880,7 +880,7 @@ lattice stratified by the dependency Q3 ⇒ Q2.
 
 *Proof.* 
 **Mutual exclusivity:** Each class is determined by a unique tuple (Q1(x), Q2(x), Q3(x)) from 
-the model {(⊥,⊥,N/A), (⊥,⊤,⊥), (⊥,⊤,⊤), (⊤,⊥,N/A), (⊤,⊤,⊥), (⊤,⊤,⊤)}.
+the instance {(⊥,⊥,N/A), (⊥,⊤,⊥), (⊥,⊤,⊤), (⊤,⊥,N/A), (⊤,⊤,⊥), (⊤,⊤,⊤)}.
 For any x, each Q1 and Q2 value is unique; Q3 is determined by Q2 (vacuous or well-defined).
 No element satisfies two distinct tuples. ✓
 
@@ -901,13 +901,13 @@ with 6 atoms. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.2.R2 | `Logical-vs-Occupied` | | **Novel** |
-**Synopsis:** Logical classes versus the classes actually occupied in a given model.
+**Synopsis:** Logical classes versus the classes actually occupied in a given instance.
 
-**Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model).
+**Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model). **New:** Logical classes versus the classes actually occupied in a given model. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance). **New:** Logical classes versus the classes actually occupied in a given instance. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-[`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) establishes the full six-class logical partition: all six classes A–F are logically distinct and mutually exclusive. A structural result proved below ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model)) shows that Class F is **never occupied** in any deterministic CRPT model. The logical partition therefore comprises five active classes (A, B, C, D, E) and one provably empty class (F).
+[`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) establishes the full six-class logical partition: all six classes A–F are logically distinct and mutually exclusive. A structural result proved below ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)) shows that Class F is **never occupied** in any deterministic CRPT instance. The logical partition therefore comprises five active classes (A, B, C, D, E) and one provably empty class (F).
 
 **Standard Connections.** 
 - **Class A:** Regular convergent elements with injective ρ_M-structure. Abstractly: clean 
@@ -920,13 +920,13 @@ with 6 atoms. ✓ ∎
  fixpoint with no coalescence.
 - **Class E:** Normal forms with resolvable ramification. Abstractly: fixpoint with 
  distinguishable one-step convergent predecessors.
-- **Class F:** Structurally empty class (proved in [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model) below). The defining
+- **Class F:** Structurally empty class (proved in [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) below). The defining
  conditions Q1=⊤, H_S=⊤, H_I=⊤ are logically consistent but simultaneously unrealizable
- in any deterministic CRPT model: for every fixpoint f with H_S(f) = ⊤, [`H_I-Dec` (R2.1.C1)](CRPT_OMEGA_TOWER_R2.md#h_i-decision-criterion)
+ in any deterministic CRPT instance: for every fixpoint f with H_S(f) = ⊤, [`H_I-Dec` (R2.1.C1)](CRPT_OMEGA_TOWER_R2.md#h_i-decision-criterion)
  forces H_I(f) = ⊥. Claims that Class F is occupied (e.g., CFix(ρ_M) in ZFC, Cat, HoTT)
- are incorrect; those elements are Class E. See [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model).
+ are incorrect; those elements are Class E. See [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
 
-### Class F = ∅ in Every Deterministic CRPT Model
+### Class F = ∅ in Every Deterministic CRPT Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T2 | `F=∅` |  | **Novel** |
@@ -937,7 +937,7 @@ with 6 atoms. ✓ ∎
 *Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i). **New:** Class F would consist of elements with H_S = ⊥ and H_I = ⊤ but without H_O — isolated elements (no siblings) that nonetheless satisfy the uniform-sibling condition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
-In any deterministic CRPT model (𝒰_M, ρ_M, the structural relation), Class F is empty:
+In any deterministic CRPT instance (𝒰_M, ρ_M, the structural relation), Class F is empty:
 ```
 Class F = { x ∈ μT_{ρ,M} | Q1(x) = ⊤ ∧ H_S(x) = ⊤ ∧ H_I(x) = ⊤ } = ∅
 ```
@@ -985,8 +985,8 @@ Since ker(ρ_M, f) is not derivation height-uniform, H_I(f) = ⊥. This contradi
 The NWF-aspect analogue Class F* (R5.4) is a distinct class and may be
 occupied; the argument above uses d_M(z) = 1 for non-fixpoint ρ_M-preimages of a convergent-
 aspect fixpoint, a property specific to ↓_M. The logical class definition is retained in
-[`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) because class emptiness is a model-semantic property, not a structural
-inconsistency: Class F is a provably unoccupied logical slot in every deterministic CRPT model.
+[`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) because class emptiness is an instance-semantic property, not a structural
+inconsistency: Class F is a provably unoccupied logical slot in every deterministic CRPT instance.
 
 **Notation.** The boundary layer ∂μT_{ρ,M} := {x ∈ μT_{ρ,M} | d_M(x) = 1} intersects all 
 non-fixpoint classes (A, B, C) at depth 1. Within any class, the rank function derivation height further 
@@ -1084,11 +1084,11 @@ where **Lim_M := range(CFix(ρ_M)) ∩ Limits(𝒯) ∩ ∞_M** is the set of li
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D6 | `12-Part` | 12-classes | **Novel** |
-**Synopsis:** The twelve-class partition definition for the combined model M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. This is the full classification framework when both aspects are non-empty.
+**Synopsis:** The twelve-class partition definition for the combined instance M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. This is the full classification framework when both aspects are non-empty.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates).
 
-*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates). **New:** The twelve-class partition definition for the combined model M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates). **New:** The twelve-class partition definition for the combined instance M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 Elements of ∞_M partition into six classes by (Q1^{top}, Q2^{top}, Q3^{top}):
 
@@ -1119,7 +1119,7 @@ the ramification of lim_{n→∞} ρ_M^n(x) and the tail-equivalence of the trac
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T3 | `12-Part-EE` |  | **Novel** |
-**Synopsis:** The twelve-class partition theorem: the twelve classes exhaustively and disjointly partition 𝒰_M = ↓_M ⊔ ∞_M. Each element belongs to exactly one of the twelve classes. Class F (convergent) is provably empty ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model)); Class F_∞ (persistent) is **not** claimed empty — the kernel d_M-uniformity collapse that empties F is specific to ↓_M ([`Fstar-Distinct` (R2.2.R3)](CRPT_OMEGA_TOWER_R2.md#nwf-class-f-is-distinct)), and F_∞ is a legitimate, inhabitable class: distinct orbits can converge to one limit with tail-equivalent observation traces.
+**Synopsis:** The twelve-class partition theorem: the twelve classes exhaustively and disjointly partition 𝒰_M = ↓_M ⊔ ∞_M. Each element belongs to exactly one of the twelve classes. Class F (convergent) is provably empty ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)); Class F_∞ (persistent) is **not** claimed empty — the kernel d_M-uniformity collapse that empties F is specific to ↓_M ([`Fstar-Distinct` (R2.2.R3)](CRPT_OMEGA_TOWER_R2.md#nwf-class-f-is-distinct)), and F_∞ is a legitimate, inhabitable class: distinct orbits can converge to one limit with tail-equivalent observation traces.
 
 **Source:** CRPT; from [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition).
 
@@ -1220,7 +1220,7 @@ No element of 𝒰 is outside the reach of one of these two forms ([`Part` (R1.9
 
 The following are *definitions* of orbital properties from discrete dynamical systems theory.
 They characterise the **eventual behavior** of orbits under repeated application of ρ_M.
-They are not axioms (they restrict no models) and not theorems (they are stipulated, not derived).
+They are not axioms (they restrict no instances) and not theorems (they are stipulated, not derived).
 They appear as explicit hypotheses in theorems about CNF∞_M.
 
 The orbit of x is the sequence $\text{Orb}(x) = (x, ρ_M(x), ρ_M^2(x), \ldots)$. The symbolic image
@@ -1552,7 +1552,7 @@ SC-4-restricted subquotient:
 ```
 Q_M^*  =  { [x]_{≃∞} | x ∈ ∞_M, x satisfies SC-4 }  ⊆  Q∞_M
 ```
-In models where every ∞_M element satisfies SC-4 (e.g., all periodic domain models),
+In instances where every ∞_M element satisfies SC-4 (e.g., all periodic domain instances),
 Q_M^* = Q∞_M. In general, Q∞_M is the proper universal quotient and Q_M^* is the
 constructively tractable approximation from which [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) is built.
 
@@ -1575,7 +1575,7 @@ the persistent orbit quotient. The *semantic projection* π_sem : 𝒰_M → Sem
 - For x ∈ ∞_M: π_sem(x) := ω_≈(x) ∈ Q∞_M
 
 π_sem is surjective and aspect-aware. Under PA-Bisim (which makes ≈ = identity in
-models), π_sem is well-defined on individual elements; at the abstract level, ≈-bisimilar
+instances), π_sem is well-defined on individual elements; at the abstract level, ≈-bisimilar
 elements map to the same class.
 
 ### The Semantic Base

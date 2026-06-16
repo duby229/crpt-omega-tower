@@ -1,42 +1,42 @@
-# R4 — Model Algebra, Homomorphisms, and Model Theory
+# R4 — Instance Algebra, Homomorphisms, and Model Theory
 
-## R4.1 — Model Algebra
+## R4.1 — Instance Algebra
 
-### Model Algebra Operations
+### Instance Algebra Operations
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R4.1.R1 | `18-1` |  | **Derived** |
-**Synopsis:** This remark establishes the algebraic framework for the collection of CRPT models. The six algebraic operations (composition, intersection, product, quotient, union, specialisation) give the class of CRPT models the structure of a model algebra. All operations produce new CRPT models from existing ones.
+**Synopsis:** This remark establishes the algebraic framework for the collection of CRPT instances. The six algebraic operations (composition, intersection, product, quotient, union, specialisation) give the class of CRPT instances the structure of an instance algebra. All operations produce new CRPT instances from existing ones.
 
-**Source:** CRPT; model-algebra framing after Rutten [2000].
+**Source:** CRPT; instance-algebra framing after Rutten [2000].
 
 *Derivation:* composed from the imported foundations cited above; no content beyond the composition.
 
 The following establishes the algebraic structure on the collection
-of CRPT models. All operations produce new CRPT models when
-the component models are CRPT models.
+of CRPT instances. All operations produce new CRPT instances when
+the component instances are CRPT instances.
 
-### CRPT Model
+### CRPT Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.1.D1 | `CRPT-Mod-18` |  | **Novel** |
-**Synopsis:** A CRPT model (restated at R4 for the model algebra context): a substrate (𝒰_M, →_ρ, →_σ, 𝒯) satisfying the PA-* axioms of R1, with non-trivial universe and the axiom profile Profile(M) satisfying consistency. This is the object type for the five model algebra operations (∩, ×, /∼, ∪, Spec).
+| **Definition** | R4.1.D1 | `CRPT-Inst-18` |  | **Novel** |
+**Synopsis:** A CRPT instance (restated at R4 for the instance algebra context): a substrate (𝒰_M, →_ρ, →_σ, 𝒯) satisfying the PA-* axioms of R1, with non-trivial universe and the axiom profile Profile(M) satisfying consistency. This is the object type for the five instance algebra operations (∩, ×, /∼, ∪, Spec).
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + the PA-* axioms (R1.2–R1.3).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). **New:** A CRPT model (restated at R4 for the model algebra context): a substrate (𝒰_M, →_ρ, →_σ, 𝒯) satisfying the PA-* axioms of R1, with non-trivial universe and the axiom profile Profile(M) satisfying consistency. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). **New:** A CRPT instance (restated at R4 for the instance algebra context): a substrate (𝒰_M, →_ρ, →_σ, 𝒯) satisfying the PA-* axioms of R1, with non-trivial universe and the axiom profile Profile(M) satisfying consistency. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A *CRPT model* M is
+A *CRPT instance* M is
 a substrate (𝒰_M, →_ρ, →_σ, ρ_M) satisfying the substrate
 conditions (R1.1), equipped with an axiom profile Profile(M) = (PA-Profile_M, LA_M)
-satisfying the three conditions of [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model). Model-local axioms LA_M may extend the abstract PA-* system with
-model-specific commitments.
+satisfying the three conditions of [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance). Instance-local axioms LA_M may extend the abstract PA-* system with
+instance-specific commitments.
 
-### Model Intersection M₁ ∩ M₂ (Partial Meet)
+### Instance Intersection M₁ ∩ M₂ (Partial Meet)
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.1.D2 | `Mod-∩` | ∩ | **Imported** |
-**Synopsis:** The intersection M₁ ∩ M₂ is a **partial** operation: it is defined exactly when the universes intersect non-trivially and the restriction closes under the projection operators, and is then the model on 𝒰_{M₁} ∩ 𝒰_{M₂} with the intersected relations. The partiality is forced by the import discipline: [`L-Str` (R4.3.D2)](CRPT_OMEGA_TOWER_R4.md#l-structure) requires non-empty carriers (the Chang–Keisler convention that [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) rides on), so no empty model exists to serve as a total meet. The model algebra is a partial algebra; ∩ is the meet of the inclusion order where defined.
+| **Definition** | R4.1.D2 | `Inst-∩` | ∩ | **Imported** |
+**Synopsis:** The intersection M₁ ∩ M₂ is a **partial** operation: it is defined exactly when the universes intersect non-trivially and the restriction closes under the projection operators, and is then the instance on 𝒰_{M₁} ∩ 𝒰_{M₂} with the intersected relations. The partiality is forced by the import discipline: [`L-Str` (R4.3.D2)](CRPT_OMEGA_TOWER_R4.md#l-structure) requires non-empty carriers (the Chang–Keisler convention that [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) rides on), so no empty instance exists to serve as a total meet. The instance algebra is a partial algebra; ∩ is the meet of the inclusion order where defined.
 
 **Source:** Mac Lane [1998] — lattice meet (categorical pullback); partiality per the non-empty-carrier convention of [`L-Str` (R4.3.D2)](CRPT_OMEGA_TOWER_R4.md#l-structure).
 
@@ -47,29 +47,29 @@ model-specific commitments.
 (the shared elements agree on projection and the intersection is ρ-closed). When defined:
 universe 𝒰_{M₁} ∩ 𝒰_{M₂}, relations →_ρ^{M₁} ∩ →_ρ^{M₂} and →_σ^{M₁} ∩ →_σ^{M₂}, and
 ρ_{M₁∩M₂} the common restriction. When the condition fails, M₁ ∩ M₂ is **undefined** —
-there is no empty CRPT model.
+there is no empty CRPT instance.
 
 ### ∩ Decreases Universe
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T1 | `∩-Dec` |  | **Novel** |
-**Synopsis:** Where defined, intersection decreases the universe: 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁} and ⊆ 𝒰_{M₂}, so |𝒰_{M₁∩M₂}| ≤ min(|𝒰_{M₁}|, |𝒰_{M₂}|). Intersection never produces a model with more elements than either component; disjoint universes yield no model at all (the operation is undefined there, per the partial meet).
+**Synopsis:** Where defined, intersection decreases the universe: 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁} and ⊆ 𝒰_{M₂}, so |𝒰_{M₁∩M₂}| ≤ min(|𝒰_{M₁}|, |𝒰_{M₂}|). Intersection never produces an instance with more elements than either component; disjoint universes yield no instance at all (the operation is undefined there, per the partial meet).
 
-**Source:** CRPT; from [`Mod-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#model-intersection-m₁--m₂-partial-meet).
+**Source:** CRPT; from [`Inst-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#instance-intersection-m₁--m₂-partial-meet).
 
-*Novelty Note.* **Basis (credited):** [`Mod-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#model-intersection-m₁--m₂-partial-meet). **New:** Where defined, intersection decreases the universe: 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁} and ⊆ 𝒰_{M₂}, so |𝒰_{M₁∩M₂}| ≤ min(|𝒰_{M₁}|, |𝒰_{M₂}|). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Inst-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#instance-intersection-m₁--m₂-partial-meet). **New:** Where defined, intersection decreases the universe: 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁} and ⊆ 𝒰_{M₂}, so |𝒰_{M₁∩M₂}| ≤ min(|𝒰_{M₁}|, |𝒰_{M₂}|). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Where M₁ ∩ M₂ is defined: 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁} and 𝒰_{M₁∩M₂} ⊆ 𝒰_{M₂}.
 
-*Proof.* 𝒰_{M₁∩M₂} = 𝒰_{M₁} ∩ 𝒰_{M₂} by [`Mod-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#model-intersection-m₁--m₂-partial-meet), and set intersection is
+*Proof.* 𝒰_{M₁∩M₂} = 𝒰_{M₁} ∩ 𝒰_{M₂} by [`Inst-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#instance-intersection-m₁--m₂-partial-meet), and set intersection is
 contained in each component. The definedness condition guarantees the result is a
-genuine CRPT model (non-empty, ρ-closed). ∎
+genuine CRPT instance (non-empty, ρ-closed). ∎
 
-### Model Product M₁ × M₂
+### Instance Product M₁ × M₂
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.1.D3 | `Mod-×` | × | **Imported** |
-**Synopsis:** The product M₁ × M₂ has universe 𝒰_{M₁} × 𝒰_{M₂} with componentwise projection and componentwise interleaved relations. The two components evolve independently — the product imposes no interaction. It is the categorical product in Mod_CRPT ([`Prod-Proj` (R4.1.T3)](CRPT_OMEGA_TOWER_R4.md#product-projections)) and equips the model class with a symmetric monoidal structure ([`×-Mon` (R4.1.T2)](CRPT_OMEGA_TOWER_R4.md#product-is-symmetric-monoidal)).
+| **Definition** | R4.1.D3 | `Inst-×` | × | **Imported** |
+**Synopsis:** The product M₁ × M₂ has universe 𝒰_{M₁} × 𝒰_{M₂} with componentwise projection and componentwise interleaved relations. The two components evolve independently — the product imposes no interaction. It is the categorical product in Inst_CRPT ([`Prod-Proj` (R4.1.T3)](CRPT_OMEGA_TOWER_R4.md#product-projections)) and equips the instance class with a symmetric monoidal structure ([`×-Mon` (R4.1.T2)](CRPT_OMEGA_TOWER_R4.md#product-is-symmetric-monoidal)).
 
 **Source:** Mac Lane [1998] §I.3 — categorical product.
 
@@ -86,51 +86,51 @@ operator orbit interleaves the component orbits with no cross-component constrai
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T2 | `×-Mon` |  | **Specialized** |
-**Synopsis:** The product equips the class of CRPT models with a symmetric monoidal structure: × is associative and commutative up to canonical isomorphism, and the one-point model (single fixpoint) is the unit. This is the cartesian monoidal structure on Mod_CRPT.
+**Synopsis:** The product equips the class of CRPT instances with a symmetric monoidal structure: × is associative and commutative up to canonical isomorphism, and the one-point instance (single fixpoint) is the unit. This is the cartesian monoidal structure on Inst_CRPT.
 
-**Source:** Mac Lane [1998] §VII.1 — cartesian monoidal structure; applied to [`Mod-×` (R4.1.D3)](CRPT_OMEGA_TOWER_R4.md#model-product-m₁--m₂).
+**Source:** Mac Lane [1998] §VII.1 — cartesian monoidal structure; applied to [`Inst-×` (R4.1.D3)](CRPT_OMEGA_TOWER_R4.md#instance-product-m₁--m₂).
 
 (M₁ × M₂) × M₃ ≅ M₁ × (M₂ × M₃), M₁ × M₂ ≅ M₂ × M₁, and M × 𝟙 ≅ M for the
-one-point model 𝟙 (a single fixpoint with ρ = id).
+one-point instance 𝟙 (a single fixpoint with ρ = id).
 
 *Proof.* The canonical bijections ((x,y),z) ↦ (x,(y,z)), (x,y) ↦ (y,x), (x,•) ↦ x on the
 universes commute with the componentwise ρ and the interleaved relations (each clause is
 preserved coordinate-by-coordinate), hence are CRPT isomorphisms; coherence is the
-standard cartesian case (Mac Lane §VII.1). 𝟙 is a CRPT model (one fixpoint, PA-* hold
+standard cartesian case (Mac Lane §VII.1). 𝟙 is a CRPT instance (one fixpoint, PA-* hold
 trivially or vacuously per profile). ∎
 
 ### Product Projections
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T3 | `Prod-Proj` |  | **Imported** |
-**Synopsis:** The product model comes with two canonical projection homomorphisms π₁ : M₁ × M₂ → M₁ and π₂ : M₁ × M₂ → M₂. These are the universal property witnesses for the product in Mod_CRPT: any model with homomorphisms to M₁ and M₂ factors uniquely through M₁ × M₂.
+**Synopsis:** The product instance comes with two canonical projection homomorphisms π₁ : M₁ × M₂ → M₁ and π₂ : M₁ × M₂ → M₂. These are the universal property witnesses for the product in Inst_CRPT: any instance with homomorphisms to M₁ and M₂ factors uniquely through M₁ × M₂.
 
 **Source:** Mac Lane [1998] §I.3 — product universal property.
 
 π_{M₁} : M₁ × M₂ → M₁ and π_{M₂} : M₁ × M₂ → M₂
-defined by π_{M₁}(x,y) = x and π_{M₂}(x,y) = y are model homomorphisms (R4.2).
+defined by π_{M₁}(x,y) = x and π_{M₂}(x,y) = y are instance homomorphisms (R4.2).
 
-*Proof.* Verify [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) for π_{M₁} (π_{M₂} symmetric):
+*Proof.* Verify [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) for π_{M₁} (π_{M₂} symmetric):
 - Φ_R: (x,y) →_ρ (x',y') iff x →_ρ x' ∧ y →_ρ y'. Then π_{M₁}(x,y) = x →_ρ x' = π_{M₁}(x',y'). ✓
 - Φ_E: (x,y) ≃_{M₁×M₂} (x',y') iff x ≃_{M₁} x' ∧ y ≃_{M₂} y'. Then π_{M₁}(x,y) = x ≃_{M₁} x' = π_{M₁}(x',y'). ✓
 - Φ_ρ: π_{M₁}(ρ_{M₁×M₂}(x,y)) = π_{M₁}(ρ_{M₁}(x),ρ_{M₂}(y)) = ρ_{M₁}(x) = ρ_{M₁}(π_{M₁}(x,y)) ≃_{M₁} ρ_{M₁}(π_{M₁}(x,y)). ✓ ∎
 
-### Model Quotient M₁/∼
+### Instance Quotient M₁/∼
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.1.D4 | `Mod-/` | /∼ | **Imported** |
-**Synopsis:** The quotient model M₁/∼ for a compatible equivalence relation ∼ on 𝒰_{M₁}: the universe is 𝒰_{M₁}/∼, the reduction relation is the image of →_ρ under the quotient map, and the projection operator is ρ_{M₁/∼}([x]) = [ρ_{M₁}(x)]. Compatibility of ∼ with the projection operator is required for well-definedness.
+| **Definition** | R4.1.D4 | `Inst-/` | /∼ | **Imported** |
+**Synopsis:** The quotient instance M₁/∼ for a compatible equivalence relation ∼ on 𝒰_{M₁}: the universe is 𝒰_{M₁}/∼, the reduction relation is the image of →_ρ under the quotient map, and the projection operator is ρ_{M₁/∼}([x]) = [ρ_{M₁}(x)]. Compatibility of ∼ with the projection operator is required for well-definedness.
 
 **Source:** Rutten [2000] — coalgebraic quotient by a compatible relation.
 
 For ∼ compatible with →_ρ and ρ_{M₁}:
 universe 𝒰_{M₁}/∼, reduction [x] →_ρ [y] iff ∃x'∈[x], y'∈[y] : x' →_ρ y'.
 
-### Model Union M₁ ∪ M₂
+### Instance Union M₁ ∪ M₂
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.1.D5 | `Mod-∪` | ∪ | **Imported** |
-**Synopsis:** The union M₁ ∪ M₂ has universe 𝒰_{M₁} ∪ 𝒰_{M₂} with the union of the reduction relations. This requires that the two models agree on elements in their intersection: if x ∈ 𝒰_{M₁} ∩ 𝒰_{M₂}, then ρ_{M₁}(x) = ρ_{M₂}(x). Union is the join in the lattice of CRPT models.
+| **Definition** | R4.1.D5 | `Inst-∪` | ∪ | **Imported** |
+**Synopsis:** The union M₁ ∪ M₂ has universe 𝒰_{M₁} ∪ 𝒰_{M₂} with the union of the reduction relations. This requires that the two instances agree on elements in their intersection: if x ∈ 𝒰_{M₁} ∩ 𝒰_{M₂}, then ρ_{M₁}(x) = ρ_{M₂}(x). Union is the join in the lattice of CRPT instances.
 
 **Source:** Mac Lane [1998] — lattice join (categorical pushout).
 
@@ -140,11 +140,11 @@ Universe 𝒰_{M₁} ∪ 𝒰_{M₂} with →_ρ = →_ρ^{M₁} ∪ →_ρ^{M�
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T4 | `Dist-Laws` |  | **Specialized** |
-**Synopsis:** Distributivity of the model algebra, with the meet's partiality respected: where the meets are defined, M₁ × (M₂ ∩ M₃) = (M₁ × M₂) ∩ (M₁ × M₃) and M₁ ∩ (M₂ ∪ M₃) = (M₁ ∩ M₂) ∪ (M₁ ∩ M₃). The laws follow from set-theoretic distributivity on the universes, with operators and relations inheriting componentwise.
+**Synopsis:** Distributivity of the instance algebra, with the meet's partiality respected: where the meets are defined, M₁ × (M₂ ∩ M₃) = (M₁ × M₂) ∩ (M₁ × M₃) and M₁ ∩ (M₂ ∪ M₃) = (M₁ ∩ M₂) ∪ (M₁ ∩ M₃). The laws follow from set-theoretic distributivity on the universes, with operators and relations inheriting componentwise.
 
-**Source:** Mac Lane [1998] — distributive lattice laws; applied to [`Mod-×` (R4.1.D3)](CRPT_OMEGA_TOWER_R4.md#model-product-m₁--m₂) + [`Mod-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#model-intersection-m₁--m₂-partial-meet).
+**Source:** Mac Lane [1998] — distributive lattice laws; applied to [`Inst-×` (R4.1.D3)](CRPT_OMEGA_TOWER_R4.md#instance-product-m₁--m₂) + [`Inst-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#instance-intersection-m₁--m₂-partial-meet).
 
-Where the meets involved are defined ([`Mod-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#model-intersection-m₁--m₂-partial-meet)):
+Where the meets involved are defined ([`Inst-∩` (R4.1.D2)](CRPT_OMEGA_TOWER_R4.md#instance-intersection-m₁--m₂-partial-meet)):
 ```
 M₁ × (M₂ ∩ M₃) = (M₁ × M₂) ∩ (M₁ × M₃)
 M₁ ∩ (M₂ ∪ M₃) = (M₁ ∩ M₂) ∪ (M₁ ∩ M₃)
@@ -156,26 +156,26 @@ set-theoretic distributivity of ∩ over ∪. The componentwise operators and re
 agree on both sides clause-by-clause. Definedness transfers: 𝒰₂ ∩ 𝒰₃ ≠ ∅ iff
 (𝒰₁ × 𝒰₂) ∩ (𝒰₁ × 𝒰₃) ≠ ∅ (for 𝒰₁ ≠ ∅). ∎
 
-### Special Models
+### Special Instances
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.1.D6 | `Spec-Mod` |  | **Imported** |
-**Synopsis:** Special models: the terminal model 𝟏 (single element, identity projection operator) is the unit for composition; the initial model 𝟎 (empty universe, excluded by non-triviality) is the zero element. These are the distinguished objects in the model algebra.
+**Synopsis:** Special instances: the terminal instance 𝟏 (single element, identity projection operator) is the unit for composition; the initial instance 𝟎 (empty universe, excluded by non-triviality) is the zero element. These are the distinguished objects in the instance algebra.
 
 **Source:** Rutten [2000] — terminal/initial objects (unit and zero of the algebra).
 
-The *identity model* 𝟙 = ({★}, {(★,★)}, ρ(★)=★): M ∘ 𝟙 ≅ M.
-The *zero model* 𝟘 = (∅, ∅, undefined): M ∩ 𝟘 = 𝟘.
+The *identity instance* 𝟙 = ({★}, {(★,★)}, ρ(★)=★): M ∘ 𝟙 ≅ M.
+The *zero instance* 𝟘 = (∅, ∅, undefined): M ∩ 𝟘 = 𝟘.
 
 ### CNF∞ as Bisimulation-Quotient Fixpoint
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T5 | `CNF∞-BQF` |  | **Novel** |
-**Synopsis:** The model algebra (Mod_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. This places the collection of CRPT models inside a well-understood algebraic structure, enabling model-algebraic proofs alongside category-theoretic ones.
+**Synopsis:** The instance algebra (Inst_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. This places the collection of CRPT instances inside a well-understood algebraic structure, enabling instance-algebraic proofs alongside category-theoretic ones.
 
 **Source:** CRPT; from [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation).
 
-*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation). **New:** The model algebra (Mod_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation). **New:** The instance algebra (Inst_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Under PA-NWF + PA-Bisim
 + SC-1: CNF∞_M(x) is a fixpoint of the induced map ρ̄_M : 𝒰_M/≈ → 𝒰_M/≈
@@ -186,20 +186,20 @@ defined by ρ̄_M([x]_≈) = [ρ_M(x)]_≈. PA-Bisim ensures ρ̄_M is well-defi
 
 ---
 
-## R4.2 — Model Homomorphisms and the Category Mod_CRPT
+## R4.2 — Instance Homomorphisms and the Category Inst_CRPT
 
-### Model Homomorphism Φ : M₁ → M₂
+### Instance Homomorphism Φ : M₁ → M₂
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D1 | `Hom` | | **Novel** |
-**Synopsis:** A CRPT model homomorphism from M₁ to M₂ is a function φ: 𝒰_{M₁} → 𝒰_{M₂} that preserves all four substrate components: the reduction relation (Φ_R), observable equivalence (Φ_E), the projection operator (Φ_ρ), and the local axiom conditions (Φ_LA). Homomorphisms are the morphisms of the category Mod_CRPT; they make precise what it means for one CRPT model to be a 'structure-preserving image' of another.
+**Synopsis:** A CRPT instance homomorphism from M₁ to M₂ is a function φ: 𝒰_{M₁} → 𝒰_{M₂} that preserves all four substrate components: the reduction relation (Φ_R), observable equivalence (Φ_E), the projection operator (Φ_ρ), and the local axiom conditions (Φ_LA). Homomorphisms are the morphisms of the category Inst_CRPT; they make precise what it means for one CRPT instance to be a 'structure-preserving image' of another.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** A CRPT model homomorphism from M₁ to M₂ is a function φ: 𝒰_{M₁} → 𝒰_{M₂} that preserves all four substrate components: the reduction relation (Φ_R), observable equivalence (Φ_E), the projection operator (Φ_ρ), and the local axiom conditions (Φ_LA). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** A CRPT instance homomorphism from M₁ to M₂ is a function φ: 𝒰_{M₁} → 𝒰_{M₂} that preserves all four substrate components: the reduction relation (Φ_R), observable equivalence (Φ_E), the projection operator (Φ_ρ), and the local axiom conditions (Φ_LA). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
-A *model homomorphism* is a function Φ_U : 𝒰_{M₁} → 𝒰_{M₂} satisfying:
+A *instance homomorphism* is a function Φ_U : 𝒰_{M₁} → 𝒰_{M₂} satisfying:
 - **Φ_R (Relation preservation):** x →_ρ y ⟹ Φ_U(x) →_ρ Φ_U(y)
 - **Φ_E (Equivalence preservation):** x ≃_{M₁} y ⟹ Φ_U(x) ≃_{M₂} Φ_U(y)
 - **Φ_ρ (ρ-preservation):** Φ_U(ρ_{M₁}(x)) ≃_{M₂} ρ_{M₂}(Φ_U(x)) for all x
@@ -216,46 +216,46 @@ A *model homomorphism* is a function Φ_U : 𝒰_{M₁} → 𝒰_{M₂} satisfyi
 | **Remark** | R4.2.R1 | `PhiLA-Compat` | | **Novel** |
 **Synopsis:** Φ_LA is a compatibility condition, not full local-axiom transport.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** Φ_LA is a compatibility condition, not full local-axiom transport. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂). **New:** Φ_LA is a compatibility condition, not full local-axiom transport. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 Φ_LA does not
 require that every local axiom of M₁ become a theorem of M₂. It requires only that
 the image of each M₁ local axiom is *consistent* with M₂'s local axioms. This is
 the minimal condition ensuring that morphisms do not create contradictions when
-model-specific structure is carried across. When LA_{M₁} = ∅ or the signatures
+instance-specific structure is carried across. When LA_{M₁} = ∅ or the signatures
 are disjoint, Φ_LA is vacuously satisfied. Full transport (Φ_U(LA_{M₁}^i) ⊢ LA_{M₂})
 characterises *LA-faithful morphisms*, a distinguished subclass.
 
-### CRPT Models Form Category Mod_CRPT
+### CRPT Instances Form Category Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R4.2.T1 | `Mod-Cat` | | **Novel** |
-**Synopsis:** The category Mod_CRPT has CRPT models as objects and CRPT homomorphisms as morphisms. Its existence (identity morphisms exist, composition is associative and closed) validates the claim that CRPT is a category-theoretically coherent theory. The Lift operator (R6) and Collapse functor (R6) are endofunctors on Mod_CRPT, and their adjunction Lift ⊣ Collapse is a theorem within this category.
+| **Theorem** | R4.2.T1 | `Inst-Cat` | | **Novel** |
+**Synopsis:** The category Inst_CRPT has CRPT instances as objects and CRPT homomorphisms as morphisms. Its existence (identity morphisms exist, composition is associative and closed) validates the claim that CRPT is a category-theoretically coherent theory. The Lift operator (R6) and Collapse functor (R6) are endofunctors on Inst_CRPT, and their adjunction Lift ⊣ Collapse is a theorem within this category.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** The category Mod_CRPT has CRPT models as objects and CRPT homomorphisms as morphisms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂). **New:** The category Inst_CRPT has CRPT instances as objects and CRPT homomorphisms as morphisms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
-CRPT models with model homomorphisms
-(satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA) form a category: objects = CRPT models (= CRPT models)
-with axiom profiles; morphisms = model homomorphisms; composition = function composition
+CRPT instances with instance homomorphisms
+(satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA) form a category: objects = CRPT instances (= CRPT instances)
+with axiom profiles; morphisms = instance homomorphisms; composition = function composition
 (associative); identity = id_M (satisfying Φ_R, Φ_E, Φ_ρ trivially; Φ_LA vacuously
 since the image of each LA_M^i under id is LA_M^i itself, consistent with LA_M).
 
 *Proof.* We verify the category laws.
 
-**Identities:** For each model M, id_M : 𝒰_M → 𝒰_M satisfies:
+**Identities:** For each instance M, id_M : 𝒰_M → 𝒰_M satisfies:
 - Φ_R: x →_ρ y implies id_M(x) →_ρ id_M(y) (immediate).
 - Φ_E: x ≃_M y implies id_M(x) ≃_M id_M(y) (immediate).
 - Φ_ρ: id_M(ρ_M(x)) ≃_M ρ_M(id_M(x)) (both sides are ρ_M(x)).
 - Φ_LA: The image of each LA_M^i under id_M is LA_M^i itself, which is consistent
  with LA_M (it is a member of LA_M). ✓
-So id_M is a model homomorphism.
+So id_M is an instance homomorphism.
 
-**Composition closure:** Let Φ : M₁ → M₂ and Ψ : M₂ → M₃ be model homomorphisms. Define
+**Composition closure:** Let Φ : M₁ → M₂ and Ψ : M₂ → M₃ be instance homomorphisms. Define
 Θ := Ψ ∘ Φ.
 - Φ_R + Ψ_R: x →_ρ y implies Φ(x) →_ρ Φ(y), hence Ψ(Φ(x)) →_ρ Ψ(Φ(y)); so Θ_R.
 - Φ_E + Ψ_E: x ≃_{M₁} y implies Φ(x) ≃_{M₂} Φ(y), hence Ψ(Φ(x)) ≃_{M₃} Ψ(Φ(y)); so Θ_E.
@@ -267,17 +267,17 @@ So id_M is a model homomorphism.
  Φ_U(LA_{M₁}^i) consistent with LA_{M₂}. Ψ_LA gives Ψ_U of any LA_{M₂}-consistent
  sentence is consistent with LA_{M₃}. Hence Θ_U(LA_{M₁}^i) = Ψ_U(Φ_U(LA_{M₁}^i))
  is consistent with LA_{M₃}. So Θ_LA.
-Hence composition of model homomorphisms is a model homomorphism.
+Hence composition of instance homomorphisms is an instance homomorphism.
 
 Associativity of morphism composition is associativity of function composition.
-Therefore CRPT models with model homomorphisms form a (possibly large)
-category Mod_CRPT. ∎
+Therefore CRPT instances with instance homomorphisms form a (possibly large)
+category Inst_CRPT. ∎
 
 ### Isomorphism
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D2 | `Iso` |  | **Imported** |
-**Synopsis:** An isomorphism of CRPT models is a homomorphism Φ : M₁ → M₂ that has a two-sided inverse Ψ which is itself a homomorphism. Isomorphic models are interchangeable for every CRPT purpose — each carries exactly the same projection, aspect, and horizon structure.
+**Synopsis:** An isomorphism of CRPT instances is a homomorphism Φ : M₁ → M₂ that has a two-sided inverse Ψ which is itself a homomorphism. Isomorphic instances are interchangeable for every CRPT purpose — each carries exactly the same projection, aspect, and horizon structure.
 
 **Source:** Mac Lane [1998] §I.3 — categorical isomorphism.
 
@@ -288,11 +288,11 @@ with Ψ ∘ Φ = id_{M₁} and Φ ∘ Ψ = id_{M₂}.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D3 | `A-Iso` |  | **Novel** |
-**Synopsis:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. It compares models on their well-founded parts only, ignoring the persistent aspect. It is the surjective (CRPT-saturated) special case of the faithful instantiation embedding [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) — see [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) — and its persistent dual is [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) via [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms).
+**Synopsis:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two instances that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. It compares instances on their well-founded parts only, ignoring the persistent aspect. It is the surjective (CRPT-saturated) special case of the faithful instantiation embedding [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) — see [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) — and its persistent dual is [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) via [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms).
 
 **Source:** CRPT; aspect restriction of [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) (coalgebra iso after Rutten [2000]).
 
-*Novelty Note.* **Basis (credited):** [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two instances that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 Φ : ℬ_{M₁} → ℬ_{M₂} is a
 *aspect-restricted isomorphism* if Φ restricted to ℬ_{M₁} is a bijection onto ℬ_{M₂}
@@ -396,7 +396,7 @@ with no elements). CNF_HoTT = 𝟘. ✓
 *Novelty Note.* **Basis (credited):** [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted) + [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i). **New:** Aspect-restricted isomorphisms preserve the horizon predicates: for Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}, H_S, H_I, and the orbit signature sig_M are invariant under Φ. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}: H_S(x) = H_S(Φ(x)), H_I(x) = H_I(Φ(x)),
-sig_M(x) = sig_M(Φ(x)) (within the restricted models).
+sig_M(x) = sig_M(Φ(x)) (within the restricted instances).
 
 *Proof.* We verify each predicate is preserved.
 
@@ -413,8 +413,8 @@ H_I(x) = H_S(x) ∧ ∀z ∈ ρ_M⁻¹(ρ_M(x)) : sig_M(z) = sig_M(x) transforms
 H_I(Φ(x)) = H_S(Φ(x)) ∧ ∀w ∈ ρ_M⁻¹(ρ_M(Φ(x))) : sig_M(w) = sig_M(Φ(x)).
 Since Φ is a bijection commuting with ρ: the preimage set {z | ρ_M(z) = ρ_M(x)} maps
 bijectively to {w | ρ_M(w) = ρ_M(Φ(x))} via Φ. The orbit-signature equations are identical
-in both models. By the mutual consistency argument (R2.2): the unique consistent
-solution to the orbit-signature fixed-point equations is the same in both models, so H_I(x) =
+in both instances. By the mutual consistency argument (R2.2): the unique consistent
+solution to the orbit-signature fixed-point equations is the same in both instances, so H_I(x) =
 H_I(Φ(x)). ✓
 
 **sig_M(x) = sig_M(Φ(x)):** Follows from H_S preserved (above), H_I preserved (above),
@@ -448,13 +448,13 @@ collapse case in CRPT. Therefore κ_M is generally many-to-one. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D4 | `Inst-Emb` | CRPT ↪ D | **Reframed** |
-**Synopsis:** A CRPT instantiation is a *faithful embedding* of CRPT structure into a domain model D — not an isomorphism: an injective homomorphism that both preserves and *reflects* the CRPT-visible structure (ρ, ≃, the aspect partition, and the aspect invariants — d_M/CFix on ↓_M, and on ∞_M the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)) together with the AOI-hierarchy classifier, which is necessarily multi-level by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility)), while D may carry further structure invisible to ρ_D. The aspect-restricted isomorphisms Φ_ZC/Φ_CH/Φ_ZH are the special case where such an embedding is additionally surjective ([`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding)).
+**Synopsis:** A CRPT instantiation is a *faithful embedding* of CRPT structure into a domain instance D — not an isomorphism: an injective homomorphism that both preserves and *reflects* the CRPT-visible structure (ρ, ≃, the aspect partition, and the aspect invariants — d_M/CFix on ↓_M, and on ∞_M the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)) together with the AOI-hierarchy classifier, which is necessarily multi-level by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility)), while D may carry further structure invisible to ρ_D. The aspect-restricted isomorphisms Φ_ZC/Φ_CH/Φ_ZH are the special case where such an embedding is additionally surjective ([`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding)).
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m); embedding order [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m); embedding order [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-).
 
 *Reframing Note.* **Source form:** faithful embedding of structures (Hodges [1997]). **CRPT form:** the same notion with aspect-split clauses — the embedding respects ↓/∞ componentwise. **The delta:** exactly those clauses. **Justification:** mathematical — CRPT structures carry the aspect partition as defining data; an embedding free to map persistent dynamics into convergent dynamics would not preserve the structure the theory is about.
 
-A homomorphism Φ : M → D ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)) is a **faithful CRPT embedding**, written M ↪ D, if:
+A homomorphism Φ : M → D ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂)) is a **faithful CRPT embedding**, written M ↪ D, if:
 ```
 (Emb)    Φ_U is injective;
 (Faith)  Φ reflects ≃ :  Φ(x) ≃_D Φ(y)  ⟹  x ≃_M y.
@@ -496,11 +496,11 @@ On a stratum (ℬ_M for the convergent aspect), a map Φ is an `A-Iso` iff it is
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D5 | `A-Iso∞` | | **Novel** |
-**Synopsis:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. Where A-Iso compares well-founded parts by the *single* invariant (d_M, CFix), A-Iso∞ compares persistent parts by the *necessarily hierarchical* (n_M, CPer, AOI) — the asymmetry forced by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility). On the SC-1 sub-class the AOI invariant reduces to CNF∞.
+**Synopsis:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two instances preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. Where A-Iso compares well-founded parts by the *single* invariant (d_M, CFix), A-Iso∞ compares persistent parts by the *necessarily hierarchical* (n_M, CPer, AOI) — the asymmetry forced by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility). On the SC-1 sub-class the AOI invariant reduces to CNF∞.
 
 **Source:** CRPT; aspect dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism); from [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
 
-*Novelty Note.* **Basis (credited):** [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
+*Novelty Note.* **Basis (credited):** [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two instances preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
 Φ : ∞_{M₁} → ∞_{M₂} is a **persistent aspect-restricted isomorphism** if Φ is a bijection preserving ρ_{M₁}/ρ_{M₂}, the reachability depth n_M, the canonical persistent representative CPer, and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) up to ≃ ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)); on SC-1 elements this includes CNF∞ ([`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)). The faithful-embedding reading of `Inst-Emb`/`Iso-Sat` transfers verbatim, with the single invariant (d_M, CFix) replaced by the hierarchical (n_M, CPer, AOI) and "discrete" replaced by "skeletal-persistent" (orbit-type Type P, where the AOI hierarchy collapses to a single class).
 
@@ -508,7 +508,7 @@ On a stratum (ℬ_M for the convergent aspect), a map Φ is an `A-Iso` iff it is
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.2.T8 | `Iso-Dual` | | **Novel** |
-**Synopsis:** A-Iso and A-Iso∞ are exchanged by the WF/NWF aspect duality. The duality is **graded**: at the total-representative level it is a clean 1:1 correspondence (d_M ↔ n_M, CFix ↔ CPer, PA-WN ↔ PA-Reach); at the complete-classifier level it is *necessarily* asymmetric — a single invariant (CFix, `CNF=CR`) on ↓_M dualizes to a *hierarchy* (the AOI hierarchy) on ∞_M, because [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves no single persistent invariant exists. So the finite cross-foundation isomorphisms have genuine persistent duals; concrete instances (ZFA, persistent categories, coinductive types) follow once those persistent models are built.
+**Synopsis:** A-Iso and A-Iso∞ are exchanged by the WF/NWF aspect duality. The duality is **graded**: at the total-representative level it is a clean 1:1 correspondence (d_M ↔ n_M, CFix ↔ CPer, PA-WN ↔ PA-Reach); at the complete-classifier level it is *necessarily* asymmetric — a single invariant (CFix, `CNF=CR`) on ↓_M dualizes to a *hierarchy* (the AOI hierarchy) on ∞_M, because [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves no single persistent invariant exists. So the finite cross-foundation isomorphisms have genuine persistent duals; concrete instances (ZFA, persistent categories, coinductive types) follow once those persistent instances are built.
 
 **Source:** CRPT; from [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) + the aspect/mode duality (R1.4) + [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality).
 
@@ -543,7 +543,7 @@ Hence Φ is an `A-Iso` iff σ_dual(Φ) is an `A-Iso∞`. The saturation characte
 
 *Novelty Note.* **Basis (credited):** [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms). **New:** Scope of Iso-Dual and the deferred concrete persistent instances. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-`Iso-Dual` establishes the *duality of the notions* and that each finite A-Iso has a persistent dual on the shift-convergent skeleton; it does **not** assert concrete persistent foundational isomorphisms. An instance Φ_ZC^∞ : ZFA ≅ Cat_{∞,sc} ≅ HoTT_{∞,sc} requires those domains as complete CRPT persistent models — separate work. (In the category instantiation the dual invariant is already pinned down: CNF∞ = cardinality class of Ob, orbit-type Type P — the exact NWF-dual of d_Cat = |Ob| with terminal 0_Cat.)
+`Iso-Dual` establishes the *duality of the notions* and that each finite A-Iso has a persistent dual on the shift-convergent skeleton; it does **not** assert concrete persistent foundational isomorphisms. An instance Φ_ZC^∞ : ZFA ≅ Cat_{∞,sc} ≅ HoTT_{∞,sc} requires those domains as complete CRPT persistent instances — separate work. (In the category instantiation the dual invariant is already pinned down: CNF∞ = cardinality class of Ob, orbit-type Type P — the exact NWF-dual of d_Cat = |Ob| with terminal 0_Cat.)
 
 ---
 
@@ -643,7 +643,7 @@ the appropriate carrier.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.3.D5 | `L-Mod` |  | **Imported** |
-**Synopsis:** An L-structure M is a model of a theory T (written M ⊧ T) when it satisfies every sentence of T. The class Mod(T) of all such models is the semantic content of the theory and the object compared with Mod_CRPT in the Model Correspondence Theorem.
+**Synopsis:** An L-structure M is a model of a theory T (written M ⊧ T) when it satisfies every sentence of T. The class Mod(T) of all such models is the semantic content of the theory and the object compared with Inst_CRPT in the Model Correspondence Theorem.
 
 **Source:** Chang & Keisler [1990] §1.5; Hodges [1997] §2.4 — model of a theory.
 
@@ -694,7 +694,7 @@ standard and preserves the Tarski definition on the restricted model.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.3.D8 | `L-Hom` |  | **Imported** |
-**Synopsis:** An L-homomorphism is a sort-indexed family of maps between L-structures that preserves every function symbol and every relation symbol of the signature. It is the model-theoretic counterpart of the CRPT model homomorphism [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Synopsis:** An L-homomorphism is a sort-indexed family of maps between L-structures that preserves every function symbol and every relation symbol of the signature. It is the model-theoretic counterpart of the CRPT model homomorphism [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
 **Source:** Hodges [1997] §1.3; Chang & Keisler [1990] §3.4 — L-homomorphism.
 
@@ -712,7 +712,7 @@ L-homomorphism.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.3.D9 | `L-ModCat` |  | **Imported** |
-**Synopsis:** The category Mod(L, T) has the models of an L-theory T as objects and L-homomorphisms as morphisms. It is the model-theoretic category that the Model Correspondence Theorem ([`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence)) compares with the category Mod_CRPT.
+**Synopsis:** The category Mod(L, T) has the models of an L-theory T as objects and L-homomorphisms as morphisms. It is the model-theoretic category that the Model Correspondence Theorem ([`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence)) compares with the category Inst_CRPT.
 
 **Source:** Chang & Keisler [1990] §3.4; Hodges [1997] §3.6 — category of L-models.
 
@@ -1054,21 +1054,21 @@ This exactly captures the PA-* scope declarations of [`Ax-Scope` (R1.5.D1)](CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.3.T1 | `Mod-Corr` |  | **Novel** |
-**Synopsis:** The Model Correspondence theorem: the category of T_CRPT-models (structures satisfying all PA-* axioms) is equivalent as a category to Mod_CRPT. The equivalence sends each T_CRPT-model to its corresponding CRPT model and each T_CRPT-homomorphism to the corresponding CRPT homomorphism. Model theory and categorical model theory give the same objects.
+**Synopsis:** The Model Correspondence theorem: the category of T_CRPT-models (structures satisfying all PA-* axioms) is equivalent as a category to Inst_CRPT. The equivalence sends each T_CRPT-model to its corresponding CRPT model and each T_CRPT-homomorphism to the corresponding CRPT homomorphism. Model theory and categorical model theory give the same objects.
 
-**Source:** CRPT; from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+**Source:** CRPT; from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model). **New:** The Model Correspondence theorem: the category of T_CRPT-models (structures satisfying all PA-* axioms) is equivalent as a category to Mod_CRPT. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance). **New:** The Model Correspondence theorem: the category of T_CRPT-models (structures satisfying all PA-* axioms) is equivalent as a category to Inst_CRPT. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-A Σ_CRPT-structure M is a CRPT model (in the sense of [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) of the anchor) if and only if M is a scope-aware model of T_CRPT
+A Σ_CRPT-structure M is a CRPT model (in the sense of [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance) of the anchor) if and only if M is a scope-aware model of T_CRPT
 ([`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction)), i.e., there exists a scope assignment σ such that
-M ⊧_σ T_CRPT and σ satisfies the three conditions of [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+M ⊧_σ T_CRPT and σ satisfies the three conditions of [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
 *Proof.*
 
 **(⟹) Every CRPT model is a scope-aware model of T_CRPT.**
 
-Let N be a CRPT model. By [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model), N has:
+Let N be a CRPT model. By [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance), N has:
 1. A substrate (𝒰_N, →_ρ, →_σ) satisfying R1.1 substrate conditions.
 2. A projection operator ρ_N satisfying C1 and C2 ([`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
 3. An axiom profile PA-Profile_N assigning each PA-X a scope.
@@ -1097,7 +1097,7 @@ We verify each sentence of T_CRPT:
 - **(C2):** ρ_N satisfies C2 by Def (Projection Operator on (𝒰_M,→_ρ) of the anchor. Str(N) ⊧ (C2). ✓
 
 - **PA-WN through PA-Reach:** For each PA-X with PA-Profile_N(PA-X) ≠ Fails:
-  By [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) Conditions 2 and 3 (consistency + witness), the non-failed
+  By [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance) Conditions 2 and 3 (consistency + witness), the non-failed
   scoped PA-* axioms are satisfied by N itself. Specifically:
   - If PA-Profile_N(PA-X) = Global: N ⊧ PA-X (holds for all of 𝒰_N). ✓
   - If PA-Profile_N(PA-X) = Scoped(S): N ⊧ (PA-X)|_S (holds on S). ✓
@@ -1129,11 +1129,11 @@ We construct a CRPT model Mdl(M) from M:
 - **model-local axioms:** Set LA_{Mdl(M)} ⊇ {the Observable contract for
   Observable^M} plus any other instantiation commitments. ✓
 
-Verify the three conditions of [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model):
+Verify the three conditions of [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance):
 
 1. **Non-triviality:** This is checked at PA-profile level. By construction,
    PA-Profile_{Mdl(M)}(PA-X) := σ(PA-X). If σ has at least one PA-X with scope
-   Global or `Scoped(S ≠ ∅)`, then Condition 1 of [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) holds.
+   Global or `Scoped(S ≠ ∅)`, then Condition 1 of [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance) holds.
    This is exactly the non-triviality side-condition used in the correspondence. ✓
 
 2. **Consistency:** M⊧_σ T_CRPT is the consistency witness: M satisfies all
@@ -1172,19 +1172,19 @@ with scope-aware satisfaction ([`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#s
 | **Theorem** | R4.3.T2 | `Hom-Corr` |  | **Novel** |
 **Synopsis:** The Homomorphism Correspondence theorem: every CRPT model homomorphism is an L(Σ_CRPT)-homomorphism that additionally preserves the canonical form (Φ ∘ CNF = CNF ∘ Φ). Morphisms therefore correspond on both sides of the model/theory equivalence.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism). **New:** The Homomorphism Correspondence theorem: every CRPT model homomorphism is an L(Σ_CRPT)-homomorphism that additionally preserves the canonical form (Φ ∘ CNF = CNF ∘ Φ). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism). **New:** The Homomorphism Correspondence theorem: every CRPT model homomorphism is an L(Σ_CRPT)-homomorphism that additionally preserves the canonical form (Φ ∘ CNF = CNF ∘ Φ). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let N₁, N₂ be CRPT models (= CRPT models, by [`Term-Just1` (R4.3.C1)](CRPT_OMEGA_TOWER_R4.md#terminology-justified)) and
-let Φ : N₁ → N₂ be a model homomorphism ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) of the anchor). Then Φ
+let Φ : N₁ → N₂ be a model homomorphism ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) of the anchor). Then Φ
 is an L(Σ_CRPT)-homomorphism from Str(N₁) to Str(N₂) (in the sense of Definition
 [`L-Mod` (R4.3.D5)](CRPT_OMEGA_TOWER_R4.md#l-model-of-a-theory)) that additionally preserves the canonical form:
 Φ ∘ CNF_{N₁} = CNF_{N₂} ∘ Φ.
 
 *Proof.*
 
-A model homomorphism Φ : N₁ → N₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) of the anchor) is a function
+A model homomorphism Φ : N₁ → N₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) of the anchor) is a function
 Φ_U : 𝒰_{D₁} → 𝒰_{D₂} satisfying:
 - (Φ_R) Reduction preservation: x →_ρ^{D₁} y ⟹ Φ(x) →_ρ^{D₂} Φ(y).
 - (Φ_E) Equivalence preservation: x ≃_{N₁} y ⟹ Φ(x) ≃_{N₂} Φ(y).
@@ -1212,9 +1212,9 @@ We verify Φ is a Σ_CRPT-homomorphism ([`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.
   Φ(x) = Φ(ρ_{N₁}(x)) ≃_{N₂} ρ_{N₂}(Φ(x)), Φ(x) is a fixpoint of ≃_{N₂}
   (hence Fix^{D₂}(Φ(x)) holds up to ≃). ✓
 
-- **CNF preservation:** The anchor's [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) requires Φ(CNF_{N₁}(x)) =
+- **CNF preservation:** The anchor's [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) requires Φ(CNF_{N₁}(x)) =
   CNF_{N₂}(Φ(x)) explicitly (condition Φ_ρ already implies this for elements
-  in ↓_M by [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) of the anchor). ✓
+  in ↓_M by [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) of the anchor). ✓
 
 Therefore Φ is an L(Σ_CRPT)-homomorphism preserving CNF. ∎
 
@@ -1236,33 +1236,33 @@ morphism" is equivalent to "CRPT model homomorphism" per [`Hom-Corr` (R4.3.T2)](
 
 ---
 
-## The Category Mod_CRPT
+## The Category Inst_CRPT
 
 ### Categorical Equivalence
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.3.T3 | `Cat-Eq` |  | **Novel** |
-**Synopsis:** The Category Equivalence theorem: Mod_CRPT is equivalent (as a category) to the category of T_CRPT-models with elementary embeddings as morphisms. An elementary embedding is a homomorphism that preserves and reflects all T_CRPT-sentences. The equivalence uses the Keisler-Shelah isomorphism theorem to identify isomorphic objects.
+**Synopsis:** The Category Equivalence theorem: Inst_CRPT is equivalent (as a category) to the category of T_CRPT-models with elementary embeddings as morphisms. An elementary embedding is a homomorphism that preserves and reflects all T_CRPT-sentences. The equivalence uses the Keisler-Shelah isomorphism theorem to identify isomorphic objects.
 
 **Source:** CRPT; from [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`Hom-Corr` (R4.3.T2)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-correspondence).
 
-*Novelty Note.* **Basis (credited):** [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`Hom-Corr` (R4.3.T2)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-correspondence). **New:** The Category Equivalence theorem: Mod_CRPT is equivalent (as a category) to the category of T_CRPT-models with elementary embeddings as morphisms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`Hom-Corr` (R4.3.T2)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-correspondence). **New:** The Category Equivalence theorem: Inst_CRPT is equivalent (as a category) to the category of T_CRPT-models with elementary embeddings as morphisms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The category Mod_CRPT of CRPT models and model homomorphisms ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) of the anchor; R4.2) is isomorphic to the category Mod(Σ_CRPT, T_CRPT) of
+The category Inst_CRPT of CRPT models and model homomorphisms ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) of the anchor; R4.2) is isomorphic to the category Mod(Σ_CRPT, T_CRPT) of
 scope-aware Σ_CRPT-models of T_CRPT with CNF-preserving L(Σ_CRPT)-homomorphisms.
 
 *Proof.*
 
 Define two functors:
 
-**F : Mod_CRPT → Mod(Σ_CRPT, T_CRPT):**
+**F : Inst_CRPT → Mod(Σ_CRPT, T_CRPT):**
 - On objects: F(D) = Str(N) (the Σ_CRPT-structure of [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence), ⟹ direction).
 - On morphisms: F(Φ) = Φ_U (the underlying function, which is an
   L(Σ_CRPT)-homomorphism by [`Hom-Corr` (R4.3.T2)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-correspondence)).
 F is well-defined: Str(N) ⊧ T_CRPT by [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence); Φ_U is a homomorphism by
 [`Hom-Corr` (R4.3.T2)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-correspondence).
 
-**G : Mod(Σ_CRPT, T_CRPT) → Mod_CRPT:**
+**G : Mod(Σ_CRPT, T_CRPT) → Inst_CRPT:**
 - On objects: G(M) = Mdl(M) (the CRPT model of [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence), ⟸ direction).
 - On morphisms: G(h) = h (an L(Σ_CRPT)-homomorphism; checking it satisfies Φ_R,
   Φ_E, Φ_ρ, Φ_LA requires that h preserves the structures used in those
@@ -1279,24 +1279,24 @@ from Str(N). By construction, G(F(D)) = D (same substrate, projection operator,
 axiom profile). ✓
 
 The functors are mutually inverse natural transformations (naturality is
-component-wise on morphisms by the definitions). Hence Mod_CRPT ≅ Mod(Σ_CRPT, T_CRPT)
+component-wise on morphisms by the definitions). Hence Inst_CRPT ≅ Mod(Σ_CRPT, T_CRPT)
 as categories. ∎
 
-### Mod_CRPT is Category of T_CRPT-Models
+### Inst_CRPT is Category of T_CRPT-Models
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R4.3.C3 | `Mod=T` |  | **Derived** |
-**Synopsis:** Confirms that the notation Mod_CRPT for the category of CRPT models is consistent with standard model-theoretic usage Mod(T): by the Category Equivalence, Mod_CRPT is literally the category of models of the theory T_CRPT.
+**Synopsis:** Confirms that the notation Inst_CRPT for the category of CRPT models is consistent with standard model-theoretic usage Mod(T): by the Category Equivalence, Inst_CRPT is literally the category of models of the theory T_CRPT.
 
 **Source:** CRPT; corollary of [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence).
 
 *Derivation:* composed from [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence); no content beyond the composition.
 
-The category Mod_CRPT
+The category Inst_CRPT
 the *category of CRPT models*, consistent with standard model-theoretic notation
 (Mod(T) for the category of models of a theory T; [CK90 §3.4]).
 
-*Proof.* Immediate from [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence): the categorical equivalence identifies Mod_CRPT with Mod(T_CRPT), so the notation agrees with the standard usage. ∎
+*Proof.* Immediate from [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence): the categorical equivalence identifies Inst_CRPT with Mod(T_CRPT), so the notation agrees with the standard usage. ∎
 
 ---
 
@@ -1330,12 +1330,12 @@ are purely semantic (the axioms hold in specific structures), not proof-theoreti
 ### What "CRPT model" means and does not mean
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R4.3.R3 | `CRPT-Mod-Scope` |  | **Derived** |
+| **Remark** | R4.3.R3 | `CRPT-Inst-Scope` |  | **Derived** |
 **Synopsis:** Clarifies what "CRPT model" means: a Σ_CRPT-structure satisfying the PA-* axioms in their declared scopes. It is not an informal analogy or simplification, and it need not satisfy every axiom globally — scope declarations (Scoped / Vacuous / Fails) are first-class.
 
-**Source:** CRPT; from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+**Source:** CRPT; from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
-*Derivation:* composed from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model); no content beyond the composition.
+*Derivation:* composed from [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance); no content beyond the composition.
 
 A *CRPT model* (= CRPT model) is a scope-aware model of T_CRPT.
 This means:
@@ -1364,19 +1364,19 @@ asserts that each persistent ρ-orbit converges in 𝒯. Global substrate condit
 TopSep(𝒯) and continuity of ρ ensure the topological branch of CFix is
 well-defined and unique.
 
-### Category Mod_CRPT is large
+### Category Inst_CRPT is large
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R4.3.R5 | `Mod-Large` |  | **Novel** |
-**Synopsis:** Mod_CRPT is a proper-class-sized (large) category, since Σ_CRPT-structures of every cardinality exist. This raises no set-theoretic paradox under the standard treatment of large categories.
+**Synopsis:** Inst_CRPT is a proper-class-sized (large) category, since Σ_CRPT-structures of every cardinality exist. This raises no set-theoretic paradox under the standard treatment of large categories.
 
 **Source:** CRPT; large-category treatment after Mac Lane [1971] §I.6.
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** Mod_CRPT is a proper-class-sized (large) category, since Σ_CRPT-structures of every cardinality exist. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** Inst_CRPT is a proper-class-sized (large) category, since Σ_CRPT-structures of every cardinality exist. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The category Mod_CRPT has a proper
+The category Inst_CRPT has a proper
 class of objects (because Σ_CRPT-structures of any cardinality exist), consistent
-with the anchor statement "Mod_CRPT is a (possibly large) category." No set-theoretic
+with the anchor statement "Inst_CRPT is a (possibly large) category." No set-theoretic
 paradox arises; this follows from standard category-theoretic treatment of large
 categories [MacLane 1971 §I.6].
 
@@ -1387,9 +1387,9 @@ categories [MacLane 1971 §I.6].
 | **Theorem** | R4.3.T4 | `FOL-Fin` |  | **Novel** |
 **Synopsis:** The FOL-finiteness theorem: on finite CRPT models, T_CRPT collapses to its first-order fragment (every second-order assumption reduces to a first-order approximation schema), so finite CRPT models are exactly the finite models of T_CRPT^{FOL}. For infinite models the full SOL form is required.
 
-**Source:** CRPT; from [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`SO-Ext` (R4.3.D6)](CRPT_OMEGA_TOWER_R4.md#second-order-extension); CRPT instance of [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-model-collapse).
+**Source:** CRPT; from [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`SO-Ext` (R4.3.D6)](CRPT_OMEGA_TOWER_R4.md#second-order-extension); CRPT instance of [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-instance-collapse).
 
-*Novelty Note.* **Basis (credited):** [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`SO-Ext` (R4.3.D6)](CRPT_OMEGA_TOWER_R4.md#second-order-extension) + [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-model-collapse). **New:** The FOL-finiteness theorem: on finite CRPT models, T_CRPT collapses to its first-order fragment (every second-order assumption reduces to a first-order approximation schema), so finite CRPT models are exactly the finite models of T_CRPT^{FOL}. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Mod-Corr` (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence) + [`SO-Ext` (R4.3.D6)](CRPT_OMEGA_TOWER_R4.md#second-order-extension) + [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-instance-collapse). **New:** The FOL-finiteness theorem: on finite CRPT models, T_CRPT collapses to its first-order fragment (every second-order assumption reduces to a first-order approximation schema), so finite CRPT models are exactly the finite models of T_CRPT^{FOL}. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *T_CRPT restricted to finite CRPT models is equivalent to its first-order fragment.
 Precisely: a finite Σ_CRPT-structure M is a CRPT model (satisfies [`Mod-Corr`
@@ -1455,7 +1455,7 @@ FOL approximation captures exactly.) Therefore M ⊧ T_CRPT under scope-aware
 satisfaction (`Scope-Sat` R4.3.D12), so M is a CRPT model by [`Mod-Corr`
 (R4.3.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-model-correspondence). ✓
 
-*Remark (Grounding of R0.7.T2).* [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-model-collapse) states universally
+*Remark (Grounding of R0.7.T2).* [`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-instance-collapse) states universally
 that for any projection system Π satisfying the SOL-Nec conditions, the finite-
 model restriction is FOL-equivalent. [`FOL-Fin` (R4.3.T4)](CRPT_OMEGA_TOWER_R4.md#fol-completeness-for-finite-crpt-models) is the CRPT instance
 of that universal theorem, confirming it for the specific 14 SOL assumptions of
@@ -1468,12 +1468,12 @@ T_CRPT. ∎
 ### CRPT Model
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.3.D13 | `CRPT-Mod-R4.3` |  | **Novel** |
-**Synopsis:** Formal-theory restatement of "CRPT model": a scope-aware model of T_CRPT realised as a Σ_CRPT-structure satisfying the substrate conditions, C1, C2, and the applicable PA-* axioms in their declared scopes. Equivalent to [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+| **Definition** | R4.3.D13 | `CRPT-Inst-R4.3` |  | **Novel** |
+**Synopsis:** Formal-theory restatement of "CRPT model": a scope-aware model of T_CRPT realised as a Σ_CRPT-structure satisfying the substrate conditions, C1, C2, and the applicable PA-* axioms in their declared scopes. Equivalent to [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
-**Source:** CRPT; from [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt) + [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction); restates [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model).
+**Source:** CRPT; from [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt) + [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction); restates [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
 
-*Novelty Note.* **Basis (credited):** [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt) + [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model). **New:** Formal-theory restatement of "CRPT model": a scope-aware model of T_CRPT realised as a Σ_CRPT-structure satisfying the substrate conditions, C1, C2, and the applicable PA-* axioms in their declared scopes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt) + [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance). **New:** Formal-theory restatement of "CRPT model": a scope-aware model of T_CRPT realised as a Σ_CRPT-structure satisfying the substrate conditions, C1, C2, and the applicable PA-* axioms in their declared scopes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 A *CRPT model* is a scope-aware model of T_CRPT ([`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt)), equipoised
 with a Σ_CRPT-structure ([`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt)) satisfying the substrate conditions,
@@ -1483,41 +1483,41 @@ C1, C2, and the applicable PA-* axioms in their declared scopes.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.3.D14 | `CRPT-Hom` |  | **Novel** |
-**Synopsis:** Formal-theory restatement of "CRPT model homomorphism": a model homomorphism Φ : N₁ → N₂, equivalently a CNF-preserving L(Σ_CRPT)-homomorphism. Equivalent to [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Synopsis:** Formal-theory restatement of "CRPT model homomorphism": a model homomorphism Φ : N₁ → N₂, equivalently a CNF-preserving L(Σ_CRPT)-homomorphism. Equivalent to [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-**Source:** CRPT; restates [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) via [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism).
+**Source:** CRPT; restates [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) via [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism). **New:** Formal-theory restatement of "CRPT model homomorphism": a model homomorphism Φ : N₁ → N₂, equivalently a CNF-preserving L(Σ_CRPT)-homomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism). **New:** Formal-theory restatement of "CRPT model homomorphism": a model homomorphism Φ : N₁ → N₂, equivalently a CNF-preserving L(Σ_CRPT)-homomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A *CRPT model homomorphism* is a model homomorphism Φ : N₁ → N₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)
+A *CRPT model homomorphism* is a model homomorphism Φ : N₁ → N₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂)
 of the anchor). Equivalently, it is an L(Σ_CRPT)-homomorphism ([`L-Hom` (R4.3.D8)](CRPT_OMEGA_TOWER_R4.md#l-homomorphism))
 preserving CNF.
 
-### Category Mod_CRPT
+### Category Inst_CRPT
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.3.D15 | `Mod_CRPT-R4.3` | Mod_CRPT | **Novel** |
-**Synopsis:** Formal-theory restatement of the category Mod_CRPT — CRPT models and CRPT model homomorphisms — which by [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) is isomorphic to the category of scope-aware Σ_CRPT-models of T_CRPT.
+| **Definition** | R4.3.D15 | `Inst_CRPT-R4.3` | Inst_CRPT | **Novel** |
+**Synopsis:** Formal-theory restatement of the category Inst_CRPT — CRPT models and CRPT model homomorphisms — which by [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) is isomorphic to the category of scope-aware Σ_CRPT-models of T_CRPT.
 
-**Source:** CRPT; from [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence); restates [`Mod_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-mod_crpt).
+**Source:** CRPT; from [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence); restates [`Inst_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-inst_crpt).
 
-*Novelty Note.* **Basis (credited):** [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) + [`Mod_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-mod_crpt). **New:** Formal-theory restatement of the category Mod_CRPT — CRPT models and CRPT model homomorphisms — which by [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) is isomorphic to the category of scope-aware Σ_CRPT-models of T_CRPT. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) + [`Inst_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-inst_crpt). **New:** Formal-theory restatement of the category Inst_CRPT — CRPT models and CRPT model homomorphisms — which by [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence) is isomorphic to the category of scope-aware Σ_CRPT-models of T_CRPT. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-The *category Mod_CRPT* is the category of CRPT models and CRPT model
+The *category Inst_CRPT* is the category of CRPT models and CRPT model
 homomorphisms. By [`Cat-Eq` (R4.3.T3)](CRPT_OMEGA_TOWER_R4.md#categorical-equivalence), it is isomorphic to the category of scope-aware
 Σ_CRPT-models of T_CRPT with homomorphisms.
 
 ---
 
-## R4.4 — Model Order
+## R4.4 — Instance Order
 
 ### Refinement Order ⊑
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.4.D1 | `⊑` | ⊑ | **Specialized** |
-**Synopsis:** The refinement order M₁ ⊑ M₂ holds when M₁'s universe embeds in M₂'s, M₂'s reduction relation restricts to M₁'s on the shared universe, and M₁'s observable equivalence implies M₂'s there. It orders CRPT models by structural inclusion.
+**Synopsis:** The refinement order M₁ ⊑ M₂ holds when M₁'s universe embeds in M₂'s, M₂'s reduction relation restricts to M₁'s on the shared universe, and M₁'s observable equivalence implies M₂'s there. It orders CRPT instances by structural inclusion.
 
-**Source:** Cousot & Cousot [1977] POPL — abstract-interpretation refinement order, applied to CRPT models.
+**Source:** Cousot & Cousot [1977] POPL — abstract-interpretation refinement order, applied to CRPT instances.
 
 M₁ ⊑ M₂ if 𝒰_{M₁} ⊆ 𝒰_{M₂},
 →_ρ^{M₁} ⊇ →_ρ^{M₂} ∩ (𝒰_{M₁} × 𝒰_{M₁}), and ≃_{M₁} ⟹ ≃_{M₂} restricted to 𝒰_{M₁}.
@@ -1526,13 +1526,13 @@ M₁ ⊑ M₂ if 𝒰_{M₁} ⊆ 𝒰_{M₂},
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.4.T1 | `⊑-PO` |  | **Novel** |
-**Synopsis:** The refinement order ⊑ is a partial order on CRPT models: reflexive, transitive, and antisymmetric. Models related by mutual refinement agree on all their defining data, hence are equal.
+**Synopsis:** The refinement order ⊑ is a partial order on CRPT instances: reflexive, transitive, and antisymmetric. Instances related by mutual refinement agree on all their defining data, hence are equal.
 
 **Source:** CRPT; from [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-).
 
-*Novelty Note.* **Basis (credited):** [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-). **New:** The refinement order ⊑ is a partial order on CRPT models: reflexive, transitive, and antisymmetric. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-). **New:** The refinement order ⊑ is a partial order on CRPT instances: reflexive, transitive, and antisymmetric. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-(Models, ⊑) is a poset: reflexive
+(Instances, ⊑) is a poset: reflexive
 (M ⊑ M via inclusions), transitive (chain of inclusions), antisymmetric.
 
 *Proof.*
@@ -1550,9 +1550,9 @@ Therefore ⊑ is a partial order. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.4.D2 | `⪯` | ⪯ | **Specialized** |
-**Synopsis:** The expressiveness order M₁ ⪯ M₂ holds when M₁ embeds injectively into M₂. It compares models by representational capacity, independent of universe inclusion (unlike the refinement order ⊑).
+**Synopsis:** The expressiveness order M₁ ⪯ M₂ holds when M₁ embeds injectively into M₂. It compares instances by representational capacity, independent of universe inclusion (unlike the refinement order ⊑).
 
-**Source:** Cousot & Cousot [1977] POPL — abstract-interpretation expressiveness order, applied to CRPT models.
+**Source:** Cousot & Cousot [1977] POPL — abstract-interpretation expressiveness order, applied to CRPT instances.
 
 M₁ ⪯ M₂ if ∃ embedding Φ : M₁ → M₂ with
 Φ_U injective.
@@ -1561,13 +1561,13 @@ M₁ ⪯ M₂ if ∃ embedding Φ : M₁ → M₂ with
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.4.T2 | `⪯-Pre` |  | **Novel** |
-**Synopsis:** The expressiveness order ⪯ is a preorder (reflexive and transitive) but not antisymmetric in general: distinct presentations of isomorphic structures can embed injectively into each other without being identical model descriptions.
+**Synopsis:** The expressiveness order ⪯ is a preorder (reflexive and transitive) but not antisymmetric in general: distinct presentations of isomorphic structures can embed injectively into each other without being identical instance descriptions.
 
 **Source:** CRPT; from [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-).
 
-*Novelty Note.* **Basis (credited):** [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-). **New:** The expressiveness order ⪯ is a preorder (reflexive and transitive) but not antisymmetric in general: distinct presentations of isomorphic structures can embed injectively into each other without being identical model descriptions. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-). **New:** The expressiveness order ⪯ is a preorder (reflexive and transitive) but not antisymmetric in general: distinct presentations of isomorphic structures can embed injectively into each other without being identical instance descriptions. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-(Models, ⪯) is reflexive and transitive but
+(Instances, ⪯) is reflexive and transitive but
 not antisymmetric in general.
 
 *Proof.*
@@ -1576,14 +1576,14 @@ not antisymmetric in general.
  then Ψ∘Φ : M₁ → M₃ is injective, so M₁ ⪯ M₃.
 - Not antisymmetric in general: two distinct presentations of isomorphic structures
  can embed into each other injectively while not being syntactically identical as
- model descriptions.
+ instance descriptions.
 Hence ⪯ is a preorder, not necessarily a partial order. ∎
 
 ### PA-* Profile Lattice
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.4.T3 | `Ax-Lat` |  | **Novel** |
-**Synopsis:** The PA-* axiom profiles form a bounded (Boolean) lattice (𝒫(𝔄), ⊆) over the projection axioms — intersection as meet, union as join, ∅ as bottom, the full set as top. This organizes all possible CRPT model profiles into a single lattice.
+**Synopsis:** The PA-* axiom profiles form a bounded (Boolean) lattice (𝒫(𝔄), ⊆) over the projection axioms — intersection as meet, union as join, ∅ as bottom, the full set as top. This organizes all possible CRPT instance profiles into a single lattice.
 
 **Source:** CRPT; from the PA-* axiom system (R1.2–R1.3).
 
@@ -1606,14 +1606,14 @@ is a bounded lattice. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.4.T4 | `Sub-Ord` |  | **Novel** |
-**Synopsis:** The refinement order ⊑ descends to isomorphism classes of models: [M₁] ⊑ [M₂] is well-defined independent of representatives, because isomorphisms transport all the data defining ⊑. The order is therefore substrate-neutral.
+**Synopsis:** The refinement order ⊑ descends to isomorphism classes of instances: [M₁] ⊑ [M₂] is well-defined independent of representatives, because isomorphisms transport all the data defining ⊑. The order is therefore substrate-neutral.
 
 **Source:** CRPT; from [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-) + [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism).
 
-*Novelty Note.* **Basis (credited):** [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-) + [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** The refinement order ⊑ descends to isomorphism classes of models: [M₁] ⊑ [M₂] is well-defined independent of representatives, because isomorphisms transport all the data defining ⊑. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`⊑` (R4.4.D1)](CRPT_OMEGA_TOWER_R4.md#refinement-order-) + [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** The refinement order ⊑ descends to isomorphism classes of instances: [M₁] ⊑ [M₂] is well-defined independent of representatives, because isomorphisms transport all the data defining ⊑. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The refinement order ⊑ descends
-to equivalence classes [M] under model isomorphism: [M₁] ⊑ [M₂] iff some
+to equivalence classes [M] under instance isomorphism: [M₁] ⊑ [M₂] iff some
 representative of [M₁] refines some representative of [M₂].
 
 *Proof.* Let M₁ ≅ M₁' and M₂ ≅ M₂'. Suppose M₁ ⊑ M₂. Isomorphisms transport universe
@@ -1625,40 +1625,40 @@ representatives). Therefore refinement descends to isomorphism classes. ∎
 
 ---
 
-## R4.5 — The Category of CRPT Models
+## R4.5 — The Category of CRPT Instances
 
 *Purpose.* This section formalizes the category-theoretic structure underlying all CRPT
-models and their interactions: the category object Mod_CRPT, the identity morphisms, the
+instances and their interactions: the category object Inst_CRPT, the identity morphisms, the
 closure of composition, and the category laws — proved, not asserted. **Scope criterion:**
 R4.2 owns the *morphism notion* (`Hom` and its preservation theory); this section owns the
 *category structure built on it* — identities, composition closure, and the laws. The
-category Mod_CRPT is the foundational abstraction that allows uniform treatment of
-instantiation, composition, and model transformation.
+category Inst_CRPT is the foundational abstraction that allows uniform treatment of
+instantiation, composition, and instance transformation.
 
-### The Category Mod_CRPT
+### The Category Inst_CRPT
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.5.D1 | `Mod_CRPT-Cat` | Mod_CRPT | **Novel** |
-**Synopsis:** The category of CRPT models: objects are the CRPT models, morphisms are the canonical model homomorphisms, composition is function composition of underlying maps, and identities are the identity morphisms. The data is assembled here; closure of composition is [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure), the laws are [`Cat-Laws` (R4.5.T2)](CRPT_OMEGA_TOWER_R4.md#category-laws).
+| **Definition** | R4.5.D1 | `Inst_CRPT-Cat` | Inst_CRPT | **Novel** |
+**Synopsis:** The category of CRPT instances: objects are the CRPT instances, morphisms are the canonical instance homomorphisms, composition is function composition of underlying maps, and identities are the identity morphisms. The data is assembled here; closure of composition is [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure), the laws are [`Cat-Laws` (R4.5.T2)](CRPT_OMEGA_TOWER_R4.md#category-laws).
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure). **New:** The category of CRPT models: objects are the CRPT models, morphisms are the canonical model homomorphisms, composition is function composition of underlying maps, and identities are the identity morphisms. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure). **New:** The category of CRPT instances: objects are the CRPT instances, morphisms are the canonical instance homomorphisms, composition is function composition of underlying maps, and identities are the identity morphisms. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-The **category of CRPT models** Mod_CRPT is defined as:
+The **category of CRPT instances** Inst_CRPT is defined as:
 
-**Objects:**  All CRPT models M = (𝒰_M, →_ρ, →_σ, ρ_M, ≃_M, axiom profile) satisfying 
+**Objects:**  All CRPT instances M = (𝒰_M, →_ρ, →_σ, ρ_M, ≃_M, axiom profile) satisfying 
 the PA-axiom system (PA-WN, PA-Conf, PA-Fix, etc., with aspect-specific profiles).
 
-**Morphisms:** A morphism Φ : M₁ → M₂ is a CRPT model homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂): a function Φ_𝒰 : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions —
+**Morphisms:** A morphism Φ : M₁ → M₂ is a CRPT instance homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂): a function Φ_𝒰 : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions —
 
 - **Φ_R (reduction):**  x →_ρ y in M₁ ⟹ Φ_𝒰(x) →_ρ Φ_𝒰(y) in M₂
 - **Φ_E (equivalence):**  x ≃_{M₁} y ⟹ Φ_𝒰(x) ≃_{M₂} Φ_𝒰(y)
 - **Φ_ρ (projection):**  Φ_𝒰(ρ_{M₁}(x)) ≃_{M₂} ρ_{M₂}(Φ_𝒰(x)) for all x ∈ 𝒰_{M₁}
 - **Φ_LA (local-axiom compatibility):**  the pushforward of each local axiom of M₁ is consistent with LA_{M₂}
 
-No separate →_σ-preservation condition is imposed; this is exactly [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+No separate →_σ-preservation condition is imposed; this is exactly [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
 **Composition:** the composite of `Hom`-morphisms, closed by [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure).
 
@@ -1671,13 +1671,13 @@ The category laws hold by [`Cat-Laws` (R4.5.T2)](CRPT_OMEGA_TOWER_R4.md#category
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.5.D2 | `Id-Mor` | id_M | **Novel** |
-**Synopsis:** The identity morphism on a CRPT model M is the identity function on its universe; it satisfies all four homomorphism conditions trivially, giving every object of Mod_CRPT its unit.
+**Synopsis:** The identity morphism on a CRPT instance M is the identity function on its universe; it satisfies all four homomorphism conditions trivially, giving every object of Inst_CRPT its unit.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** The identity morphism on a CRPT model M is the identity function on its universe; it satisfies all four homomorphism conditions trivially, giving every object of Mod_CRPT its unit. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂). **New:** The identity morphism on a CRPT instance M is the identity function on its universe; it satisfies all four homomorphism conditions trivially, giving every object of Inst_CRPT its unit. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-For each CRPT model M, the **identity morphism** id_M : M → M is
+For each CRPT instance M, the **identity morphism** id_M : M → M is
 ```
 (id_M)_𝒰 := id_{𝒰_M} : 𝒰_M → 𝒰_M
 ```
@@ -1690,11 +1690,11 @@ the identity is LA_M itself, consistent with LA_M. All four conditions hold with
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.5.T1 | `Comp-Closed` | Ψ ∘ Φ | **Novel** |
-**Synopsis:** The composite of two CRPT model homomorphisms is a CRPT model homomorphism: each of the four conditions Φ_R, Φ_E, Φ_ρ, Φ_LA passes through function composition. Composition is therefore an operation of Mod_CRPT, not merely of underlying functions.
+**Synopsis:** The composite of two CRPT instance homomorphisms is a CRPT instance homomorphism: each of the four conditions Φ_R, Φ_E, Φ_ρ, Φ_LA passes through function composition. Composition is therefore an operation of Inst_CRPT, not merely of underlying functions.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism). **New:** The composite of two CRPT model homomorphisms is a CRPT model homomorphism: each of the four conditions Φ_R, Φ_E, Φ_ρ, Φ_LA passes through function composition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism). **New:** The composite of two CRPT instance homomorphisms is a CRPT instance homomorphism: each of the four conditions Φ_R, Φ_E, Φ_ρ, Φ_LA passes through function composition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For homomorphisms Φ : M₁ → M₂ and Ψ : M₂ → M₃, the composite
 ```
@@ -1716,37 +1716,37 @@ then Ψ's Φ_LA). ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.5.T2 | `Cat-Laws` | | **Novel** |
-**Synopsis:** Mod_CRPT satisfies the category axioms: composition is associative and the identity morphisms are two-sided units. With Comp-Closed this completes the proof that Mod_CRPT is a category — the structure named by Mod-Cat (R4.2.T1) is hereby verified.
+**Synopsis:** Inst_CRPT satisfies the category axioms: composition is associative and the identity morphisms are two-sided units. With Comp-Closed this completes the proof that Inst_CRPT is a category — the structure named by Inst-Cat (R4.2.T1) is hereby verified.
 
-**Source:** CRPT; from [`Mod_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-mod_crpt-1) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism).
+**Source:** CRPT; from [`Inst_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-inst_crpt-1) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism).
 
-*Novelty Note.* **Basis (credited):** [`Mod_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-mod_crpt-1) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism). **New:** Mod_CRPT satisfies the category axioms: composition is associative and the identity morphisms are two-sided units. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Inst_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-inst_crpt-1) + [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure) + [`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism). **New:** Inst_CRPT satisfies the category axioms: composition is associative and the identity morphisms are two-sided units. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Mod_CRPT is a category:
+Inst_CRPT is a category:
 
 (i) **Associativity:** (Χ ∘ Ψ) ∘ Φ = Χ ∘ (Ψ ∘ Φ) for all composable Φ, Ψ, Χ.
 (ii) **Units:** for any Φ : M₁ → M₂, Φ ∘ id_{M₁} = Φ and id_{M₂} ∘ Φ = Φ.
 
-*Proof.* Morphisms are determined by their underlying functions ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)).
+*Proof.* Morphisms are determined by their underlying functions ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂)).
 **(i)** Both sides have underlying function Χ_𝒰 ∘ Ψ_𝒰 ∘ Φ_𝒰 — function composition is
 associative — and both are homomorphisms by [`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure) applied twice; equal
 underlying functions give equal morphisms. **(ii)** (Φ ∘ id_{M₁})_𝒰 = Φ_𝒰 ∘ id_{𝒰_{M₁}} =
 Φ_𝒰 and (id_{M₂} ∘ Φ)_𝒰 = id_{𝒰_{M₂}} ∘ Φ_𝒰 = Φ_𝒰 ([`Id-Mor` (R4.5.D2)](CRPT_OMEGA_TOWER_R4.md#identity-morphism)). Together with
-closure ([`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure)) and the data of [`Mod_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-mod_crpt-1), Mod_CRPT is a
+closure ([`Comp-Closed` (R4.5.T1)](CRPT_OMEGA_TOWER_R4.md#composition-closure)) and the data of [`Inst_CRPT-Cat` (R4.5.D1)](CRPT_OMEGA_TOWER_R4.md#the-category-inst_crpt-1), Inst_CRPT is a
 category. ∎
 
-### Model Homomorphisms Preserve Structural Properties
+### Instance Homomorphisms Preserve Structural Properties
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.5.T3 | `Hom-Pres` | | **Novel** |
-**Synopsis:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. Structure-preserving maps cannot manufacture new structure.
+**Synopsis:** CRPT instance homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. Structure-preserving maps cannot manufacture new structure.
 
-**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂). **New:** CRPT instance homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let Φ : M₁ → M₂ be a model homomorphism. Then:
+Let Φ : M₁ → M₂ be an instance homomorphism. Then:
 
 **(i)** Φ preserves abstraction depth: For all x ∈ 𝒰_{M₁},
 ```

@@ -15,7 +15,7 @@ A reader may read R0 without any prior knowledge of CRPT.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R0.1.D1 | `ProjSys` | Π = (𝒰, π, →_σ) | **Novel** |
-**Synopsis:** A projection system Π = (𝒰, π, →_σ) is the minimal structure in which CRPT operates: a universe 𝒰 of elements, a projection map π, and a structural relation →_σ encoding observational connectivity. It is the universal template from which every concrete CRPT model is an instance. R0 develops all foundational theorems at this level of generality before any axioms are imposed.
+**Synopsis:** A projection system Π = (𝒰, π, →_σ) is the minimal structure in which CRPT operates: a universe 𝒰 of elements, a projection map π, and a structural relation →_σ encoding observational connectivity. It is the universal template from which every concrete CRPT instance is an instance. R0 develops all foundational theorems at this level of generality before any axioms are imposed.
 
 **Source:** CRPT; foundational — the universal projection-system abstraction (𝒰, π, →_σ).
 
@@ -184,7 +184,7 @@ iteration and excluded middle alone.*
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That*; Terese [2003] — weak normalisation, reframed as the convergent/persistent aspect partition.
 
-*Reframing Note.* **Source form:** weak normalisation of abstract reduction systems (Baader & Nipkow; Terese) — a global property a system has or lacks. **CRPT form:** the orbit-fate dichotomy Conv(π)/Pers(π) — a pre-axiomatic, element-local classification. **The delta:** normalisation becomes per-element fate, and non-normalising elements become first-class citizens of a aspect rather than failures of a property. **Justification:** mathematical — the two-aspect substrate requires fate to be element-local so that both aspects coexist within one model.
+*Reframing Note.* **Source form:** weak normalisation of abstract reduction systems (Baader & Nipkow; Terese) — a global property a system has or lacks. **CRPT form:** the orbit-fate dichotomy Conv(π)/Pers(π) — a pre-axiomatic, element-local classification. **The delta:** normalisation becomes per-element fate, and non-normalising elements become first-class citizens of a aspect rather than failures of a property. **Justification:** mathematical — the two-aspect substrate requires fate to be element-local so that both aspects coexist within one instance.
 
 ```
 Conv(π)  :=  { x ∈ 𝒰 | ∃n ∈ ℕ : π^n(x) ∈ Fix(π) }
@@ -591,7 +591,7 @@ Contradiction with Q2(f) = ⊤. Class F = ∅. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.4.T2 | `Six-Uniq` | | **Novel** |
-**Synopsis:** The minimality theorem proves that the five-class scheme is the minimum: no proper subset of five classes suffices to classify all elements of all projection systems. Every class has a witness model where it is non-empty. The classification is neither over-fine nor under-fine.
+**Synopsis:** The minimality theorem proves that the five-class scheme is the minimum: no proper subset of five classes suffices to classify all elements of all projection systems. Every class has a witness instance where it is non-empty. The classification is neither over-fine nor under-fine.
 
 **Source:** CRPT; from [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem).
 
@@ -628,7 +628,7 @@ canonical realization of [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean
 R2.2.2), confirmed by the universal argument of R0.4.T1 via C1 (R1.8.D1,
 idempotence condition).*
 
-*Cross-reference: six-class partition [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates); [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model).*
+*Cross-reference: six-class partition [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates); [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).*
 
 ---
 
@@ -744,7 +744,7 @@ CRPT instance of [`Lift-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#lift-quotien
 distinct from the dynamic tower duality of R0.5. This section states the static
 version, which grounds the two-relation substrate design of R1. **Scope division
 (three homes of the duality):** this section owns the **universal template**; the
-model-level statement is [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality); the tower-level theory is R6.9.*
+instance-level statement is [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality); the tower-level theory is R6.9.*
 
 ### Static Horizontal-Vertical Duality
 | Type | Label | Tag | Notation | Status |
@@ -843,7 +843,7 @@ requires second-order logic. The SOL arises from exactly two primitive sources:*
 ```
 Source 1 (Reduction closure):   the reflexive-transitive closure π* and the
                                  divergence predicate Pers(π) are not expressible
-                                 in FOL over arbitrary (infinite) models.
+                                 in FOL over arbitrary (infinite) instances.
 
 Source 2 (ω-completeness):      the existential quantification over infinite orbit
                                  witnesses (∃σ : ℕ → 𝒰 exhibiting x ∈ Pers(π))
@@ -855,10 +855,10 @@ composition of source-to-SOL propagation rules.*
 
 *Proof.*
 
-Source 1: π* = ∪_{n∈ℕ} π^n. On arbitrary infinite models, transitive closure is
+Source 1: π* = ∪_{n∈ℕ} π^n. On arbitrary infinite instances, transitive closure is
 not FO-definable (standard result: Immerman [1986]; Fagin et al. [1995] §1.5).
 Hence π* requires SOL. Pers(π) = ∀n : π^n(x) ∉ Fix(π) is a universal
-quantification over ℕ — an ω-complete statement, not FO-expressible on models
+quantification over ℕ — an ω-complete statement, not FO-expressible on instances
 where the realization of ℕ is non-standard.
 
 Source 2: The witness ∃σ : ℕ → 𝒰 for x ∈ Pers(π) is a second-order existential
@@ -882,29 +882,29 @@ and orbit properties.** Specifically:
 
 **Restriction:** The completeness claim does NOT extend to SOL outside projection-system
 vocabulary (e.g., additional mathematical structure, external set-theoretic axioms, or
-model-specific properties beyond ρ, →_ρ, →_σ, 𝒯). The theorem is about the **closure of
+instance-specific properties beyond ρ, →_ρ, →_σ, 𝒯). The theorem is about the **closure of
 sources within the projection framework**, not absolute closure over all possible SOL. ∎
 
-### Finite-Model Collapse
+### Finite-Instance Collapse
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.7.T2 | `Finite-Collapse` | | **Derived** |
 **Synopsis:** For finite projection systems, all SOL expressibility collapses to first-order: transitive closure is computable (BFS, Cormen et al. [2009]) and bisimulation is decidable by partition refinement (Hopcroft [1971]). The SOL sources identified above only matter for infinite systems.
 
-**Source:** Cormen et al. [2009] *Introduction to Algorithms* (BFS for transitive closure); Hopcroft [1971] (partition refinement for bisimulation) — reframed as FOL-exact finite-model collapse.
+**Source:** Cormen et al. [2009] *Introduction to Algorithms* (BFS for transitive closure); Hopcroft [1971] (partition refinement for bisimulation) — reframed as FOL-exact finite-instance collapse.
 
 *Derivation:* composed from Cormen et al. [2009] *Introduction to Algorithms* (BFS for transitive closure); no content beyond the composition.
 
-*Over any finite model of Π (|𝒰| < ∞), all SOL in T(Π) reduces to finitely
+*Over any finite instance of Π (|𝒰| < ∞), all SOL in T(Π) reduces to finitely
 computable first-order operations: π* is computed by BFS; Pers(π) is cycle
 detection; bisimilarity on the structural relation is Hopcroft's partition-refinement algorithm.
-The FOL approximation is exact — not approximate — for finite models.*
+The FOL approximation is exact — not approximate — for finite instances.*
 
 *Proof.* On finite 𝒰, transitive closure is computed in polynomial time (BFS over
 the finite graph of π). Pers(π) is detected by finding cycles in the π-graph
 (finite graph, decidable). Bisimilarity on the structural relation is computed by partition refinement
 over the finite state space. All three are FO-definable on the specific finite
-model (though not FO-definable over the class of all models). ∎
+instance (though not FO-definable over the class of all instances). ∎
 
 ### CRPT SOL Instance
 | Type | Label | Tag | Notation | Status |
@@ -930,8 +930,8 @@ realizations of [`SOL-Nec-U` (R0.7.T1)](CRPT_OMEGA_TOWER_R0.md#universal-sol-nec
   and individually justified in [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt) and the Scope
   Boundaries section (`Scope-Bd` R4.2, R4.3).*
 
-*[`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-model-collapse) is the universal grounding for `FOL-Fin` (R4.3.T4,
-R4.3): T_CRPT restricted to finite CRPT models is equivalent to its FOL fragment.*
+*[`Finite-Collapse` (R0.7.T2)](CRPT_OMEGA_TOWER_R0.md#finite-instance-collapse) is the universal grounding for `FOL-Fin` (R4.3.T4,
+R4.3): T_CRPT restricted to finite CRPT instances is equivalent to its FOL fragment.*
 
 *Cross-reference: T_CRPT (R4.3.D11); Scope Boundaries (R4.2, R4.3).*
 
@@ -1073,7 +1073,7 @@ A *morphism* Φ : Π₁ → Π₂ between projection systems is a function
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.9.T1 | `ProjSys-Cat` | **ProjSys** | **Reframed** |
-**Synopsis:** The category ProjSys has projection systems as objects and projection system morphisms as morphisms. Mod_CRPT is the full subcategory of ProjSys whose objects satisfy the PA-* axioms of R1. This situates CRPT within the broader landscape of projection-based mathematical structures.
+**Synopsis:** The category ProjSys has projection systems as objects and projection system morphisms as morphisms. Inst_CRPT is the full subcategory of ProjSys whose objects satisfy the PA-* axioms of R1. This situates CRPT within the broader landscape of projection-based mathematical structures.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician*; Awodey [2010] *Category Theory* — large-category construction; the morphism conditions (Φ-R), (Φ-≃), (Φ-π), (Φ-L) are CRPT-original.
 
@@ -1092,25 +1092,25 @@ then Φ_𝒰(x) ≃_{π₂} Φ_𝒰(y) by Φ, and Ψ_𝒰(Φ_𝒰(x)) ≃_{π₃
 (Φ-L): non-contradiction pushes forward under composition by transitivity.
 Category laws are inherited from function composition. ∎
 
-### CRPT Mod_CRPT Instance
+### CRPT Inst_CRPT Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.9.T2 | `CRPT-ModCat` | | **Novel** |
-**Synopsis:** This theorem formally establishes Mod_CRPT as a full subcategory of ProjSys: every CRPT model is a projection system, and every CRPT homomorphism is a projection system morphism. The CRPT category inherits the categorical structure of ProjSys.
+| **Theorem** | R0.9.T2 | `CRPT-InstCat` | | **Novel** |
+**Synopsis:** This theorem formally establishes Inst_CRPT as a full subcategory of ProjSys: every CRPT instance is a projection system, and every CRPT homomorphism is a projection system morphism. The CRPT category inherits the categorical structure of ProjSys.
 
-**Source:** CRPT; from [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems); the model-level category is presented at [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) with [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
+**Source:** CRPT; from [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems); the instance-level category is presented at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) with [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems) + [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** This theorem formally establishes Mod_CRPT as a full subcategory of ProjSys: every CRPT model is a projection system, and every CRPT homomorphism is a projection system morphism. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems) + [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂). **New:** This theorem formally establishes Inst_CRPT as a full subcategory of ProjSys: every CRPT instance is a projection system, and every CRPT homomorphism is a projection system morphism. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Mod_CRPT (`Mod-Cat` R4.2.T1) is the full subcategory of* **ProjSys** *on
+*Inst_CRPT (`Inst-Cat` R4.2.T1) is the full subcategory of* **ProjSys** *on
 projection systems satisfying the CRPT substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate)) with the PA-* system (R1.2, R1.3, R1.7) and
-structural conditions C1, C2, C3 (R1.8.D1). The CRPT model homomorphism
+structural conditions C1, C2, C3 (R1.8.D1). The CRPT instance homomorphism
 conditions Φ_R, Φ_E, Φ_ρ, Φ_LA (`Hom` R4.2.D1) are the CRPT specialization
 of (Φ-R), (Φ-≃), (Φ-π), (Φ-L) above.*
 
-*Cross-reference: Hom (R4.2.D1); Mod-Cat (R4.2.T1); Cat-Eq (R4.3.T3).*
+*Cross-reference: Hom (R4.2.D1); Inst-Cat (R4.2.T1); Cat-Eq (R4.3.T3).*
 
-*Proof.* Objects: every CRPT model is a projection system with π := ρ_M ([`CRPT-Fiber` (R0.1.T3)](CRPT_OMEGA_TOWER_R0.md#crpt-fiber-instance)), so the objects of Mod_CRPT form a subclass of ProjSys-objects. Morphisms: the four homomorphism conditions of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) are the CRPT instances of (Φ-R), (Φ-≃), (Φ-π), (Φ-L) of [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems). Fullness: a ProjSys-morphism between CRPT models satisfies exactly those four conditions, hence is already a CRPT homomorphism — no morphisms are missing. Composition and identities coincide with the categorical structure verified at [`Cat-Laws` (R4.5.T2)](CRPT_OMEGA_TOWER_R4.md#category-laws). ∎
+*Proof.* Objects: every CRPT instance is a projection system with π := ρ_M ([`CRPT-Fiber` (R0.1.T3)](CRPT_OMEGA_TOWER_R0.md#crpt-fiber-instance)), so the objects of Inst_CRPT form a subclass of ProjSys-objects. Morphisms: the four homomorphism conditions of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) are the CRPT instances of (Φ-R), (Φ-≃), (Φ-π), (Φ-L) of [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems). Fullness: a ProjSys-morphism between CRPT instances satisfies exactly those four conditions, hence is already a CRPT homomorphism — no morphisms are missing. Composition and identities coincide with the categorical structure verified at [`Cat-Laws` (R4.5.T2)](CRPT_OMEGA_TOWER_R4.md#category-laws). ∎
 
 ---
 
@@ -1121,7 +1121,7 @@ terminates without regress, identifies the fixed point of the meta-classificatio
 and establishes the universal orbit non-invariance result needed by any HOA
 implementation. **Scope division:** this section owns the **universal-level
 template** of self-consistency (Π applied to CRPT's own R0 structure); the
-tower-level certificate — the ω-tower as a CRPT model — is Rω.5, anchored on
+tower-level certificate — the ω-tower as a CRPT instance — is Rω.5, anchored on
 [`CRPT-Self-Cons` (R0.10.T2)](CRPT_OMEGA_TOWER_R0.md#crpt-self-consistency).*
 
 ### Meta-HOA Self-Consistency

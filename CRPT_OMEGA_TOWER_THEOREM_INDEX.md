@@ -136,15 +136,15 @@
 | R3.6.T1 | Self-Projection Theorem | `SP1` | Theorem |
 | R3.7.T1–T2 | Coherent Perturbation Theorems | `CP-1`, `CP-2` | Theorems |
 
-### R4 — Model Algebra, Homomorphisms, and Model Theory
+### R4 — Instance Algebra, Homomorphisms, and Model Theory
 
 | Label | Short Name | Tag | Type |
 |-------|-----------|-----|------|
-| R4.1.D1–D6 | Model Algebra Operations (∩, ×, /∼, ∪, Spec — partial meet ∩) | Multiple | Definitions |
+| R4.1.D1–D6 | Instance Algebra Operations (∩, ×, /∼, ∪, Spec — partial meet ∩) | Multiple | Definitions |
 | R4.1.T1–T5 | Algebra Law Theorems | Multiple | Theorems |
-| R4.2.D1 | Model Homomorphism Hom | `Hom` | Definition |
-| R4.2.T1 | Mod_CRPT Category | `Mod-Cat` | Theorem |
-| R4.5.D1 | The Category Mod_CRPT | `Mod_CRPT-Cat` | Definition |
+| R4.2.D1 | Instance Homomorphism Hom | `Hom` | Definition |
+| R4.2.T1 | Inst_CRPT Category | `Inst-Cat` | Theorem |
+| R4.5.D1 | The Category Inst_CRPT | `Inst_CRPT-Cat` | Definition |
 | R4.5.D2 | Identity Morphism | `Id-Mor` | Definition |
 | R4.5.T1 | Composition Closure | `Comp-Closed` | Theorem |
 | R4.5.T2 | Category Laws | `Cat-Laws` | Theorem |
@@ -160,9 +160,9 @@
 | R4.3.T3 | Category Equivalence | `Cat-Eq` | Theorem |
 | R4.2 | Scope Boundaries | — | Remark |
 | R4.3.T4 | FOL Finiteness | `FOL-Fin` | Theorem |
-| R4.4.T1–T3 | Model Order Theorems | Multiple | Theorems |
+| R4.4.T1–T3 | Instance Order Theorems | Multiple | Theorems |
 
-### R5 — Persistent Orbit Invariants, NWF Horizons, Model Selection, and Degeneracy
+### R5 — Persistent Orbit Invariants, NWF Horizons, Instance Selection, and Degeneracy
 
 | Label | Short Name | Tag | Type |
 |-------|-----------|-----|------|
@@ -196,12 +196,12 @@
 | R6.1.D3 | Abstraction Quotient Q_M | `Ab-Quot` | Definition |
 | R6.1.T3 | Abstraction-Collapse Duality | `Abs-Coll` | Theorem |
 | R6.1.D4 | Collapse Operator | `Collapse-Def` | Definition |
-| R6.1.T4 | Collapse(M) is a (pure-WF) CRPT Model | `Collapse-Model` | Theorem |
+| R6.1.T4 | Collapse(M) is a (pure-WF) CRPT Instance | `Collapse-Instance` | Theorem |
 | R6.1.C4 | Quotient Projection is a Homomorphism | `Collapse-Hom` | Corollary |
 | R6.1.D5 | Persistent Galois Insertion α∞ ⊣ γ∞ | `GI∞` | Definition |
 | R6.1.T5 | Persistent Galois Connection (graded; SC-Imp) | `GC∞` | Theorem |
-| R6.2.D1 | Category Mod_CRPT | `Mod_CRPT` | Definition |
-| R6.2.T1 | Mod_CRPT is a Category (≃-quotient hom-sets) | `Mod-Cat-Q` | Theorem |
+| R6.2.D1 | Category Inst_CRPT | `Inst_CRPT` | Definition |
+| R6.2.T1 | Inst_CRPT is a Category (≃-quotient hom-sets) | `Inst-Cat-Q` | Theorem |
 | R6.2.D2–D2 | ω-Category Structure / Natural Transformations | `ω-Cat`, `η-Nat` | Definitions |
 | R6.2.T2 | η Composition | `η-Comp` | Theorem |
 | R6.2.T3 | Lift as Endofunctor | `Lift-Endo` | Theorem |
@@ -254,7 +254,7 @@
 | **R6.13.L1** | **Properties of →_σ^{Lift}** | **`Prop-σ-Lift`** | **Lemma** |
 | **R6.9.T1** | **→_ρ^{Lift} ⊆ →_σ^{Lift}** | **`Lift-Red-Struc`** | **Theorem** |
 | **R6.9.C1** | **Substrate Compatibility of Lift** | — | **Corollary** |
-| **R6.13.C1** | **Lift Creates Pure WF Models** | **`Lift-Pure-WF`** | **Corollary** |
+| **R6.13.C1** | **Lift Creates Pure WF Instances** | **`Lift-Pure-WF`** | **Corollary** |
 | **R6.9.T3** | **Tower is Strictly Infinite** | **`Tower-Inf`** | **Theorem** |
 | **R6.13.R3** | **Q_M Cardinality** | **`Q_M-Card`** | **Remark** |
 
@@ -263,7 +263,7 @@
 | Label | Short Name | Tag | Type |
 |-------|-----------|-----|------|
 | Rω.1.D1 | Self-Substrate 𝒰_CRPT | `U_CRPT` | Definition |
-| Rω.1.T1 | Self-Substrate is CRPT Model | `Self-Model` | Theorem |
+| Rω.1.T1 | Self-Substrate is CRPT Instance | `Self-Model` | Theorem |
 | Rω.2.T1 | Self-Horizon Classification | `Self-Horiz` | Theorem |
 | Rω.3.D1 | Rank Function m_CRPT | `m_CRPT` | Definition |
 | Rω.4.T1 | Tower of Towers Structure | `Tower-of-Towers` | Theorem |
@@ -301,22 +301,22 @@
 [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) · [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) · [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) · [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form) · [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem) · [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem) · [`Hor-Abs` (R2.1.T3)](CRPT_OMEGA_TOWER_R2.md#horizons-as-abstraction-limits) · [`Hor-Lift` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-lift)
 
 ### Six-Class Partition
-[`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) · [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) · [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model)
+[`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) · [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) · [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)
 
 ### Observer Architecture
 [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) · [`Obs-Const` (R3.1.T1)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-is-fully-derived--constructible) · [`GW` (R3.2.D1)](CRPT_OMEGA_TOWER_R3.md#gateway) · [`Asp-Conn` (R3.2.T1)](CRPT_OMEGA_TOWER_R3.md#aspect-connectedness--rt) · [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence) · [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure)
 
-### Model Algebra & Homomorphisms
-[`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) · [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) · [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) · [`Mod_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-mod_crpt) · [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets) · [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) · [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) · [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) · [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) · [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) · [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms)
+### Instance Algebra & Homomorphisms
+[`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance) · [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) · [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) · [`Inst_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-inst_crpt) · [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets) · [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) · [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) · [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) · [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) · [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) · [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms)
 
 ### Categorical Structures (Adjunctions, Functors)
-[`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) · [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) · [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation) · [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) · [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) · [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) · [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt) · [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--mod_crpt--mod_crpt) · [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) · [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat)
+[`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) · [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) · [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation) · [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) · [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) · [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) · [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt) · [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt) · [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) · [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat)
 
 ### Lift Operator & Tower Construction
-[`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) · [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) · [`Twr-Ex` (R6.7.T1)](CRPT_OMEGA_TOWER_R6.md#tower-existence) · [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) · [`Faith-Emb` (R6.7.T3)](CRPT_OMEGA_TOWER_R6.md#faithful-embedding) · [`Lift-Red-Struc` (R6.13.T1)](CRPT_OMEGA_TOWER_R6.md#r613t1--lift-red-struc-reduction-includes-in-structure-for-lift) · [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf) · [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite) · [`Q_M-Card` (R6.13.R3)](CRPT_OMEGA_TOWER_R6.md#q_m-card-cardinality-of-the-query-signature)
+[`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) · [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) · [`Twr-Ex` (R6.7.T1)](CRPT_OMEGA_TOWER_R6.md#tower-existence) · [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) · [`Faith-Emb` (R6.7.T3)](CRPT_OMEGA_TOWER_R6.md#faithful-embedding) · [`Lift-Red-Struc` (R6.13.T1)](CRPT_OMEGA_TOWER_R6.md#r613t1--lift-red-struc-reduction-includes-in-structure-for-lift) · [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-instance-is-pure-wf) · [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite) · [`Q_M-Card` (R6.13.R3)](CRPT_OMEGA_TOWER_R6.md#q_m-card-cardinality-of-the-query-signature)
 
 ### Well-Foundedness of Lift
-[`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) · [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) · [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) · [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible) · [`Prop-σ-Lift` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σlift)
+[`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) · [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) · [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) · [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible) · [`Prop-σ-Lift` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σlift)
 
 ### Horizontal-Vertical Duality
 [`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality) · [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon) · [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) · [`Twr-Hor` (R6.9.T2)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-characterization)
@@ -325,7 +325,7 @@
 [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity) · [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) · [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality) · [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure)
 
 ### Self-Application (Rω)
-[`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) · [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-model) · [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor) · [`m_CRPT` (Rω.3.D1)](CRPT_OMEGA_TOWER_Rω.md#rω3d1--rank-function-m_crpt) · [`Tower-of-Towers` (Rω.4.T1)](CRPT_OMEGA_TOWER_Rω.md#rω4t1--tower-of-towers-structure) · [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) · [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic) · [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) · [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point)
+[`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) · [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) · [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor) · [`m_CRPT` (Rω.3.D1)](CRPT_OMEGA_TOWER_Rω.md#rω3d1--rank-function-m_crpt) · [`Tower-of-Towers` (Rω.4.T1)](CRPT_OMEGA_TOWER_Rω.md#rω4t1--tower-of-towers-structure) · [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) · [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic) · [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) · [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point)
 
 ---
 

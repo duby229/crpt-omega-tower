@@ -31,7 +31,7 @@
    - Work through R0.2 (aspects and depth characterization)
    - Study all three theorems with proofs: R0.1.T1–T3
 3. **R1** (75 min) – CRPT substrate
-   - R1.1–R1.3: Define CRPT model, reduction, projection
+   - R1.1–R1.3: Define CRPT instance, reduction, projection
    - R1.T1: Complete PA-WN, PA-Conf, PA-Fix axioms
    - R1.8: Canonical normal form and convergence
    - R1.9–R1.10: Aspects and derivation height
@@ -40,8 +40,8 @@
    - R2.T1–T3: Horizon theorems (ramification, kernel-locality, boundary)
    - R3.1–R3.2: Six-class partition and non-emptiness of F
    - R3.T1–T2: Partition theorems
-5. **R4–R5** (45 min) – Model algebra
-   - R4.1: Category Mod_CRPT definition
+5. **R4–R5** (45 min) – Instance algebra
+   - R4.1: Category Inst_CRPT definition
    - R4.2–R4.3: Homomorphisms, isomorphisms, composition
    - R4.T1–T3: Category theoretic properties
    - R5.1–R5.2: Quotients, free constructions
@@ -55,7 +55,7 @@
    - R6.6: Horizontal-vertical duality
 8. **Rω** (30 min) – Meta-application
    - Rω.1: Self-substrate definition (𝒰_CRPT)
-   - Rω.T1–T5: Self-model, acyclicity, well-foundedness, fixed-point, uniqueness
+   - Rω.T1–T5: Self-instance, acyclicity, well-foundedness, fixed-point, uniqueness
    - Reflection on what it means for CRPT to observe itself
 9. **GLOBAL_MAP + INDEX** (10 min) – Cross-reference and consolidate
 
@@ -65,7 +65,7 @@ After each level, ask:
 - **R0:** What is observable equivalence? Why define it?
 - **R1:** What are the PA-* axioms and why are they independent?
 - **R2–R3:** Why do horizons matter? What is the geometric interpretation of the six-class partition?
-- **R4–R5:** How does model homomorphism preserve structure?
+- **R4–R5:** How does instance homomorphism preserve structure?
 - **R6:** Why is Collapse functorial? What does the adjoint (Lift) do?
 - **R6:** Why is the tower infinite? What makes queries invariant?
 - **Rω:** Is CRPT internally consistent? What is the fixed-point interpretation?
@@ -85,7 +85,7 @@ After each level, ask:
    - Focus on: R0.1.D1–D3 (projection system, fiber, observable equivalence)
    - Skim: R0.2 (aspects) and proofs
 3. **R4** (30 min) – *careful read*
-   - R4.1.D1–D2: Formal definition of Mod_CRPT as a category
+   - R4.1.D1–D2: Formal definition of Inst_CRPT as a category
    - R4.2: Morphisms (homomorphisms) preserve structure
    - R4.T1–T3: Categorical properties
 4. **R6** (20 min) – *careful read*
@@ -98,11 +98,11 @@ After each level, ask:
    - R6.5.D1: Lift operator as adjoint to Collapse (connecting to R6)
    - R6.6: Horizontal-vertical duality (universal property)
 6. **Rω.1** (5 min) – Meta-commentary
-   - Rω.1.T1: CRPT as its own model (fixed point of Lift)
+   - Rω.1.T1: CRPT as its own instance (fixed point of Lift)
 
 ### Questions to Ask Yourself
 
-- **R4:** How does Mod_CRPT relate to familiar categories (Set, Top, Grp)?
+- **R4:** How does Inst_CRPT relate to familiar categories (Set, Top, Grp)?
 - **R6:** What is the geometric or logical meaning of the Collapse-Lift adjunction?
 - **R6:** How do infinite towers arise from free constructions?
 - **Rω:** Is the fixed-point Rω unique? How does this compare to other self-referential constructions?
@@ -122,7 +122,7 @@ After each level, ask:
    - R0.1.D1–D3: What does projection mean computationally?
    - Skim proofs; focus on R0.1.T1 statement (fiber completely characterizes boundary)
 3. **R1** (40 min) – *careful read: this is the core*
-   - R1.1.D1: What is a CRPT model? (reduction, structure, projection)
+   - R1.1.D1: What is a CRPT instance? (reduction, structure, projection)
    - R1.1.T1: PA-* axioms (well-nededness, confluence, fixpoint stability)
    - R1.2: Projection as "reachability" or "dependency"
 4. **R1** (35 min) – *careful read*
@@ -135,7 +135,7 @@ After each level, ask:
    - R3.1–R3.2: Observer triple and six-class partition (what can an external observer do?)
    - R3.T1: Why is Class F empty in deterministic systems? (implications for safety)
 6. **R5** (20 min) – *skim*
-   - Quotients and compositions (how do we combine models?)
+   - Quotients and compositions (how do we combine instances?)
 7. **R6** (30 min) – *careful read: the tower construction*
    - R6.4.D1–D3: Free monoidal algebra and Lift operator
    - R6.4.T1–T3: Tower properties (infinite, queries invariant, deterministic mechanics)
@@ -253,7 +253,7 @@ After each level, ask:
 Read PREFACE + R1 + R6 (∼1 hour). You'll understand what CRPT is and why the tower exists.
 
 **"I want the category-theoretic essence":**
-Do Path B (1.5 hours). Focus on Mod_CRPT (R4) and functoriality (R6).
+Do Path B (1.5 hours). Focus on Inst_CRPT (R4) and functoriality (R6).
 
 **"I need to apply this to my domain":**
 Read the domain instantiation guide in 2_instantiation/ first, then read towers R0–R1 + relevant sections.
@@ -269,7 +269,7 @@ Read R1 (PA-* axioms), R3.T2 (partition property), and Rω.T5 (uniqueness of fix
 - Return to R6.5 and R6.T1 (the computational definition of Lift)
 
 **If you finish Path C and want CRPT's categorical structure:**
-- Return to R4 (Mod_CRPT) and R6 (CRPT's own structure shown categorical)
+- Return to R4 (Inst_CRPT) and R6 (CRPT's own structure shown categorical)
 
 **If you finish Path A and want applications:**
 - Move to 2_instantiation/ (cognitive, physical, mathematical domains)

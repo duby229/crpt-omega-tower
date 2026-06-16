@@ -26,8 +26,8 @@ below. PA-Prod's Observable Contract (OC-1, OC-2) guarantees that every non-fixp
 ρ_M-step carries non-zero trajectory weight, so the PV trajectory observable
 PV(orbit(x)) = ∏ w(xᵢ →_ρ xᵢ₊₁) never accumulates a zero factor at non-fixpoint
 steps. This ensures the behavioral signature is well-defined for all orbits in both
-↓_M and ∞_M. The model-specific Observable predicate (instantiated per OC) provides
-the semantic grounding: what counts as "non-trivial content" varies by model, but
+↓_M and ∞_M. The instance-specific Observable predicate (instantiated per OC) provides
+the semantic grounding: what counts as "non-trivial content" varies by instance, but
 the structural guarantee — no silent divergence, no degenerate trajectory weights —
 is universal.
 
@@ -35,11 +35,11 @@ is universal.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R3.1.D1 | `Behav-F` |  | **Imported** |
-**Synopsis:** The behavioral functor maps each CRPT model to its observable triple and maps each homomorphism to the corresponding map between behavioral spaces. Its naturality is scoped, not global: the semantic residue (aspect, canonical class) commutes with every model homomorphism ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)), while the full triple does not — PV and H are finer than ≃_M and unconstrained by the homomorphism conditions ([`Obs-Pres` (R3.1.T3)](CRPT_OMEGA_TOWER_R3.md#observer-preservation-profile)).
+**Synopsis:** The behavioral functor maps each CRPT instance to its observable triple and maps each homomorphism to the corresponding map between behavioral spaces. Its naturality is scoped, not global: the semantic residue (aspect, canonical class) commutes with every instance homomorphism ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)), while the full triple does not — PV and H are finer than ≃_M and unconstrained by the homomorphism conditions ([`Obs-Pres` (R3.1.T3)](CRPT_OMEGA_TOWER_R3.md#observer-preservation-profile)).
 
 **Source:** Rutten [2000] *Universal coalgebra* — coalgebraic observable / behavioural functor.
 
-A **coalgebraic observable** on model M is a map:
+A **coalgebraic observable** on instance M is a map:
 ```
 𝒪 : 𝒰_M ⟶ 𝑶_M
 ```
@@ -47,7 +47,7 @@ where 𝑶_M is a **behavioral space** (product of observables) encoding the ess
 about M's orbits. The observable triple's three components realize this at the syntactic level.
 
 *Naturality, scoped.* The transformation is natural exactly on its **semantic residue**:
-the (aspect, canonical-class) component π_sem commutes with every model homomorphism
+the (aspect, canonical-class) component π_sem commutes with every instance homomorphism
 ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)). The full triple is **not** natural — no homomorphism condition
 constrains PV or H ([`Obs-Pres` (R3.1.T3)](CRPT_OMEGA_TOWER_R3.md#observer-preservation-profile)). The coalgebraic source's "natural
 transformation" applies, in CRPT, to the semantic component.
@@ -90,7 +90,7 @@ The interpretation depends on context:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R3.1.D3 | `HC-Obs` |  | **Derived** |
-**Synopsis:** The horizon-constrained observer is a point-value observer that is additionally constrained by the horizon profile: its output changes discontinuously at the H_O boundary (depth 1) and at H_S transitions. This models observers that react to structural branching.
+**Synopsis:** The horizon-constrained observer is a point-value observer that is additionally constrained by the horizon profile: its output changes discontinuously at the H_O boundary (depth 1) and at H_S transitions. This instances observers that react to structural branching.
 
 **Source:** CRPT; from [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
 
@@ -146,11 +146,11 @@ from aperiodic ones (NWF).
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R3.1.D5 | `Obs-Triple` | | **Novel** |
-**Synopsis:** The observable triple 𝒪_M = (O_M, Gate_M, the orbit signature) is a formal characterisation of the observability structure inherent in model M. It is not an external measurement device — it reveals the model's own internal observability architecture. O_M specifies which elements are observable; Gate_M controls access between aspects; the orbit signature assigns comparable signatures to observable elements. Together they determine which elements can be distinguished by any query in the query signature.
+**Synopsis:** The observable triple 𝒪_M = (O_M, Gate_M, the orbit signature) is a formal characterisation of the observability structure inherent in instance M. It is not an external measurement device — it reveals the instance's own internal observability architecture. O_M specifies which elements are observable; Gate_M controls access between aspects; the orbit signature assigns comparable signatures to observable elements. Together they determine which elements can be distinguished by any query in the query signature.
 
 **Source:** CRPT; from [`PV-Obs` (R3.1.D2)](CRPT_OMEGA_TOWER_R3.md#path-valuation--weighted-trajectory-observable) + [`HC-Obs` (R3.1.D3)](CRPT_OMEGA_TOWER_R3.md#horizon-classifier--structural-observable) + [`AD-Obs` (R3.1.D4)](CRPT_OMEGA_TOWER_R3.md#aspect-discriminator--persistence-observable).
 
-*Novelty Note.* **Basis (credited):** [`PV-Obs` (R3.1.D2)](CRPT_OMEGA_TOWER_R3.md#path-valuation--weighted-trajectory-observable) + [`HC-Obs` (R3.1.D3)](CRPT_OMEGA_TOWER_R3.md#horizon-classifier--structural-observable) + [`AD-Obs` (R3.1.D4)](CRPT_OMEGA_TOWER_R3.md#aspect-discriminator--persistence-observable). **New:** The observable triple 𝒪_M = (O_M, Gate_M, the orbit signature) is a formal characterisation of the observability structure inherent in model M. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`PV-Obs` (R3.1.D2)](CRPT_OMEGA_TOWER_R3.md#path-valuation--weighted-trajectory-observable) + [`HC-Obs` (R3.1.D3)](CRPT_OMEGA_TOWER_R3.md#horizon-classifier--structural-observable) + [`AD-Obs` (R3.1.D4)](CRPT_OMEGA_TOWER_R3.md#aspect-discriminator--persistence-observable). **New:** The observable triple 𝒪_M = (O_M, Gate_M, the orbit signature) is a formal characterisation of the observability structure inherent in instance M. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
 The **observable triple** (formally,
@@ -205,18 +205,18 @@ All three components are functions defined on previously established structures.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.1.T2 | `Obs-Nat` | | **Novel** |
-**Synopsis:** The semantic projection is natural: for every model homomorphism Φ : M₁ → M₂, the square Sem(Φ) ∘ π_sem^{M₁} = π_sem^{M₂} ∘ Φ commutes up to ≃ — aspects map to aspects and canonical classes to canonical classes. This is the precise naturality content of the behavioral functor; it lives on the ≃-quotient category, where Φ_E and Φ_ρ supply exactly the two commutations needed.
+**Synopsis:** The semantic projection is natural: for every instance homomorphism Φ : M₁ → M₂, the square Sem(Φ) ∘ π_sem^{M₁} = π_sem^{M₂} ∘ Φ commutes up to ≃ — aspects map to aspects and canonical classes to canonical classes. This is the precise naturality content of the behavioral functor; it lives on the ≃-quotient category, where Φ_E and Φ_ρ supply exactly the two commutations needed.
 
-**Source:** CRPT; from [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition).
+**Source:** CRPT; from [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition).
 
-*Novelty Note.* **Basis (credited):** [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition). **New:** The semantic projection is natural: for every model homomorphism Φ : M₁ → M₂, the square Sem(Φ) ∘ π_sem^{M₁} = π_sem^{M₂} ∘ Φ commutes up to ≃ — aspects map to aspects and canonical classes to canonical classes. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition). **New:** The semantic projection is natural: for every instance homomorphism Φ : M₁ → M₂, the square Sem(Φ) ∘ π_sem^{M₁} = π_sem^{M₂} ∘ Φ commutes up to ≃ — aspects map to aspects and canonical classes to canonical classes. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-For every homomorphism Φ : M₁ → M₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)) and every x ∈ 𝒰_{M₁}:
+For every homomorphism Φ : M₁ → M₂ ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂)) and every x ∈ 𝒰_{M₁}:
 ```
 π_sem^{M₂}(Φ(x))  =  Sem(Φ)(π_sem^{M₁}(x))
 ```
 where Sem(Φ) maps a convergent class [x]_{≃} to [Φ(x)]_{≃} and a persistent ω-limit
-class to its Φ-image. The square commutes in Mod_CRPT_≃.
+class to its Φ-image. The square commutes in Inst_CRPT_≃.
 
 *Proof.* **Aspect component:** Φ preserves the aspect partition ([`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition)),
 so π_sem's case split is respected. **Convergent classes:** x ≃_{M₁} y ⟹ Φ(x) ≃_{M₂} Φ(y)
@@ -231,11 +231,11 @@ class of x maps into that of Φ(x). Both components of π_sem commute; the squar
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.1.T3 | `Obs-Pres` | | **Novel** |
-**Synopsis:** What model homomorphisms preserve of the observable triple, component by component: the aspect D always; the canonical class up to ≃ always; the horizon class H and the path valuation PV in general not — no homomorphism condition constrains them, and ≃-equivalent elements already differ in H within a single model. This preservation profile is exact: it states everything that is preserved and exhibits the failure for everything that is not.
+**Synopsis:** What instance homomorphisms preserve of the observable triple, component by component: the aspect D always; the canonical class up to ≃ always; the horizon class H and the path valuation PV in general not — no homomorphism condition constrains them, and ≃-equivalent elements already differ in H within a single instance. This preservation profile is exact: it states everything that is preserved and exhibits the failure for everything that is not.
 
-**Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue).
+**Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue).
 
-*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue). **New:** What model homomorphisms preserve of the observable triple, component by component: the aspect D always; the canonical class up to ≃ always; the horizon class H and the path valuation PV in general not — no homomorphism condition constrains them, and ≃-equivalent elements already differ in H within a single model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue). **New:** What instance homomorphisms preserve of the observable triple, component by component: the aspect D always; the canonical class up to ≃ always; the horizon class H and the path valuation PV in general not — no homomorphism condition constrains them, and ≃-equivalent elements already differ in H within a single instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For every homomorphism Φ : M₁ → M₂ and x ∈ 𝒰_{M₁}:
 
@@ -247,19 +247,19 @@ For every homomorphism Φ : M₁ → M₂ and x ∈ 𝒰_{M₁}:
 (iii) **H is not preserved in general:** there are homomorphisms with
 H(Φ(x)) ≠ H(x). *Witness:* take x with H_S(x) = ⊤ by a sibling y (ρ(y) = ρ(x), y ≉ x)
 and Φ collapsing the ≃-class (e.g. the quotient κ into Collapse(M),
-[`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-a-model-homomorphism)): the image has a single preimage, H_S drops to ⊥. The four
+[`Collapse-Hom` (R6.1.C4)](CRPT_OMEGA_TOWER_R6.md#quotient-projection-is-an-instance-homomorphism)): the image has a single preimage, H_S drops to ⊥. The four
 homomorphism conditions never mention fiber multiplicity, so nothing forbids this.
 
 (iv) **PV is not preserved in general:** path valuations are computed against each
-model's own step weighting w ([`Step-W` (R3.3.D2)](CRPT_OMEGA_TOWER_R3.md#step-weighting)), and [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) imposes no
-weight condition; a target model re-weighting the image steps changes PV while
+instance's own step weighting w ([`Step-W` (R3.3.D2)](CRPT_OMEGA_TOWER_R3.md#step-weighting)), and [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) imposes no
+weight condition; a target instance re-weighting the image steps changes PV while
 remaining a homomorphism. *Witness:* identity on the universe with w₂ ≠ w₁.
 
 *Proof.* Clauses (i) and (ii) are [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition) and [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue) respectively; clauses (iii) and (iv) are established by their stated witnesses (the collapse quotient for H; re-weighting for PV). ∎
 
 *Consequence.* Expectations that homomorphisms transport the full observable triple are
 false by design: the transportable content is exactly the semantic residue (D, canonical
-class) — the natural part ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)); H and PV are model-relative observables.
+class) — the natural part ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)); H and PV are instance-relative observables.
 
 ### Coalgebraic Terminology & Origins
 | Type | Label | Tag | Notation | Status |
@@ -327,12 +327,12 @@ x ∈ μT_{ρ,M} is a *gateway* if:
 ```
 x has a →_σ-step to a persistent element.
 
-**Gateway Reachability (GR).** A model satisfies *Gateway Reachability* if every
+**Gateway Reachability (GR).** An instance satisfies *Gateway Reachability* if every
 non-fixpoint convergent element has a →_σ-path to some persistent element:
 ```
 ∀x ∈ μT_{ρ,M} \ Fix(ρ_M) : ∃y ∈ νT_{ρ,M} : x →_σ* y
 ```
-GR is a model-level structural property of →_σ, not one of the PA-* axioms and not a
+GR is an instance-level structural property of →_σ, not one of the PA-* axioms and not a
 consequence of them. It holds vacuously when ∞_M = ∅.
 
 ### Gateway Reachability vs. PA-Reach
@@ -577,27 +577,27 @@ canonical path is the determined ρ_M-orbit. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R3.4.R1 | `WN-NWF-Comp` |  | **Novel** |
-**Synopsis:** PA-WN and PA-NWF are mutually exclusive only when stated as global axioms over an undifferentiated substrate; in aspect-stratified models they coexist by scope, PA-WN ranging over the convergent aspect ↓_M and PA-NWF over the persistent aspect ∞_M.
+**Synopsis:** PA-WN and PA-NWF are mutually exclusive only when stated as global axioms over an undifferentiated substrate; in aspect-stratified instances they coexist by scope, PA-WN ranging over the convergent aspect ↓_M and PA-NWF over the persistent aspect ∞_M.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence); background in WF rewriting (Baader & Nipkow [1998]) and non-well-founded sets (Aczel [1988]).
 
-*Novelty Note.* **Basis (credited):** [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN and PA-NWF are mutually exclusive only when stated as global axioms over an undifferentiated substrate; in aspect-stratified models they coexist by scope, PA-WN ranging over the convergent aspect ↓_M and PA-NWF over the persistent aspect ∞_M. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** PA-WN and PA-NWF are mutually exclusive only when stated as global axioms over an undifferentiated substrate; in aspect-stratified instances they coexist by scope, PA-WN ranging over the convergent aspect ↓_M and PA-NWF over the persistent aspect ∞_M. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 PA-WN and PA-NWF are **mutually exclusive when both are stated as global axioms
 over an undifferentiated substrate without aspect stratification.** That is:
-- In pure WF models (∞_M = ∅): PA-WN holds globally, PA-NWF is false.
-- In pure NWF models (↓_M = ∅): PA-NWF holds globally, PA-WN is false.
+- In pure WF instances (∞_M = ∅): PA-WN holds globally, PA-NWF is false.
+- In pure NWF instances (↓_M = ∅): PA-NWF holds globally, PA-WN is false.
 In either pure profile, the two axioms are incompatible as universal quantifications
 over 𝒰_M.
 
-**Critical Qualification: Native Stratified Models (both ↓_M ≠ ∅ and ∞_M ≠ ∅).**
-In native stratified models, PA-WN and PA-NWF are **not in conflict**. They coexist
+**Critical Qualification: Native Stratified Instances (both ↓_M ≠ ∅ and ∞_M ≠ ∅).**
+In native stratified instances, PA-WN and PA-NWF are **not in conflict**. They coexist
 via aspect-scoped interpretation: PA-WN is interpreted as ∀x ∈ ↓_M (convergent aspect),
 and PA-NWF is interpreted as ∀x ∈ ∞_M (persistent aspect). Since ↓_M and ∞_M
 are disjoint by definition, no element is asked to satisfy both axioms. This is not
 an exception to mutual exclusivity; it is a change of logical scope. The duality
-theorems (DU-1 through DU-3 below) apply uniformly across all model profiles; native
-models automatically receive aspect-stratified interpretations by this mechanism.
+theorems (DU-1 through DU-3 below) apply uniformly across all instance profiles; native
+instances automatically receive aspect-stratified interpretations by this mechanism.
 
 ### ρ-Predecessor Operator
 | Type | Label | Tag | Notation | Status |
@@ -988,11 +988,11 @@ WF projections are RP-1 (least-fixpoint based) and NWF projections are CP-1
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.6.T1 | `SP1` |  | **Novel** |
-**Synopsis:** The self-projection theorem: the observable triple 𝒪_M, when treated as an element of a suitable CRPT model of observable triples, is a fixed point of the projection operator on that model. The observer structure is self-consistent: observing the observer produces the same observer. This is the first instance of CRPT's self-referential closure, culminating in Rω.
+**Synopsis:** The self-projection theorem: the observable triple 𝒪_M, when treated as an element of a suitable CRPT instance of observable triples, is a fixed point of the projection operator on that instance. The observer structure is self-consistent: observing the observer produces the same observer. This is the first instance of CRPT's self-referential closure, culminating in Rω.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
 
-*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple). **New:** The self-projection theorem: the observable triple 𝒪_M, when treated as an element of a suitable CRPT model of observable triples, is a fixed point of the projection operator on that model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple). **New:** The self-projection theorem: the observable triple 𝒪_M, when treated as an element of a suitable CRPT instance of observable triples, is a fixed point of the projection operator on that instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For any two projection operators proj₁, proj₂
 each derived from PA-WN (RP-1) or PA-NWF (CP-1), the composition proj₂ ∘ proj₁
@@ -1036,11 +1036,11 @@ In all four cases the composition is a valid projection operator. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.6.T2 | `SP2` |  | **Novel** |
-**Synopsis:** Self-Projection Theorem SP2: the observable triple 𝒪_M, when regarded as an element of the meta-observer model, satisfies the observer consistency condition with respect to its own classification. The observable triple consistently classifies the projection system that defines it — there is no self-referential inconsistency in applying the observer framework to the observer itself.
+**Synopsis:** Self-Projection Theorem SP2: the observable triple 𝒪_M, when regarded as an element of the meta-observer instance, satisfies the observer consistency condition with respect to its own classification. The observable triple consistently classifies the projection system that defines it — there is no self-referential inconsistency in applying the observer framework to the observer itself.
 
 **Source:** CRPT; from [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure).
 
-*Novelty Note.* **Basis (credited):** [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure). **New:** Self-Projection Theorem SP2: the observable triple 𝒪_M, when regarded as an element of the meta-observer model, satisfies the observer consistency condition with respect to its own classification. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure). **New:** Self-Projection Theorem SP2: the observable triple 𝒪_M, when regarded as an element of the meta-observer instance, satisfies the observer consistency condition with respect to its own classification. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For any projection operator proj derived from
 PA-WN or PA-NWF: ∃x ∈ 𝒰_M : proj(proj(x)) ≈ proj(x).
@@ -1149,9 +1149,9 @@ perturbation-stable).
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.7.T1 | `CPEP-Ind` |  | **Novel** |
-**Synopsis:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. Witnessed by two models (M_cohere satisfying CPEP, M_absorb failing it) that both satisfy all PA-* axioms.
+**Synopsis:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. Witnessed by two instances (M_cohere satisfying CPEP, M_absorb failing it) that both satisfy all PA-* axioms.
 
-**Source:** CRPT; from [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep); independence via the M_cohere / M_absorb countermodels.
+**Source:** CRPT; from [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep); independence via the M_cohere / M_absorb counterinstances.
 
 *Novelty Note.* **Basis (credited):** [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep). **New:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
@@ -1159,10 +1159,10 @@ CPEP is not provable from PA-WN
 through PA-Reach, and ¬CPEP is not provable from them either. There exist substrates
 satisfying all PA-* that satisfy CPEP, and others that satisfy all PA-* but fail CPEP.
 
-*Proof.* We exhibit two explicit models of PA-NWF + PA-Bisim + SC-1–SC-4 that
+*Proof.* We exhibit two explicit instances of PA-NWF + PA-Bisim + SC-1–SC-4 that
 disagree on CPEP.
 
-**Model M_cohere (CPEP holds):** Let 𝒰 = ℕ⁺ ∪ {ω·n | n ∈ ℕ⁺} with:
+**Instance M_cohere (CPEP holds):** Let 𝒰 = ℕ⁺ ∪ {ω·n | n ∈ ℕ⁺} with:
 - ρ(n) = n−1 for n ≥ 2; ρ(1) = 1 (fixpoint). Fix(ρ) = {1}.
 - ρ(ω·n) = ω·n for all n ≥ 1 (persistent elements are ρ-fixpoints).
 - →_σ: n →_σ ω·n (embed each convergent element into the persistent aspect).
@@ -1173,12 +1173,12 @@ This satisfies PA-NWF (ω·n has infinite orbit under →_ρ), PA-Bisim (≈ is 
 above), SC-4 (each orbit visits exactly one bisimulation class: [ω·n]_≈ = {ω·n}).
 
 For any n ≥ 2 with perturbation n →_σ ω·n: CNF∞(ω·n) = [ω·n]_≈, which equals
-[CNF(n)]_≈ = [1]_≈ iff ω·n ≃_M 1. For this model, set CNF∞(ω·n) = [1]_≈ for
+[CNF(n)]_≈ = [1]_≈ iff ω·n ≃_M 1. For this instance, set CNF∞(ω·n) = [1]_≈ for
 all n ≥ 1. Then (ω·n / CNF∞) ≃_M CNF(n) = 1. CPEP holds. ✓
 
-The model satisfies PA-WN (ℕ⁺ part), PA-NWF (ω·n part), PA-Reach (n →_σ ω·n). ✓
+The instance satisfies PA-WN (ℕ⁺ part), PA-NWF (ω·n part), PA-Reach (n →_σ ω·n). ✓
 
-**Model M_absorb (CPEP fails):** Let 𝒰 = ℕ⁺ ∪ {α, β} with:
+**Instance M_absorb (CPEP fails):** Let 𝒰 = ℕ⁺ ∪ {α, β} with:
 - ρ(n) = n−1 for n ≥ 2; ρ(1) = 1. ρ(α) = α, ρ(β) = β (two persistent fixpoints).
 - →_σ: n →_σ α for all n ≥ 1 (all convergent elements perturb only into α).
 - ≈: α ≁ β (the two persistent fixpoints are not bisimilar); n ≈ m for all n, m ∈ ℕ⁺.
@@ -1188,7 +1188,7 @@ For any perturbation n →_σ α: CNF∞(α) = [α]_≈ ≠ [1]_≈ = [CNF(n)]_�
 (since α ≁ 1: 1 is a convergent fixpoint while α is persistent, with non-isomorphic
 orbit structure). So (α / CNF∞) ≄_M CNF(n) = 1. CPEP fails. ✓
 
-The model satisfies PA-NWF (α, β part), PA-Bisim (≈ as defined), SC-4. ✓
+The instance satisfies PA-NWF (α, β part), PA-Bisim (≈ as defined), SC-4. ✓
 
 **Single-fixpoint case:** If |Fix(ρ_M)| = 1, then for any x ∈ μT_{ρ,M}, CFix(ρ_M)(x)
 equals the unique fixpoint f. For any perturbation x →_σ* x' ∈ ∞_M, the unique
@@ -1234,7 +1234,7 @@ for all x ∈ μT_{ρ,M} \ Fix(ρ_M) and all perturbations x →_σ* x' ∈ νT_
 CNF∞_M(x') ≠ [CFix(ρ_M)(x)]_≈. Hence no coherent perturbation exists, so the existential
 condition in [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep) fails. Therefore ¬CPEP. ✓
 
-*Remark.* The model M_cohere from [`CPEP-Ind` (R3.7.T1)](CRPT_OMEGA_TOWER_R3.md#cpep-is-independent-of-pa-) is reflective; M_absorb is absorbing.
+*Remark.* The instance M_cohere from [`CPEP-Ind` (R3.7.T1)](CRPT_OMEGA_TOWER_R3.md#cpep-is-independent-of-pa-) is reflective; M_absorb is absorbing.
 Mixed substrates (neither purely reflective nor absorbing) satisfy partial CPEP —
 some elements admit coherent perturbations, others do not. CPEP fails for mixed
 substrates since the ∀x quantifier in [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep) is not satisfied. ∎
