@@ -1,6 +1,6 @@
 # CRPT ω-Tower — Theorem & Definition Index
 
-**Status:** v1.0.0-rc7 (release candidate)  
+**Status:** v1.0.0-rc8 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
 **Total:** 169 definitions · 257 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms

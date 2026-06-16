@@ -1,8 +1,58 @@
 # CRPT ω-Tower — Release Notes
 
-**Status:** v1.0.0-rc7 (release candidate)  
-**Date:** 2026-06-12  
-**Document set:** CRPT_OMEGA_TOWER_*.md (L0–L8, Lω, and support files)
+**Status:** v1.0.0-rc8 (release candidate)  
+**Date:** 2026-06-16  
+**Document set:** CRPT_OMEGA_TOWER_*.md (R0–R6, Rω, and support files)
+
+---
+
+## Version 1.0.0-rc8 (2026-06-16)
+
+Changes since rc7 — the structural-port and provenance-completion release. Every rename
+below is a **complete conversion**: prose, construct names, tags, labels, and notations,
+each followed by a full link/label/citation audit.
+
+- **Structural port to the eight genuine ranks.** `level` → `rank` throughout; the ten
+  presentation levels (L0–L8, Lω) are merged into the 8 ranks the theory actually has
+  (R0–R6, Rω), so the documents *are* the rank structure (R1 = projection substrate
+  [operator + axioms]; R6 = abstraction-quotient & tower [collapse + reification]).
+  Derivation-height is renamed `Spec-Depth` (`Rank-vs-Depth`) to free `rank` for the
+  document stratum.
+- **Point 1 — minimal interpretation.** New `Min-Interp` (R1.1.R5): CRPT is the recursive
+  projection of a structure onto its discernible content; discrete dynamical systems are
+  re-credited as a primary import alongside abstract rewriting, abstract interpretation,
+  and fixed-point/coalgebra duality.
+- **Point 4 — regime → aspect.** Full conversion (24 tags: `Reg-*`→`Asp-*`, `Regime-Dich`→
+  `Aspect-Dich`, `RTD`→`ATD`, `R-Iso`→`A-Iso`, `RD-Obs`→`AD-Obs`, …). The
+  convergent/persistent partition is recognized as the **WF–NWF (projection) duality**
+  (`WF-NWF-Dual`), with `Fold-Unfold` (R3.4.T5) proving the recursion-scheme identity
+  (μ/initial-algebra/fold vs ν/terminal-coalgebra/unfold). ↓_M / ∞_M symbols unchanged.
+- **Point 3 — model → instance.** Full conversion (prose, tags, notations: `Mod_CRPT`→
+  `Inst_CRPT`, `Mod-Cat`→`Inst-Cat`, `Mod-∩/×/…`→`Inst-*`, `CRPT-Mod-18`→`CRPT-Inst-18`),
+  **keeping** the model-theory locus (R4.3) where instances are *proved* to be models
+  (`Mod-Corr`, `Mod=T`, `FOL-Fin`, `⊨`, `Mod(T_CRPT)` stay). The canonicalization `Mode`
+  is untouched.
+- **Point 5 — lift → reification.** Full conversion to the operator `Reify` (verb form):
+  `Reify(M)`, `Reify^n`, `Reify ⊣ Collapse`, ~25 tags (`Lift-Def`→`Reify-Def`, …). New
+  `Reify-Earned` (R6.5.R3) discharges the earned-name obligation: via `Can-Incl` and
+  `Fix-Bas`, Reify turns each abstraction-equivalence-class of Q_M into an atom that is a
+  fixpoint of Reify(M) — genuine reification.
+- **Point 2 — the sameness schema.** New `Sameness` (Rω.8.D4): bisimilar (≈) / isomorphic
+  (≅) / faithful-embedding (↪), importing `Bisim~`, `Iso`, `Inst-Emb` with `Iso-Sat`
+  giving ≅ = saturated ↪. `Sameness-App` (Rω.8.R2) applies it to fibers, instances, and
+  the five provenance statuses; `Fiber-Unif` (Rω.8.T3) proves fibers, instances, and
+  statuses are **one construction** — a fiber of recursive projection — at three ranks.
+  Every construct's header now carries a **Sameness** cell (Imported ≅ · Specialized ↪ ·
+  Reframed ≈ · Derived ≅∘ · Novel ∅).
+- **Cleanup.** The anomalous Example/Observation types are gone: the three R5.3.3 examples
+  are demoted to prose; the lone Observation (`H_I-KI`) is normalized to a proper Remark
+  (R2.2.R1, Derived). Every remaining construct is a genuine theory object with a
+  well-formed six-column header. The SECTION_MAP is regenerated as a rank/depth/provenance
+  census (Spec-Depth via the primary Source anchor).
+- **Final audit (all green):** 565 constructs / 570 tags, 0 duplicate labels/tags, 0 broken
+  links, 0 anchor-target mismatches, Sameness↔Status consistent, every Novel/Reframed/
+  Derived obligation discharged, every Theorem/Lemma/Corollary proved or derived, PA-*
+  namespace = the 9 axioms, totals 169 def · 257 thm · 130 rem · 9 ax.
 
 ---
 

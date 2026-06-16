@@ -17,9 +17,9 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 ---
 
-## R1.1. The Ten Levels: One-Line Descriptions
+## R1.1. The Eight Ranks: One-Line Descriptions
 
-| Level | Purpose | Dependence |
+| Rank | Purpose | Dependence |
 |-------|---------|-----------|
 | **R0** | Universal projection framework (π-systems, fibers, observability) | None |
 | **R1** | CRPT substrate instantiation + aspect partition (convergent/persistent) | R0 |

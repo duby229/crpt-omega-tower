@@ -51,7 +51,7 @@ In a CRPT instance M with universe {a, b, c} where ρ_M(a) = ρ_M(b) = c and ρ_
 **NOT the same:**  
 `a ≃_M b` does not imply `a = b`. The six-class partition (R2) classifies based on ≃_M structure, not element identity.
 
-**Notation discipline (by level):**
+**Notation discipline (by rank):**
 - R0: `≃_π` (equivalence w.r.t. projection π in the universal framework)
 - R1 onward: `≃_M` (equivalence w.r.t. instance M's structure, subscript always present)
 - Never: bare `≃` without subscript (ambiguous)

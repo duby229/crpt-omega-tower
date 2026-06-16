@@ -4,22 +4,37 @@ A self-contained formal development of **CRPT** (Compositional Recursive Project
 a projection-axiom framework over a two-aspect substrate (convergent ↓_M and persistent
 ∞_M), with canonical-form theory, horizon classification, an observer architecture, instance
 algebra, a categorical self-structure, the Reification/Tower construction, and a self-application
-level (Rω) in which the theory is applied to itself.
+rank (Rω) in which the theory is applied to itself.
 
 ## Status
 
-**v1.0.0-rc7** — release candidate. rc7 resolves the external-review findings: the tower-growth trichotomy (`Twr-Growth`), the completed axiom matrix, the repaired instance algebra (partial meet; honest product; composition deleted), the scoped observer naturality with its preservation profile, the five-status provenance system, the PA-namespace discipline, the rank stratification and the ranks-versus-levels duality (`Rank-vs-Level`), and the text-artifact repairs (mojibake, tildes, R0 anchors). rc6: The projection-axiom basis, the WF/NWF duality, and the
-categorical self-structure are audited for internal consistency (cross-references, labelling,
-axiom-count, and proof rigor). rc6 applies CRPT to its own specification: the new
-Self-Sectioning theory (Rω.8) reads the spec as a pure-WF CRPT instance whose sections are
-fibers of the Source-anchor projection, with boundary soundness decided by the theory's own
-horizon predicates and reprise sections emptied by `F=∅`; the section set is re-drawn
-accordingly (new topology-interface section R1.7; R3.8 retired; R4.5's category laws proved;
-Reification-sibling criteria stated), labels are normalized to the fiber structure, every
-cross-reference is a validated hyperlink, and a final correctness audit supplied all missing
-proofs, sources, and synopses. rc4 derived the observation labelling from PA-Prod, restated
-PA-Reach as its meaning with realization theorems, and resolved the two-mode question. rc3
-and rc2 established the labelled bisimilarity, aspect-aware equivalences, rendering, and the
+**v1.0.0-rc8** — release candidate. rc8 ports the presentation to the theory's own
+structure and completes the provenance account:
+
+- **The documents are the eight genuine ranks** (R0–R6, Rω), not ten presentation
+  levels — `level` → `rank` throughout, with the merged ranks co-defined.
+- The convergent/persistent partition is named the **aspect** duality and identified
+  with the WF–NWF (projection) duality (`WF-NWF-Dual`, `Fold-Unfold`).
+- **model → instance** and **lift → reification** are carried through in full — prose,
+  tags, and notations — keeping the model-theory locus (R4.3) where instances are
+  *proved* to be models; `Reify-Earned` discharges the reification name.
+- `Min-Interp` states what CRPT is, minimally — the recursive projection of a structure
+  onto its discernible content — crediting discrete dynamical systems among its imports.
+- The **sameness schema** (`Sameness`: bisimilar / isomorphic / faithful-embedding)
+  classifies fibers, instances, and the five provenance statuses uniformly; `Fiber-Unif`
+  proves these are one construction — a fiber of recursive projection — and every
+  construct's header carries its sameness tier.
+- A final correctness audit verifies 0 broken links, 0 duplicate labels/tags, every
+  status obligation discharged, and every theorem proved or derived.
+
+Earlier: rc7 resolved the external-review findings (tower-growth trichotomy, completed
+axiom matrix, repaired instance algebra, scoped observer naturality, the five-status
+provenance system, the PA-namespace discipline, the rank stratification). rc6 audited
+the projection-axiom basis, the WF/NWF duality, and the categorical self-structure for
+internal consistency, and introduced the Self-Sectioning theory (Rω.8) that reads the
+spec as a pure-WF CRPT instance whose sections are fibers of the Source-anchor projection.
+rc4 derived the observation labelling from PA-Prod and resolved the two-mode question;
+rc3–rc2 established the labelled bisimilarity, aspect-aware equivalences, and the
 instance-neutral, legacy-free, engine-free presentation.
 
 ## Reading order
@@ -33,22 +48,25 @@ Start with the front matter, then the ranks in order:
 
 ## Reference
 
-- [Theorem & Definition Index](CRPT_OMEGA_TOWER_THEOREM_INDEX.md) — every labelled item by level, with tags
+- [Theorem & Definition Index](CRPT_OMEGA_TOWER_THEOREM_INDEX.md) — every labelled item by rank, with tags
 - [Definitions Index](CRPT_OMEGA_TOWER_DEFINITIONS_INDEX.md)
 - [Release Notes](CRPT_OMEGA_TOWER_RELEASE_NOTES.md)
 
 ## Conventions
 
-Every formal item carries a stable label `L⟨level⟩.⟨section⟩.⟨kind⟩⟨n⟩` (e.g. `R1.2.Ax1`,
+Every formal item carries a stable label `R⟨rank⟩.⟨section⟩.⟨kind⟩⟨n⟩` (e.g. `R1.2.Ax1`,
 `R2.3.T9`) and a short tag (e.g. `` `PA-WN` ``, `` `WF-NWF-Dual` ``). Cross-references cite
 both, as `` `Tag` (Label) ``, and every cross-reference is a **hyperlink** to the cited
 construct's subsection (projection axioms are cited without backticks, `PA-X (Label)`,
 likewise hyperlinked). Labels are placed by the fiber discipline of [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers):
 a construct lives in the section of its primary Source anchor, and the section map
-(CRPT_OMEGA_TOWER_SECTION_MAP.md) records the resulting census. Every construct carries
-one of five provenance **statuses** ([`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification)) — Imported (exact transport),
+(CRPT_OMEGA_TOWER_SECTION_MAP.md) records the resulting census. Each construct's header
+table carries its **Type · Label · Tag · Notation · Status · Sameness**, where the
+**Status** is one of five provenance values ([`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification)) — Imported (exact transport),
 Specialized (import restricted to a CRPT domain), Reframed (maximal import + minimal
 stated delta, with a Reframing Note), Derived (composition of priors, with its chain),
 Novel (genuinely new, with a Novelty Note crediting its basis) — each with a mandatory
-body obligation, auditable by census. The PA-* tag namespace is reserved for the nine
+body obligation, auditable by census, and the **Sameness** is the construct's tier under
+the sameness schema relative to its Source ([`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema)): Imported ≅, Specialized ↪,
+Reframed ≈, Derived ≅∘, Novel ∅. The PA-* tag namespace is reserved for the nine
 projection axioms ([`Ax-NS` (R1.2.R2)](CRPT_OMEGA_TOWER_R1.md#pa-namespace-discipline)).

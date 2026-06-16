@@ -71,6 +71,6 @@ See each file for the full details of that rank.
 - [# Preface](CRPT_OMEGA_TOWER_PREFACE.md) — Conceptual introduction to CRPT, the tower, and the HOA
 - [# Reading Guide](CRPT_OMEGA_TOWER_READING_GUIDE.md) — Four reading paths; prerequisite map; proof depth explanation
 - [# Common Pitfalls](CRPT_OMEGA_TOWER_COMMON_PITFALLS.md) — 12 documented misconceptions with corrections
-- [# Theorem Index](CRPT_OMEGA_TOWER_THEOREM_INDEX.md) — Complete index of all definitions, theorems, lemmas, and corollaries by level and concept
+- [# Theorem Index](CRPT_OMEGA_TOWER_THEOREM_INDEX.md) — Complete index of all definitions, theorems, lemmas, and corollaries by rank and concept
 - [# Definitions Index](CRPT_OMEGA_TOWER_DEFINITIONS_INDEX.md) — Alphabetical symbol reference, notation rules, dependency map, axiom profiles
 - [# Release Notes](CRPT_OMEGA_TOWER_RELEASE_NOTES.md) — Document inventory, known limitations, and future work

@@ -45,7 +45,7 @@ Many formalisms have fixpoints, projections, or instance hierarchies. Three thin
 
 ## Part II: The Tower Structure (R0–Rω)
 
-The tower is organized into 10 levels + 1 meta-level:
+The tower is organized into 8 ranks (R0–R6, Rω):
 
 ### R1.1. Foundation: R0 (Universal Projection Framework)
 
@@ -277,8 +277,8 @@ See [COMMON_PITFALLS.md](COMMON_PITFALLS.md) for a detailed guide on 12 common m
 **This is the CRPT ω-Tower.**
 
 Status:
-- ✅ All 10 levels (R0–R6) fully formalized
-- ✅ Meta-level (Rω) fully formalized
+- ✅ All seven object ranks (R0–R6) fully formalized
+- ✅ Meta-rank (Rω) fully formalized
 - ✅ All theorems have complete proofs
 - ✅ All imported concepts properly cited
 - ✅ Tower structure proven infinite and well-defined
