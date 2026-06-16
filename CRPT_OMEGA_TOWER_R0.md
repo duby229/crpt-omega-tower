@@ -730,11 +730,11 @@ structure by construction of π'. ∎
 
 *Novelty Note.* **Basis (credited):** [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*The CRPT Reification construction (`Reify-Def` R6.5.D2) with free monoid algebra
+*Proof.* The CRPT Reification construction ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)) with free monoid algebra
 FMA(Q_M), projection ρ_{Reify(M)}, and embedding ι_M is the canonical realization of
 [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system) for the CRPT substrate. [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) is the
-CRPT instance of [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual). [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) is the
-CRPT instance of [`Reify-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#reification-quotient-invariant).*
+CRPT instance of [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual); [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) is the
+CRPT instance of [`Reify-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#reification-quotient-invariant). ∎
 
 ---
 
@@ -809,12 +809,12 @@ full categorical HV-Duality theorem of R6 (R6.9.T1).
 
 *Novelty Note.* **Basis (credited):** [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). **New:** Instance theorem: the CRPT horizontal-vertical duality is the instantiation of the static duality to the CRPT substrate. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*In the CRPT substrate: the reduction relation governs the vertical (reduction, observable) dimension;
+*Proof.* In the CRPT substrate: the reduction relation governs the vertical (reduction, observable) dimension;
 the structural relation governs the horizontal (structural, unobservable) dimension. The inclusion
-→_ρ ⊆ →_σ (R1.1.D1, inclusion constraint) is the substrate-level expression
+→_ρ ⊆ →_σ ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate), inclusion constraint) is the substrate-level expression
 of vertical ⊆ horizontal: every observable change is a structural change, not
-conversely. The full categorical proof of HV-Duality (`HV-Dual` R6.9.T1) is
-the CRPT instance of R0.6.T1 at the tower level.*
+conversely. The full categorical proof of HV-Duality ([`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality)) is
+the CRPT instance of R0.6.T1 at the tower level. ∎
 
 ---
 

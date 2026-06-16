@@ -996,6 +996,25 @@ source's meaning violates its own import; a "Novel" construct that merely compos
 anchors dilutes the theory's real novelty claims. The census validates status values
 and, where stated, the body obligations.
 
+### The Census Discipline
+
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.8.R1 | `Sect-Census` | | **Novel** | ∅ |
+**Synopsis:** The fiber structure of Spec-Sub is mechanically computable from Source lines, so the sectioning of the tower is auditable: the census enumerates every carrier, its fiber, and its boundary class, and the soundness conditions of Self-Sect are checked rather than asserted. The companion document CRPT_OMEGA_TOWER_SECTION_MAP records the current census.
+
+**Source:** CRPT; from [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers).
+
+*Novelty Note.* **Basis (credited):** [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers). **New:** The fiber structure of Spec-Sub is mechanically computable from Source lines, so the sectioning of the tower is auditable: the census enumerates every carrier, its fiber, and its boundary class, and the soundness conditions of Self-Sect are checked rather than asserted. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+
+Because ρ_spec is read off the Source lines, the entire fiber structure — carriers,
+fibers, depths, primitives, boundary classes — is computable from the document set
+itself. The tower maintains this census in the companion document
+**CRPT_OMEGA_TOWER_SECTION_MAP**, regenerated whenever constructs are added or moved.
+Sectioning disputes are thereby decided by computation against [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers):
+a proposed section is admitted iff its carrier's fiber is populated and differentiated,
+sibling criteria are stated, and no reprise configuration arises.
+
 ### The Sameness Schema
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1067,25 +1086,6 @@ For each level the sameness-quotient is a recursive projection whose fibers are 
 In each case the classifying map ρ_level is a projection and "to classify x" is "to send x to its fiber" = the recursive-projection step. Hence fiber, instance-class, and status are the **same construction** — a fiber of ρ at the element, instance, and meta level respectively — and the sameness schema only selects which ρ (≈ → ρ_M, ≅ → F, sameness-to-Source → status/ρ_spec). Stacking the three projections up the tower (ρ_M at R1, F at R6, ρ_spec at Rω) is precisely the recursion of [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt): each rank projects its substrate onto its discernible content, whose units are fibers. ∎
 
 *Consequence.* "Classifying fibers, instances, and statuses" is one act performed at three ranks, not three separate classifications: the canonical fibers, the instance fibration, and the provenance system are the same construction — recursive projection to fibers — read at R1, R6, and Rω. The provenance statuses inherit, by this identity, everything proved of fibers (exhaustiveness, disjointness, census-computability), and conversely the sameness schema makes the fiber relation, the instance fibration, and the status partition a single object of study.
-
-### The Census Discipline
-
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.8.R1 | `Sect-Census` | | **Novel** | ∅ |
-**Synopsis:** The fiber structure of Spec-Sub is mechanically computable from Source lines, so the sectioning of the tower is auditable: the census enumerates every carrier, its fiber, and its boundary class, and the soundness conditions of Self-Sect are checked rather than asserted. The companion document CRPT_OMEGA_TOWER_SECTION_MAP records the current census.
-
-**Source:** CRPT; from [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers).
-
-*Novelty Note.* **Basis (credited):** [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers). **New:** The fiber structure of Spec-Sub is mechanically computable from Source lines, so the sectioning of the tower is auditable: the census enumerates every carrier, its fiber, and its boundary class, and the soundness conditions of Self-Sect are checked rather than asserted. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
-
-Because ρ_spec is read off the Source lines, the entire fiber structure — carriers,
-fibers, depths, primitives, boundary classes — is computable from the document set
-itself. The tower maintains this census in the companion document
-**CRPT_OMEGA_TOWER_SECTION_MAP**, regenerated whenever constructs are added or moved.
-Sectioning disputes are thereby decided by computation against [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers):
-a proposed section is admitted iff its carrier's fiber is populated and differentiated,
-sibling criteria are stated, and no reprise configuration arises.
 
 ---
 
