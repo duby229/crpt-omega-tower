@@ -11,9 +11,9 @@ image — i.e. showing CRPT's own structure is categorical — is [Novel: CRPT S
 ### The Abstraction Function and Galois Insertion
 
 ### Galois Insertion / Recursive Projection Pair
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.1.D1 | `GI` | α_M⊣γ_M | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.1.D1 | `GI` | α_M⊣γ_M | **Reframed** | ≈ |
 **Synopsis:** CRPT's abstraction-concretisation duality — built entirely from ρ_M — *is itself* a Galois insertion α_M ⊣ γ_M between 𝒰_M and the query signature; the categorical structure is a consequence of the projection machinery, not an assumption underlying it. α_M sends each element to its canonical fiber class; γ_M selects a canonical representative. Their adjointness means abstracting and then concretising yields an element observationally equivalent to the original — the round-trip is lossless at the observational level.
 
 **Source:** Ore [1944] *Galois Connexions*; Birkhoff [1940] *Lattice Theory* — Galois connection / adjoint pair.
@@ -36,9 +36,9 @@ general order-theoretic setting is required because the posets are the instance-
 ρ_M-reachability order and the degenerate equality order on fixpoints.
 
 ### Galois Connection — Full Biconditional
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T1 | `GC` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.1.T1 | `GC` |  | **Novel** | ∅ |
 **Synopsis:** The Galois Connection theorem establishes the adjointness α_M ⊣ γ_M: the abstraction map α_M and concretisation map γ_M satisfy x ≤ γ_M(α_M(x)) and α_M(γ_M(f)) = f for all x ∈ 𝒰_M and f ∈ Q_M. This means abstracting and concretising always produces something above x in the reduction order, and the round-trip concretisation-then-abstraction is the identity.
 
 **Source:** CRPT; categorical form of [`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction), from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + C1 ([`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m)).
@@ -59,9 +59,9 @@ of the fixpoint reached), and C1 (Step-or-Fix property). No additional structure
 is required. ∎
 
 ### GC1 — Retraction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.1.C1 | `GC1` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.1.C1 | `GC1` |  | **Derived** | ≅∘ |
 **Synopsis:** Corollary: the abstraction map α_M is surjective — every element of Q_M is the canonical form of some element of 𝒰_M. This follows immediately from the Galois connection: α_M ∘ γ_M = id_{Q_M}.
 
 **Source:** CRPT; corollary of [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional).
@@ -74,9 +74,9 @@ is required. ∎
 k = 0 witnesses ρ_M^0(f) = f), so CFix(ρ_M)(f) = f. Thus α_M(γ_M(f)) = CFix(ρ_M)(f) = f. ∎
 
 ### GC2 — Upper Adjunction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.1.C2 | `GC2` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.1.C2 | `GC2` |  | **Derived** | ≅∘ |
 **Synopsis:** Corollary: the concretisation map γ_M is injective — distinct elements of Q_M give distinct canonical representatives in 𝒰_M. No two fiber classes share a canonical representative.
 
 **Source:** CRPT; corollary of [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional).
@@ -91,9 +91,9 @@ x ≤_ρ CFix(ρ_M)(x), so ∃k = d_M(x): ρ_M^k(x) = CFix(ρ_M)(x), giving x �
 By [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m), x ≃_M CFix(ρ_M)(x) = γ_M(α_M(x)). ∎
 
 ### GC3 — Preserves Equivalence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.1.C3 | `GC3` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.1.C3 | `GC3` |  | **Derived** | ≅∘ |
 **Synopsis:** Corollary: the unit of the Galois connection η_x = γ_M(α_M(x)) satisfies η_x ≃_M x — the canonical representative of x's fiber class is observationally equivalent to x. The round-trip abstraction-then-concretisation preserves observational equivalence.
 
 **Source:** CRPT; corollary of [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) via [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient).
@@ -107,9 +107,9 @@ i.e., α_M(x) = α_M(y). ∎
 
 ### Relationship to R1.8
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.1.R1 | `GC-vs-R1.8` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.1.R1 | `GC-vs-R1.8` | | **Novel** | ∅ |
 **Synopsis:** GC restates the R1.8 Galois connection in the (α_M, γ_M) notation.
 
 **Source:** CRPT; from [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) + [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair).
@@ -124,9 +124,9 @@ strictly stronger than the three corollaries individually.
 ### The Collapse Map as Epimorphism and Kernel Structure
 
 ### Canonical Epimorphism / Quotient Projection
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.1.D2 | `Quot-Proj` | π_M | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.1.D2 | `Quot-Proj` | π_M | **Specialized** | ↪ |
 **Synopsis:** The quotient projection π_M : 𝒰_M → Q_M sends each element to its fiber equivalence class. It is surjective (every class has at least one element), and its fibers are exactly the normal-form fibers NFC_M(f). This is the CRPT instantiation of the standard quotient map.
 
 **Source:** Mac Lane [1998] §I.3 — canonical quotient map; applied to [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) on ↓_M.
@@ -138,9 +138,9 @@ The *canonical quotient projection* is the epimorphism:
 where Q_M := ↓_M/≃_M = {NFC_M(f) | f ∈ Fix(ρ_M)} is the **abstraction quotient**.
 
 ### π_M is Surjective / Epic
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R6.1.L1 | `π-Sur` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R6.1.L1 | `π-Sur` |  | **Novel** | ∅ |
 **Synopsis:** Surjectivity of the quotient projection: every element of Q_M = ↓_M/≃_M is the image of at least one element of 𝒰_M under π_M. This is immediate from the definition of the quotient.
 
 **Source:** CRPT; from [`Quot-Proj` (R6.1.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-epimorphism--quotient-projection).
@@ -153,9 +153,9 @@ F ∈ Q_M, there exists x ∈ ↓_M with π_M(x) = F (choose any x ∈ F).
 *Proof.* Every F ∈ Q_M is a non-empty ≃_M-class ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)); choosing any x ∈ F gives π_M(x) = F by [`Quot-Proj` (R6.1.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-epimorphism--quotient-projection). ∎
 
 ### Kernel of Epimorphism / Fiber Characterisation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T2 | `Ker-Fib` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.1.T2 | `Ker-Fib` | | **Novel** | ∅ |
 **Synopsis:** The Kernel Fibration theorem establishes that the kernel of the quotient projection π_M — the equivalence relation ker(π_M) = {(x,y) | π_M(x) = π_M(y)} = ≃_M — is a CRPT fibration: the canonical projection on fibers is itself a CRPT projection operator on the quotient. This makes the quotient structure a genuine CRPT instance.
 
 **Source:** CRPT; from [`Quot-Proj` (R6.1.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-epimorphism--quotient-projection) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -177,9 +177,9 @@ For each f ∈ Fix(ρ_M), the preimage fiber is:
 *Proof.* The displayed chain: π_M(x) = π_M(x′) iff x and x′ lie in the same quotient class ([`Quot-Proj` (R6.1.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-epimorphism--quotient-projection)) iff x ≃_M x′ iff CFix(ρ_M)(x) = CFix(ρ_M)(x′) ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)). Hence ker(π_M) = ≃_M, and each π_M-fiber is exactly one ≃_M-class — the fibration is by observable equivalence. ∎
 
 ### Abstraction Quotient as Fiber Space
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.1.D3 | `Ab-Quot` | Q_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.1.D3 | `Ab-Quot` | Q_M | **Novel** | ∅ |
 **Synopsis:** The abstraction quotient Q_M = ↓_M/≃_M is the set of observational equivalence classes of convergent elements. Each class [x] ∈ Q_M is a normal-form fiber NFC_M(f) for some f ∈ Fix(ρ_M). Q_M is the universe of Reify(M): its elements become the atomic generators of the free monoidal algebra FMA(Q_M).
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set).
@@ -198,9 +198,9 @@ consisting of all convergent elements with the same canonical abstraction f.
 ### The Duality: Abstraction Equals Collapse / Functional Representation
 
 ### Abstraction-Collapse Duality / Functorial Representation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T3 | `Abs-Coll` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.1.T3 | `Abs-Coll` | | **Novel** | ∅ |
 **Synopsis:** The Abstraction-Collapse Duality theorem: Collapse(M) is the instance whose universe is Q_M with the quotient projection as its projection operator, and the Galois insertion α_M ⊣ γ_M realises the duality α_M = π_M (abstraction = collapse) and γ_M = canonical section (concretisation = section of π_M).
 
 **Source:** CRPT; from [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) + [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional).
@@ -253,9 +253,9 @@ For any x ∈ ↓_M:
 **(iv):** Semantics equivalence follows from the definitions. ∎
 
 ### Two Complementary Framings of the Same Structure
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.1.R2 | `2-Frame` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.1.R2 | `2-Frame` |  | **Novel** | ∅ |
 **Synopsis:** The abstraction-collapse duality can be described in two complementary framings. The abstraction framing focuses on the reduction trajectory x → ρ_M(x) → ... → CNF_M(x), treating the projection operator as a reduction strategy. The collapse framing focuses on the quotient map π_M: 𝒰_M → Q_M, treating the canonical form as an equivalence class. Both framings describe the same mathematical object — the Galois insertion — and are interchangeable for all formal purposes.
 
 **Source:** CRPT; from [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation).
@@ -292,9 +292,9 @@ a CRPT instance by its observable equivalence yields another valid CRPT instance
 
 ### Collapse Operator Definition
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.1.D4 | `Collapse-Def` | Collapse(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.1.D4 | `Collapse-Def` | Collapse(M) | **Novel** | ∅ |
 **Synopsis:** The Collapse operator at R6: Collapse(M) is the CRPT instance with universe 𝒰_M/≃_M (its convergent part is the abstraction quotient Q_M = ↓_M/≃_M), projection operator ρ_{Collapse(M)} = [ρ_M(−)] (the quotient of ρ_M), and structural relation →_σ^{Collapse} = [→_σ] (the quotient of →_σ). Collapse is the categorical left adjoint to the canonical inclusion Mod_{CRPT,WF} ↪ Inst_CRPT.
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Inst-/` (R4.1.D4)](CRPT_OMEGA_TOWER_R4.md#instance-quotient-m₁).
@@ -327,9 +327,9 @@ pure-WF ([`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-cr
 
 ### Collapse is a CRPT Instance
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T4 | `Collapse-Instance` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.1.T4 | `Collapse-Instance` | | **Novel** | ∅ |
 **Synopsis:** The Collapse Instance theorem: Collapse(M) is a valid CRPT instance, and it is a **pure-WF** one — every ≃_M-class is a fixpoint and ρ_{Collapse} = id. This is forced, not optional: ρ_M always preserves the canonical form / limit (ρ_M(x) ≃_M x), so the induced operator on ≃_M-classes is the identity. Collapse(M) is therefore the discrete instance of M's canonical observables — the reflector onto pure-WF instances ([`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)). The persistent dynamics of M are not lost but *relocated* to the persistent abstraction Q∞_M via the dual Galois insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
 
 **Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
@@ -388,9 +388,9 @@ Therefore Collapse(M) is a CRPT instance, and a pure-WF one. ∎
 
 ### Degenerate Horizons of the Collapse
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.1.R3 | `Collapse-DegHor` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.1.R3 | `Collapse-DegHor` | | **Derived** | ≅∘ |
 **Synopsis:** Why Collapse(M) has degenerate (Class E only) horizons.
 
 **Source:** CRPT; from [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ).
@@ -407,9 +407,9 @@ hierarchy ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)).
 
 ### Quotient Projection is an Instance Homomorphism
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.1.C4 | `Collapse-Hom` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.1.C4 | `Collapse-Hom` | | **Derived** | ≅∘ |
 **Synopsis:** The Collapse Homomorphism theorem: the quotient map κ : 𝒰_M → Q_M is a CRPT homomorphism from M to Collapse(M) **in the ≃-quotient category Inst_CRPT_≃** ([`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets)), where Φ_R is interpreted up to ≃. Since Collapse(M) is discrete (ρ_{Collapse} = id, no reduction edges), a reduction step x →_ρ y maps to the *equality* κ(x) = κ(y) — because y ≃_M x — which satisfies Φ_R up to ≃ without requiring a literal edge. κ is the canonical surjective collapse homomorphism.
 
 **Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets).
@@ -434,9 +434,9 @@ whole story (ρ_{Collapse} = id). The persistent aspect carries its own dual abs
 onto the persistent canonical classes.
 
 ### Persistent Galois Insertion α∞ ⊣ γ∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.1.D5 | `GI∞` | α∞_M ⊣ γ∞_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.1.D5 | `GI∞` | α∞_M ⊣ γ∞_M | **Novel** | ∅ |
 **Synopsis:** The persistent dual of the Galois insertion [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair): α∞ abstracts each persistent element to its ω-limit class (its ≃∞-class in Q∞_M), and γ∞ selects a representative orbit. It is the ∞_M-aspect abstraction; together with α_M on ↓_M it assembles into the aspect-aware semantic projection π_sem onto Sem(M).
 
 **Source:** CRPT; persistent dual of [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair); from [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence) + [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm).
@@ -459,9 +459,9 @@ abstraction α∞ together are the aspect-aware semantic projection
 α_M; the persistent content abstracted away by Collapse is precisely the image of α∞.
 
 ### Persistent Galois Connection
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.1.T5 | `GC∞` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.1.T5 | `GC∞` | | **Novel** | ∅ |
 **Synopsis:** The persistent Galois insertion satisfies the three adjunction identities dual to `GC1`–`GC3` (R6.1.C1–C3): α∞ ∘ γ∞ = id (retraction), γ∞ ∘ α∞ ⊒ id in the ≃∞-preorder (unit), and α∞ preserves ≃∞. By [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) the *complete* persistent abstraction is graded: GC∞ is the ≃∞ (ω-limit) level, refined by the AOI hierarchy.
 
 **Source:** CRPT; from [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) + [`≃∞-Eq` (R2.3.T5)](CRPT_OMEGA_TOWER_R2.md#-is-an-equivalence-relation); persistent dual of [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional).
@@ -480,9 +480,9 @@ replaced by Q∞_M and ≃_M by ≃∞. ∎
 
 ### Graded Abstraction
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.1.R4 | `Graded-Abs` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.1.R4 | `Graded-Abs` | | **Derived** | ≅∘ |
 **Synopsis:** Why a single Galois insertion cannot give the complete persistent abstraction.
 
 **Source:** CRPT; from [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility).
@@ -518,9 +518,9 @@ matter, handled by instantiation, not here; R6's claim is solely about CRPT's ow
 ### The Category of CRPT Instances
 
 ### Category Inst_CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D1 | `Inst_CRPT` | Inst_CRPT | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.2.D1 | `Inst_CRPT` | Inst_CRPT | **Novel** | ∅ |
 **Synopsis:** The category Inst_CRPT at R6: objects are CRPT instances (substrates satisfying the PA-* axioms), morphisms are CRPT homomorphisms (functions satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA). The categorical structure — identity, composition, associativity — is verified here using the Galois insertion and quotient constructions of R6.1.
 
 **Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance).
@@ -543,9 +543,9 @@ An instance may satisfy any subset of {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd,
 **Identity:** id_M(x) := x
 
 ### Inst_CRPT is a Category (with ≃-Quotient Hom-Sets)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.2.T1 | `Inst-Cat-Q` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.2.T1 | `Inst-Cat-Q` |  | **Novel** | ∅ |
 **Synopsis:** That Inst_CRPT is a category — objects CRPT instances, morphisms CRPT homomorphisms, with identities, associativity, and closure under composition — is proved in full at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) and is not repeated here. R6's added content is the morphism-equality convention the functorial layer requires: hom-sets are taken up to ≃-pointwise equality (Φ ≈ Φ′ iff Φ(x) ≃ Φ′(x) for all x). This relation is a congruence for composition (via Φ_E), so it yields a well-defined quotient category Inst_CRPT_≃ in which ρ-preservation (Φ_ρ) and the Reify ⊣ Collapse triangle identities ([`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair)) hold as strict equalities, not merely up to ≃.
 
 **Source:** CRPT; from [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -570,9 +570,9 @@ By transitivity of ≃_{M₃}, Ψ(Φ(x)) ≃_{M₃} Ψ′(Φ′(x)); since x was
 ### ω-Categories and Natural Transformations
 
 ### ω-Category in CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D2 | `ω-Cat` | C^ω_CRPT | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.2.D2 | `ω-Cat` | C^ω_CRPT | **Imported** | ≅ |
 **Synopsis:** The tower Tower(M₀) carries an ω-category structure: the tower levels are 0-cells, the reification maps Mₙ → Mₙ₊₁ are 1-cells, natural transformations between Reify maps are 2-cells, and so on for each finite dimension. This infinite-dimensional categorical structure organises the tower's levels into a coherent whole.
 
 **Source:** Street [1987], *The algebra of oriented simplexes*, J. Pure Appl. Algebra 49; Ehresmann [1965]; Leinster [2004] *Higher Operads* §7.1.
@@ -586,9 +586,9 @@ where each Dⁿ is an instance, each F_n : Dⁿ → Dⁿ⁺¹ is an instance hom
 The Dⁿ are the **layers** or **dimensions** of the ω-category (corresponding to rank levels in the Free Reification tower).
 
 ### Natural Transformation between ω-Categories
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D3 | `η-Nat` | η: F₁→F₂ | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.2.D3 | `η-Nat` | η: F₁→F₂ | **Imported** | ≅ |
 **Synopsis:** A natural transformation η : F ⟹ G between CRPT functors assigns to each CRPT instance M a CRPT homomorphism η_M : F(M) → G(M) such that for every CRPT homomorphism φ : M → N, G(φ) ∘ η_M = η_N ∘ F(φ). Natural transformations are the 2-cells of the ω-category structure on the tower.
 
 **Source:** Mac Lane [1998] *Categories for the Working Mathematician* §II.4 — natural transformations.
@@ -606,9 +606,9 @@ M'^n ---F'_n---> M'^{n+1}
 That is: η_{n+1} ∘ F_n ≃ F'_n ∘ η_n.
 
 ### Composition of Natural Transformations
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.2.T2 | `η-Comp` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.2.T2 | `η-Comp` |  | **Imported** | ≅ |
 **Synopsis:** Vertical composition of natural transformations: if η : F ⟹ G and ε : G ⟹ H, their vertical composite ε ∘ η : F ⟹ H is defined component-wise as (ε ∘ η)_M = ε_M ∘ η_M. This standard categorical operation is verified to produce a CRPT natural transformation.
 
 **Source:** Mac Lane [1998] *Categories for the Working Mathematician* §II.4 — vertical composition of natural transformations.
@@ -620,9 +620,9 @@ If η : C ⇒ C' and μ : C' ⇒ C'' are natural transformations between ω-cate
 ### The Free Reification as a Functor
 
 ### Free Reification Functor Reify : Inst_CRPT → Inst_CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D4 | `Reify-F` | Reification | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.2.D4 | `Reify-F` | Reification | **Novel** | ∅ |
 **Synopsis:** The Reification Functor at R6: the Reification operator is an endofunctor on Inst_CRPT mapping each instance M to Reify(M) and each homomorphism φ : M₁ → M₂ to Reify(φ) : Reify(M₁) → Reify(M₂). Functoriality — Reify(id) = id and Reify(ψ ∘ φ) = Reify(ψ) ∘ Reify(φ) — is verified from the free monoidal algebra construction.
 
 **Source:** CRPT; from [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -645,9 +645,9 @@ where:
 (Full definition: see R6.3–27.4.)
 
 ### Reify is an Endofunctor on Inst_CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.2.T3 | `Reify-Endo` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.2.T3 | `Reify-Endo` | | **Novel** | ∅ |
 **Synopsis:** The Reification operator is an endofunctor on Inst_CRPT: it maps instances to instances (proved in R6.6) and maps CRPT homomorphisms φ : M₁ → M₂ to CRPT homomorphisms Reify(φ) : Reify(M₁) → Reify(M₂) by acting on the free monoidal algebra generators. Functoriality (Reify(id) = id, Reify(ψ ∘ φ) = Reify(ψ) ∘ Reify(φ)) is verified.
 
 **Source:** CRPT; from [`Reify-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-reification-functor-reify--inst_crpt--inst_crpt) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa).
@@ -670,9 +670,9 @@ is an instance homomorphism, with Reify(id_M) = id_{Reify(M)} and Reify(Ψ ∘ �
 ### The Collapse Functor and Adjoint Pair
 
 ### Collapse Functor Collapse : Inst_CRPT → Inst_CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.2.D5 | `Coll-F` | Collapse | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.2.D5 | `Coll-F` | Collapse | **Novel** | ∅ |
 **Synopsis:** The Collapse functor maps each CRPT instance M to its collapsed instance Collapse(M) = Q_M (the abstraction quotient with quotient projection as projection operator) and maps each CRPT homomorphism φ : M₁ → M₂ to the induced map Collapse(φ) : Q_{M₁} → Q_{M₂}. Collapse is the right adjoint to Reification in the Reify ⊣ Collapse adjunction.
 
 **Source:** CRPT; from [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition).
@@ -688,9 +688,9 @@ the quotient instance obtained by identifying all ρ_M-equivalent elements into 
 Formally: 𝒰_{Collapse(M)} := {[x]_{≃_M} : x ∈ 𝒰_M}; [x] →_ρ [y] iff ∃x' ∈ [x], y' ∈ [y] : x' →_ρ y'; ρ_{Collapse(M)}([x]) := [ρ_M(x)].
 
 ### Reify ⊣ Collapse is an Adjoint Pair
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.2.T4 | `Reify⊣Coll` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.2.T4 | `Reify⊣Coll` |  | **Derived** | ≅∘ |
 **Synopsis:** Reify ⊣ Collapse adjunction: the free-reification functor is left adjoint to the collapse functor, with natural bijection Inst_CRPT(Reify(M), M′) ≅ Inst_CRPT(M, Collapse(M′)). Reification then collapsing recovers the original instance up to observational equivalence.
 
 **Source:** CRPT; from [`Reify-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-reification-functor-reify--inst_crpt--inst_crpt) + [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt).
@@ -732,9 +732,9 @@ Well-definedness on equivalence classes follows from the fact that all represent
 Therefore Reify ⊣ Collapse. ∎
 
 ### Scope of the Two Collapse Adjunctions
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.2.R1 | `Coll-Adj-Scope` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.2.R1 | `Coll-Adj-Scope` |  | **Novel** | ∅ |
 **Synopsis:** Collapse carries two compatible adjoint roles, stated precisely. It is the *reflector* onto pure-WF instances (Collapse ⊣ ι, left adjoint to the inclusion Mod_{CRPT,WF} ↪ Inst_CRPT, [`Collapse-Def` (R6.1.D4)](CRPT_OMEGA_TOWER_R6.md#collapse-operator-definition)) and the *right* adjoint of the free-reification functor (Reify ⊣ Collapse, [`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair)). A functor may be simultaneously a left and a right adjoint to different functors; there is no conflict. Both adjunctions are stated in the ≃-quotient category Inst_CRPT_≃ ([`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets)), where the triangle identities are strict.
 
 **Source:** CRPT; from [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) + [`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair) + [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets).
@@ -761,9 +761,9 @@ up-to-≃ unit/counit of [`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify
 identities are strict and the adjunctions are honest (not merely bicategorical). ∎
 
 ### Aspect Invariance of Categorical Structures
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.2.R2 | `Asp-Inv` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.2.R2 | `Asp-Inv` |  | **Novel** | ∅ |
 **Synopsis:** The Reify ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. The adjunction is aspect-invariant: whether instances have persistent elements or not, the unit and counit of the adjunction are defined the same way and satisfy the triangle identities. The categorical machinery of R6.2 is aspect-oblivious.
 
 **Source:** CRPT; from [`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair).
@@ -787,9 +787,9 @@ This means the categorical machinery (§R6.1–30) operates identically regardle
 ### The CRPT Functor: Definition and Functoriality
 
 ### The CRPT Functor F
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.3.D1 | `F-CRPT` | F | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.3.D1 | `F-CRPT` | F | **Novel** | ∅ |
 **Synopsis:** The CRPT functor F : Inst_CRPT → ω-Cat sends each CRPT instance M to its tower Tower(M) viewed as an ω-category (with Reify maps as 1-cells, natural transformations as 2-cells, etc.) and sends each CRPT homomorphism φ : M₁ → M₂ to the tower-level-wise induced functor Tower(φ).
 
 **Source:** CRPT; from [`Reify-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-reification-functor-reify--inst_crpt--inst_crpt) + [`ω-Cat` (R6.2.D2)](CRPT_OMEGA_TOWER_R6.md#ω-category-in-crpt).
@@ -811,9 +811,9 @@ F(Φ) : F(M₁) ⇒ F(M₂)
 with components F(Φ)_n := Reify^n(Φ) : Reify^n(M₁) → Reify^n(M₂) (iterated application of Reification to Φ).
 
 ### F is a Functor Inst_CRPT → ωCat
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.3.T1 | `F-Func` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.3.T1 | `F-Func` | | **Novel** | ∅ |
 **Synopsis:** The CRPT functor F : Inst_CRPT → ω-Cat is a genuine functor — it preserves identities (F(id_M) = id) and composition (F(ψ ∘ φ) = F(ψ) ∘ F(φ)), which follows from the levelwise functoriality of Reification on the tower.
 
 **Source:** CRPT; from [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f) + [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt).
@@ -844,9 +844,9 @@ Therefore F : Inst_CRPT → ωCat is a functor. ∎
 ### Tower Functoriality: Morphisms Induce Natural Transformations
 
 ### Tower Functoriality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.3.T2 | `Twr-Func` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.3.T2 | `Twr-Func` |  | **Novel** | ∅ |
 **Synopsis:** Tower functoriality: if Φ : M₁ → M₂ is a CRPT homomorphism, the induced maps Φₙ := Reify^n(Φ) : Reify^n(M₁) → Reify^n(M₂) form a natural transformation F(Φ) : F(M₁) ⇒ F(M₂) between the tower ω-categories. The tower construction is functorial: it commutes with instance homomorphisms.
 
 **Source:** CRPT; from [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt).
@@ -858,9 +858,9 @@ Let Φ : M₁ → M₂ be an instance homomorphism. Then the family {Φ_n := Rei
 *Proof.* Each Φ_n is an instance homomorphism (by [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt)). Naturality (commutativity of tower diagrams) follows from functoriality of Reification. ✓ ∎
 
 ### Instance Isomorphisms Induce Omega-Category Isomorphisms
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.3.C1 | `Iso-ωCat` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.3.C1 | `Iso-ωCat` |  | **Derived** | ≅∘ |
 **Synopsis:** Tower isomorphism corollary: if Φ : M₁ → M₂ is a CRPT instance isomorphism, then F(Φ) : F(M₁) → F(M₂) is an isomorphism of tower ω-categories. Isomorphic base instances produce isomorphic towers. This confirms that the tower invariants are genuine instance invariants.
 
 **Source:** CRPT; corollary of [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality).
@@ -891,9 +891,9 @@ full category-theory instance.)
 ### Self-Application and Consistency
 
 ### Self-Application is Consistent
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.3.T3 | `Self-App` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.3.T3 | `Self-App` |  | **Novel** | ∅ |
 **Synopsis:** The CRPT functor F is self-applicable: F can be applied to the meta-instance Inst_CRPT itself (treating Inst_CRPT as a CRPT instance under its dependency structure) to produce F(Inst_CRPT), an ω-category of increasingly abstract instance categorisations. No circularity arises because the dependency structure is acyclic and well-founded.
 
 **Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + acyclicity/well-foundedness of the dependency relation (cf. [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)).
@@ -917,9 +917,9 @@ Hence self-application is consistent under these conditions. ✓ ∎
 ### Instance Theories as Fibers of a Fibration
 
 ### Instance Theory Fibration
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.3.D2 | `Inst-Fib` | π_CRPT | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.3.D2 | `Inst-Fib` | π_CRPT | **Novel** | ∅ |
 **Synopsis:** The instance-theory fibration: the CRPT functor F is a fibration over ω-Cat. The fiber over a tower ω-category T is the class of all CRPT instances M with F(M) ≅ T. Different domain instantiations (set theory, type theory, process algebra) are different fibers of the same fibration — they have the same tower structure but different base instances.
 
 **Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
@@ -941,9 +941,9 @@ The **fiber over a point M ∈ Base** is:
 the collection of all ω-categories related to the instantiation of CRPT on instance M.
 
 ### Instance Theories as Fiber Objects
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.3.T4 | `Inst-Fib-T` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.3.T4 | `Inst-Fib-T` |  | **Novel** | ∅ |
 **Synopsis:** The fibration theorem: each instance instantiation Φ : M₁ → M₂ (a homomorphism between instantiations) is a fiber map in the instance-theory fibration. The natural transformation F(Φ) : F(M₁) ⇒ F(M₂) witnesses the fact that different domain theories with compatible reduction structures share tower-level structure.
 
 **Source:** CRPT; from [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
@@ -957,9 +957,9 @@ Multiple instance instantiations are **related by natural transformations**: if 
 *Proof.* Immediate from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) and [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration). ✓ ∎
 
 ### Unified Architecture
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.3.R1 | `Unif-Arch` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.3.R1 | `Unif-Arch` |  | **Novel** | ∅ |
 **Synopsis:** The self-application of the CRPT functor at the meta-level anticipates Rω: applying F to the self-substrate 𝒰_CRPT (the collection of all tower constructs under their dependency relation) produces a tower whose fixed point is 𝒰_CRPT itself. This remark foreshadows the self-consistency fixed point theorem of Rω.5.
 
 **Source:** CRPT; from [`F-CRPT` (R6.3.D1)](CRPT_OMEGA_TOWER_R6.md#the-crpt-functor-f); foreshadows the Rω self-consistency fixed point.
@@ -981,9 +981,9 @@ This is theoretically more elegant and computationally more systematic than main
 ## R6.4 — Free Monoidal Algebra and Canonical Projection
 
 ### Free Monoidal Algebra FMA(A)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.4.D1 | `FMA` | FMA(A) | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.4.D1 | `FMA` | FMA(A) | **Imported** | ≅ |
 **Synopsis:** The free monoidal algebra FMA(A) is the free monoid of finite words over generator set A: elements are finite sequences (a₁, a₂, ..., aₙ) of elements of A, including the empty sequence ε (the monoidal unit). The monoid operation is concatenation. FMA(A) is the simplest algebraic structure generated by A with no relations imposed.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician* §XI.1; Eilenberg & Mac Lane [1945] — free monoid / free monoidal algebra.
@@ -1004,9 +1004,9 @@ This flat grading is the one used throughout the tower ([`Reify-Depth` (R6.5.C1)
 number of remaining steps.
 
 ### Well-foundedness of FMA
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R6.4.L1 | `FMA-WF` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R6.4.L1 | `FMA-WF` | | **Imported** | ≅ |
 **Synopsis:** Every element of FMA(A) has finite depth — the free monoid contains only finite words — so the algebra is well-founded, with no infinite descending composition chains.
 
 **Source:** Mac Lane [1971] — free monoids are well-founded (every word has finite length).
@@ -1015,9 +1015,9 @@ Every t ∈ FMA(A) has
 depth(t) ∈ ℕ. *Proof.* By the inductive construction. ∎
 
 ### Unique Decomposition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R6.4.L2 | `FMA-UD` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R6.4.L2 | `FMA-UD` | | **Imported** | ≅ |
 **Synopsis:** Every element of FMA(A) has a unique decomposition as a sequence of atoms: the free monoid structure ensures that concatenation is unambiguous and reversible. This unique decomposition is what makes the canonical projection on FMA(A) deterministic — there is always a unique 'first atom' to strip.
 
 **Source:** Mac Lane [1971] — free monoids have unique decomposition.
@@ -1026,9 +1026,9 @@ Every non-atomic t ∈ FMA(A) has
 a unique pair (t₁, t₂) with t = (t₁ · t₂). *Proof.* By the inductive definition. ∎
 
 ### Canonical Projection Strategy on FMA(A)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.4.D2 | `FMA-Proj` | ρ_FMA | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.4.D2 | `FMA-Proj` | ρ_FMA | **Novel** | ∅ |
 **Synopsis:** The canonical projection on FMA(Q_M) is defined by: atoms map to themselves (fixed points), and a non-atomic word maps to the word with its **last** atom stripped, so iterating converges to the **first** (leftmost) atom. This is the canonical reduction strategy on the free monoid, and it satisfies C1 (determinism) and C3 (fixpoint stability) by construction.
 
 **Source:** CRPT; left-canonical reduction strategy (Baader & Nipkow [1998] §2.1).
@@ -1046,9 +1046,9 @@ The canonical form of a word is therefore its first (leftmost) atom: CFix(ρ_FMA
 ```
 
 ### ρ_MMA satisfies C1 and C3
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R6.4.L3 | `FMA-C1C3` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R6.4.L3 | `FMA-C1C3` | | **Novel** | ∅ |
 **Synopsis:** The canonical projection on FMA(Q_M) satisfies conditions C1 (determinism: exactly one projection step from each element) and C3 (fixpoint stability: atoms are fixed points) required by the CRPT substrate definition. C2 (bisimulation equivariance) also holds because the projection depends only on the observable structure of the word.
 
 **Source:** CRPT; from [`FMA-Proj` (R6.4.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-projection-strategy-on-fmaa).
@@ -1064,9 +1064,9 @@ for all a ∈ A = Fix(ρ_MMA). ✓ ∎
 *Purpose.* This section defines the Reification operator: given M, construct Reify(M) with universe FMA(Q_M), canonical projection ρ_{Reify(M)}, and structural relation →_σ^{Reify}. It also proves the fixpoints-to-basics theorem (fixed points of Reify(M) are exactly the atoms Q_M) and the horizon inheritance theorem. **Scope criterion (Reification siblings):** R6.5, R6.9, and R6.13 are sibling sections over the Reification carrier — R6.5 owns the **construction itself**; R6.9 owns its **horizontal–vertical duality consequences**; R6.13 owns the **reduction structure of the reified operator**.*
 
 ### Abstraction Quotient
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.5.D1 | `Ab-Quot-28` | Q_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.5.D1 | `Ab-Quot-28` | Q_M | **Novel** | ∅ |
 **Synopsis:** The abstraction quotient Q_M = ↓_M/≃_M at R6: this is the same object as R6.1.D3 (Ab-Quot), restated at R6 for use in the Reification definition. Q_M is the set of fiber equivalence classes; its elements become the atoms of FMA(Q_M).
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set).
@@ -1084,9 +1084,9 @@ with |Q_M| = |Fix(ρ_M)| (by the CNF-Fibre Theorem R1.12).
 domain is Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)).*
 
 ### Free Reification of M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.5.D2 | `Reify-Def` | Reify(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.5.D2 | `Reify-Def` | Reify(M) | **Novel** | ∅ |
 **Synopsis:** The Reification operator takes a CRPT instance M and constructs a new, strictly richer CRPT instance Reify(M) whose universe is FMA(Q_M) — the free monoidal algebra on M's query signature. Reification does not step inside M; it ascends above M, treating M's canonical equivalence classes as atomic generators and building all formal compositions thereof. Repeating Reify produces the tower Tower(M) = {M, Reify(M), Reify²(M), …}.
 
 **Source:** CRPT; from [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa) + [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space).
@@ -1106,9 +1106,9 @@ where:
 - **Fixpoints (abstraction substrate):** Fix(ρ_{Reify(M)}) = Q_M ⊆ FMA(Q_M) (the atomic terms)
 
 ### Canonical Inclusion
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.5.D3 | `Can-Incl` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.5.D3 | `Can-Incl` | | **Novel** | ∅ |
 **Synopsis:** The canonical inclusion ι_M : Q_M ↪ FMA(Q_M) sends each fiber equivalence class q ∈ Q_M to the one-atom word 'q' in FMA(Q_M). This makes Q_M a subset of the universe of Reify(M), identifying M's canonical observables as atomic generators of the reified instance.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -1120,9 +1120,9 @@ each q ∈ Q_M to the corresponding atomic term atom(q) ∈ FMA(Q_M). ι_M is in
 by [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition).
 
 ### Fixpoints-to-Basics
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.5.T1 | `Fix-Bas` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.5.T1 | `Fix-Bas` | | **Novel** | ∅ |
 **Synopsis:** The Fixpoints-to-Basics theorem establishes Fix(ρ_{Reify(M)}) = ι_M(Q_M): the fixed points of the projection operator on Reify(M) are exactly the one-atom words — the images of the original canonical observables under the canonical inclusion. 'Basics' in the name refers to these atomic fixed points.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) + [`FMA-Proj` (R6.4.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-projection-strategy-on-fmaa).
@@ -1157,9 +1157,9 @@ d_{Reify(M)}(ι_M(NFC_M(f))) = 0. ✓
 f := CFix(ρ_M)(x). ✓ ∎
 
 ### Interpretation of Fixpoints-to-Basics
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.5.R1 | `Fix-Bas-Int` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.5.R1 | `Fix-Bas-Int` |  | **Novel** | ∅ |
 **Synopsis:** Fixpoints-to-Basics interpretation: the theorem Fix(ρ_{Reify(M)}) = ι_M(Q_M) can be read in two directions. Forward: the fixed points of the reified projection operator are exactly the atomic generators — the 'basic' elements from which all compound elements are built. Backward: every atomic generator is already in canonical position, requiring no further projection.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics).
@@ -1177,9 +1177,9 @@ and all finer distinctions are collapsed.
 
 ### Discernibility: The Reification Mechanism
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.5.R2 | `Disc-Reify` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.5.R2 | `Disc-Reify` | | **Derived** | ≅∘ |
 **Synopsis:** Reading the Reification operator as a discernibility mechanism.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -1195,9 +1195,9 @@ indiscernible equivalence classes at level n become generative atoms at level n+
 whose compositions create new discernible structure.
 
 ### The Name "Reification" Is Earned
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.5.R3 | `Reify-Earned` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.5.R3 | `Reify-Earned` | | **Derived** | ≅∘ |
 **Synopsis:** The earned-name obligation for the operator Reify: the operator deserves the name *reification* because it carries out, exactly, the reification of M's abstraction-equivalence-classes — turning each abstract quotient class into a concrete atomic individual of the new instance. *Reification* is the standard name for treating an abstraction (a class, a relation) as a concrete first-class object that can be named, quantified over, and composed; Reify does precisely this to the elements of Q_M.
 
 **Source:** CRPT; from [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion) + [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics).
@@ -1213,9 +1213,9 @@ The elements of Q_M = ↓_M/≃_M are **abstraction-equivalence-classes**: abstr
 Together: Reify takes the abstraction-equivalence-classes of M — which are abstractions, with no standing as individuals — and installs them as the atoms (the irreducible, projection-fixed individuals) of a new instance. That is reification in the exact technical sense; hence the name is earned, not merely suggestive. The companion direction — that Collapse forgets all but the abstraction-class ([`Fix-Bas-Int` (R6.5.R1)](CRPT_OMEGA_TOWER_R6.md#interpretation-of-fixpoints-to-basics)) — shows Reify ⊣ Collapse pairs reification against its inverse abstraction, consistent with the adjunction ([`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair)).
 
 ### Abstraction Depth in Reify(M) Measures Fiber Composition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.5.C1 | `Reify-Depth` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.5.C1 | `Reify-Depth` | | **Derived** | ≅∘ |
 **Synopsis:** Derivation height in Reify(M) equals word length in FMA(Q_M): d_{Reify(M)}(w) = |w| - 1 for words of length |w| ≥ 1 (atoms have depth 0). Each projection step strips one atom, so depth counts exactly how many stripping steps remain.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics).
@@ -1234,9 +1234,9 @@ d_{Reify(M)}(t) = k − 1
 at level k are inherited as unresolvable identifications at level k+1. All ingredients
 are from §R1.12–8 (NFC fibers, horizons) and R6.5 (Fixpoints-to-Basics). No new axioms.
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.5.T2 | `Hor-Reify` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.5.T2 | `Hor-Reify` | | **Novel** | ∅ |
 **Synopsis:** Horizon Inheritance under Reify: the horizon class of a word in Reify(M) is determined by the horizon class of the word's first atom in M. Specifically, a word w has H_S = ⊤ in Reify(M) if and only if its first atom has H_S = ⊤ in M. This means the tower inherits the complete horizon structure from the base instance.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -1279,9 +1279,9 @@ equivalence class maps to a single atom a_f ∈ 𝒰_{M^{(k+1)}}. Therefore:
 
 ### Irreversibility of H_I Collapse
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.5.R4 | `HI-Irrev` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.5.R4 | `HI-Irrev` | | **Derived** | ≅∘ |
 **Synopsis:** Why the H_I collapse under Reify is irreversible.
 
 **Source:** CRPT; from [`Hor-Reify` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-reification).
@@ -1299,9 +1299,9 @@ of no return in the tower.
 ## R6.6 — PA-* Preservation under Reification
 
 ### Reify preserves PA-WN
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.6.T1 | `Reify-WN` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.6.T1 | `Reify-WN` | | **Novel** | ∅ |
 **Synopsis:** Reify preserves PA-WN: if M satisfies PA-WN (every element in ↓_M reaches a fixed point), then Reify(M) satisfies PA-WN. Since FMA(Q_M) consists only of finite words and the projection operator strictly reduces word length, every element of Reify(M) is in ↓_{Reify(M)} — PA-WN holds trivially.
 
 **Source:** CRPT; from [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) + [`FMA-Proj` (R6.4.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-projection-strategy-on-fmaa).
@@ -1315,9 +1315,9 @@ strictly decreases depth_MMA: depth_MMA(ρ_MMA(t₁·t₂)) = depth_MMA(t₁) < 
 Since depth_MMA ∈ ℕ and strictly decreases at each step, no infinite chain exists. ✓ ∎
 
 ### Reify preserves PA-Conf
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.6.T2 | `Reify-Conf` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.6.T2 | `Reify-Conf` | | **Novel** | ∅ |
 **Synopsis:** Reify preserves PA-Conf: if M satisfies PA-Conf (all projection paths from any element converge), then Reify(M) satisfies PA-Conf. The projection operator on FMA(Q_M) is deterministic (C1), so there is only one projection path from each element — confluence holds trivially.
 
 **Source:** CRPT; from [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) + [`FMA-Proj` (R6.4.D2)](CRPT_OMEGA_TOWER_R6.md#canonical-projection-strategy-on-fmaa).
@@ -1332,9 +1332,9 @@ there is no branching, so all paths trivially converge. ✓
 
 ### Degeneracy of PA-Conf at Reification
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.6.R1 | `Conf-Deg-Reify` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.6.R1 | `Conf-Deg-Reify` | | **Derived** | ≅∘ |
 **Synopsis:** Why PA-Conf is degenerate in Reify(M).
 
 **Source:** CRPT; from [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf).
@@ -1348,9 +1348,9 @@ arises in instantiations where the projection strategy must choose among competi
 reductions (Graph Rewriting R1.8, Proof Nets R1.8). ∎
 
 ### Reify preserves WF-Canon structure on the WF stratum
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.6.T3 | `Reify-WFCanon` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.6.T3 | `Reify-WFCanon` | | **Novel** | ∅ |
 **Synopsis:** Reify preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Reify(M) is also a WF-Canon instance. All three axioms are verified for the free monoidal algebra with its canonical projection.
 
 **Source:** CRPT; from [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf).
@@ -1368,9 +1368,9 @@ every WF-term in Reify(M) reaches a canonical fixpoint representative. This pres
 WF-Canon-1/2 behavior under Reification on the WF stratum. ✓ ∎
 
 ### Reification of a CRPT instance is CRPT-compatible
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.6.T4 | `Reify-Compat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.6.T4 | `Reify-Compat` | | **Novel** | ∅ |
 **Synopsis:** Reification compatibility asserts that Reify(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. This is the theorem that makes the tower well-formed: each level is a genuine CRPT instance, not merely a set with some inherited notation.
 
 **Source:** CRPT; from [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf) + [`Reify-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-wf-canon-structure-on-the-wf-stratum).
@@ -1384,9 +1384,9 @@ WF-Canon-1/2 behavior under Reification on the WF stratum. ✓ ∎
 ## R6.7 — Tower Sequence and Faithful Embedding
 
 ### CRPT Tower generated by M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.7.D1 | `Tower` | Tower(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.7.D1 | `Tower` | Tower(M) | **Novel** | ∅ |
 **Synopsis:** The tower Tower(M₀) = (M₀, M₁, M₂, …) where Mₙ₊₁ = Reify(Mₙ) is the central object of R6. Each level properly embeds in the next — growth in the embedding order, never surjective — while from level 1 onward the isomorphism type stabilizes ([`Twr-Growth` (R6.7.T4)](CRPT_OMEGA_TOWER_R6.md#tower-growth-resolution)): the tower grows in embedding structure and compositional depth, not in isomorphism type, with the same observational vocabulary at every level (Q_{Mₙ} ≅ Q_{M₀} by R6.7.T2). The tower is infinite (R6.13.T2) and fractal (R6.12.T2): its tail is self-similar to the whole.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) + [`Reify-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#reification-of-a-crpt-instance-is-crpt-compatible).
@@ -1401,9 +1401,9 @@ Tower(M₀) := (M₀, M₁, M₂, ...)
 where Mₙ₊₁ := Reify(Mₙ), with canonical inclusions ι_n : Q_{Mₙ} ↪ 𝒰_{Mₙ₊₁}.
 
 ### Tower Existence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.7.T1 | `Twr-Ex` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.7.T1 | `Twr-Ex` | | **Novel** | ∅ |
 **Synopsis:** Tower Existence: for any CRPT instance M₀, the tower Tower(M₀) = (M₀, M₁, M₂, ...) with M_{n+1} = Reify(Mₙ) exists as a well-defined infinite sequence of CRPT instances. Each level is a valid CRPT instance by the Reification Compatibility theorem (R6.6.T4), and the sequence is infinite by the Tower Infiniteness theorem (R6.13.T2).
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Reify-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#reification-of-a-crpt-instance-is-crpt-compatible).
@@ -1417,9 +1417,9 @@ Tower(M₀) is well-defined and every level Mₙ satisfies PA-WN + PA-Conf.
 PA-Conf ([`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn), [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf)). Apply repeatedly. ✓ ∎
 
 ### NFC Partition is a Tower Invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.7.T2 | `NFC-TInv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.7.T2 | `NFC-TInv` | | **Novel** | ∅ |
 **Synopsis:** The NFC Tower Invariance theorem: Q_{M_n} ≅ Q_{M₀} for all n ≥ 0. The query signature is preserved across all tower levels. The atoms of Reify(Mₙ) are exactly the canonical observables of Mₙ, which are isomorphic to those of M₀. The tower grows in universe size but not in observational vocabulary.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
@@ -1438,9 +1438,9 @@ By induction: Q_{Mₙ} ≅ Q_{M₀} for all n. ✓ ∎
 
 ### Fiber-Count Interpretation
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.7.R1 | `FiberCount-Interp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.7.R1 | `FiberCount-Interp` | | **Novel** | ∅ |
 **Synopsis:** The fiber count is a base-instance invariant: tower levels never add or remove abstraction fibers; what changes between levels is the composition structure built over them.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
@@ -1454,9 +1454,9 @@ fibers: Mₙ encodes all depth-n compositions of the base fibers.
 ### Faithful Embedding of Levels
 
 ### Faithful Embedding
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.7.T3 | `Faith-Emb` | ι_{0→n} | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.7.T3 | `Faith-Emb` | ι_{0→n} | **Reframed** | ≈ |
 **Synopsis:** The faithful embedding theorem: for each n, the canonical inclusion ι_{M_n} : Q_{M_n} ↪ 𝒰_{M_{n+1}} is a faithful CRPT homomorphism — it preserves all four substrate components and is injective. This means each tower level embeds into the next as an observationally distinguishable sub-instance.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician* §I.3 — faithful embedding functor, reframed for tower-level embeddings; proof CRPT-original.
@@ -1476,9 +1476,9 @@ Preservation of the instance homomorphism conditions ([`Hom` (R4.2.D1)](CRPT_OME
 - **Φ_ρ:** ρ_{Mₙ}(ι_{0→n}(q)) = ι_{0→n}(q) (fixpoints are fixed). ✓ ∎
 
 ### Tower Growth Resolution
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.7.T4 | `Twr-Growth` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.7.T4 | `Twr-Growth` | | **Novel** | ∅ |
 **Synopsis:** The tower-growth trichotomy: (i) every level properly embeds in the next — the canonical inclusion is injective and never surjective, so the tower grows strictly in the embedding order at every step; (ii) the isomorphism type stabilizes after one Reification — Mₙ₊₁ ≅ Mₙ for all n ≥ 1, the element-wise form of tail self-similarity; (iii) at the base, M₀ ≅ M₁ exactly when M₀ is itself free on its own query signature — in particular every finite instance has M₀ ≇ M₁. Consequently there is no strictness theorem Mₙ ≇ Mₙ₊₁ for n ≥ 1: its negation is a theorem, and "growth" means embedding structure and compositional depth, never cardinality or isomorphism type.
 
 **Source:** CRPT; from [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) + [`FMA-UD` (R6.4.L2)](CRPT_OMEGA_TOWER_R6.md#unique-decomposition) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion).
@@ -1522,9 +1522,9 @@ what fractality requires.
 ## R6.8 — NWF-Extended Reify*
 
 ### NWF Abstraction Quotient
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.8.D1 | `NWF-Quot` | Q_M^* | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.8.D1 | `NWF-Quot` | Q_M^* | **Novel** | ∅ |
 **Synopsis:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent aspect: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. Elements of Q_M^* are the 'persistent observables' — the canonical representatives of infinite orbit classes. Q_M^* is the generator set for the NWF-extended Reification Reify*(M).
 
 **Source:** CRPT; from [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -1545,9 +1545,9 @@ proper universal persistent quotient. In instances where all ∞_M elements sati
 Q_M^* = Q∞_M.
 
 ### NWF-Extended Reification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.8.D2 | `Reify∞` | Reify∞(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.8.D2 | `Reify∞` | Reify∞(M) | **Novel** | ∅ |
 **Synopsis:** The NWF-extended Reification Reify∞(M) has universe FMA(Q_M ⊔ Q_M^*), where Q_M^* is the persistent abstraction quotient. Atoms from Q_M are fixed points of the projection operator; atoms from Q_M^* generate periodic orbits of period CPD(σ). Reify∞(M) is the CRPT instance that admits genuine non-well-founded persistent structure by design.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) + [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m); cofree coalgebra after Rutten [2000].
@@ -1564,9 +1564,9 @@ the periodic orbit structure of ∞_M: each σ ∈ Q_M^* generates a periodic el
 with minimal period CPD(σ) (as defined in [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)).
 
 ### NWF Abstraction Classes Become Periodic Substrate
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.8.T1 | `NWF-Per` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.8.T1 | `NWF-Per` | | **Novel** | ∅ |
 **Synopsis:** The NWF Periodicity theorem: for each persistent orbit class σ ∈ Q_M^*, the corresponding element ι^*_M(σ) ∈ 𝒰_{Reify*(M)} has a periodic projection orbit with period exactly CPD(σ). The extended reification faithfully represents the periodic structure of persistent orbits as actual periodicity in the reified instance.
 
 **Source:** CRPT; from [`Reify∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-reification) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd); cofree coalgebra after Rutten [2000], Jacobs [2016].
@@ -1585,9 +1585,9 @@ is assigned a periodic term with minimal period CPD(σ). The cofree coalgebra
 construction (Rutten 2000; Jacobs 2016 R2.2) guarantees this. ✓ ∎
 
 ### NWF-Extended Reification satisfies PA-NWF
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.8.T2 | `Reify∞-NWF` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.8.T2 | `Reify∞-NWF` |  | **Novel** | ∅ |
 **Synopsis:** Reify∞(M) satisfies PA-NWF: its persistent aspect ∞_{Reify∞(M)} is non-empty. Every atom ι^*_M(σ) for σ ∈ Q_M^* with CPD(σ) ≥ 1 belongs to ∞_{Reify∞(M)} because its projection orbit is periodic and thus infinite. The NWF-extended Reify is genuinely non-well-founded by construction.
 
 **Source:** CRPT; from [`Reify∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-reification) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence).
@@ -1617,9 +1617,9 @@ periodic with period CPD(σ) ≥ 1, hence infinite. 𝒪_{Reify^*(M)} ≠ ∅. P
 of §R6.1–26. The relationship between NFC partition and tower structure is new.
 
 ### Horizontal-Vertical Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T1 | `HV-Dual` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T1 | `HV-Dual` | | **Novel** | ∅ |
 **Synopsis:** The horizontal-vertical duality theorem establishes that moving upward in the tower (vertical: adding abstraction layers via Reification) and moving sideways within a single level (horizontal: following the structural relation connections) are dual operations. Information that is lost when projecting horizontally within level Mₙ is recoverable by ascending to level Mₙ₊₁. This duality is the precise sense in which the tower 'resolves' the observational ambiguities of any single level.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space).
@@ -1666,9 +1666,9 @@ set {t | ρ_{Reify(M)}(t) = ι_M(q)} = {ι_M(q)} ∪ {(ι_M(q)·r) | r ∈ 𝒰_
 H_I = ⊤. Class C. ✓ ∎
 
 ### The Duality Stated Plainly
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R1 | `Dual-Stat-Plai` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R1 | `Dual-Stat-Plai` |  | **Novel** | ∅ |
 **Synopsis:** Plain-language statement of Horizontal-Vertical Duality: what the projection operator cannot distinguish within one tower level (elements in the same fiber, H_S = ⊤), the next tower level can distinguish (their fiber classes become distinct atoms). Moving up one tower level resolves exactly the horizontal ambiguity present at the current level.
 
 **Source:** CRPT; from [`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality).
@@ -1689,9 +1689,9 @@ in Reification) are dual facets of the same construction:
  read in two directions.
 
 ### Tower Horizon Characterization
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T2 | `Twr-Hor` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T2 | `Twr-Hor` |  | **Novel** | ∅ |
 **Synopsis:** The Tower Horizon Characterization: an element x ∈ Mₙ is at the tower horizon if and only if it is at the H_O boundary layer (d_{M_n}(x) = 1) of Mₙ. Tower-horizon elements are exactly those one step from the fixed points of Mₙ — these fixed points become the atoms of Mₙ₊₁.
 
 **Source:** CRPT; from [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s).
@@ -1713,9 +1713,9 @@ Fix(ρ_{Mₙ}) arise as ι_{n-1}(NFC_{Mₙ₋₁}(f)) for some f, and have H_S =
 
 ### Tower Horizon Points vs. H_O
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R2 | `TwrHor-vs-HO` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R2 | `TwrHor-vs-HO` | | **Novel** | ∅ |
 **Synopsis:** Tower horizon points sit at derivation height 0 (Classes E/F), distinct from H_O-positive elements at derivation height 1 (Classes B/C).
 
 **Source:** CRPT; from [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -1728,9 +1728,9 @@ derivation height = 0 (Classes E/F, R2.2); H_O-positive elements are at derivati
 
 
 ### Information Loss at the Tower Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T3 | `Info-Loss` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T3 | `Info-Loss` | | **Novel** | ∅ |
 **Synopsis:** The Information Loss at Tower Horizon theorem quantifies what is lost when projecting within a tower level: elements that are observationally equivalent (≃_{M_n}) but structurally distinct (not equal) become indistinguishable by the canonical form map. The information encoded in their structural differences is the information that the next tower level recovers.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion).
@@ -1748,9 +1748,9 @@ so ι_n maps both x and y to the same element of 𝒰_{Mₙ₊₁}. The distinct
 is not expressible in 𝒰_{Mₙ₊₁}. ✓ ∎
 
 ### σ-Paths within ↓_M Fibers Are Not a Third Aspect
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T4 | `σ-Not3rd` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T4 | `σ-Not3rd` |  | **Novel** | ∅ |
 **Synopsis:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT instance. They are part of the existing aspect structure — specifically, they are elements in the same fiber (H_S = ⊤) but on different 'branches' of the fiber.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon).
@@ -1811,9 +1811,9 @@ The σ-paths yᵢ →_σ^M yᵢ₊₁ are within the normal-form fiber NFC_M(f),
 new morphism in →_σ^{Reify(M)} is induced. ✓ ∎
 
 ### The Meaning of R6.9 Non-Third-Aspect Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R3 | `29.4-Meaning` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R3 | `29.4-Meaning` |  | **Novel** | ∅ |
 **Synopsis:** Interpretation of the σ-not-a-third-aspect theorem: within-fiber →_σ-structure is not a third aspect but is collapsed by the free reification and re-expressed as vertical infinity at the next tower level, linking to Infinity Duality.
 
 **Source:** CRPT; from [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
@@ -1836,9 +1836,9 @@ are dual manifestations of the same phenomenon expressed in different directions
 tower unfolds ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)).
 
 ### Enriched Reification Resolution: Free Reification is Categorically Minimal
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T5 | `Reify-Min` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T5 | `Reify-Min` |  | **Novel** | ∅ |
 **Synopsis:** The free reification is categorically minimal among CRPT-compatible enriched reifies: any enriched reification either equals the free reification or adds instance-specific data that the next tower level discards.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon).
@@ -1897,9 +1897,9 @@ by [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-
 exactly one additional level, then is collapsed. ✓ ∎
 
 ### Resolution of OR-5 Enriched Reification Question
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R4 | `OR5-Reify` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R4 | `OR5-Reify` |  | **Novel** | ∅ |
 **Synopsis:** OR5 Reification remark: the five Observational Requirements are preserved under each application of the Reification operator. OR5-1 (infinite tower), OR5-2 (query-signature invariance), OR5-3 (faithful embedding), OR5-4 (horizontal-to-vertical resolution), OR5-5 (self-similarity) — each is inherited at every tower level by the Reification construction.
 
 **Source:** CRPT; from [`Reify-Min` (R6.9.T5)](CRPT_OMEGA_TOWER_R6.md#enriched-reification-resolution-free-reification-is-categorically-minimal).
@@ -1927,9 +1927,9 @@ theory (R1.11) and the Reification/Tower construction (R6.5–R6.8). All ingredi
 established in prior sections. No new axioms.
 
 ### Tower Image
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.9.D1 | `Twr-Img` | TwrImg(M₀) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.9.D1 | `Twr-Img` | TwrImg(M₀) | **Novel** | ∅ |
 **Synopsis:** The tower image Img_n(M₀) is the image of the n-th canonical inclusion ι_{M_0} ∘ ... ∘ ι_{M_{n-1}}: Q_{M₀} ↪ 𝒰_{M_n}. It captures which elements of Mₙ directly represent observables of the base instance M₀. The tower image grows sparser at each level as the universe expands.
 
 **Source:** CRPT; from [`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusion) + [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
@@ -1949,9 +1949,9 @@ inclusion ι_k ([`Can-Incl` (R6.5.D3)](CRPT_OMEGA_TOWER_R6.md#canonical-inclusio
 
 ### The Tower Image Is a Fixpoint
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R5 | `TwrImg-Fix` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R5 | `TwrImg-Fix` | | **Novel** | ∅ |
 **Synopsis:** The tower image x^{(k)} is always a fixpoint (atom) at its level.
 
 **Source:** CRPT; from [`Twr-Img` (R6.9.D1)](CRPT_OMEGA_TOWER_R6.md#tower-image).
@@ -1965,9 +1965,9 @@ x, y ∈ 𝒰^{(0)} have x^{(k)} = y^{(k)} iff they belong to the same NFC fiber
 level k-1, i.e., CNF_{M^{(k-1)}}(x^{(k-1)}) = CNF_{M^{(k-1)}}(y^{(k-1)}).
 
 ### Tower-Discernibility
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.9.D2 | `Twr-Disc` | Disc_k(x, y) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.9.D2 | `Twr-Disc` | Disc_k(x, y) | **Novel** | ∅ |
 **Synopsis:** Tower discriminability measures whether two elements that are indistinguishable at level Mₙ become distinguishable at a higher level Mₖ (k > n). An element pair (x, y) is eventually discriminated if there exists k such that the tower image at level k distinguishes x and y. Discriminability is the tower's resolution power.
 
 **Source:** CRPT; from [`Twr-Img` (R6.9.D1)](CRPT_OMEGA_TOWER_R6.md#tower-image) + [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity).
@@ -1989,9 +1989,9 @@ Let x, y ∈ 𝒰^{(0)}. For each k ≥ 0:
  exist k ≥ 0 and n ∈ ℕ such that ρ^{(k)\,n}(x^{(k)}) ≉^{(k)} ρ^{(k)\,n}(y^{(k)}).
 
 ### Discernibility as Survival Under Recursive Projection and Reification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T6 | `Disc-Surv` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T6 | `Disc-Surv` |  | **Novel** | ∅ |
 **Synopsis:** Discriminability Survival: if two elements are distinguishable at level Mₙ, they remain distinguishable at all higher levels Mₖ (k > n). The tower never collapses distinctions — it can only create new distinctions. The tower's discriminability is monotone increasing.
 
 **Source:** CRPT; from [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant).
@@ -2033,9 +2033,9 @@ Hence at each level x^{(k)} and y^{(k)} induce the same atoms/composites. No
 structure at any level separates them. ✓ ∎
 
 ### Tower-Horizon Abstraction Thesis
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.9.T7 | `Twr-AThesis` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.9.T7 | `Twr-AThesis` |  | **Novel** | ∅ |
 **Synopsis:** The Tower Abstraction Thesis: every structural distinction between elements that is expressible in the language of CRPT is eventually made visible at some tower level. The tower has complete discriminability: it separates every structurally distinct pair. This is the CRPT completeness theorem for the tower.
 
 **Source:** CRPT; from [`Disc-Surv` (R6.9.T6)](CRPT_OMEGA_TOWER_R6.md#discernibility-as-survival-under-recursive-projection-and-reification).
@@ -2079,9 +2079,9 @@ entire tower. ∎
 
 ### The Thesis Stated Plainly
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.9.R6 | `Thesis-Plain` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.9.R6 | `Thesis-Plain` | | **Novel** | ∅ |
 **Synopsis:** The Tower-Horizon Abstraction Thesis stated plainly.
 
 **Source:** CRPT; from [`Twr-AThesis` (R6.9.T7)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-abstraction-thesis).
@@ -2111,9 +2111,9 @@ Leinster 2004 §7.1]. The identification of the CRPT tower as a strict ω-catego
 [Novel — a new application of the formalized framework].
 
 ### Strict ω-Category
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.10.D1 | `ω-Cat-Str` | ω-Cat | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.10.D1 | `ω-Cat-Str` | ω-Cat | **Imported** | ≅ |
 **Synopsis:** The ω-category structure on Tower(M₀) satisfies the standard ω-category axioms: composition of n-cells is associative, units exist at every dimension, and the interchange law holds. This is verified by the standard globular set construction applied to the tower's Reification-map data.
 
 **Source:** Street [1987] §1.1 — the standard strict ω-category axioms (globularity, associativity, units, interchange), used as the target structure for the tower.
@@ -2125,9 +2125,9 @@ source and target maps sₙ, tₙ : 𝒞_{n+1} → 𝒞_n; composition maps
 satisfying globularity, associativity, unit, and interchange axioms (Street [1987] §1.1).
 
 ### Tower ω-Category 𝒞^Tower_{M₀}
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.10.D2 | `Twr-ωCat` | 𝒞^Twr | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.10.D2 | `Twr-ωCat` | 𝒞^Twr | **Novel** | ∅ |
 **Synopsis:** The tower ω-category is the ω-dimensional categorical structure whose n-cells are the n-natural-transformations between n-1-functors between tower-level instances. It organises all the tower's Reify maps, natural transformations, and higher coherence data into a single coherent object.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`ω-Cat-Str` (R6.10.D1)](CRPT_OMEGA_TOWER_R6.md#strict-ω-category).
@@ -2153,9 +2153,9 @@ Given Tower(M₀):
 - **Identities:** id_n(x) := ι_n(x) for x ∈ Q_{Mₙ} = Fix(ρ_{Mₙ}) (the embedding into Mₙ₊₁)
 
 ### The Tower is a Strict ω-Category
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.10.T1 | `Twr-ωCat-T` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.10.T1 | `Twr-ωCat-T` |  | **Novel** | ∅ |
 **Synopsis:** The Tower ω-Category Theorem: Tower(M₀) with the reification maps as 1-cells, natural transformations as 2-cells, and modifications as 3-cells (and so on) is a strict ω-category in the sense of Leinster [2004], with the interchange law established on the realizable horizontal fragment: left whiskering in-level, full horizontal structure through the tower embeddings. All coherence conditions on that fragment are automatic because the reification maps compose strictly.
 
 **Source:** CRPT (Street [1987] ω-category framework); from [`ω-Cat-Str` (R6.10.D1)](CRPT_OMEGA_TOWER_R6.md#strict-ω-category) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -2194,9 +2194,9 @@ algebra construction: FMA(Q_M) imposes no equations, so no non-identity coherenc
 maps arise. 𝒞^Tower_{M₀} is strict. ✓ ∎
 
 ### Strict ω-categories are rare
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.10.R1 | `ω-Cat-Rare` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.10.R1 | `ω-Cat-Rare` |  | **Specialized** | ↪ |
 **Synopsis:** Strict ω-categories are rare among naturally-occurring ones (most are weak); the CRPT tower is strict because the free monoidal algebra imposes no non-identity coherence morphisms.
 
 **Source:** Leinster [2004] §7.1 — strict ω-categories are rare among naturally-occurring ones; applied to the tower because the CRPT tower is strict by freeness of the FMA construction.
@@ -2207,9 +2207,9 @@ no choices among coherence data. This strictness follows from the freeness of th
 algebra construction.
 
 ### Conditional Coarsening of the Self-Substrate Tower
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.10.T2 | `Self-Ont` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.10.T2 | `Self-Ont` |  | **Novel** | ∅ |
 **Synopsis:** The Self-Ontological Soundness theorem: the tower ω-category structure is self-ontologically sound — it can describe itself as an object within the theory. The tower's own structure is a 0-cell in the ω-category of ω-categories. This is the tower's contribution to Rω's self-application.
 
 **Source:** CRPT; from [`Twr-ωCat-T` (R6.10.T1)](CRPT_OMEGA_TOWER_R6.md#the-tower-is-a-strict-ω-category).
@@ -2244,9 +2244,9 @@ preserves dependency ordering and is a valid coarsening. Minimality of the rank 
 follows from using individual ranks as blocks. ✓ ∎
 
 ### Notation for R6 symbols
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.10.R2 | `Nota-L7L8` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.10.R2 | `Nota-L7L8` |  | **Novel** | ∅ |
 **Synopsis:** A reference table of the notation introduced across R6 — the Galois maps α_M/γ_M, the quotient projection π_M, the abstraction quotient Q_M, and the tower and Reification symbols.
 
 **Source:** CRPT (notation reference for R6).
@@ -2284,9 +2284,9 @@ The preceding sections (§R1.1–30) develop the native CRPT framework stratifie
 ### Fundamental Consistency Theorem
 
 ### Native Axiom System Consistency and Completeness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.11.T1 | `Ax-CC` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.11.T1 | `Ax-CC` |  | **Novel** | ∅ |
 **Synopsis:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT instance has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). The tower is axiomatically conservative over the base theory.
 
 **Source:** CRPT; from [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -2357,9 +2357,9 @@ Thus the native system is a **conservative extension** of the pure-WF profile: i
 ### Instance Instantiation Validation
 
 ### Hybrid Framework Covers OR-5 Test Cases
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.11.T2 | `OR5-Cover` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.11.T2 | `OR5-Cover` |  | **Novel** | ∅ |
 **Synopsis:** OR5 Coverage: the five Observational Requirement 5 conditions (the tower must (1) be infinite, (2) preserve the query signature, (3) embed faithfully, (4) resolve horizontal ambiguity, and (5) be self-similar) are all satisfied by the CRPT tower. Each OR5 condition corresponds to a specific theorem proved in R6.7–R6.12.
 
 **Source:** CRPT; from [`Ax-CC` (R6.11.T1)](CRPT_OMEGA_TOWER_R6.md#native-axiom-system-consistency-and-completeness).
@@ -2428,9 +2428,9 @@ Therefore each of the three OR-5 test instances satisfies the hybrid axiom syste
 ### Structural Invariance: Functoriality and Naturality
 
 ### Hybrid Framework is Functorial on Inst_CRPT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.11.T3 | `OR5-Func` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.11.T3 | `OR5-Func` |  | **Novel** | ∅ |
 **Synopsis:** OR5 Functoriality: the five OR5 coverage conditions are preserved under CRPT homomorphisms — if φ : M₁ → M₂ is a CRPT homomorphism, the induced tower map Tower(φ) : Tower(M₁) → Tower(M₂) satisfies all five OR5 conditions component-wise.
 
 **Source:** CRPT; from [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) + [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat).
@@ -2453,9 +2453,9 @@ The functor preserves:
 *Proof.* The definitions of CFix(ρ_M) ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection)-hybrid), the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)-hybrid), and class membership (R2.2–9.3) are natural with respect to instance homomorphisms Φ : M₁ → M₂. Given Φ, the hybrid invariants transfer: CNF_{M₂}(Φ(x)) = Φ(CNF_{M₁}(x)), etc. By [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) together with [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat), the framework is functorial. ✓ ∎
 
 ### Naturality of Aspect Partition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.11.C1 | `Asp-Nat` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.11.C1 | `Asp-Nat` |  | **Derived** | ≅∘ |
 **Synopsis:** Aspect Naturality corollary: the aspect partition ↓_M ⊔ ∞_M is natural in M — for every CRPT homomorphism φ : M₁ → M₂, φ maps ↓_{M₁} into ↓_{M₂} and ∞_{M₁} into ∞_{M₂}. The aspect assignment is a natural transformation from the identity functor to itself.
 
 **Source:** CRPT; corollary of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-inst_crpt).
@@ -2494,9 +2494,9 @@ specifies a coherent theorem architecture over the substrate quadruple.
 
 ### The Discernibility Thesis
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.11.R1 | `Disc-Thesis` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.11.R1 | `Disc-Thesis` | | **Novel** | ∅ |
 **Synopsis:** The discernibility reading of the Tower-Horizon Abstraction Thesis.
 
 **Source:** CRPT; from [`Twr-AThesis` (R6.9.T7)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-abstraction-thesis).
@@ -2532,9 +2532,9 @@ horizon invariants proved above.
 
 ### Tower Tail
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.12.D1 | `Twr-Tail` | Tail_k(Tower(M)) | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.12.D1 | `Twr-Tail` | Tail_k(Tower(M)) | **Imported** | ≅ |
 **Synopsis:** The k-tail Tail_k(Tower(M)) of a tower is the sub-sequence (M_k, M_{k+1}, …) starting at level k, carrying the inherited Reification transitions.
 
 **Source:** Standard sequence theory — the k-tail of an ω-indexed sequence, applied here to the tower.
@@ -2547,9 +2547,9 @@ with the inherited transition maps Reify : M_{k+i} → M_{k+i+1}.
 
 ### R6.12.T1 — Tower Tail Self-Similarity
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.12.T1 | `Twr-Tail-Sim` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.12.T1 | `Twr-Tail-Sim` | | **Novel** | ∅ |
 **Synopsis:** The Tower Tail Self-Similarity theorem: for any n ≥ 0, the tower tail (Mₙ, Mₙ₊₁, Mₙ₊₂, ...) is isomorphic to the original tower (M₀, M₁, M₂, ...) as a sequence of CRPT instances. This makes every tower level the 'starting level' of a tower isomorphic to the whole.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`Twr-Tail` (R6.12.D1)](CRPT_OMEGA_TOWER_R6.md#tower-tail).
@@ -2584,9 +2584,9 @@ maps, giving an isomorphism of ω-indexed diagrams. ∎
 
 ### R6.12.D2 — CRPT-Fractal Projection System
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R6.12.D2 | `CRPT-Fractal` | Frac(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R6.12.D2 | `CRPT-Fractal` | Frac(M) | **Novel** | ∅ |
 **Synopsis:** A CRPT-Fractal projection system is a projection system in which the tower construction produces a tail-self-similar tower. The defining property is that the query signature is preserved exactly under Reification (NFC Tower Invariance), which is what makes each level a 'scaled copy' of the base.
 
 **Source:** CRPT; from [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity) + [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant).
@@ -2616,9 +2616,9 @@ This definition adds no axiom to CRPT. It names the joint content of Reification
 
 ### R6.12.T2 — CRPT Tower Fractality
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.12.T2 | `Twr-Fractal` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.12.T2 | `Twr-Fractal` | | **Novel** | ∅ |
 **Synopsis:** Every CRPT tower is fractal in the precise sense that the query signature and the structural relations of Reify(M) mirror those of M — the tower's local structure at any level replicates the structure of the base. This is not a metaphor: it is a theorem proved from the definition of Reification and the FMA construction. The fractality of the tower is what allows the self-application of Rω to close consistently.
 
 **Source:** CRPT; from [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) + [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity).
@@ -2653,9 +2653,9 @@ Therefore Tower(M) satisfies all clauses of R6.12.D2, so Frac(M). ∎
 
 ### Linear Spine vs. Fractal Structure
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.12.R1 | `Spine-vs-Fractal` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.12.R1 | `Spine-vs-Fractal` | | **Novel** | ∅ |
 **Synopsis:** The tower's linear spine versus its fractal, self-similar tail.
 
 **Source:** CRPT; from [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality).
@@ -2686,9 +2686,9 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ### Properties of →_σ^{Reify}
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R6.13.L1 | `Prop-σ-Reify` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R6.13.L1 | `Prop-σ-Reify` | | **Novel** | ∅ |
 **Synopsis:** This lemma catalogues the four key structural properties of the reified structural relation →_σ^{Reify}: it is non-reflexive, partially symmetric (symmetric on the commutativity component, asymmetric on the reduction component), not transitively closed, and contains →_ρ^{Reify} as a subset. These properties ensure →_σ^{Reify} behaves correctly as a structural relation in Reify(M), satisfying the substrate conditions of R1.1.D1.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -2726,9 +2726,9 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ### R6.13.T1 — Reify-Red-Struc: Reduction Includes in Structure for Reification
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.13.T1 | `Reify-Red-Struc` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.13.T1 | `Reify-Red-Struc` | | **Novel** | ∅ |
 **Synopsis:** The inclusion →_ρ^{Reify} ⊆ →_σ^{Reify} for the reified instance mirrors the fundamental substrate requirement →_ρ ⊆ →_σ of R1.1.D1. Every reduction step in Reify(M) is also a structural connection. This confirms that the Reification operator respects the two-relation architecture of CRPT and does not accidentally merge the distinct roles of projection and observation.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m); mirrors substrate inclusion →_ρ ⊆ →_σ (R1.1.D1).
@@ -2753,9 +2753,9 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ### R6.13.C1 — Reify-Pure-WF: Reification of Any Instance is Pure WF
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.13.C1 | `Reify-Pure-WF` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R6.13.C1 | `Reify-Pure-WF` | | **Derived** | ≅∘ |
 **Synopsis:** Regardless of whether the base instance M has a non-empty persistent aspect (∞_M ≠ ∅), its reification Reify(M) is always pure well-founded: ∞_{Reify(M)} = ∅. The reason is that FMA(Q_M) contains only finite words, and ρ_{Reify(M)} strictly decreases word length at each step until reaching atoms (the query signature). There are no infinite FMA-words, so no persistent orbits arise. The NWF theory of the base is absorbed into the atom set Q_M.
 
 **Source:** CRPT; from [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) + [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn).
@@ -2785,9 +2785,9 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 
 ### NWF Base Instances
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.13.R1 | `Reify-NWFbase` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.13.R1 | `Reify-NWFbase` | | **Novel** | ∅ |
 **Synopsis:** Reification discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock.
 
 **Source:** CRPT; from [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf).
@@ -2802,9 +2802,9 @@ Even when M is non-well-founded (∞_M ≠ ∅), Reify(M) discards the persisten
 
 ### R6.13.T2 — Tower-Inf: The CRPT Tower is Strictly Infinite
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R6.13.T2 | `Tower-Inf` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R6.13.T2 | `Tower-Inf` | | **Novel** | ∅ |
 **Synopsis:** The tower Tower(M₀) is strictly infinite: no two distinct levels Mₙ and Mₖ (n ≠ k) are isomorphic as CRPT instances. The proof is by cardinality: 𝒰_{Reify(M)} = FMA(Q_M) is strictly larger than 𝒰_M when |Q_M| ≥ 2, because FMA contains all finite compositions of the query signature elements, not just the query signature itself. The tower never 'loops back' to a previously seen level.
 
 **Source:** CRPT; from [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) + free-monoid cardinality.
@@ -2836,9 +2836,9 @@ Therefore the tower is strictly infinite. ✓  ∎
 
 ### Trivial Single-Query Case
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.13.R2 | `Reify-TrivialQ` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.13.R2 | `Reify-TrivialQ` | | **Novel** | ∅ |
 **Synopsis:** Degenerate base: with a single abstraction class, FMA(Q) ≅ ℕ and the reification is isomorphic to the successor instance — the tower is non-trivial exactly when |Q| ≥ 2.
 
 **Source:** CRPT; from [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite).
@@ -2853,9 +2853,9 @@ If |Q_{M₀}| = 1 (single-query instance), then FMA(Q_{M₀}) ≅ ℕ (the free 
 
 ### Q_M-Card: Cardinality of the Query Signature
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.13.R3 | `Q_M-Card` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R6.13.R3 | `Q_M-Card` | | **Novel** | ∅ |
 **Synopsis:** The query signature Q_M may have any cardinality. For finite Q_M (|Q_M| < ω): FMA(Q_M) is countably infinite. For countably infinite Q_M: FMA(Q_M) is also countably infinite. For uncountable Q_M: FMA(Q_M) is uncountable. In all cases the tower is well-defined and all structural theorems hold; cardinality only affects the scale of the tower, not its existence or properties.
 
 **Source:** CRPT; from [`Ab-Quot` (R6.1.D3)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient-as-fiber-space) + [`FMA` (R6.4.D1)](CRPT_OMEGA_TOWER_R6.md#free-monoidal-algebra-fmaa).

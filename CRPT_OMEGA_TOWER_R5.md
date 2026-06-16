@@ -10,9 +10,9 @@ The following extends the orbit invariant theory of R2.3 to aperiodic orbits
 classes). All proofs in this section are self-contained.
 
 ### Orbit Trace OT(x)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.1.D1 | `OT` | OT(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.1.D1 | `OT` | OT(x) | **Novel** | ∅ |
 **Synopsis:** The orbit trace OT(x) of a persistent element x is the infinite sequence of bisimulation classes visited by the projection orbit: OT(x) = ([x]_≈, [ρ_M(x)]_≈, [ρ_M²(x)]_≈, ...). It records the complete trajectory of x through the six-class partition classes over time. OT(x) is the primary asymptotic observable for persistent elements.
 
 **Source:** CRPT; from [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -26,9 +26,9 @@ OT(x) := ([ρ_M^n(x)]_≈)_{n∈ℕ}
 the coinductive sequence of bisimulation classes visited by the orbit.
 
 ### AOI-1: Bisimulation Invariance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.1.T1 | `AOI1-BisInv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.1.T1 | `AOI1-BisInv` | | **Novel** | ∅ |
 **Synopsis:** AOI-1 Bisimulation Invariance: the orbit trace OT(x) is invariant under bisimilarity. If x ≈ y then OT(x) = OT(y). This is proved using PA-Bisim: bisimilar elements have bisimilar projection orbits, so their bisimulation-class sequences are identical. OT is therefore a genuine observational invariant.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
@@ -41,9 +41,9 @@ x ≈ y ⟹ OT(x) = OT(y).
 for all n. Hence [ρ_M^n(x)]_≈ = [ρ_M^n(y)]_≈ for all n, so OT(x) = OT(y). ∎
 
 ### AOI-3: Extension of CNF∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.1.T2 | `AOI3-Ext` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.1.T2 | `AOI3-Ext` | | **Novel** | ∅ |
 **Synopsis:** AOI-3 extends the persistent canonical form CNF∞_M to aperiodic orbits: for Type AP elements (aperiodic persistent orbits), the orbit trace OT(x) provides a finer invariant than CNF∞_M (which is undefined for AP elements). AOI₁(x) = [OT(x)]_{tail} (the tail-equivalence class of OT(x)) serves as the level-1 asymptotic invariant for all persistent elements.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -59,9 +59,9 @@ bisimulation class [ρ_M^N(x)]_≈. Therefore OT(x)=([ρ_M^n(x)]_≈)_{n∈ℕ} 
 constant with eventual value CNF∞_M(x). ∎
 
 ### Orbit Spectrum OS(x)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.1.D2 | `OS` | OS_M(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.1.D2 | `OS` | OS_M(x) | **Novel** | ∅ |
 **Synopsis:** The orbit spectrum OS_M(x) is the asymptotic frequency distribution over bisimulation classes: OS_M(x)(C) = lim_{n→∞} (1/n)|{k < n | [ρ_M^k(x)]_≈ ∈ C}| for each six-class C. When these limits exist (SC-4 condition), OS_M(x) is a probability measure on the six-class partition. OS_M captures the long-run statistical behavior of the orbit.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -72,9 +72,9 @@ For x with well-defined asymptotic visit
 frequencies: OS(x) := the asymptotic frequency distribution over bisimulation classes.
 
 ### AOI-5: Spectrum Bisimulation-Invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.1.T3 | `AOI5-Spec` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.1.T3 | `AOI5-Spec` | | **Novel** | ∅ |
 **Synopsis:** AOI-5 Spectrum Bisimulation Invariance: the orbit spectrum OS_M(x) is invariant under bisimilarity. If x ≈ y then OS_M(x) = OS_M(y). This follows from AOI-1 (the orbit traces are identical) and the fact that asymptotic frequencies depend only on the trace.
 
 **Source:** CRPT; from [`OS` (R5.1.D2)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum-osx) + [`AOI1-BisInv` (R5.1.T1)](CRPT_OMEGA_TOWER_R5.md#aoi-1-bisimulation-invariance).
@@ -93,9 +93,9 @@ n ≥ N(x). The only class visited asymptotically is {CNF∞_M(x)}, so OS concen
 on {CNF∞_M(x)}. ✓ ∎
 
 ### Orbit Complexity OC(x)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.1.D3 | `OC` | OC(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.1.D3 | `OC` | OC(x) | **Novel** | ∅ |
 **Synopsis:** The orbit complexity OC(x) is the Borel rank of the singleton {OT(x)} in the product space Q_M^ω. When Q_M is countable discrete, Q_M^ω is a Polish space and every singleton has a well-defined Borel rank (a countable ordinal). OC(x) measures how 'complicated' the orbit trace is as a topological object.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx); descriptive set theory (Kechris [1995]).
@@ -110,9 +110,9 @@ define OC(x) as the least Borel rank α such that the singleton set {OT(x)} belo
 holds.
 
 ### AOI Master Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.1.T4 | `AOI-Mast` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.1.T4 | `AOI-Mast` | | **Novel** | ∅ |
 **Synopsis:** The AOI Master Theorem: the three-level AOI hierarchy — orbit trace (AOI₁), orbit spectrum (OS_M), orbit complexity (OC) — is the unique minimal bisimulation-invariant classification of persistent orbits. Each level strictly refines the previous: there exist orbits distinguished by AOI₁ but not by OS_M, and orbits distinguished by OC but not by AOI₁.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`OS` (R5.1.D2)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum-osx) + [`OC` (R5.1.D3)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity-ocx).
@@ -164,9 +164,9 @@ structure is assumed.
 ### Orbit-Type Classification (Unconditional)
 
 ### Orbit Type Classification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.2.D1 | `OTC` | Type_{AP, EP, P} | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.2.D1 | `OTC` | Type_{AP, EP, P} | **Novel** | ∅ |
 **Synopsis:** The Orbit-Type Classification partitions ∞_M unconditionally into three types based on the qualitative long-run behavior of the projection orbit. Asymptotically Periodic (AP): orbit visits infinitely many distinct bisimulation classes. Eventually Periodic (EP): orbit eventually cycles through finitely many classes. Properly Persistent (P): orbit is purely periodic from the start.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -204,9 +204,9 @@ classification (CNF∞_M, CPD, or finite six-class partition) applies. Only the
 orbit-trace invariants OT(x), OS(x), OC(x) from R5.1 provide structural information.
 
 ### Orbit-Type Partition of ∞_M — Unconditional
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.2.T1 | `OT-Part` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.2.T1 | `OT-Part` | | **Novel** | ∅ |
 **Synopsis:** The Orbit-Type Partition theorem: {AP, EP, P} is an exhaustive disjoint partition of ∞_M. Every persistent element belongs to exactly one type. The partition requires no scope conditions — it is defined for all persistent elements using only the qualitative behavior of OT(x).
 
 **Source:** CRPT; from [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
@@ -246,9 +246,9 @@ Every x ∈ ∞_M falls into exactly one type. ✓ ∎
 ### Three-Tier Classification Schema
 
 ### Three-Tier ∞_M Analysis Framework
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.2.D2 | `3-Tier` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.2.D2 | `3-Tier` | | **Novel** | ∅ |
 **Synopsis:** The Three-Tier Classification Schema organises the persistent aspect theory by the strength of assumptions required: Tier 1 (unconditional, PA-NWF + PA-Bisim only) gives orbit types AP/EP/P; Tier 2 (SC-4 conditions) adds CNF∞_M, CPD, and the NWF six-class partition A*–E*; Tier 3 (PA-WN_top) adds topological limit classification.
 
 **Source:** CRPT; from [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence).
@@ -286,9 +286,9 @@ This tier applies to **Types P and EP** only.
 This tier applies to **all Types** when PA-WN_top holds, and subsumes Tier 2.
 
 ### Tier Compatibility
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.2.T2 | `Tier-Compat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.2.T2 | `Tier-Compat` | | **Novel** | ∅ |
 **Synopsis:** The Tier Compatibility theorem: the three tiers are mutually compatible. Tier 2 refines Tier 1 (orbit types remain valid under stronger assumptions); Tier 3 refines both Tier 1 and Tier 2 (topological classification adds to, not contradicts, the combinatorial classification). No tier contradicts any other.
 
 **Source:** CRPT; from [`3-Tier` (R5.2.D2)](CRPT_OMEGA_TOWER_R5.md#three-tier-_m-analysis-framework).
@@ -335,9 +335,9 @@ at Tier 1 or Tier 2. ✓
 ### Scope Boundary: What Is Known for Type AP Elements
 
 ### Type AP Elements: Irreducible Aperiodicity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.2.T3 | `AP-Irred` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.2.T3 | `AP-Irred` | | **Novel** | ∅ |
 **Synopsis:** Type AP Irreducibility: elements with aperiodic persistent orbits (Type AP) cannot be further decomposed by any bisimulation-invariant first-order property. The aperiodic orbit type is the 'hardest' class: it requires second-order resources (the orbit trace OC(x)) to classify. No first-order property distinguishes AP elements beyond their type.
 
 **Source:** CRPT; from [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [`OC` (R5.1.D3)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity-ocx).
@@ -386,9 +386,9 @@ apply; the only invariants are from Tier 1 (OT, orbit type, OC). ✓ ∎
 
 ### Tools for Non-Convergent Persistent Elements
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.2.R1 | `NonConv-Answer` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.2.R1 | `NonConv-Answer` | | **Novel** | ∅ |
 **Synopsis:** The three-tier framework ([`3-Tier` (R5.2.D2)](CRPT_OMEGA_TOWER_R5.md#three-tier-_m-analysis-framework)) is the structural answer to which analysis tools CRPT provides for ∞_M elements when PA-WN_top fails.
 
 **Source:** CRPT; from [`3-Tier` (R5.2.D2)](CRPT_OMEGA_TOWER_R5.md#three-tier-_m-analysis-framework).
@@ -417,9 +417,9 @@ information that is mathematically extractable under the given assumptions.
 
 ### Relationship to R5.2 and R2.2
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.2.R2 | `ThreeTier-Rel` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.2.R2 | `ThreeTier-Rel` | | **Novel** | ∅ |
 **Synopsis:** The three-tier framework organises the existing ∞_M tools into a hierarchy: orbit-type classification (Tier 1, unconditional), the NWF six-class partition (Tier 2, under SC-4), and the twelve-class partition (Tier 3, under PA-WN_top).
 
 **Source:** CRPT; from [`3-Tier` (R5.2.D2)](CRPT_OMEGA_TOWER_R5.md#three-tier-_m-analysis-framework) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -506,9 +506,9 @@ impossible for genuinely aperiodic orbits. This motivates the shift to richer
 invariant structures.
 
 ### Single-Class Impossibility
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T1 | `SC-Imp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T1 | `SC-Imp` | | **Novel** | ∅ |
 **Synopsis:** The Single-Class Impossibility theorem: there is no single bisimulation-invariant function f : ∞_M → W (for any well-ordered W) that classifies all persistent elements into a hierarchy terminating at ordinal ω. The proof uses a diagonal argument on shift-invariant sequences. Multiple invariant levels (AOI₁, OS_M, OC) are genuinely necessary.
 
 **Source:** CRPT; from [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -550,9 +550,9 @@ other than [c]_≈. But the periodic orbit y stays in [c]_≈. No single class
 can capture this distinction. ∎
 
 ### Shift-Invariance Scope of Single-Class Impossibility
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.3.R1 | `SC-Imp-Scope` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.3.R1 | `SC-Imp-Scope` | | **Novel** | ∅ |
 **Synopsis:** Scope boundary remark for Single-Class Impossibility: the impossibility applies to first-order definable functions. Second-order resources (the orbit trace OC(x) as a Borel rank) do provide a classification into ordinals, at the cost of moving beyond first-order expressibility.
 
 **Source:** CRPT; from [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility).
@@ -575,9 +575,9 @@ of classes visited, not just a single target class.
 ### The Orbit Trace
 
 ### Orbit Trace
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D1 | `OT-21B` | OT_M(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D1 | `OT-21B` | OT_M(x) | **Novel** | ∅ |
 **Synopsis:** Orbit trace at R5.3: OT(x) treated as a point in the product space Q_M^ω with the product topology. Bisimulation invariance of OT is the starting point for all AOI proofs in this section.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx).
@@ -596,9 +596,9 @@ That is, OT_M(x) is a countable sequence whose n-th element is the bisimulation
 class of the n-th iterate of x under ρ_M.
 
 ### Tail Equivalence on Traces
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D2 | `Tail-Eq` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D2 | `Tail-Eq` | | **Specialized** | ↪ |
 **Synopsis:** Tail equivalence on Q_M^ω: two sequences s, t are tail-equivalent (s ∼ t) when they agree from some index onward — ∃N : ∀n ≥ N, s(n) = t(n). Tail equivalence captures 'eventual sameness' of infinite sequences, ignoring finite prefixes.
 
 **Source:** CRPT; from [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace); reframes tail equivalence of sequences.
@@ -616,9 +616,9 @@ That is, after discarding finite initial segments, the two traces become identic
 (as sequences of bisimulation classes).
 
 ### Tail Equivalence is an Equivalence Relation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R5.3.L1 | `Tail-EqRel` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R5.3.L1 | `Tail-EqRel` | | **Specialized** | ↪ |
 **Synopsis:** Tail equivalence ∼ is an equivalence relation on Q_M^ω: reflexivity (s ∼ s trivially), symmetry (s ∼ t implies t ∼ s), and transitivity (s ∼ t and t ∼ u implies s ∼ u using the max of the two threshold indices). Standard verification.
 
 **Source:** Standard set theory — equivalence-relation axioms; applied to [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces).
@@ -658,9 +658,9 @@ Therefore: [ρ_M^{M+k}(x)]_≈ = [ρ_M^{N+k}(z)]_≈ for all k. So OT_M(x) ∼_t
 ### The Asymptotic Orbit Invariant (Level 1)
 
 ### Asymptotic Orbit Invariant — Level 1
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D3 | `AOI₁` | AOI₁(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D3 | `AOI₁` | AOI₁(x) | **Novel** | ∅ |
 **Synopsis:** The level-1 asymptotic orbit invariant AOI₁(x) is the tail-equivalence class [OT(x)]_∼ of the orbit trace. It captures the eventual behavior of the orbit — what the orbit does in the long run after discarding any finite transient prefix.
 
 **Source:** CRPT; from [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace) + [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces).
@@ -676,9 +676,9 @@ AOI₁(x)  :=  [OT_M(x)]_{~_tail}  ∈  (𝒰_M / ≈)^ω / ~_tail
 ```
 
 ### AOI₁ is Well-Defined
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T2 | `AOI₁-WD` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T2 | `AOI₁-WD` | | **Novel** | ∅ |
 **Synopsis:** AOI₁ is well-defined: [OT(x)]_∼ depends only on x (not on any choice of representative) and is invariant under ≃_M by AOI-1 bisimulation invariance. AOI₁ is therefore a genuine observable invariant.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`Tail-EqRel` (R5.3.L1)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-is-an-equivalence-relation).
@@ -702,9 +702,9 @@ relation ([`Tail-EqRel` (R5.3.L1)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-is-an
 unique. ∎
 
 ### Bisimulation Invariance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T3 | `AOI-BisInv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T3 | `AOI-BisInv` | | **Novel** | ∅ |
 **Synopsis:** AOI bisimulation invariance (full proof): if x ≈ y then AOI₁(x) = AOI₁(y). The proof uses PA-Bisim to show [ρ_M^n(x)]_≈ = [ρ_M^n(y)]_≈ for all n by induction, giving OT(x) = OT(y) pointwise and hence [OT(x)]_∼ = [OT(y)]_∼.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
@@ -742,9 +742,9 @@ OT_M(x) = OT_M(y) (pointwise equality of sequences), which implies
 OT_M(x) ∼_tail OT_M(y) (with m = n = 0). Therefore AOI₁(x) = AOI₁(y). ∎
 
 ### AOI₁ Proves Pointwise Orbit-Trace Equality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.3.R2 | `AOI₁-PW` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.3.R2 | `AOI₁-PW` | | **Novel** | ∅ |
 **Synopsis:** Pointwise orbit-trace equality: x ≈ y implies [ρ_M^n(x)]_≈ = [ρ_M^n(y)]_≈ for all n ≥ 0, proved by induction on n using PA-Bisim at each step.
 
 **Source:** CRPT; from [`AOI-BisInv` (R5.3.T3)](CRPT_OMEGA_TOWER_R5.md#bisimulation-invariance).
@@ -757,9 +757,9 @@ stronger than tail equivalence. The stronger result holds because bisimulation
 propagates through ρ_M at every step, not just eventually.
 
 ### Extension of CNF∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T4 | `AOI-CNF∞` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T4 | `AOI-CNF∞` | | **Novel** | ∅ |
 **Synopsis:** AOI₁ extends CNF∞_M: for SC-1 elements, the tail-equivalence class [OT(x)]_∼ completely determines CNF∞_M(x). AOI₁ is therefore at least as fine as CNF∞_M on the SC-1 stratum, and strictly finer on aperiodic elements where CNF∞_M is undefined.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -794,9 +794,9 @@ tails must match: [ρ_M^N(x)]_≈ = [ρ_M^{N'}(y)]_≈. But [ρ_M^N(x)]_≈ = CN
 and [ρ_M^{N'}(y)]_≈ = CNF∞(y). Therefore CNF∞(x) = CNF∞(y). ∎
 
 ### CNF∞ Embeds in AOI₁
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R5.3.C1 | `CNF∞⊂AOI₁` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R5.3.C1 | `CNF∞⊂AOI₁` | | **Derived** | ≅∘ |
 **Synopsis:** CNF∞_M embeds into AOI₁: for SC-1 elements, knowing AOI₁(x) is sufficient to recover CNF∞_M(x). AOI₁ is the natural generalisation of CNF∞_M to all of ∞_M.
 
 **Source:** CRPT; from [`AOI-CNF∞` (R5.3.T4)](CRPT_OMEGA_TOWER_R5.md#extension-of-cnf).
@@ -823,9 +823,9 @@ CNF∞(x) = CNF∞(y) for periodic orbits. ✓ ∎
 ### Constructivity of AOI₁
 
 ### Constructivity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T5 | `AOI-Const` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T5 | `AOI-Const` | | **Novel** | ∅ |
 **Synopsis:** AOI₁ constructivity: [OT(x)]_∼ is computable from the orbit for SC-3 elements (computable period). For AP elements, AOI₁(x) may be a Π₂⁰ set in the Borel hierarchy — computable in the limit but not in general primitive recursive.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`SC-3` (R2.3.D4)](CRPT_OMEGA_TOWER_R2.md#sc-3-eventual-periodicity-of-valuation-sequence).
@@ -876,9 +876,9 @@ the arithmetic hierarchy — undecidable but recursively enumerable in the limit
 AOI₁ is a *finer* invariant than CNF∞: it distinguishes orbits that CNF∞ cannot.
 
 ### AOI₁ Strictly Refines CNF∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T6 | `AOI₁>CNF∞` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T6 | `AOI₁>CNF∞` | | **Novel** | ∅ |
 **Synopsis:** AOI₁ strictly refines CNF∞_M: there exist AP elements x, y with AOI₁(x) ≠ AOI₁(y) but CNF∞_M undefined for both. The witness is a pair of AP elements with distinct aperiodic orbit traces that are not tail-equivalent.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification).
@@ -925,9 +925,9 @@ bisimulation class visits.
 ### Asymptotic Frequency
 
 ### Visit Frequency
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D4 | `Freq` | freq_x(C) | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D4 | `Freq` | freq_x(C) | **Specialized** | ↪ |
 **Synopsis:** Asymptotic frequency: given sequence s ∈ Q_M^ω and class C, freq(s, C) = lim_{n→∞} (1/n)|{k < n | s(k) ∈ C}| when this limit exists. Standard ergodic-theoretic concept adapted to projection-orbit class-visit sequences.
 
 **Source:** CRPT; from [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace); reframes asymptotic (Cesàro) frequency.
@@ -944,9 +944,9 @@ when this limit exists. Here |{...}| denotes the cardinality of the set of
 integers k < n for which the k-th iterate falls in class C.
 
 ### Orbit Spectrum
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D5 | `OS-21B` | OS_M(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D5 | `OS-21B` | OS_M(x) | **Novel** | ∅ |
 **Synopsis:** Orbit spectrum at R5.3: OS_M(x) : 𝒰_M/≈ → [0,1] defined by C ↦ freq_x(C) on the visited bisimulation classes B̃(x), where the limits exist. The domain is the ≈-class quotient — the reading that bisimulation invariance ([`OS-BisInv` (R5.3.T7)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum-is-bisimulation-invariant)) requires; a five-class horizon spectrum, when wanted, is the derived push-forward ([`OS-Push` (R5.3.R3)](CRPT_OMEGA_TOWER_R5.md#five-class-spectrum-as-push-forward)).
 
 **Source:** CRPT; from [`Freq` (R5.3.D4)](CRPT_OMEGA_TOWER_R5.md#visit-frequency) + [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace).
@@ -967,9 +967,9 @@ The *full orbit spectrum* is defined when freq_x(C) exists for ALL classes C ∈
 (where B̃(x) = {[ρ_M^n(x)]_≈ | n ∈ ℕ} is the set of visited classes).
 
 ### Five-Class Spectrum as Push-Forward
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.3.R3 | `OS-Push` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.3.R3 | `OS-Push` | | **Novel** | ∅ |
 **Synopsis:** The horizon-class spectrum over {A,B,C,D,E} is not the primitive object: it is the push-forward of the ≈-class spectrum along the classification map. The ≈-class spectrum is the bisimulation-invariant primitive; the five-class summary is derived from it by summation over each horizon class.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -982,9 +982,9 @@ coarser summary. Invariance properties live at the ≈-class level ([`OS-BisInv`
 the push-forward inherits them but does not determine the primitive spectrum.
 
 ### Spectrum-Definite Orbit
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D6 | `Spec-Def` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D6 | `Spec-Def` | | **Novel** | ∅ |
 **Synopsis:** Spectrum-definiteness is existence, not normalisation: an orbit is spectrum-definite when freq_x(C) exists for every visited class C ∈ B̃(x). No sum condition is imposed — when B̃(x) is infinite, all frequencies can exist and each equal 0 (every class visited finitely often), a legitimate spectrum-definite orbit whose spectrum sums to 0. The frequencies sum to 1 exactly when B̃(x) is finite ([`Freq-Sum` (R5.3.L2)](CRPT_OMEGA_TOWER_R5.md#frequency-sum)).
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -1000,9 +1000,9 @@ An orbit Orb_M(x) is *spectrum-definite* if OS_M(x) is fully defined, i.e.:
 ### Properties of the Orbit Spectrum
 
 ### Frequency Sum
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R5.3.L2 | `Freq-Sum` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R5.3.L2 | `Freq-Sum` | | **Specialized** | ↪ |
 **Synopsis:** Asymptotic frequencies of a finite partition sum to 1: for spectrum-definite x with **finitely many** visited classes, Σ_{C ∈ B̃(x)} freq_x(C) = 1. The finiteness hypothesis is essential — the imported result is for finite partitions, and it fails for infinite B̃(x): an orbit visiting countably many classes each finitely often is spectrum-definite with every frequency 0, summing to 0.
 
 **Source:** Standard measure theory — frequencies of a finite partition sum to 1; applied to [`Freq` (R5.3.D4)](CRPT_OMEGA_TOWER_R5.md#visit-frequency).
@@ -1029,9 +1029,9 @@ infinity. The κ = 2 complexity class ([`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.
 orbits, so no sum-to-1 clause may be built into spectrum-definiteness.
 
 ### Shift Invariance of Spectrum
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R5.3.L3 | `Spec-Shift` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R5.3.L3 | `Spec-Shift` | | **Novel** | ∅ |
 **Synopsis:** Orbit Spectrum Shift-Invariance: OS_M(x) = OS_M(ρ_M(x)). Shifting the orbit by one step does not change its asymptotic frequency distribution — the first element has zero asymptotic weight.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum).
@@ -1056,9 +1056,9 @@ freq_{ρ_M(x)}(C) = lim_{n→∞} (1/n)(|{j < n+1 | [ρ_M^j(x)]_≈ = C}| ± 1)
 = freq_x(C). ✓ ∎
 
 ### Orbit Spectrum is Bisimulation-Invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T7 | `OS-BisInv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T7 | `OS-BisInv` | | **Novel** | ∅ |
 **Synopsis:** Orbit spectrum bisimulation invariance: x ≈ y implies OS_M(x) = OS_M(y). Follows from AOI-BisInv (identical orbit traces) and the fact that frequencies depend only on the trace.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`AOI-BisInv` (R5.3.T3)](CRPT_OMEGA_TOWER_R5.md#bisimulation-invariance).
@@ -1080,9 +1080,9 @@ for all n. Taking limits: freq_x(C) = freq_y(C) for all C. So OS_M(x) = OS_M(y).
 ### Orbit Spectrum for Periodic Orbits
 
 ### Periodic Spectrum Recovers CNF∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T8 | `OS-Per=CNF∞` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T8 | `OS-Per=CNF∞` | | **Novel** | ∅ |
 **Synopsis:** For eventually-periodic orbits, the orbit spectrum reduces to a point mass at CNF∞_M(x): OS_M(x) = δ_{CNF∞_M(x)}. The orbit spends all its asymptotic time at the periodic canonical form.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -1125,9 +1125,9 @@ Therefore freq_x(C) = lim N/n = 0. ✓
 (c) Follows from (b): OS_M(x) = ρ_{CNF∞(x)} (the Dirac delta at CNF∞(x)). ✓ ∎
 
 ### Periodic Spectrum Determines CNF∞
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R5.3.C2 | `OS-Det` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R5.3.C2 | `OS-Det` | | **Derived** | ≅∘ |
 **Synopsis:** For deterministic convergent orbits (elements of ↓_M), the spectrum is the Dirac delta OS_M(x) = δ_{[CNF_M(x)]_≈}: frequency 1 at the canonical form class, 0 everywhere else.
 
 **Source:** CRPT; from [`OS-Per=CNF∞` (R5.3.T8)](CRPT_OMEGA_TOWER_R5.md#periodic-spectrum-recovers-cnf).
@@ -1143,7 +1143,9 @@ The embedding CNF∞ ↪ OS is therefore faithful.
 ### Aperiodic Spectra — Concrete Examples
 
 ### Alternating Stream
-| **Example** | R5.3.3.Ex1 | `Ex-AltStr` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Example** | R5.3.3.Ex1 | `Ex-AltStr` | | **Novel** | ∅ |
 **Synopsis:** Alternating structure example: orbit x → y → x → y → ... gives OS_M = (1/2)δ_{[x]_≈} + (1/2)δ_{[y]_≈}. Equal asymptotic frequency for both classes. Distinguishable from constant orbits by AOI₁.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum).
@@ -1169,9 +1171,9 @@ fails.
 
 ### Orbit Spectrum Beyond SC-1
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.3.R4 | `Spectrum-BeyondSC1` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.3.R4 | `Spectrum-BeyondSC1` | | **Novel** | ∅ |
 **Synopsis:** The orbit spectrum extends beyond SC-1-periodic orbits to all eventually periodic orbits, including those of period p > 1 that visit several distinct bisimulation classes.
 
 **Source:** CRPT; from [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
@@ -1183,7 +1185,9 @@ to all eventually periodic orbits (including those with period p > 1 visiting
 multiple distinct classes).
 
 ### Champernowne Stream
-| **Example** | R5.3.3.Ex2 | `Ex-Champ` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Example** | R5.3.3.Ex2 | `Ex-Champ` | | **Novel** | ∅ |
 **Synopsis:** Champernowne-type example: an orbit whose class-visit sequence encodes the Champernowne word. This SC-4 orbit has uniform spectrum but high AOI₁ complexity — aperiodic with Borel rank ω in the orbit complexity measure.
 
 **Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum); Champernowne normality (standard).
@@ -1208,7 +1212,9 @@ The full orbit spectrum is well-defined (the Champernowne sequence is spectrum-d
 and captures the "equidistribution" property that CNF∞ cannot express.
 
 ### Non-Spectrum-Definite Orbit
-| **Example** | R5.3.3.Ex3 | `Ex-nonSD` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Example** | R5.3.3.Ex3 | `Ex-nonSD` | | **Novel** | ∅ |
 **Synopsis:** Non-shift-invariant orbit example: an orbit where frequency distributions change with the starting point of the count. Such orbits violate SC-4 and lie outside the orbit spectrum invariant's scope.
 
 **Source:** CRPT; from [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
@@ -1233,9 +1239,9 @@ and Level 3 (orbit complexity) still apply.
 ### Spectrum-Definite Orbits: Sufficient Conditions
 
 ### Sufficient Conditions for Spectrum-Definiteness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T9 | `OS-Suf` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T9 | `OS-Suf` | | **Novel** | ∅ |
 **Synopsis:** Orbit Spectrum Sufficiency: for EP orbits, OS_M is a complete bisimulation-invariant. For AP elements, OS_M is not sufficient: distinct AP orbits can have identical spectra but different AOI₁ values.
 
 **Source:** CRPT; from [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit) + [`SC4-EP` (R2.3.T1)](CRPT_OMEGA_TOWER_R2.md#sc-4--eventual-periodicity); Birkhoff ergodic theorem.
@@ -1283,9 +1289,9 @@ descriptive set-theoretic methods to assign a complexity rank.
 ### The Recurrence Structure
 
 ### Recurrence Set
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D7 | `Rec-Set` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D7 | `Rec-Set` | | **Specialized** | ↪ |
 **Synopsis:** The recurrence set R(x, C) = {n ∈ ℕ | [ρ_M^n(x)]_≈ ∈ C} records the times at which the orbit visits class C. Its density is the asymptotic frequency freq(OT(x), C).
 
 **Source:** CRPT; from [`OT-21B` (R5.3.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace); reframes the recurrence set of symbolic dynamics.
@@ -1301,9 +1307,9 @@ Rec_x(C)  :=  { n ∈ ℕ  |  [ρ_M^n(x)]_≈ = C }  ⊆  ℕ
 The set of times at which the orbit visits class C.
 
 ### Recurrence Type
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D8 | `Rec-Type` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D8 | `Rec-Type` | | **Specialized** | ↪ |
 **Synopsis:** Recurrence type classifies R(x, C) by its density and structure: transient (finite), recurrent (infinite), periodic, syndetic (bounded gaps), thick (arbitrarily long intervals). Standard symbolic-dynamics taxonomy adapted for projection orbits.
 
 **Source:** CRPT; from [`Rec-Set` (R5.3.D7)](CRPT_OMEGA_TOWER_R5.md#recurrence-set); reframes the symbolic-dynamics recurrence taxonomy.
@@ -1324,9 +1330,9 @@ by the structure of Rec_x(C):
 ### The Orbit Complexity Rank
 
 ### Orbit Complexity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D9 | `OC-21B` | OC_M(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D9 | `OC-21B` | OC_M(x) | **Novel** | ∅ |
 **Synopsis:** Orbit Complexity OC_M(x) = (AOI₁(x), OS_M(x), rtype(x)): the complete bisimulation-invariant characterisation combining eventual behavior, long-run frequencies, and recurrence structure.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`Rec-Type` (R5.3.D8)](CRPT_OMEGA_TOWER_R5.md#recurrence-type).
@@ -1388,9 +1394,9 @@ Tails^α(x) = Tails^{α+1}(x) (stabilisation).
 ```
 
 ### Orbit Complexity is Well-Defined and Bisimulation-Invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T10 | `OC-WD` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T10 | `OC-WD` | | **Novel** | ∅ |
 **Synopsis:** Orbit complexity OC_M(x) is well-defined: AOI₁ requires no scope condition; OS_M and rtype require SC-4. When SC-4 holds, all three components are defined.
 
 **Source:** CRPT; from [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -1447,9 +1453,9 @@ Therefore OC_M(x) = OC_M(y). ✓
 ### Orbit Complexity for Periodic Orbits
 
 ### Periodic Orbit Complexity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T11 | `OC-Per` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T11 | `OC-Per` | | **Novel** | ∅ |
 **Synopsis:** For SC-1 elements, orbit complexity reduces to: AOI₁ = eventual period class, OS_M = Dirac delta at CNF∞_M(x), rtype = periodic for the canonical class and transient for all others.
 
 **Source:** CRPT; from [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation).
@@ -1481,9 +1487,9 @@ in the discrete topology). So ρ(x) = 0. ✓
 Therefore OC_M(x) = (0, 0). ∎
 
 ### Eventually Periodic, Multi-Class
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T12 | `OC-EP` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T12 | `OC-EP` | | **Novel** | ∅ |
 **Synopsis:** For AP elements satisfying SC-4, OC_M(x) captures the full statistical structure of the aperiodic orbit. The AOI₁ component is genuinely new information not captured by CNF∞_M.
 
 **Source:** CRPT; from [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -1506,9 +1512,9 @@ B̃(x) is finite with |B̃(x)| = N + p for some transient N and period p. Since 
 Tails(x) is again a finite set (at most N + p distinct tails). ρ(x) = 0. ✓ ∎
 
 ### Aperiodic, Spectrum-Definite
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T13 | `Aper-Spec-Defi` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T13 | `Aper-Spec-Defi` | | **Novel** | ∅ |
 **Synopsis:** For AP orbits satisfying SC-4, the orbit spectrum OS_M is genuinely non-trivial — a proper probability distribution assigning positive frequency to at least two distinct classes, not a degenerate Dirac measure.
 
 **Source:** CRPT; from [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
@@ -1554,9 +1560,9 @@ always a countable ordinal ≥ 1. ✓ ∎
 ### Definition
 
 ### Unified AOI
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D10 | `AOI-Unif` | AOI(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D10 | `AOI-Unif` | AOI(x) | **Novel** | ∅ |
 **Synopsis:** The Unified AOI(x) = (AOI₁(x), OS_M(x), OC_M(x)) is the complete bisimulation-invariant characterisation of persistent elements. Three components at increasing cost, each strictly refining the previous.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) + [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity).
@@ -1581,9 +1587,9 @@ where:
 ### Refinement Hierarchy
 
 ### Refinement
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T14 | `AOI-Ref` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T14 | `AOI-Ref` | | **Novel** | ∅ |
 **Synopsis:** AOI Refinement: each level strictly refines the previous. There exist orbits distinguished by spectrum but not by trace-class, and orbits distinguished by recurrence type but not by spectrum.
 
 **Source:** CRPT; from [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi).
@@ -1661,9 +1667,9 @@ both have OC = (2, ρ) for some ρ, but OS(σ) ≠ OS(τ). ✓ ∎
 ### Master Theorem
 
 ### AOI — Master Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T15 | `AOI-Mast-21B` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T15 | `AOI-Mast-21B` | | **Novel** | ∅ |
 **Synopsis:** AOI Master Theorem (full proof): (AOI₁, OS_M, OC_M) is the unique minimal hierarchy — each level is necessary (SC-Imp), strictly refining (AOI-Ref), and terminating (no fourth level adds power).
 
 **Source:** CRPT; from [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`AOI-Ref` (R5.3.T14)](CRPT_OMEGA_TOWER_R5.md#refinement).
@@ -1702,9 +1708,9 @@ which is generated by iterating ρ_M. ✓ ∎
 The AOI theory introduces a natural new stabilisation condition that generalises SC-1.
 
 ### SC-∞: Asymptotic Stabilisation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D11 | `SC-∞` | SC-∞ | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D11 | `SC-∞` | SC-∞ | **Novel** | ∅ |
 **Synopsis:** SC-∞: a persistent element satisfies SC-∞ when all three AOI components are well-defined and OC_M is a complete bisimulation-invariant. SC-∞ is the limit of the scope condition sequence.
 
 **Source:** CRPT; from [`AOI₁` (R5.3.D3)](CRPT_OMEGA_TOWER_R5.md#asymptotic-orbit-invariant--level-1) + [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
@@ -1720,9 +1726,9 @@ SC-∞(x)  :⟺  (i) AOI₁(x) is well-defined  ∧  (ii) OS_M(x) is fully defin
 ```
 
 ### SC-∞ Generalises SC-1
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T16 | `SC∞>SC1` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T16 | `SC∞>SC1` | | **Novel** | ∅ |
 **Synopsis:** SC-∞ implies SC-1: OC_M being well-defined requires SC-4, which requires SC-3, SC-2, SC-1. The scope conditions form a strict linear order with SC-∞ at the top.
 
 **Source:** CRPT; from [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation).
@@ -1745,9 +1751,9 @@ but satisfies SC-∞: AOI₁(σ) is well-defined (the orbit trace alternates bet
 C₀ and C₁) and OS_M(σ) = (1/2, 1/2) is fully defined. ✓ ∎
 
 ### Hierarchy of Stabilisation Conditions
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T17 | `SC-Hier` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T17 | `SC-Hier` | | **Novel** | ∅ |
 **Synopsis:** The scope condition hierarchy is strict: SC-1 ⊊ SC-2 ⊊ SC-3 ⊊ SC-4 ⊊ SC-∞. Witnesses for each strict inclusion are provided.
 
 **Source:** CRPT; from [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set) + [`SC4-EP` (R2.3.T1)](CRPT_OMEGA_TOWER_R2.md#sc-4--eventual-periodicity).
@@ -1788,9 +1794,9 @@ The original Hierarchy Termination Theorem (HTT) establishes termination at ω f
 periodic orbits under SC-1. We extend HTT to all SC-∞ orbits.
 
 ### Generalised Hierarchy
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.3.D12 | `SC-k` | SC-k | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.3.D12 | `SC-k` | SC-k | **Novel** | ∅ |
 **Synopsis:** The scope condition family SC-k (k ∈ {1,2,3,4,∞}) collected as a single graded definition, each member defined at its home label: SC-1 = eventually class-constant tail (singleton ω-limit set in 𝒰_M/≈ — not general eventual periodicity, which is SC-4 territory); SC-2 = stable horizon-signature period; SC-3 = stable valuation; SC-4 = convergent asymptotic frequencies; SC-∞ = all AOI components well-defined. The accompanying AOI-hierarchy clause expresses what the family grades: the depth at which the orbit's asymptotic invariant data stabilises.
 
 **Source:** CRPT; from [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation)–[`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set) + [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation).
@@ -1822,9 +1828,9 @@ successively stronger guarantees under which successive AOI components are defin
 and stable from that depth.
 
 ### AOI Hierarchy Terminates at ω for SC-∞ Orbits
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T18 | `AOI-ω` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T18 | `AOI-ω` | | **Novel** | ∅ |
 **Synopsis:** The AOI hierarchy terminates at level ω (three finite levels): recurrence type classifies all countable subsets of ℕ at the required coarseness, and no fourth invariant adds discriminating power beyond OC_M.
 
 **Source:** CRPT; from [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation).
@@ -1883,9 +1889,9 @@ stabilisation points of each component). ∎
 ### Streams (DOM-STRM)
 
 ### Stream AOI Completeness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T19 | `AOI-Stream` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T19 | `AOI-Stream` | | **Novel** | ∅ |
 **Synopsis:** AOI for stream systems: CRPT instantiated on stream processors gives orbit traces as sequences of processing states. The AOI hierarchy characterises asymptotic stream-processing behavior.
 
 **Source:** CRPT; from [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi); CRPT instance on the stream substrate.
@@ -1934,9 +1940,9 @@ aperiodic orbit — information that CNF∞ cannot express. ✓ ∎
 ### The Counterexample Revisited (ℕ, n ↦ n+1)
 
 ### ℕ-Chain AOI
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.3.T20 | `AOI-ℕ` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.3.T20 | `AOI-ℕ` | | **Novel** | ∅ |
 **Synopsis:** AOI for ℕ-indexed systems: CRPT on ℕ with decrement has ∞_M = ∅, so the AOI hierarchy is vacuously satisfied. This confirms AOI is non-trivial only when persistent elements exist.
 
 **Source:** CRPT; from [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi); CRPT instance on the (ℕ, n↦n+1) substrate.
@@ -1977,9 +1983,9 @@ These are tail-equivalent: take m = n, j = 0, then ∀k: [ρ^{n+k}(0)] = [n+k] =
 *Proof.* Each claim is verified inline above. ∎
 
 ### ℕ-Chain as Maximally Aperiodic Orbit
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.3.R5 | `ℕ-Worst` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.3.R5 | `ℕ-Worst` | | **Novel** | ∅ |
 **Synopsis:** ℕ as worst-case: the symbolic system over the five-class alphabet achieves maximum orbit complexity, demonstrating that OC_M is genuinely necessary for the most complex persistent orbits.
 
 **Source:** CRPT; from [`AOI-ℕ` (R5.3.T20)](CRPT_OMEGA_TOWER_R5.md#ℕ-chain-aoi).
@@ -2116,9 +2122,9 @@ The six-class partition of R2.2 covers μT_{ρ,M}. The following covers νT_{ρ,
 All proofs in this section are self-contained.
 
 ### H_S* — Structural Co-Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.4.D1 | `H_S*` | H_S*(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.4.D1 | `H_S*` | H_S*(x) | **Novel** | ∅ |
 **Synopsis:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. This is the persistent-aspect reification of H_S, replacing the NFC fiber with the asymptotic (ω-limit) fiber — total on all of ∞_M, with no appeal to PA-WN_top.
 
 **Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-aspect reification via [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence).
@@ -2131,9 +2137,9 @@ H_S*(x) :⟺ ∃y ∈ ∞_M : y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)
 ```
 
 ### H_I* — Invariant Co-Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.4.D2 | `H_I*` | H_I*(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.4.D2 | `H_I*` | H_I*(x) | **Novel** | ∅ |
 **Synopsis:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. This is the persistent-aspect reification of H_I, stated with asymptotic invariants only.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon).
@@ -2146,9 +2152,9 @@ H_I*(x) :⟺ H_S*(x) ∧ ∀y : (y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)) ⟹ sig_M*(
 ```
 
 ### H_O* — Depth Co-Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.4.D3 | `H_O*` | H_O*(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.4.D3 | `H_O*` | H_O*(x) | **Novel** | ∅ |
 **Synopsis:** The NWF Depth Horizon H_O*(x) for persistent elements identifies boundary elements: H_O*(x) = ⊤ when the canonical period CPD(σ) = 1 (x has a period-1 persistent orbit, making it 'adjacent' to the fixed-point aspect). This is the persistent-aspect analogue of H_O(x) = (d_M(x) = 1) for convergent elements.
 
 **Source:** CRPT; from [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd).
@@ -2161,9 +2167,9 @@ H_O*(x) :⟺ CPD(x) = 1
 i.e. [ρ_M^{N(x)+1}(x)]_≈ = [ρ_M^{N(x)}(x)]_≈ ([`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)): x is a co-fixpoint — period 1 in the bisimulation-quotient stable tail. This is purely asymptotic (≈-based), total on ∞_M under SC-4, with no appeal to ≃_M or PA-WN_top.
 
 ### Six NWF Classes A*–F*
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.4.D4 | `A*-F*` | A*–F* | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.4.D4 | `A*-F*` | A*–F* | **Novel** | ∅ |
 **Synopsis:** The NWF Six-Class Partition A*–F* classifies elements of ∞_M by their NWF horizon predicates (H_S*, H_I*, H_O*). Class A*: all three ⊥. Class B*: H_S* ⊤, H_I* ⊤, H_O* ⊥. Class C*: H_S* ⊤, H_I* ⊥. Class D*: H_O* ⊤, H_S* ⊥. Class E*: H_O* ⊤, H_S* ⊤. Class F*: H_S* ⊥, H_I* ⊤, H_O* ⊥ (provably empty).
 
 **Source:** CRPT; from [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon) + [`H_I*` (R5.4.D2)](CRPT_OMEGA_TOWER_R5.md#h_i--invariant-co-horizon) + [`H_O*` (R5.4.D3)](CRPT_OMEGA_TOWER_R5.md#h_o--depth-co-horizon).
@@ -2182,9 +2188,9 @@ Classify x ∈ νT_{ρ,M} under PA-NWF + PA-Bisim + SC-4:
 | F* | ⊤ | ⊤ | ⊤ | Period-1 co-fixpoint, full co-horizon |
 
 ### NWF Six-Class Partition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.4.T1 | `NWF-6P` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.4.T1 | `NWF-6P` | | **Novel** | ∅ |
 **Synopsis:** The NWF Six-Class Partition theorem: A*–F* is an exhaustive disjoint partition of ∞_M, with Class F* provably empty by the same argument as Class F for ↓_M. Five non-empty classes remain. This theorem is the persistent-aspect mirror of the convergent-aspect six-class partition theorem.
 
 **Source:** CRPT; from [`A*-F*` (R5.4.D4)](CRPT_OMEGA_TOWER_R5.md#six-nwf-classes-af) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -2220,9 +2226,9 @@ Exactly 6 satisfiable combinations, covering all x ∈ νT_{ρ,M}. ✓ ∎
 
 
 ### ATD — Aspect-Type Determinacy
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.5.D1 | `ATD` | ATD | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.5.D1 | `ATD` | ATD | **Novel** | ∅ |
 **Synopsis:** Aspect-type determinacy: a substrate's aspect type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is an objective structural consequence of (𝒰_M, ρ_M), fixed by which elements have ρ_M-orbits that reach Fix(ρ_M). It is determined by the substrate, never assumed or selected.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -2234,9 +2240,9 @@ A substrate's aspect type
 of the substrate (𝒰_M, →_ρ, →_σ, ρ_M), not a choice.
 
 ### Aspect Type is Substrate-Determined
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T1 | `ATD-Det` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.5.T1 | `ATD-Det` | | **Novel** | ∅ |
 **Synopsis:** The aspect type of an instance is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile.
 
 **Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
@@ -2251,9 +2257,9 @@ or some do each (Mixed) is fixed by ρ_M and the reduction relation, not by the 
 partition μT_{ρ,M} ∐ νT_{ρ,M} is determined before any axiom is imposed (Remark R1.9.R3). ∎
 
 ### Aspect Type is Decidable for Finite Substrates
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T2 | `ATD-Dec` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.5.T2 | `ATD-Dec` | | **Novel** | ∅ |
 **Synopsis:** For a finite substrate (|𝒰_M| < ∞) the aspect type is decidable: each element's ρ_M-orbit either reaches Fix(ρ_M) within |𝒰_M| steps or enters a fixpoint-free cycle, so ↓_M / ∞_M membership — and hence WF / NWF / Mixed — is decided by bounded orbit exploration.
 
 **Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + the aspect partition (R1.9).
@@ -2275,9 +2281,9 @@ After classifying all x, decide aspect type:
 Hence aspect type is decidable on finite substrates. ∎
 
 ### Aspect Type is Undecidable in General
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T3 | `ATD-Und` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.5.T3 | `ATD-Und` | | **Derived** | ≅∘ |
 **Synopsis:** For infinite substrates the aspect type is undecidable in general: deciding ↓_M-membership — whether a ρ_M-orbit ever reaches a fixpoint — reduces to the halting problem (Rice's theorem).
 
 **Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy); via Rice's theorem (Rice [1953]).
@@ -2291,9 +2297,9 @@ membership (x ∈ ↓_M?) is undecidable in general (reduces to the halting prob
 the function ρ_M viewed as a computable map, hence undecidable. ∎
 
 ### Aspect-Type Non-Internalisability
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T4 | `ATD-NI` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.5.T4 | `ATD-NI` | | **Novel** | ∅ |
 **Synopsis:** Aspect-type determinacy is not internally expressible: the statement 'every substrate's aspect type is determined by its ρ_M' quantifies over all substrates and is a meta-level schema, not a theorem provable inside any single CRPT instantiation (encodings via [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) carry syntactic structure, not semantic orbit structure).
 
 **Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality).
@@ -2340,9 +2346,9 @@ this universality. ATD is a schema in the meta-language (the language we use her
 this document, which quantifies over all CRPT instances simultaneously). ∎
 
 ### Aspect-Type Trichotomy
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T5 | `AspType-Tri` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.5.T5 | `AspType-Tri` | | **Novel** | ∅ |
 **Synopsis:** Aspect-type trichotomy: every substrate is exactly one of WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — three aspect types, with no fourth. At the element level the dichotomy ↓_M ⊔ ∞_M = 𝒰_M is [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
 
 **Source:** CRPT; from [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
@@ -2368,9 +2374,9 @@ discussion have non-empty universe. Hence exactly three aspect types exist. ∎
 
 
 ### The classification instrument
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.6.R1 | `Class-Inst` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.6.R1 | `Class-Inst` | | **Derived** | ≅∘ |
 **Synopsis:** This remark confirms that each of the five non-empty classes (A through E) has a canonical instantiation: Class A elements are fixed points (d_M = 0, unique normal form); Class B elements are uniform-sibling non-boundary elements; Class C elements are non-uniform-sibling elements; Class D elements are injective boundary elements; Class E elements are non-injective boundary elements.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -2384,9 +2390,9 @@ NFC partition, six-class partition, the orbit signature, CNF∞_M), the profile 
 invariant is trivial or non-trivial in M.
 
 ### Degenerate invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.6.D1 | `Dege-Inv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R5.6.D1 | `Dege-Inv` | | **Novel** | ∅ |
 **Synopsis:** The Degeneracy Invariant: a CRPT instance M is degenerate when its six-class partition has fewer than five non-empty classes. Degeneracy arises when structural constraints force some horizon predicates to be constant across 𝒰_M (e.g., if the projection operator is injective everywhere, H_S = ⊥ globally, leaving only Classes A and D).
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`HP` (R2.1.D6)](CRPT_OMEGA_TOWER_R2.md#horizon-profile-and-class).
@@ -2422,9 +2428,9 @@ for each invariant are:
  discriminating information about the instance's internal structure.
 
 ### Degeneracy is not failure
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.6.R2 | `Deg-OK` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.6.R2 | `Deg-OK` | | **Novel** | ∅ |
 **Synopsis:** Degeneracy is structurally permitted: no axiom in the PA-* system requires all five classes to be non-empty. An instance where ρ_M is globally injective (H_S = ⊥ throughout) satisfies all nine PA-* axioms and is simply a degenerate CRPT instance with only two active classes.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant).
@@ -2438,9 +2444,9 @@ classification identifies *where* the anchor's machinery is doing work in M and 
 it is idle.
 
 ### Classification Scope Note
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.6.R3 | `Emp-Status` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.6.R3 | `Emp-Status` | | **Novel** | ∅ |
 **Synopsis:** The empty-class status remark: a class is empty in instance M when no element of 𝒰_M satisfies its defining combination of horizon predicates. Class emptiness is an instance-specific property, not a logical impossibility (except for Class F, which is empty in every deterministic CRPT instance by the NO-F theorem).
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
@@ -2452,9 +2458,9 @@ invariant is not used as a premise in this anchor. Classification results in R5.
 instance-by-instance and remain valid independently of any global existence claim.
 
 ### Classification is meta-level
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.6.T1 | `Class-Meta` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R5.6.T1 | `Class-Meta` | | **Novel** | ∅ |
 **Synopsis:** The Classification Metatheorem: every CRPT instance M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability).
@@ -2482,9 +2488,9 @@ within M. ∎
 
 ### The Classification Table Is Meta-Level
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R5.6.C1 | `ClassTable-Meta` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R5.6.C1 | `ClassTable-Meta` | | **Derived** | ≅∘ |
 **Synopsis:** The full instance-classification table is a meta-level artifact: it classifies instantiations from outside, and by the degenerate-invariant result no single instantiation can generate the full table from within itself.
 
 **Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant).
@@ -2498,9 +2504,9 @@ implementation or instantiation can produce the full table from within itself.
 *Proof.* By [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant), any single instantiation realizes the invariant profile of its own row only; assembling the full table quantifies over all instantiations, which no single instantiation can perform from within — the table is meta-level by construction. ∎
 
 ### Where to find complete classification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R5.6.R4 | `Class-Ref` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R5.6.R4 | `Class-Ref` | | **Novel** | ∅ |
 **Synopsis:** The Classification Refinement remark: the six-class partition can be refined by adding more horizon predicates (e.g., the ω-limit set, the orbit spectrum) to produce finer classifications with more classes. The six-class partition is minimal in the sense that removing any of H_S, H_I, H_O loses a bisimulation-invariant distinction.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o).

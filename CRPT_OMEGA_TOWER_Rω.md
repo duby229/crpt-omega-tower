@@ -21,9 +21,9 @@ scope. The fixed point of this application is established by Rω.5.T1.
 
 ### Rω.1.D1 — Self-Substrate 𝒰_CRPT with Topology and Bisimilarity
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.1.D1 | `U_CRPT` | 𝒰_CRPT | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.1.D1 | `U_CRPT` | 𝒰_CRPT | **Novel** | ∅ |
 **Synopsis:** The self-substrate 𝒰_CRPT is the collection of all labeled formal constructs of the CRPT-proper tower (levels R1 through R6) together with the meta-level Rω, viewed as mathematical objects to which CRPT's own machinery is applied. (R0, the Universal Projection Framework that CRPT instantiates, is the external meta-foundation — independent of CRPT — and is not a member of the self-substrate; correspondingly R1.1.D1 is defined from scratch and is the unique dependency root.) The reduction relation →_{ρ_CRPT} is the logical dependency relation: X →_{ρ_CRPT} Y means Y is a direct prerequisite of X. This turns the tower itself into a CRPT substrate.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) applied to the tower's own constructs.
@@ -60,9 +60,9 @@ with relations and topology:
 
 ### Rω.1.T1 — Self-Substrate is a CRPT Instance
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.1.T1 | `Self-Model` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.1.T1 | `Self-Model` | | **Novel** | ∅ |
 **Synopsis:** The self-substrate theorem establishes that (𝒰_CRPT, →_{ρ_CRPT}, →_{σ_CRPT}, 𝒯_CRPT) is a valid CRPT instance satisfying all the substrate conditions and axiom profiles. CRPT is not merely self-referential in name — it passes its own formal criteria for being a CRPT instance. This is the foundational fact that makes Rω non-trivial.
 
 **Source:** CRPT; from [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) + [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance).
@@ -141,9 +141,9 @@ requirements (TopSep on 𝒯_CRPT), and all axioms in the pure WF profile. ∎
 
 ### Rω.2.T1 — Self-Horizon Classification of the Anchor
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.2.T1 | `Self-Horiz` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.2.T1 | `Self-Horiz` | | **Novel** | ∅ |
 **Synopsis:** The Self-Horizon Classification assigns each anchor construct X ∈ 𝒰_CRPT to its six-class partition class under the self-substrate. The substrate definition R1.1.D1 is Class E (it is a fixed point of the dependency relation with multiple constructs depending on it). All other constructs are Class A (no siblings, not at the boundary) or Class D (no siblings, at the boundary layer — one dependency step from R1.1.D1).
 
 **Source:** CRPT; from [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -233,9 +233,9 @@ depth values). R1.1.D1 is Class E: the unique fixpoint with non-trivial fiber.*
 
 ### Rω.3.D1 — Rank Function m_CRPT
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.3.D1 | `m_CRPT` | m_CRPT(X) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.3.D1 | `m_CRPT` | m_CRPT(X) | **Novel** | ∅ |
 **Synopsis:** The rank function m_CRPT(X) = k when X is a construct in level Lk (m_CRPT(X) ∈ {0, 1, ..., 8, ω}). This is the derivation height of X in the self-substrate: it counts how many dependency steps are needed to reach R1.1.D1 from X. Level indices directly encode derivation heights in the self-application.
 
 **Source:** CRPT; from `d_M` (derivation height, R1.10.D2) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity).
@@ -259,9 +259,9 @@ corresponding range of the rank order.
 
 ### Rω.4.T1 — Tower of Towers Structure
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.4.T1 | `Tower-of-Towers` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.4.T1 | `Tower-of-Towers` | | **Novel** | ∅ |
 **Synopsis:** The Tower of Towers theorem: applying the Reification construction to the self-substrate 𝒰_CRPT produces a tower Reify(Self_CRPT), Reify²(Self_CRPT), ... whose levels are themselves isomorphic to towers of CRPT instances. The self-application produces the most complex object the CRPT tower construction can generate — a tower whose elements are themselves towers.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity).
@@ -294,9 +294,9 @@ FMA(Q_{Mₙ}) reach an atomic fixpoint q ∈ Q_{Mₙ} in |w|−1 steps). ∎
 
 ### Rω.5.T1 — Self-Consistency Fixed Point
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.5.T1 | `Self-FP` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.5.T1 | `Self-FP` | | **Novel** | ∅ |
 **Synopsis:** The Self-Consistency Fixed Point theorem: the level structure of the ω-tower is the unique fixed point of the meta-HOA operation. CRPT applied to its own constructs recovers exactly those constructs in exactly their existing arrangement.
 
 **Source:** CRPT; closes [`CRPT-Self-Cons` (R0.10.T2)](CRPT_OMEGA_TOWER_R0.md#crpt-self-consistency); from [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) + [`m_CRPT` (Rω.3.D1)](CRPT_OMEGA_TOWER_Rω.md#rω3d1--rank-function-m_crpt).
@@ -363,9 +363,9 @@ of R1.1.D1 is the correct output. The fixed point is unique and stable. ∎
 
 ### Self-Consistency, Not Generativity
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.5.R1 | `SelfCons-NotGen` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.5.R1 | `SelfCons-NotGen` | | **Novel** | ∅ |
 **Synopsis:** Rω is a self-consistency certificate, not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1, so the self-application reveals no structure finer than the rank strata. Any finer internal organization lives in the co-dependency (in-degree / ramification) direction, orthogonal to ρ_CRPT.
 
 **Source:** CRPT; from [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) + [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point) + [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor).
@@ -376,9 +376,9 @@ of R1.1.D1 is the correct output. The fixed point is unique and stable. ∎
 
 ### The Anchor Is Self-Consistent
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.5.R2 | `Anchor-SelfConsist` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.5.R2 | `Anchor-SelfConsist` | | **Novel** | ∅ |
 **Synopsis:** Self-FP establishes that the anchor is self-consistent.
 
 **Source:** CRPT; from [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point).
@@ -409,9 +409,9 @@ self-substrate projection, the anchor is one.
 
 ### Anchor-Fractal Closure
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.6.T1 | `Anchor-Fractal` | Frac(Self_CRPT) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.6.T1 | `Anchor-Fractal` | Frac(Self_CRPT) | **Novel** | ∅ |
 **Synopsis:** The anchor fractality theorem shows that the ω-tower, viewed as a CRPT instance under the self-application, exhibits the same fractal structure as every CRPT tower (R6.12.T2): its query signature Q_{CRPT} and local structure replicate at every level. The self-application does not produce a qualitatively different object — it produces exactly the same kind of fractal tower that CRPT builds for any base instance, confirming the theory's internal coherence.
 
 **Source:** CRPT; from [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) + [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality).
@@ -447,9 +447,9 @@ Self_CRPT. Hence Frac(Self_CRPT). ∎
 
 ### Rω.6.C1 — The Fractal Claim is Internal to CRPT
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | Rω.6.C1 | `Fractal-Internal` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | Rω.6.C1 | `Fractal-Internal` | | **Derived** | ≅∘ |
 **Synopsis:** The fractality of the ω-tower is internal to CRPT: the proof that the anchor is a CRPT-fractal projection system (R6.12.T2) applies to Self_CRPT without any external axioms. The self-application does not require any new mathematical resources not already present in the tower.
 
 **Source:** CRPT; from [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure).
@@ -468,9 +468,9 @@ internal to CRPT. ∎
 
 ### Rω.6.C2 — No Internal ω-State is Introduced
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | Rω.6.C2 | `No-Internal-ω-State` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | Rω.6.C2 | `No-Internal-ω-State` | | **Derived** | ≅∘ |
 **Synopsis:** No internal ω-state is introduced by the self-application: 𝒰_CRPT is a finite set, every dependency chain terminates at R1.1.D1 in finitely many steps, and Rω.7.T1 confirms ∞_{CRPT} = ∅. The 'ω' in 'ω-tower' is a tower-level index, not a persistent orbit.
 
 **Source:** CRPT; from [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure) + [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
@@ -491,9 +491,9 @@ statement about all finite scales, not the introduction of an internal ω-state.
 
 ### Final Framing
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.6.R1 | `Final-Framing` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.6.R1 | `Final-Framing` | | **Novel** | ∅ |
 **Synopsis:** The final framing of the self-application result.
 
 **Source:** CRPT; from [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure).
@@ -621,9 +621,9 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 
 ### Rω.7.L1 — CRPT-Acyclic: The Self-Reduction is Acyclic
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | Rω.7.L1 | `CRPT-Acyclic` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | Rω.7.L1 | `CRPT-Acyclic` | | **Novel** | ∅ |
 **Synopsis:** The dependency relation →_{ρ_CRPT} on 𝒰_CRPT is acyclic: no construct depends on itself directly or indirectly. The proof uses the tower-level stratification: if X ∈ Lk and X →_{ρ_CRPT} Y, then Y ∈ Lj with j < k. A strictly decreasing sequence of natural numbers cannot cycle.
 
 **Source:** CRPT; follows from DAG structure of dependency relation (Rω.1.D1).
@@ -655,9 +655,9 @@ Therefore →_{ρ_CRPT} is acyclic. ✓  ∎
 
 ### Acyclicity Implies Termination
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.7.R1 | `Acyc-Term` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.7.R1 | `Acyc-Term` | | **Novel** | ∅ |
 **Synopsis:** Acyclicity together with finiteness of 𝒰_CRPT implies every construct reaches Fix(ρ_CRPT) in finitely many steps — a finite acyclic graph has no infinite descending chains.
 
 **Source:** CRPT; from [`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic) + [`Self-CRPT-Finite` (Rω.7.R2)](CRPT_OMEGA_TOWER_Rω.md#self-crpt-finite-the-self-application-universe-is-finite).
@@ -672,9 +672,9 @@ Combined with finiteness of 𝒰_CRPT (see Rω.7.R2 below), acyclicity implies t
 
 ### Self-CRPT-Finite: The Self-Application Universe is Finite
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.7.R2 | `Self-CRPT-Finite` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.7.R2 | `Self-CRPT-Finite` | | **Novel** | ∅ |
 **Synopsis:** The self-substrate universe 𝒰_CRPT is finite: it consists of all labeled constructs in R1–R6 and Rω, and each level Lk contains finitely many labeled items (definitions, theorems, lemmas, corollaries, remarks). The union over finitely many levels of finite sets is finite. This finiteness, combined with acyclicity, gives ∞_{CRPT} = ∅ without requiring any sophisticated argument.
 
 
@@ -704,9 +704,9 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 
 ### Rω.7.T1 — CRPT-WF: The Self-Application is Pure Well-Founded
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.7.T1 | `CRPT-WF` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.7.T1 | `CRPT-WF` | | **Novel** | ∅ |
 **Synopsis:** When CRPT is applied to itself, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT} = ∅. Every construct in the tower (every definition, theorem, lemma) eventually depends on R1.1.D1 (the substrate definition) in finitely many dependency steps, and R1.1.D1 depends on nothing. The theory has no circular dependencies — it is acyclic and terminates.
 
 **Source:** CRPT; makes explicit the aspect result asserted in [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) clause (5).
@@ -736,9 +736,9 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 
 ### Aspect-Partition Extraction
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.7.R3 | `AspPart-Extract` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.7.R3 | `AspPart-Extract` | | **Novel** | ∅ |
 **Synopsis:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone.
 
 **Source:** CRPT; from [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded).
@@ -753,9 +753,9 @@ This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partiti
 
 ### Rω.7.T2 — Rω-FixedPt-Unique: R1.1.D1 is the Unique Projective Fixed Point
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.7.T2 | `Rω-FixedPt-Unique` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.7.T2 | `Rω-FixedPt-Unique` | | **Novel** | ∅ |
 **Synopsis:** R1.1.D1 is the unique projective fixed point: Fix(ρ_CRPT) = {R1.1.D1}. Every other construct depends on at least one prior construct.
 
 **Source:** CRPT; complements [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) with an explicit uniqueness argument in terms of Fix(ρ_CRPT).
@@ -780,9 +780,9 @@ This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partiti
 
 ### Scope of the Uniqueness Claim
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.7.R4 | `FixUniq-Scope` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.7.R4 | `FixUniq-Scope` | | **Novel** | ∅ |
 **Synopsis:** The uniqueness claim is specifically for projective fixed points.
 
 **Source:** CRPT; from [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point) + [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point).
@@ -804,9 +804,9 @@ Rω.1–Rω.5 classifies the tower's *levels*; this section classifies its *boun
 
 ### The Specification Substrate
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.8.D1 | `Spec-Sub` | (𝒰_spec, →_ρ^spec, →_σ^spec, 𝒯_disc) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.8.D1 | `Spec-Sub` | (𝒰_spec, →_ρ^spec, →_σ^spec, 𝒯_disc) | **Novel** | ∅ |
 **Synopsis:** The specification substrate reads the tower's own labeled constructs as a CRPT substrate: the universe is the set of labeled items, the structural relation is citation, the reduction relation is the primary Source anchor (each construct projects to the single construct it is the theory of), and the topology is discrete. Fixpoints are the primitives — constructs anchored only on imported mathematics. The anchor relation is well-founded, so the specification substrate is a pure-WF CRPT instance.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity).
@@ -845,9 +845,9 @@ construct has a canonical form — the primitive its theory ultimately rests on.
 
 ### Sections are Fibers
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.8.T1 | `Self-Sect` | Sec(c) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.8.T1 | `Self-Sect` | Sec(c) | **Novel** | ∅ |
 **Synopsis:** The tower's sections are the fibers of the specification substrate, and the sectioning discipline is the horizon theory applied to Spec-Sub: a sound section is the kernel of a carrier with populated, differentiated fiber; sibling sections over one carrier are legal exactly when separated by stated membership criteria; reprise sections are Class-F configurations, provably empty; and a boundary through a kernel is forbidden by kernel congruence. The level structure R0–Rω is the reification of Spec-Sub.
 
 **Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -894,9 +894,9 @@ own architecture. ∎
 
 ### The Derivation Depth of the Specification
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.8.D2 | `Spec-Depth` | depth(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.8.D2 | `Spec-Depth` | depth(x) | **Novel** | ∅ |
 **Synopsis:** The depth of a construct is its derivation height in the specification substrate: depth(x) := d_{Spec-Sub}(x), the length of its anchor chain down to a primitive. Depth is distinct from rank: *rank* is the document stratum (R0–Rω, the fiber bundling), while *depth* is the fine derivation measure that stratifies the specification exactly as d_M stratifies any pure-WF CRPT instance. The number of depth strata is revision-relative: new theorems extend anchor chains, so the maximum depth grows as the theory deepens, while every construct's depth is finite (well-foundedness of the anchor DAG).
 
 **Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -916,9 +916,9 @@ not of the framework — deeper derivations create greater depth.
 
 ### Ranks versus Depth
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.8.T2 | `Rank-vs-Depth` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.8.T2 | `Rank-vs-Depth` | | **Novel** | ∅ |
 **Synopsis:** The specification carries two canonical stratifications and they do not coincide: the **rank** structure R0–Rω (the eight document strata — unions of section-fibers, the Reification axis) and the **depth** stratification (derivation height in Spec-Sub — the fine axis). Neither refines the other: every rank spans many depths and every positive depth meets many ranks, and rank position is not monotone along anchor chains. The two are the spec-instance's instance of the theory's own two axes — tower level versus d_M — and their interaction is Inf-Dual applied to the specification itself: a rank's internal depth-span is horizontal data that the rank structure treats as a single atom. ("Level" is reserved for the Reification-tower iterates M_n and the AOI hierarchy, distinct from both.)
 
 **Source:** CRPT; from [`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
@@ -966,9 +966,9 @@ the rank-span — the collapse of horizontal structure to an atom that [`Inf-Dua
 
 ### The Status Classification
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.8.D3 | `Status` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.8.D3 | `Status` | | **Novel** | ∅ |
 **Synopsis:** Every construct carries a status that classifies its relationship to its Source anchor — the provenance dimension of the Spec-Sub self-model. Five statuses, each with a mandatory body obligation: Imported (exact transport — term, notation, and meaning preserved; any deviation disqualifies), Specialized (an import restricted to a CRPT domain with no semantic change, stating the restriction), Reframed (maximal import plus the minimal delta required for a stated purpose, with a Reframing Note giving source form, delta, and justification), Derived (a consequence of prior constructs composed, with its derivation chain stated), and Novel (genuinely new content, with a Novelty Note crediting the maximal imported basis and stating precisely what is new and why it does not follow). The statuses are auditable by census, like the fiber structure itself.
 
 **Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers).
@@ -997,9 +997,9 @@ anchors dilutes the theory's real novelty claims. The census validates status va
 and, where stated, the body obligations.
 
 ### The Sameness Schema
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Rω.8.D4 | `Sameness` | ≈ / ≅ / ↪ | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.8.D4 | `Sameness` | ≈ / ≅ / ↪ | **Novel** | ∅ |
 **Synopsis:** A three-tier classification of when two objects are *the same*, each tier importing an existing CRPT relation: **bisimilar** (≈, same observable behaviour — no observation distinguishes them), **isomorphic** (≅, same structure — a structure-preserving bijection), and **faithful-embedding** (↪, same kind — a structure-and-observation-preserving injection of one into the other). The tiers are ordered by what is shared: ≅ ⟹ ≈ (an isomorphism preserves all observations), and ≅ holds exactly when ↪ holds both ways and is saturated. The schema is the single notion of identity-up-to that the theory uses at every level — fibers, instances, and the provenance statuses themselves.
 
 **Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding).
@@ -1017,9 +1017,9 @@ The three tiers, with their imported witnesses:
 **Entailment.** ≅ ⟹ ≈ (structure-sameness implies behaviour-sameness, since an isomorphism transports observations); and by [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding), x ≅ y iff x ↪ y and y ↪ x with the embedding saturated. Thus ≅ is the meet of the two-way ↪ and the strongest tier; ≈ and ↪ are the independent weakenings along the *behaviour* and the *kind* axes respectively.
 
 ### The Sameness Schema, Applied
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.8.R2 | `Sameness-App` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.8.R2 | `Sameness-App` | | **Derived** | ≅∘ |
 **Synopsis:** The sameness schema applied to the three classes of CRPT object. **Fibers:** the ≃_M-fiber relation *is* the bisimilar tier at element level (two elements share a fiber iff bisimilar). **Instances:** the three tiers are realized by `CNF∞-BQF`, `Iso`, and `Inst-Emb`, and `Iso-Sat` already proves ≅ = saturated ↪ there. **Provenance statuses:** a construct's status is exactly its sameness-tier *relative to its Source* — Imported = isomorphic, Specialized = faithful-embedding, Reframed = bisimilar, Derived = isomorphic to the composite of its anchors, Novel = no sameness to any source. The five statuses are therefore the schema read at the meta-level.
 
 **Source:** CRPT; from [`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) + [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding).
@@ -1040,14 +1040,16 @@ The three tiers, with their imported witnesses:
 | **Derived** | **isomorphic to the composite** | sameness, but to the join of its prior anchors rather than to one external source |
 | **Novel** | **no sameness** to any source | incomparable: only a credited basis, which the *Novelty Note*'s "why it does not follow" certifies it is **not** the same as |
 
+**Per-item field.** This classification is applied to every construct in the tower: each construct's header table carries a **Sameness** cell, computed from its Status by the map above — Imported `≅`, Specialized `↪`, Reframed `≈`, Derived `≅∘` (isomorphic to the composite of its anchors), Novel `∅` (no sameness to a source). The cell makes the schema's classification of each construct visible and census-auditable beside its Status, discharging the schema on the whole document set rather than in the abstract.
+
 So the provenance system is not a separate convention bolted onto the theory: it is the sameness schema evaluated at the meta-level, with the construct on one side and its Source on the other. A misfiled status is a sameness claim that fails its tier — an "Imported" that is only bisimilar to its source has changed meaning; a "Novel" that is in fact isomorphic to a composite of its anchors is really Derived — which is precisely the defect [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) warns of, now stated as a sameness mismatch.
 
 In all three applications the act of classification is the same act: **to classify an object under a tier is to send it to the fiber it shares with its likenesses.** The ≈-classification of elements *is* the canonical fiber map; the ≅-classification of instances *is* the tower fibration; the sameness-to-Source classification of constructs *is* the status map. Each is a projection, and its outputs are fibers. This is not a coincidence of three constructions but one construction at three ranks — proved next.
 
 ### Fibers, Instances, and Statuses Are One Construction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Rω.8.T3 | `Fiber-Unif` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.8.T3 | `Fiber-Unif` | | **Novel** | ∅ |
 **Synopsis:** The three targets of the sameness schema are not three kinds of object but one — a fiber of a recursive projection — appearing at three successive applications of ρ up the tower. To classify an object under the schema *is* to form the fiber it belongs to, so fibers, instances, and statuses are the same construction: statuses are fibers, instances are fibers, fibers are fibers. The three tiers (≈, ≅, ↪) are the three projections one may take; that the same construction recurs at the element, instance, and meta levels is exactly [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt) — CRPT is the recursive projection of a structure onto its discernible content — read at each level.
 
 **Source:** CRPT; from [`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) + [`Inst-Fib` (R6.3.D2)](CRPT_OMEGA_TOWER_R6.md#instance-theory-fibration) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt).
@@ -1068,9 +1070,9 @@ In each case the classifying map ρ_level is a projection and "to classify x" is
 
 ### The Census Discipline
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.8.R1 | `Sect-Census` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.8.R1 | `Sect-Census` | | **Novel** | ∅ |
 **Synopsis:** The fiber structure of Spec-Sub is mechanically computable from Source lines, so the sectioning of the tower is auditable: the census enumerates every carrier, its fiber, and its boundary class, and the soundness conditions of Self-Sect are checked rather than asserted. The companion document CRPT_OMEGA_TOWER_SECTION_MAP records the current census.
 
 **Source:** CRPT; from [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers).

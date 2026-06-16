@@ -11,9 +11,9 @@ No axioms are assumed in R1.1.
 ### Primitives
 
 ### Substrate
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D1 | `Sub` | (𝒰, →_ρ, →_σ, 𝒯) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D1 | `Sub` | (𝒰, →_ρ, →_σ, 𝒯) | **Novel** | ∅ |
 **Synopsis:** The CRPT substrate is the minimal mathematical environment in which projection theory operates. It consists of four components: a universe 𝒰_M of elements, a reduction relation encoding the projection strategy, a structural relation encoding observational connectivity, and a topology 𝒯 for limiting behaviour. Every CRPT instance lives inside a substrate; the axiom system (R1.2–R1.5) then selects which substrates qualify as genuine CRPT instances.
 
 **Source:** CRPT; from abstract reduction systems (Baader & Nipkow [1998] §2.1) + topological spaces (Munkres [2000]).
@@ -40,9 +40,9 @@ is part of the definition of what it means to be a substrate, not an axiom.
 
 ### Why Two Relations
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.1.R1 | `Two-Rel` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R1 | `Two-Rel` | | **Derived** | ≅∘ |
 **Synopsis:** Why the substrate carries two relations: →_ρ for projection and →_σ for structure.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate).
@@ -60,9 +60,9 @@ The two-relation substrate serves two independent structural purposes:
 All of the following are definitions. No axioms are required.
 
 ### Normal Form
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D2 | `NF` | NF(→_ρ) | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D2 | `NF` | NF(→_ρ) | **Imported** | ≅ |
 **Synopsis:** A normal form is an element that cannot be reduced further — it is already in its simplest form under the reduction relation. Normal forms are the resting states of the system; they become the canonical reference points for the equivalence classes defined in R1.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* §2.1; Terese [2003] — normal form of an abstract reduction system.
@@ -74,9 +74,9 @@ NF(x) :⟺ ¬∃y ∈ 𝒰 : x →_ρ y
 The set of normal forms is NF(→_ρ) := {x ∈ 𝒰 | NF(x)}.
 
 ### n-Step Reduction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D3 | `n-Step` | →_ρ^n | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D3 | `n-Step` | →_ρ^n | **Imported** | ≅ |
 **Synopsis:** The n-step reduction relation →_ρ^n relates x to y when y is reachable from x in exactly n steps of the reduction relation. This is the iterative counterpart to the projection operator: while the projection operator selects one canonical step, n-step reduction allows all reachable paths. It is used in the axiom statements to quantify orbit length.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* §2.1 — n-step reduction relation.
@@ -89,9 +89,9 @@ x →_ρⁿ⁺¹ y :⟺ ∃z ∈ 𝒰 : x →_ρ z ∧ z →_ρⁿ y
 Here ℕ is the ambient (meta-level) natural numbers; it is not yet an object of 𝒰.
 
 ### Reflexive-Transitive Closure
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D4 | `RT*` | →_ρ* | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D4 | `RT*` | →_ρ* | **Imported** | ≅ |
 **Synopsis:** The reflexive-transitive closure →_ρ* relates x to y when y is reachable from x in zero or more reduction steps. It is the standard ARS reachability relation and appears in the axiom PA-Reach and in the definitions of aspects.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* §2.1; Huet [1980] — reflexive-transitive closure of a reduction relation.
@@ -104,9 +104,9 @@ immediately. Similarly define →_σ* using →_σ in place of →_ρ. By the in
 constraint, x →_ρ* y ⟹ x →_σ* y.
 
 ### Diverging Elements
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D5 | `Div` | Div(→_ρ) | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D5 | `Div` | Div(→_ρ) | **Imported** | ≅ |
 **Synopsis:** Divergence is the property of having an infinite reduction sequence — an element from which the reduction relation can be applied indefinitely without reaching a normal form. Elements that diverge are candidates for the persistent aspect; those that do not are in the convergent aspect.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* §2.1 — divergence (existence of an infinite reduction sequence).
@@ -120,9 +120,9 @@ The set Div(→_ρ) := {x ∈ 𝒰 | x ∈ Div(→_ρ)}.
 
 ### Divergence Is Not Substrate-Determined
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.1.R2 | `Div-NotDet` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R2 | `Div-NotDet` | | **Novel** | ∅ |
 **Synopsis:** The substrate leaves Div(→_ρ) undetermined: whether divergence is empty or inhabited is decided by the axioms of R1.2–R1.5, not by the substrate definition.
 
 **Source:** CRPT; from [`Div` (R1.1.D5)](CRPT_OMEGA_TOWER_R1.md#diverging-elements).
@@ -133,9 +133,9 @@ Whether Div(→_ρ) is empty or non-empty is not determined by the
 substrate. It depends on axioms added at R1.2–R1.5.
 
 ### Bisimulation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D6 | `Bisim` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D6 | `Bisim` | | **Imported** | ≅ |
 **Synopsis:** Bisimilarity ≈ is the largest bisimulation on the substrate read as a *labelled* transition system: each element carries its observable content, with the anchoring that distinct normal forms are distinct observables. Two elements are bisimilar exactly when no combination of observation and reduction distinguishes them. Because ≈ respects observation, it refines observable equivalence — so `PA-Bisim` is non-vacuous and instances with many normal forms exist.
 
 **Source:** Park [1981] *Concurrency and Automata on Infinite Sequences*, LNCS 104, pp. 167–183; Milner [1989] *Communication and Concurrency* — bisimulation.
@@ -165,9 +165,9 @@ traces; they therefore share the persistent orbit signature ([`sig_M-NM` (R2.1.D
 their ω-limit class ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), rather than all collapsing together.
 
 ### Bisimilarity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D7 | `Bisim~` | ≈ | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D7 | `Bisim~` | ≈ | **Imported** | ≅ |
 **Synopsis:** Bisimilarity is the largest observation-respecting bisimulation ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)): the union of all bisimulations on the labelled substrate. Two elements are bisimilar exactly when no combination of observation and reduction distinguishes them.
 
 **Source:** Park [1981] LNCS 104; Milner [1989] *Communication and Concurrency* — bisimilarity as the largest bisimulation (greatest fixed point).
@@ -179,9 +179,9 @@ x ≈ y :⟺ ∃R (bisimulation) : (x, y) ∈ R
 ```
 
 ### Observation Labelling
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.1.D8 | `Obs-Lab` | obs | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.1.D8 | `Obs-Lab` | obs | **Novel** | ∅ |
 **Synopsis:** The observation labelling obs assigns to every element the content the substrate exposes at it: a normal form is its own atomic observable, and a non-fixpoint emits the observable content of its projection step, supplied by the Observable Contract of PA-Prod. obs is derived — definable from Fix, ρ_M, and Observable — so the labelled reading of the substrate adds no primitive structure.
 
 **Source:** CRPT; from [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
@@ -205,9 +205,9 @@ substrate-native record of "how the orbit behaves observably"; its tail-equivale
 class is the persistent component of the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)).
 
 ### Observation Labelling is Well-Defined and Anchored
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.1.T1 | `Obs-Lab-WD` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.1.T1 | `Obs-Lab-WD` | | **Novel** | ∅ |
 **Synopsis:** The derived labelling satisfies every property the labelled bisimulation reads: obs ↾ NF is injective (it is the identity), normal forms and non-fixpoints take values in disjoint summands, and — by PA-Prod — no non-fixpoint is silent. obs is definable from Fix, ρ, and Observable, all carried by Σ_CRPT, so satisfaction of PA-Bisim is well-posed over the unextended signature.
 
 **Source:** CRPT; from [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content) + [`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt).
@@ -227,9 +227,9 @@ The observation labelling obs of [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#ob
 *Proof.* (i), (ii): immediate from the case split of [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) — the first branch is the identity embedding NF(→_ρ) ↪ NF(→_ρ) ⊔ O_M (injective), and the two branches land in disjoint summands of the codomain. (iii): for x ∉ Fix(ρ_M), PA-Prod gives Observable(ρ_M(x)) ≠ 0 (OC-1 via the axiom), so obs(x) ≠ 0; OC-2 further ties the emission to a non-zero step weight w(x →_ρ ρ_M(x)) ≠ 0_V. (iv): the case split "x ∈ Fix" is the Σ_CRPT relation Fix, and both branches are Σ_CRPT-terms — the identity and Observable ∘ ρ — using only symbols already carried by Σ_CRPT ([`Σ_CRPT` (R4.3.D10)](CRPT_OMEGA_TOWER_R4.md#crpt-signature-σ_crpt)). PA-Bisim therefore reads only derived structure. ∎
 
 ### Union of Bisimulations is a Bisimulation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.1.L1 | `Bisim-Union` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.1.L1 | `Bisim-Union` | | **Imported** | ≅ |
 **Synopsis:** The union of any family of bisimulations is itself a bisimulation. This is the standard lemma that makes bisimilarity (the largest bisimulation) well-defined: we can take the union of all bisimulations without leaving the class of bisimulations.
 
 **Source:** Park [1981] LNCS 104; Milner [1989] *Communication and Concurrency* — union of bisimulations is a bisimulation.
@@ -242,9 +242,9 @@ Forward — if x →_ρ x', then ∃y' : y →_ρ y' ∧ (x', y') ∈ Rⱼ ⊆ �
 Backward — symmetric. ✓ ∎
 
 ### ≈ is an Equivalence Relation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.1.L2 | `≈-Eq` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.1.L2 | `≈-Eq` | | **Imported** | ≅ |
 **Synopsis:** Bisimilarity ≈ is an equivalence relation — reflexive, symmetric, and transitive — since the identity relation is a bisimulation and bisimulations are closed under inverse and composition.
 
 **Source:** Milner [1989] *Communication and Concurrency* §2.2; Park [1981] LNCS 104.
@@ -262,9 +262,9 @@ transitive.
 
 ### Bisimilarity Is Not Equality
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.1.R3 | `Bisim-NotEq` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R3 | `Bisim-NotEq` | | **Novel** | ∅ |
 **Synopsis:** The substrate does not identify bisimilar elements: x ≈ y ⟹ x = y is never assumed at substrate level; the axiom-level link between bisimilarity and observable equivalence is PA-Bisim.
 
 **Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
@@ -277,9 +277,9 @@ Here ≈ is defined as a congruence; its relationship to identity is axiom-gover
 
 ### Discernibility: Bisimilarity
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.1.R4 | `Disc-Bisim` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R4 | `Disc-Bisim` | | **Derived** | ≅∘ |
 **Synopsis:** Reading bisimilarity ≈ as the discernibility relation between elements.
 
 **Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity).
@@ -297,9 +297,9 @@ discernibility induced by ≈ and ρ_M.
 
 ### The Minimal Interpretation of CRPT
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.1.R5 | `Min-Interp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R5 | `Min-Interp` | | **Novel** | ∅ |
 **Synopsis:** What CRPT is, minimally: the recursive projection of a structure onto its discernible content. The operation is recursive projection — the deterministic discrete dynamical system (𝒰, ρ_M); the semantic ground is discernibility; abstraction and observation are the two readings of the one operation, not separate theories; the operation is intrinsically dual (it resolves two ways — convergence or persistence); and composition nests projections into the tower. The genuine novelty is the unification of these under one operator, plus the graded WF/NWF duality and the self-application; the parts are imported.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality).
@@ -346,9 +346,9 @@ canonical-form duality ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-c
 These axioms govern elements that reach fixpoints in finitely many →_ρ-steps.
 
 ### PA-WN — Weak Normalisation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax1 | `PA-WN` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax1 | `PA-WN` | | **Imported** | ≅ |
 **Synopsis:** PA-WN (Weak Normalisation) asserts that every element has at least one terminating →_ρ-path reaching a normal form. This is the foundational finitary-mode axiom: it ensures the convergent aspect ↓_M is non-trivial and that the projection strategy always has a reachable fixpoint to aim for.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* §2.3; Newman [1942] — weak normalisation.
@@ -369,9 +369,9 @@ Every element has a terminating →_ρ-path:
 
 ### Weak vs Strong Normalisation
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.2.R1 | `WN-vs-SN` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.2.R1 | `WN-vs-SN` | | **Novel** | ∅ |
 **Synopsis:** PA-WN asserts the *existence* of a terminating →_ρ-path, not strong normalisation (that *all* →_ρ-paths terminate); aspect membership and derivation height are defined via the ρ_M-orbit, not all →_ρ-branches.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation).
@@ -381,9 +381,9 @@ Every element has a terminating →_ρ-path:
 PA-WN asserts the *existence* of a terminating →_ρ-path — not that *all* →_ρ-paths terminate (strong normalisation). An element x ∈ ↓_M whose ρ_M-orbit terminates may still admit non-deterministic infinite →_ρ-branches; these do not affect x's aspect membership or derivation height d_M(x), both defined via the ρ_M-orbit.
 
 ### PA-Conf — Confluence / Church-Rosser
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax2 | `PA-Conf` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax2 | `PA-Conf` | | **Imported** | ≅ |
 **Synopsis:** PA-Conf (Confluence / Church-Rosser Property) requires that all →_ρ-paths from the same element converge. Together with PA-WN, confluence ensures normal forms are unique — the canonical form computed by iterating ρ_M does not depend on which →_ρ-path is taken.
 
 **Source:** Church & Rosser [1936]; Baader & Nipkow [1998] *Term Rewriting and All That* §2.7 — confluence (Church–Rosser property).
@@ -401,9 +401,9 @@ All →_ρ-paths from the same element converge:
 *What it adds:* Without PA-Conf, different →_ρ-paths from the same element may reach different normal forms. Together with PA-WN, guarantees unique canonical abstraction CFix(ρ_M) in ↓_M.
 
 ### PA-Fix — Projection Fixpoint Stratification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax3 | `PA-Fix` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax3 | `PA-Fix` | | **Novel** | ∅ |
 **Synopsis:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. This pins Fix(ρ_M) as the canonical terminal stratum of projection dynamics, preventing degenerate instances where projection-fixpoints and reduction-normal-forms diverge.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
@@ -421,9 +421,9 @@ Fixpoints of the projection strategy coincide with reduction normal forms:
 *What it adds:* A projection-level fixpoint boundary used by CFix and aspect semantics. WF-Canon (R1) is theorem-level content over this boundary.
 
 ### PA Namespace Discipline
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.2.R2 | `Ax-NS` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.2.R2 | `Ax-NS` | | **Novel** | ∅ |
 **Synopsis:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as an instance-local axiom, so neither occupies a PA-* slot.
 
 **Source:** CRPT; from the PA-* axiom system (R1.2, R1.3, R1.7).
@@ -439,9 +439,9 @@ The PA-* namespace is reserved exclusively for Projection Axioms (nine total: th
 These axioms govern the persistent aspect ∞_M where elements never reach fixpoints finitely. PA-WN_top, when present, additionally equips a sub-class of ∞_M with topological mode ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)).
 
 ### PA-NWF — Non-Well-Foundedness / Divergence Existence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax4 | `PA-NWF` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax4 | `PA-NWF` | | **Imported** | ≅ |
 **Synopsis:** PA-NWF (Non-Well-Foundedness) asserts that the substrate admits elements whose ρ_M-orbit never reaches a fixpoint — the persistent aspect ∞_M is non-empty. This is the foundational topological-mode axiom and the dual of PA-WN under the WF/NWF duality. In pure WF instances it is false; in native stratified instances it asserts ∞_M ≠ ∅.
 
 **Source:** Aczel [1988] *Non-Well-Founded Sets* Ch. 1; Forti & Honsell [1983] — non-well-foundedness (divergence existence).
@@ -461,9 +461,9 @@ The substrate admits elements that never reach a fixpoint:
 *What it adds:* Without PA-NWF in native instances, there would be no persistent aspect. PA-NWF is the dual of PA-WN.
 
 ### PA-CoInd — Co-Induction / Park's Lemma / Greatest Fixed-Point Reasoning
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax5 | `PA-CoInd` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax5 | `PA-CoInd` | | **Imported** | ≅ |
 **Synopsis:** PA-CoInd (Co-Induction) asserts that every predicate closed under the co-induction functional is contained in the greatest fixpoint — this is Park's Lemma. It is the standard coinductive proof principle for the persistent aspect. In full second-order logic it is derivable from PA-NWF (proved at [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); it is retained as an explicit axiom for portability across schema and Henkin-mode proof systems.
 
 **Source:** Park [1981] *Concurrency and Automata on Infinite Sequences*, LNCS 104; Knaster & Tarski [1955] — greatest-fixed-point coinduction principle.
@@ -483,9 +483,9 @@ Every predicate closed under the co-induction functional is contained in the gre
 *What it adds:* Provides the coinductive proof principle. Without it, coinductive reasoning over ∞_M is not justified in weaker proof systems.
 
 ### PA-Prod — Productivity / Guardedness / Observable Content
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax6 | `PA-Prod` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.2.Ax6 | `PA-Prod` | | **Novel** | ∅ |
 **Synopsis:** PA-Prod (Productivity) requires that persistent elements produce observable content at every step of their orbit: each projection step must yield a new element satisfying the Observable Contract conditions OC-1 and OC-2. This prevents 'silent' non-termination and ensures that the persistent aspect has genuine observational content.
 
 **Source:** CRPT; from guardedness/productivity (Coquand [1994]; Sangiorgi [2011] §1.3); the Observable Contract (OC-1, OC-2) is CRPT-original.
@@ -515,9 +515,9 @@ emissions, so productivity is the axiom that makes the labelled reading non-dege
 
 ### The Observable Contract
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.2.R3 | `Obs-Contract` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.2.R3 | `Obs-Contract` | | **Derived** | ≅∘ |
 **Synopsis:** How the Observable Contract works: OC-1 makes PA-Prod non-trivial only one step from a fixpoint; OC-2 ties Observable to the PV component of the observable triple, keeping the behavioural signature non-degenerate at every ρ_M-step.
 
 **Source:** CRPT; from [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
@@ -545,9 +545,9 @@ a fixpoint and no further ρ_M-steps produce new content.
 
 ### Single-Step Formulation of PA-Prod
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.2.R4 | `Prod-SingleStep` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.2.R4 | `Prod-SingleStep` | | **Derived** | ≅∘ |
 **Synopsis:** Why the single-step formulation of PA-Prod is the canonical global statement: on ↓_M \ Fix(ρ_M) the reduction terminates at normal forms ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)), so no longer →_ρ-path exists.
 
 **Source:** CRPT; from [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
@@ -579,9 +579,9 @@ derived theory: the canonical persistent representative `CPer`, the realization 
 aspect-local axioms live in R1.2; the topology interface in R1.7.*
 
 ### PA-Bisim — Bisimulation Congruence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.3.Ax1 | `PA-Bisim` | | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.3.Ax1 | `PA-Bisim` | | **Reframed** | ≈ |
 **Synopsis:** PA-Bisim requires that the projection operator respects bisimilarity: bisimilar elements project to bisimilar elements, and their projection orbits remain bisimilar throughout. This binds bisimulation theory to the canonical form computation: bisimilar elements must produce the same canonical form.
 
 **Source:** Park [1981] LNCS 104; Milner [1989] *Communication and Concurrency* — bisimulation congruence, reframed so bisimilarity implies canonical-form equivalence.
@@ -605,9 +605,9 @@ where ≃_M is the abstraction equivalence relation ([`NFC-NM` (R1.12.D1)](CRPT_
 *What it adds:* Connects bisimilarity to ρ-equivalence. Without it, bisimilar elements need not be orbit-equivalent.
 
 ### PA-Reach — Recursive Projection Horizon Stabilization
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.3.Ax2 | `PA-Reach` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.3.Ax2 | `PA-Reach` | | **Novel** | ∅ |
 **Synopsis:** PA-Reach (Recursive Projection Horizon Stabilization) is the meaning itself, stated once: every persistent orbit has a **canonically representable asymptotic destination** — the ω-limit set of its ≈-class orbit is non-empty, finite, ρ_M-closed, and attracts the orbit — and CPer_M(x) is that destination's canonical representative. How the destination is reached is not part of the axiom: the two reach mechanisms, **recurrence** (the class orbit enters its cycle at finite depth n_M) and **convergence** (the orbit has 𝒯-limits), are *realization theorems* ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), [`Reach-Top` (R1.3.T3)](CRPT_OMEGA_TOWER_R1.md#topological-realization-of-pa-reach)), and every realization decomposes into these two ([`Reach-Decomp` (R1.3.T4)](CRPT_OMEGA_TOWER_R1.md#decomposition-of-pa-reach-realizations)). This is a recursive projection axiom: it constrains only the asymptotics of the ρ_M-orbit.
 
 **Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence).
@@ -650,9 +650,9 @@ persistent orbit signature — the tail class of the observation trace ([`sig_M-
 
 ### Canonical Persistent Representative
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.3.D1 | `CPer` | CPer_M(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.3.D1 | `CPer` | CPer_M(x) | **Novel** | ∅ |
 **Synopsis:** The canonical persistent representative CPer_M(x) is the canonical representative of the asymptotic destination ω_≈(x) that PA-Reach guarantees: under the recurrence realization, the first point of the orbit's recurrent ≈-cycle, CPer_M(x) := ρ_M^{n_M(x)}(x); under the convergence realization, the topological limit, CPer_M(x) := CFix(ρ_M)(x); in the composite case, the canonical element of the destination's limit cycle. In every case it is the canonical finite descriptor of the infinite element x.
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization) + [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity).
@@ -696,9 +696,9 @@ PA-Reach is fundamentally about what the recursive projection operator ρ_M can 
 *Rigorous Scope Note:* PA-Reach is stated entirely in substrate terms: the finitary mode uses bisimilarity ≈ ([`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity)) and iteration of ρ_M; the topological mode uses the substrate topology 𝒯 and CFix (forward-referenced to R1, as throughout R1). The reachability depth n_M and its duality with the derivation height d_M are developed at [`n-Reach` (R2.3.D10)](CRPT_OMEGA_TOWER_R2.md#reachability-depth-n_m); the persistent orbit signature that PA-Reach renders finitely presentable is [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form). All locations state the axiom consistently.
 
 ### PA-Reach — Structural Role and Impact on Theorems
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.3.R1 | `Reach-Role` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.3.R1 | `Reach-Role` | | **Novel** | ∅ |
 **Synopsis:** This analysis clarifies what PA-Reach actually does: it is not a connectivity axiom (it does not require elements to be reachable from others) but a recursive projection axiom (it constrains the long-run behavior of the projection operator on persistent orbits). This distinction matters for understanding which theorems require PA-Reach and which do not.
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -714,9 +714,9 @@ PA-Reach is fundamentally about what the recursive projection operator ρ_M can 
 *Theorems using PA-Reach:* `Asp-Conn` (R3.2.T1 — aspect connectedness as projection property), `Hor-Reify` (R6.5.T2 — horizon inheritance under Reification, proved using PA-Reach on ρ_M), `Inf-Dual` (R1.9.T7 — infinity duality as a consequence of projection reachability).
 
 ### PA-Reach Closes the Reachability Gap: Observer Extraction Principle
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.3.T1 | `Reach-ObsExt` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.3.T1 | `Reach-ObsExt` | | **Novel** | ∅ |
 **Synopsis:** The Observer Extraction Principle: PA-Reach closes the reachability gap between finite observers and infinite orbits. Without PA-Reach, an observer examining a persistent element could never extract a canonical, finite observable summary. With PA-Reach, the canonical representative CPer_M(x) is reached at finite observational cost in either realization — by detecting the recurrent ≈-cycle ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach)) or by the topological limit ([`Reach-Top` (R1.3.T3)](CRPT_OMEGA_TOWER_R1.md#topological-realization-of-pa-reach)).
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -748,9 +748,9 @@ We verify each component:
 *Consequence.* PA-Reach guarantees that every persistent orbit yields a canonical, stable, and recursively reachable finite observable: the recurrent cycle (or limit) of CPer_M(x). ∎
 
 ### Finitary Realization of PA-Reach
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.3.T2 | `Reach-Fin` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.3.T2 | `Reach-Fin` | | **Novel** | ∅ |
 **Synopsis:** The recurrence mechanism realizes PA-Reach: if the asymptotic destination is *visited* — some class of ω_≈(x) is visited cofinally — then the ≈-class orbit is eventually periodic. Eventual periodicity is derived, not assumed: PA-Bisim equivariance makes the class orbit function-generated, so a single recurrence forces the sequence to replay exactly. The destination is the recurrent cycle, entered at the finite depth n_M(x) — the NWF mirror of PA-WN's reach of Fix at depth d_M.
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity).
@@ -777,9 +777,9 @@ classes visited cofinally, i.e. ω_≈(x) on the recurrence face; the least such
 is n_M(x). ∎
 
 ### Topological Realization of PA-Reach
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.3.T3 | `Reach-Top` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.3.T3 | `Reach-Top` | | **Novel** | ∅ |
 **Synopsis:** The convergence mechanism realizes PA-Reach: if the orbit 𝒯-converges, the destination is the singleton class of the limit, and the limit is a fixpoint — continuity of ρ_M turns "limit of the orbit" into "fixpoint of the operator", and Hausdorff separation makes it unique. This is the reach that PA-WN_top certifies; CPer_M(x) = CFix(ρ_M)(x).
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep).
@@ -800,9 +800,9 @@ itself: every open U ∋ L absorbs a tail. Hence the destination is canonically
 represented by the limit: CPer_M(x) = CFix(ρ_M)(x) = L. ∎
 
 ### Decomposition of PA-Reach Realizations
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.3.T4 | `Reach-Decomp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.3.T4 | `Reach-Decomp` | | **Novel** | ∅ |
 **Synopsis:** Every realization of PA-Reach decomposes into the two mechanisms — recurrence and convergence — composed: the destination ω_≈(x) is a finite ρ_M-cycle of classes (recurrence structure at the destination), and the orbit reaches it by entering it (recurrence) or by 𝒯-attraction onto it (convergence), with the pure realizations as the extreme cases. There is no third mechanism.
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization) + [`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach) + [`Reach-Top` (R1.3.T3)](CRPT_OMEGA_TOWER_R1.md#topological-realization-of-pa-reach).
@@ -841,9 +841,9 @@ p = 1 this is exactly the pure convergence realization. (iii) By the definition 
 ω_≈(x): accumulation is cofinal visiting or 𝒯-accumulation; there is no third clause. ∎
 
 ### PA-Reach Independence: Witness Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.3.R2 | `Reach-Indep` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.3.R2 | `Reach-Indep` | | **Novel** | ∅ |
 **Synopsis:** PA-Reach is independent of the remaining eight PA-* axioms: there exists an instance M_Reach satisfying all other axioms but not PA-Reach. This witness instance has a persistent element with **no asymptotic destination**: its orbit visits pairwise distinct classes, each exactly once, with no 𝒯-accumulation — ω_≈ = ∅, violating (R1).
 
 **Source:** CRPT; from [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization); independence via the M_Reach counterinstance.
@@ -893,9 +893,9 @@ Thus M_Reach ⊨ {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-Prod, PA-Bisim} but M_Reach
 ## R1.4 — Aspects and Canonicalization Modes
 
 ### Aspects and Canonicalization Modes
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.4.D1 | `Mode` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.4.D1 | `Mode` | | **Novel** | ∅ |
 **Synopsis:** CRPT distinguishes two orthogonal classifications. A **aspect** classifies an *element* by the fate of its ρ_M-orbit — convergent ↓_M if the orbit reaches a fixpoint, persistent ∞_M otherwise. A **mode** classifies the *mechanism* by which the orbit's canonical object is reached and certified, and there are exactly **two**: **recurrence** (finitary — equality of iterates in the ≈-quotient at finite depth: PA-WN's fixpoint at depth d_M on ↓_M, PA-Reach's recurrent cycle at depth n_M on ∞_M) and **convergence** (topological — a 𝒯-limit: PA-WN_top, PA-Reach's convergence realization). The same two modes serve both aspects. Asymptotic orbit invariance (AOI) is **not** a mode: it is the *analysis layer* — the invariant theory computed on the destination — available in both modes.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + the aspect partition (R1.9) + [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -931,9 +931,9 @@ The three-tier analysis of R5 ([`3-Tier` (R5.2.D2)](CRPT_OMEGA_TOWER_R5.md#three
 Consequently **aspect ≠ mode**: both axes are two-valued but classify different things — elements by orbit-fate, modes by reach mechanism — and "topological mode" must never be used as a synonym for the persistent aspect.
 
 ### Aspect Coexistence and Mode Coverage
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.4.T1 | `Mode-Comp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.4.T1 | `Mode-Comp` | | **Novel** | ∅ |
 **Synopsis:** Aspect coexistence: the WF and NWF axiom profiles are jointly consistent because they govern the disjoint aspects ↓_M and ∞_M, licensing the partition 𝒰_M = ↓_M ⊔ ∞_M and the aspect-stratified proof methods. Mode coverage: every element's orbit reaches its canonical object by one of the two modes — recurrence on all of ↓_M (termination) and on the eventually periodic part of ∞_M; convergence where PA-WN_top holds; their composite on the remainder PA-Reach covers.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -967,9 +967,9 @@ In an instance M with aspect partition 𝒰 = ↓_M ∐ ∞_M:
 - (iii) For x ∈ ↓_M: PA-WN_top is vacuously true (if x ∈ ↓_M and reaches a fixpoint finitely, it trivially has a limit—the fixpoint itself). For x ∈ ∞_M: PA-WN restricted to ∞_M would assert "∃n : ρ_M^n(x) ∈ Fix(ρ_M)," which is the logical negation of the defining condition of ∞_M (namely "∀n : ρ_M^n(x) ∉ Fix(ρ_M)"); thus PA-WN is false on ∞_M (mutual logical non-satisfaction, not a contradiction in the technical sense). PA-Reach (with PA-Bisim supplying class-orbit functionality) governs ∞_M unconditionally; PA-WN_top, where declared, is substantively non-vacuous and certifies the convergence mode on the convergent sub-class of ∞_M. ✓ ∎
 
 ### Native Structure Consistency and Completeness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.4.T2 | `Nat-CC` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.4.T2 | `Nat-CC` | | **Novel** | ∅ |
 **Synopsis:** Native Structure Consistency: the nine PA-* axioms are mutually consistent, witnessed by the instance ℕ ∪ (0,1] with the decrement operator (convergent on ℕ, topologically persistent on (0,1]). Native Completeness: the axiom system is aspect-stratified-complete — it proves all true first-order statements about the aspect structure.
 
 **Source:** CRPT; from the nine PA-* axioms (R1.2–R1.3); consistency witnessed by the ℕ ∪ (0,1] instance.
@@ -1022,9 +1022,9 @@ x ∈ ↓_M ⟹ CFix(ρ_M)(x) ∈ Fix(ρ_M) ∧ x →_ρ* CFix(ρ_M)(x) (finitar
 ### Native Duality Remarks
 
 ### Aspect / Mode Terminology Discipline
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.4.R1 | `Nat-Reg` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.4.R1 | `Nat-Reg` | | **Derived** | ≅∘ |
 **Synopsis:** Terminology discipline for the two axes: "aspect" and "WF/NWF" name the element orbit-fate dichotomy (↓_M / ∞_M); "recurrence (finitary) / convergence (topological) mode" name the two reach mechanisms. "Asymptotic" names neither a aspect nor a mode: it qualifies the *analysis layer* (asymptotic orbit invariants), which runs in both modes. The axes coincide on ↓_M but diverge on ∞_M, so the vocabularies must not be used interchangeably.
 
 **Source:** CRPT; from [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes) + [`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage).
@@ -1039,9 +1039,9 @@ The aspect axis and the mode axis ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#asp
 4. Proof method follows the aspect: induction on derivation height for ↓_M, coinduction (PA-CoInd; [`AOI-BisInv` (R5.3.T3)](CRPT_OMEGA_TOWER_R5.md#bisimulation-invariance)) for ∞_M — the aspect-stratified strategy [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
 
 ### The Infinity Duality Explained
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.4.R2 | `Inf-Dual-Expl` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.4.R2 | `Inf-Dual-Expl` | | **Novel** | ∅ |
 **Synopsis:** The Infinity Duality is a third, distinct duality — horizontal infinity (σ-branching within a fiber) versus vertical infinity (ρ-orbit non-termination). It is orthogonal to both the aspect axis and the mode axis: it concerns directions of infinite structure that exchange roles across tower levels, not element orbit-fate and not canonicalization apparatus.
 
 **Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
@@ -1077,9 +1077,9 @@ fails globally but holds on ρ_M-orbits.
 ### PA-* Scope Declarations
 
 ### PA-* Scope Declaration
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D1 | `Ax-Scope` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.5.D1 | `Ax-Scope` | | **Novel** | ∅ |
 **Synopsis:** The four-valued scope system classifies each PA-* axiom's applicability to a given instance: Global (applies to all elements), Scoped(S) (applies precisely to the subset S), Vacuous (hypothesis is never satisfied, so the axiom holds trivially), and Fails (the conclusion fails for some element). This makes the axiom profiles precise rather than binary.
 
 **Source:** CRPT; from the PA-* axiom system (R1.2–R1.3).
@@ -1098,9 +1098,9 @@ The four canonical scope values are:
 | `Fails` | PA-X is false in M — explicitly declared inapplicable |
 
 ### Scope is not status
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.5.R1 | `Scope-Status` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.5.R1 | `Scope-Status` | | **Novel** | ∅ |
 **Synopsis:** The crucial distinction: Scoped(S) is not a weakening of Global — it is a precise, falsifiable statement about which elements satisfy the axiom's conclusion. An axiom is Scoped(S) only when S ≠ 𝒰_M and the axiom holds for all elements of S. This prevents scope from being used as an escape from falsification.
 
 **Source:** CRPT; from [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration).
@@ -1116,9 +1116,9 @@ theorems in §R1.8–24 that depend on PA-Conf depend only on its orbit-level co
 `Scoped(ρ_M-orbits)` is sufficient for every such theorem.
 
 ### Scope Convention Formalised
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.5.R2 | `Conv-Form` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.5.R2 | `Conv-Form` | | **Novel** | ∅ |
 **Synopsis:** The scope convention notation (G), (S), (V), (F) annotates each axiom's scope declaration inline with the formal statement, making scope explicit at the point of use rather than in a separate table.
 
 **Source:** CRPT; from [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration).
@@ -1137,9 +1137,9 @@ a `Fails` axiom is actively false.
 ### Instance-Local Axioms
 
 ### Instance-Local Axiom Schema LA_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D2 | `LA_M` | LA_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.5.D2 | `LA_M` | LA_M | **Novel** | ∅ |
 **Synopsis:** The instance-local axiom schema LA_M collects all axioms specific to a particular CRPT instance M — facts that hold in M but are not consequences of the nine PA-* axioms alone. LA_M is the extension point for domain-specific axiomatizations built on the CRPT foundation.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + the PA-* axiom system (R1.2–R1.3).
@@ -1163,9 +1163,9 @@ When LA_M = ∅, the instance introduces no local axioms (the standard case for 
 and pure NWF foundational instances).
 
 ### Observable Contract as proto-LA_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.5.R3 | `OC-LA_M` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.5.R3 | `OC-LA_M` | | **Novel** | ∅ |
 **Synopsis:** The Observable Contract (OC-1, OC-2) from PA-Prod is the prototype for instance-local axioms: it is a condition specific to an instance's orbit structure that the nine PA-* axioms do not determine. This remark formally recognises it as an instance of the LA_M schema.
 
 **Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
@@ -1177,9 +1177,9 @@ OC-2) of [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guar
 observable-content function Observable : 𝒰_M → (O_M, 0) (minimal instance {⊤, ⊥}) subject to two local conditions. [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) generalises this to an arbitrary finite set of such commitments.
 
 ### IC_M as proto-LA_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.5.R4 | `IC_M-LA_M` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.5.R4 | `IC_M-LA_M` | | **Novel** | ∅ |
 **Synopsis:** Instance-specific identity conditions IC_M — axioms about which elements are equal — are another instance of LA_M. Different domain instances (set theory, type theory, process algebra) have different identity axioms; IC_M collects them as instance-local extensions.
 
 **Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
@@ -1196,9 +1196,9 @@ provided their LA_M ⊇ {IC_M}.
 ### Instance Axiom Profiles
 
 ### Instance Axiom Profile
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D3 | `Ax-Profile` | PA-Profile_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.5.D3 | `Ax-Profile` | PA-Profile_M | **Novel** | ∅ |
 **Synopsis:** The axiom profile Profile(M) = (PA-Profile_M, LA_M) is the complete specification of the axioms that instance M satisfies. Treating profiles as mathematical objects (not just as informal descriptions) enables the formal study of profile-preserving maps (homomorphisms) and profile-indexed instance classes.
 
 **Source:** CRPT; from [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration) + [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
@@ -1218,9 +1218,9 @@ where:
 - **LA_M** is the (possibly empty) set of instance-local axioms over Σ_M.
 
 ### CRPT Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D4 | `CRPT-Inst` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.5.D4 | `CRPT-Inst` | | **Novel** | ∅ |
 **Synopsis:** A CRPT instance is a substrate together with an axiom profile satisfying: (1) non-triviality (𝒰_M is non-empty), (2) profile consistency (the profile is satisfiable), and (3) the witness condition (a specific element witnessing the profile exists). This is the official definition of 'instance' that the category Inst_CRPT is built from.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile).
@@ -1241,9 +1241,9 @@ equipped with an axiom profile Profile(M) = (PA-Profile_M, LA_M) such that:
 
 ### Profiles Must Be Jointly Satisfiable
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.5.R5 | `Profile-JointSat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.5.R5 | `Profile-JointSat` | | **Novel** | ∅ |
 **Synopsis:** Profile consistency requires the full declared axiom profile to be *jointly* satisfiable (Condition 2), with Condition 3 making the check constructive — strictly stronger than satisfying some single axiom.
 
 **Source:** CRPT; from [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance).
@@ -1257,9 +1257,9 @@ Condition 2 is strictly stronger than requiring only that some axiom holds: it r
 ### Consistency of Profiles
 
 ### Profile Consistency is Constructively Checkable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.5.T1 | `Prof-CC` | decide(PA-Profile_M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.5.T1 | `Prof-CC` | decide(PA-Profile_M) | **Novel** | ∅ |
 **Synopsis:** Profile consistency is constructively checkable: given a candidate instance, one can verify each PA-* axiom against the instance's structure in a finite computation (for finite instances) or by providing an explicit witness (for infinite instances). This makes CRPT instance verification a concrete activity.
 
 **Source:** CRPT; from [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile) + [`CRPT-Inst` (R1.5.D4)](CRPT_OMEGA_TOWER_R1.md#crpt-instance).
@@ -1278,9 +1278,9 @@ Decidability follows from the finite size of both PA-Profile_M (nine entries) an
 LA_M (finite by assumption). ∎
 
 ### Scoped Confluence along ρ_M-orbits
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.5.D5 | `SC-Orb` | SC-Orb(M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.5.D5 | `SC-Orb` | SC-Orb(M) | **Novel** | ∅ |
 **Synopsis:** Scoped confluence along projection orbits is the first-order axiom schema that replaces the full PA-Conf axiom when only orbit-level confluence is needed. Many theorems that appear to require global confluence actually only need confluence along the specific orbits involved, which this scoped version provides.
 
 **Source:** CRPT; from [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -1298,9 +1298,9 @@ at most one element. Equivalently, the ρ_M-orbit cannot reach two distinct norm
 forms. This is a strictly weaker statement than global confluence of →_ρ.
 
 ### Scope Sufficiency for CFix(ρ_M)
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.5.T2 | `Scope-Suf` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.5.T2 | `Scope-Suf` | | **Novel** | ∅ |
 **Synopsis:** Scoped projection-orbit confluence is provably sufficient for all theorems in R1–R6 that cite PA-Conf: the canonical form uniqueness, aspect partition, and tower construction all hold under this weaker condition. This means CRPT's results are available even in instances where global confluence fails.
 
 **Source:** CRPT; from [`SC-Orb` (R1.5.D5)](CRPT_OMEGA_TOWER_R1.md#scoped-confluence-along-ρ_m-orbits) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser).
@@ -1331,9 +1331,9 @@ result. ∎
 
 ### CCS, π-Calculus, Petri Nets Are Compliant
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R1.5.C1 | `Proc-Compliant` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R1.5.C1 | `Proc-Compliant` | | **Derived** | ≅∘ |
 **Synopsis:** Deterministic-procedure compliance: an instance whose reduction relation is non-confluent but whose projection operator is a total deterministic function satisfying C1–C3 is CRPT-compatible, with PA-Conf declared Scoped(ρ_M-orbits) in its profile — no reinterpretation of the substrate is required.
 
 **Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m).
@@ -1348,9 +1348,9 @@ reinterpretation is required.
 *Proof.* Conditions C1–C3 make the ρ_M-orbit of every element a single determined sequence, so confluence holds trivially along ρ_M-orbits even when →_ρ branches elsewhere. Declaring PA-Conf as Scoped(ρ_M-orbits) in the profile ([`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m)) is therefore sound: every theorem consuming PA-Conf through the orbit reading remains available, and no global confluence of →_ρ is required. ∎
 
 ### LA_M Independence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.5.T3 | `LA-Ind` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.5.T3 | `LA-Ind` | | **Novel** | ∅ |
 **Synopsis:** Instance-local axioms are independent of the nine PA-* axioms: there exist instances where every PA-* axiom holds but the instance-local axiom fails, and vice versa. This independence means that LA_M genuinely extends the CRPT foundation rather than being redundant with it.
 
 **Source:** CRPT; from [`LA_M` (R1.5.D2)](CRPT_OMEGA_TOWER_R1.md#instance-local-axiom-schema-la_m) + the PA-* axiom system (R1.2–R1.3).
@@ -1676,9 +1676,9 @@ We now have counterinstances separating each non-trivial axiom from the rest:
 | PA-Reach | M_Reach: {f} ∪ {s_n} with H_S(s_n) alternating by parity | Horizon signature never stabilizes |
 
 ### Axiom Independence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.6.T1 | `Ax-Ind` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.6.T1 | `Ax-Ind` | | **Novel** | ∅ |
 **Synopsis:** The full independence matrix for the eight-axiom basis: each of the eight basis axioms is independent of the conjunction of the remaining seven. Six counterinstances witness this independence — M_Conf, M_Fix, M_Prod, M_Bisim, M_Reach here, and M_ind for PA-WN_top at [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top) — while PA-WN and PA-NWF are separated by the trivial WF-only / NWF-only duality instances. PA-CoInd is the one PA axiom outside the basis: it is derivable from PA-NWF in full second-order logic (Park [1981]).
 
 **Source:** CRPT; from the eight-axiom basis (R1.2–R1.3); independence via the counterinstance matrix.
@@ -1705,9 +1705,9 @@ iterating the successor-closure condition in the PA-CoInd antecedent and showing
 Therefore the full-SOL minimal basis is exactly the 8-axiom set above. ∎
 
 ### No Splitting
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.6.R1 | `No-Split` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.6.R1 | `No-Split` | | **Novel** | ∅ |
 **Synopsis:** No profitable splitting exists for any of the basis axioms: none can be divided into two strictly weaker independent axioms that together imply it. This confirms the basis is minimal — removing or weakening any axiom would change the expressive power of the system.
 
 **Source:** CRPT; from [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence).
@@ -1757,9 +1757,9 @@ consumed by the convergence mode ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspe
 and R6. Step-level axioms live in R1.2; orbit-level axioms in R1.3.*
 
 ### Hausdorff Separation Condition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.7.D1 | `TopSep` | TopSep(𝒯) | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.7.D1 | `TopSep` | TopSep(𝒯) | **Imported** | ≅ |
 **Synopsis:** Topological separation (the Hausdorff / T₂ condition) requires that distinct limit points are separated by disjoint open sets. Under this condition, sequences have at most one limit. This is the minimal separation condition ensuring that topological limits in the substrate are unique — a prerequisite for PA-WN_top.
 
 **Source:** Hausdorff [1914] *Grundzüge der Mengenlehre*; Munkres [2000] *Topology* §17 — T₂ (Hausdorff) separation axiom.
@@ -1777,9 +1777,9 @@ Banach spaces, metric spaces) are Hausdorff. When PA-WN_top is declared `Vacuous
 (pure WF case with ∞_M = ∅), TopSep imposes no constraint.
 
 ### Topological Limit via Metric/Order
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.7.D2 | `Top-Lim` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.7.D2 | `Top-Lim` | | **Imported** | ≅ |
 **Synopsis:** The topological limit structure defines what it means for a sequence of elements to converge to a limit point in the topology 𝒯 of the substrate. This includes limit via neighborhood bases, metric convergence when 𝒯 is metrizable, and order-theoretic monotone limits. The substrate's topology must admit a well-defined limit notion for PA-WN_top to have content.
 
 **Source:** Hausdorff [1914] *Grundzüge der Mengenlehre*; Munkres [2000] *Topology* — topological limit via neighbourhood bases.
@@ -1805,9 +1805,9 @@ Both express convergence, but in different modes.
 ---
 
 ### Uniqueness of Topological Limits under TopSep
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.7.T1 | `TopSep-Uniq` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.7.T1 | `TopSep-Uniq` | | **Imported** | ≅ |
 **Synopsis:** Under the Hausdorff condition TopSep(𝒯), topological limits are unique, so the persistent-aspect canonical form CFix(ρ_M)(x) = lim_{n→∞} ρ_M^n(x) is well-defined and single-valued on ∞_M.
 
 **Source:** Munkres [2000] *Topology* Lemma 17.9 — uniqueness of limits in Hausdorff spaces.
@@ -1820,9 +1820,9 @@ Since ρ_M^n(x) → L₂: ∃N₂ : ∀n ≥ N₂ : ρ_M^n(x) ∈ U₂.
 For n ≥ max(N₁, N₂): ρ_M^n(x) ∈ U₁ ∩ U₂ = ∅. Contradiction. Hence L₁ = L₂. ∎
 
 ### PA-WN_top — Topological Weak Normalisation / Asymptotic Convergence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.7.Ax1 | `PA-WN_top` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Axiom** | R1.7.Ax1 | `PA-WN_top` | | **Novel** | ∅ |
 **Synopsis:** PA-WN_top (Topological Weak Normalisation) requires that every persistent element has a unique topological limit point in 𝒯. This gives persistent orbits a 'destination' even when they never terminate, enabling the coinductive treatment of PA-CoInd. Without PA-WN_top, persistent orbits could wander without any asymptotic structure.
 
 **Source:** CRPT; from [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + topological convergence (Munkres [2000]); the topological-limit axiom is CRPT-original.
@@ -1852,9 +1852,9 @@ where 𝒯 is fixed by the substrate Sub = (𝒰, →_ρ, →_σ, 𝒯) and must
 *Standard Interpretation:* This is **full sequence convergence** (not merely the Bolzano-Weierstrass cluster-point property): the entire orbit sequence ρ_M^n(x) converges to L, not just a subsequence.
 
 ### Independence of PA-WN_top
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.7.T2 | `WNtop-Ind` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.7.T2 | `WNtop-Ind` | | **Novel** | ∅ |
 **Synopsis:** PA-WN_top is independent of the remaining axioms, witnessed by the instance M_ind = (ℤ, decrement, identity, discrete topology). In M_ind, every element is weakly normalizing (integer decrement terminates at 0 by a separate argument), but no element has a topological limit in the discrete topology.
 
 **Source:** CRPT; from [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence); independence via the M_ind counterinstance.
@@ -1909,9 +1909,9 @@ Thus M_ind satisfies the remaining PA-family while failing PA-WN_top, establishi
 ---
 
 ### Topological Structure as Substrate Data
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.7.R1 | `Top-Inst` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.7.R1 | `Top-Inst` | | **Novel** | ∅ |
 **Synopsis:** The topology 𝒯 is a free parameter of the CRPT substrate. This remark gives three canonical instantiations: the discrete topology (PA-WN_top vacuous), the metric topology on a complete metric space (PA-WN_top = completeness condition), and the order topology on a complete lattice (PA-WN_top = directed-completeness). All three are valid CRPT substrates.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence).
@@ -1944,9 +1944,9 @@ subscripted by M. The subscript _M is a parameter label, not an acronym.
 ### Definition
 
 ### Projection Operator ρ_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.8.D1 | `ρ_M` | ρ_M | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.8.D1 | `ρ_M` | ρ_M | **Reframed** | ≈ |
 **Synopsis:** The projection operator ρ_M is the deterministic, single-valued function that computes canonical form one step at a time. It satisfies three conditions: C1 (determinism: ρ_M selects exactly one successor), C2 (bisimulation equivariance: bisimilar inputs produce bisimilar outputs), and C3 (fixpoint stability: ρ_M(x) = x for all x ∈ Fix(ρ_M)). Iterating the projection operator produces the canonical form.
 
 **Source:** Cousot & Cousot [1977] POPL — the abstraction step; Baader & Nipkow [1998] §9 — the ARS reduction strategy; Birkhoff [1927], Bhatia & Szegő [1970] — **(𝒰_M, ρ_M) is a deterministic discrete dynamical system** (a set with a self-map); reframed as the deterministic projection strategy over [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate).
@@ -1978,9 +1978,9 @@ congruence condition with respect to ≈ (Milner [1980] §5: bisimulation equiva
 
 ### Projection vs. Abstraction
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R1 | `Proj-vs-Abs` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R1 | `Proj-vs-Abs` | | **Derived** | ≅∘ |
 **Synopsis:** Why ρ_M is the projection operator, and how projection differs from abstraction.
 
 **Source:** CRPT; from [`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction) + [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -1996,9 +1996,9 @@ is derived from the PA-* axioms via the Galois connection theorem.
 
 ### ρ_M as Aspect-Neutral Projection
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R2 | `Rho-RegNeutral` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R2 | `Rho-RegNeutral` | | **Novel** | ∅ |
 **Synopsis:** ρ_M acts uniformly on both aspects — it is aspect-neutral.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
@@ -2021,9 +2021,9 @@ uniformly in both aspects.
 
 ### C3 — Idempotence on Fixpoints
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R3 | `C3-Idem` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R3 | `C3-Idem` | | **Novel** | ∅ |
 **Synopsis:** Idempotence on fixpoints is automatic: ρ_M(ρ_M(x)) = ρ_M(x) for x ∈ Fix(ρ_M) is immediate from the definition of Fix and needs no extra condition.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2037,9 +2037,9 @@ imposes no constraint. It is not a condition on ρ_M.
 ### Iteration
 
 ### Strategy Iteration ρ_Mⁿ
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.8.D2 | `ρ^n` | ρ_M^n | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.8.D2 | `ρ^n` | ρ_M^n | **Specialized** | ↪ |
 **Synopsis:** The n-fold application ρ_M^n(x) is the result of applying the projection operator n times in sequence starting from x. For x ∈ ↓_M, there exists n = d_M(x) such that ρ_M^n(x) ∈ Fix(ρ_M). This iterated application is the constructive definition of canonical form computation.
 
 **Source:** Cousot & Cousot [1977] POPL — iterated application; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2053,9 +2053,9 @@ For n ∈ ℕ:
 ### Fixpoints
 
 ### Fixpoint Set
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.8.D3 | `Fix` | Fix(ρ_M) | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.8.D3 | `Fix` | Fix(ρ_M) | **Reframed** | ≈ |
 **Synopsis:** The fixed-point set Fix(ρ_M) contains all elements that the projection operator maps to themselves. Under PA-Fix, Fix(ρ_M) equals the set of normal forms NF(→_ρ). Fixed points are the terminal objects of the projection operator — they represent elements that have reached their canonical position.
 
 **Source:** Tarski [1955]; Knaster & Tarski [1928] — fixed-point set of a function, reframed as the canonical resting positions of the projection operator (Fix(ρ_M) = NF(→_ρ) via PA-Fix).
@@ -2067,9 +2067,9 @@ Fix(ρ_M) := { x ∈ 𝒰_M | ρ_M(x) = x }
 ```
 
 ### NF ⊆ Fix
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.8.T1 | `NF⊆Fix` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.8.T1 | `NF⊆Fix` |  | **Imported** | ≅ |
 **Synopsis:** Every normal form is a ρ_M-fixpoint: if x has no outgoing →_ρ-edge then C1 forces ρ_M(x) = x, so NF(→_ρ) ⊆ Fix(ρ_M). (PA-Fix gives the converse, hence equality.)
 
 **Source:** Baader & Nipkow [1998] §2.1 — normal forms under a reduction strategy.
@@ -2081,9 +2081,9 @@ x →_ρ ρ_M(x) cannot hold (no outgoing →_ρ-edges), we must have ρ_M(x) = 
 So x ∈ Fix(ρ_M). ∎
 
 ### Fix = NF
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.8.T2 | `Fix=NF` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.8.T2 | `Fix=NF` | | **Novel** | ∅ |
 **Synopsis:** Under PA-Fix, the converse also holds: every fixed point is a normal form. This axiom closes the equivalence Fix(ρ_M) = NF(→_ρ), making the two notions interchangeable in any CRPT instance satisfying PA-Fix.
 
 **Source:** CRPT; from [PA-Fix (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fix--projection-fixpoint-stratification) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
@@ -2096,9 +2096,9 @@ Fix(ρ_M) = NF(→_ρ).
 By C1, ρ_M(x) = x requires NF(x). Hence x ∈ NF(→_ρ). ∎
 
 ### Dead-End Lemma
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.8.T3 | `Dead-End` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.8.T3 | `Dead-End` | | **Novel** | ∅ |
 **Synopsis:** Dead-end fixed points are fixed points that are reachable only from themselves — no other element's projection orbit passes through them. These are the 'absorbing' or 'sink' nodes of the reduction graph. Classifying fixed points into dead-ends and non-dead-ends is relevant for the NFC fiber structure.
 
 **Source:** CRPT; from [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
@@ -2130,9 +2130,9 @@ established in §R1.8–5. The concept of *Galois insertion* is imported from Co
 Cousot [1977] §2.2.
 
 ### Recursive Projection
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.8.D4 | `Rec-Proj` | CFix(ρ_M) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.8.D4 | `Rec-Proj` | CFix(ρ_M) | **Novel** | ∅ |
 **Synopsis:** The canonical fixpoint map CFix(ρ_M)(x) sends each convergent element x to the unique fixed point that its projection orbit reaches. It is equivalent to CNF_M(x) and provides an alternative notation emphasising the fixpoint (rather than the canonical form) perspective.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -2155,9 +2155,9 @@ Nipkow [1998] §2.1 Thm. 2.1.15). The NWF analog CNF∞_M(x) for x ∈ ∞_M is 
 *co-recursive projection* ([`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)).
 
 ### Fixpoints are ρ_M-stable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.8.L1 | `Fix-Stab` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.8.L1 | `Fix-Stab` | | **Imported** | ≅ |
 **Synopsis:** Fixed points are stable under reduction: if x is a fixed point and x reduces to y, then y = x. This is a standard ARS result that follows from the definition of fixed point and the determinism condition C1. It ensures that fixed points cannot 'escape' by being reduced.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That*; Tarski [1955] — fixpoints are stable under the reduction/projection operator.
@@ -2169,9 +2169,9 @@ and all k ∈ ℕ: ρ_M^k(f) = f.
 ρ_M^{k+1}(f) = ρ_M(ρ_M^k(f)) = ρ_M(f) = f [IH, then f ∈ Fix(ρ_M)]. ∎
 
 ### Unique Reachable Fixpoint
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.8.L2 | `UF` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.8.L2 | `UF` | | **Novel** | ∅ |
 **Synopsis:** Under PA-WN and scoped confluence, every convergent element x has a unique fixed point that its projection orbit reaches. Two different projection paths from x cannot lead to two different fixed points. This is the uniqueness half of the canonical form theorem.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + [`Depth-Dec` (R1.10.T2)](CRPT_OMEGA_TOWER_R1.md#strict-depth-decrease).
@@ -2225,9 +2225,9 @@ proved above, and Fix-Stab states ρ_M^j(f') = f' for all f' ∈ Fix(ρ_M), j �
 In every admissible case f = CFix(ρ_M)(x). ∎
 
 ### Recursive Projection = Abstraction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.8.T4 | `RP=Abs` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.8.T4 | `RP=Abs` | | **Derived** | ≅∘ |
 **Synopsis:** Recursive Projection equals Abstraction: the canonical fixpoint map CFix(ρ_M) is exactly the abstraction map α_M of the Galois insertion α_M ⊣ γ_M proved in R6. Computing the canonical form by iterating the projection operator is the same operation as abstracting an element to its equivalence class.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser).
@@ -2258,9 +2258,9 @@ Therefore (α_M, γ_M) is a Galois insertion, and CFix(ρ_M) is the abstraction 
 
 ### No New Axioms (RP=Abs)
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R4 | `RPAbs-NoNewAx` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R4 | `RPAbs-NoNewAx` | | **Novel** | ∅ |
 **Synopsis:** RP=Abs introduces no axioms beyond PA-WN, PA-Conf, and C1.
 
 **Source:** CRPT; from [`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction); background in Cousot & Cousot [1977].
@@ -2278,9 +2278,9 @@ Cousot & Cousot [1977] §2.2 without modification.
 
 ### Monotonicity Is Derivable
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R5 | `Mono-Deriv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R5 | `Mono-Deriv` | | **Novel** | ∅ |
 **Synopsis:** Monotonicity of the projection is derivable, not a separate assumption.
 
 **Source:** CRPT; from [`UF` (R1.8.L2)](CRPT_OMEGA_TOWER_R1.md#unique-reachable-fixpoint).
@@ -2296,9 +2296,9 @@ the determinism of ρ_M via C1 is specific to CRPT's orbit structure.
 
 ### Discernibility: Projection Step
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.8.R6 | `Disc-Proj` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R6 | `Disc-Proj` | | **Novel** | ∅ |
 **Synopsis:** Each projection step erases indiscernible structure: recursive projection is stepwise discernibility-compression, which is what makes its fixpoints canonical observables.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2325,9 +2325,9 @@ The aspect partition is formalized as a fixed-point decomposition on the lattice
 monotone aspect operators.
 
 ### ρ-Predecessor Operator
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.9.D1 | `Pre_ρ` | Pre_ρ(X) | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.9.D1 | `Pre_ρ` | Pre_ρ(X) | **Specialized** | ↪ |
 **Synopsis:** The predecessor set Pre_ρ(X) = {y ∈ 𝒰_M | y →_ρ x for some x ∈ X} is the set of all elements that reduce to some element of X in one step. Predecessor sets are used to define convergent and persistent templates and appear in the definition of the horizon predicates.
 
 **Source:** Cousot & Cousot [1977] POPL — the predecessor (pre-) operator; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2339,9 +2339,9 @@ Pre_ρ(X) := { x ∈ 𝒰_M | ρ_M(x) ∈ X }
 the set of elements whose ρ_M-image lies in X.
 
 ### Aspect Operators T_conv and T_pers
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.9.D2 | `T^{conv/pers}` | T^{conv}, T^{pers} | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.9.D2 | `T^{conv/pers}` | T^{conv}, T^{pers} | **Specialized** | ↪ |
 **Synopsis:** Convergent and persistent templates partition the predecessor set into elements coming from ↓_M (convergent predecessors, T^{conv}) and elements coming from ∞_M (persistent predecessors, T^{pers}). This typed predecessor partition connects the aspect structure to the fiber structure underlying the horizon predicates.
 
 **Source:** Tarski [1955]; Cousot & Cousot [1977] POPL — lattice operators; applied to [`Pre_ρ` (R1.9.D1)](CRPT_OMEGA_TOWER_R1.md#ρ-predecessor-operator).
@@ -2354,9 +2354,9 @@ T_{ρ,M}^{pers}(X) := (𝒰_M ∖ Fix(ρ_M)) ∩ Pre_ρ(X) (persistent aspect op
 ```
 
 ### Monotonicity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.9.L1 | `L-Mono` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.9.L1 | `L-Mono` |  | **Specialized** | ↪ |
 **Synopsis:** Level monotonicity: the derivation height d_M is strictly monotone under the projection operator on ↓_M: if x ∈ ↓_M and x is not a fixed point, then d_M(ρ_M(x)) = d_M(x) − 1 < d_M(x). Each projection step strictly decreases derivation height, ensuring termination.
 
 **Source:** Tarski [1955] — monotonicity; applied to [`T^{conv/pers}` (R1.9.D2)](CRPT_OMEGA_TOWER_R1.md#aspect-operators-t_conv-and-t_pers).
@@ -2367,9 +2367,9 @@ T_{ρ,M}^{conv} and T_{ρ,M}^{pers} are monotone.
 preserve inclusion. Hence both operators are monotone. ∎
 
 ### Native Aspect Stratification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.9.D3 | `Asp-Strat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.9.D3 | `Asp-Strat` | | **Novel** | ∅ |
 **Synopsis:** Native aspect stratification is the methodological principle of treating the two aspects with different proof methods: induction for convergent elements (using derivation height as the induction measure) and coinduction for persistent elements (using PA-CoInd / the asymptotic orbit invariant). All proofs in R2–R6 follow this aspect-stratified strategy implicitly.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + the aspect partition (R1.9).
@@ -2392,9 +2392,9 @@ A substrate (𝒰_M, →_ρ, →_σ, ρ_M) satisfies *native aspect stratificati
 
 ### The Aspect Partition Adds No Axiom
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R1 | `AspPart-NoAxiom` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R1 | `AspPart-NoAxiom` | | **Novel** | ∅ |
 **Synopsis:** The aspect partition is not an axiom constraint: ↓_M and ∞_M are definitions, and their exhaustiveness and disjointness are theorem consequences of those definitions.
 
 **Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
@@ -2406,9 +2406,9 @@ This is not a new axiom constraint. The aspect partition is specified by definit
 ### Fixed-Point Definitions
 
 ### Convergent Aspect ↓_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.9.D4 | `↓_M` | ↓_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.9.D4 | `↓_M` | ↓_M | **Novel** | ∅ |
 **Synopsis:** The convergent aspect ↓_M contains every element of 𝒰_M whose ρ_M-orbit eventually reaches a fixed point in finitely many steps. Elements in ↓_M are the well-founded part of the instance — they have canonical forms, derivation heights, and participate in the six-class partition of R2.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set).
@@ -2425,9 +2425,9 @@ The *convergent aspect* (elements with finite abstraction depth) is the least fi
 x ∈ ↓_M iff some iterate of ρ_M(x) reaches a fixpoint. The notation ↓_M ("downward") emphasizes the direction of abstraction: elements progress downward through finite abstraction steps toward their canonical form.
 
 ### Persistent Aspect ∞_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.9.D5 | `∞_M` | ∞_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.9.D5 | `∞_M` | ∞_M | **Novel** | ∅ |
 **Synopsis:** The persistent aspect ∞_M is the complement of ↓_M: elements whose ρ_M-orbit never terminates. These are the non-well-founded elements. They cannot be assigned a finite derivation height, and their 'canonical form' (if any) is defined coinductively via the persistent canonical form CNF∞_M of R2.3.
 
 **Source:** CRPT; from [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m).
@@ -2445,9 +2445,9 @@ x ∈ ∞_M iff no iterate of ρ_M(x) reaches a fixpoint. The notation ∞_M ("i
 
 ### Aspect Operators in Pure and Native Settings
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R2 | `AspOps-PureNative` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R2 | `AspOps-PureNative` | | **Derived** | ≅∘ |
 **Synopsis:** How the aspect operators behave in pure-WF versus native stratified settings.
 
 **Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes).
@@ -2472,9 +2472,9 @@ The aspect operators use Fix(ρ_M), not NF(→_ρ), because the partition is def
 ### Closure and Partition Theorems
 
 ### ↓_M is ρ_M-Closed
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T1 | `↓-Closed` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T1 | `↓-Closed` |  | **Novel** | ∅ |
 **Synopsis:** The convergent aspect ↓_M is closed under the projection operator: if x ∈ ↓_M and x reduces to y, then y ∈ ↓_M with d_M(y) = d_M(x) − 1. Reduction always moves toward the fixed-point set, never away from it. This is the monotone-depth property of the projection operator.
 
 **Source:** CRPT; from [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m) + [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2488,9 +2488,9 @@ The aspect operators use Fix(ρ_M), not NF(→_ρ), because the partition is def
 so ρ_M(x) ∈ ↓_M. ∎
 
 ### ∞_M is ρ_M-Closed
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T2 | `∞-Closed` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T2 | `∞-Closed` |  | **Novel** | ∅ |
 **Synopsis:** The persistent aspect ∞_M is also closed under the projection operator: if x ∈ ∞_M then ρ_M(x) ∈ ∞_M. Once an orbit enters the persistent aspect it never leaves. This closure makes ↓_M and ∞_M invariant under the projection operator.
 
 **Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2503,9 +2503,9 @@ so ρ_M(x) ∈ ↓_M. ∎
 But then m+1 witnesses x ∈ ↓_M, contradicting x ∈ ∞_M. ∎
 
 ### Partition
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T3 | `Part` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T3 | `Part` |  | **Novel** | ∅ |
 **Synopsis:** The aspect partition theorem: 𝒰_M = ↓_M ⊔ ∞_M is an exhaustive disjoint partition. Every element is either in the convergent aspect or the persistent aspect, with no overlap. This follows from the definition of ↓_M and ∞_M as complements.
 
 **Source:** CRPT; from [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m) + [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m).
@@ -2520,9 +2520,9 @@ middle on the predicate x ∈ ↓_M. Disjointness: immediate from the definition
 
 ### The Aspect Partition Is a Tautology
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R3 | `Part-Taut` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R3 | `Part-Taut` | | **Novel** | ∅ |
 **Synopsis:** The aspect partition is a logical tautology given the definitions — stated as a theorem only for citability; it consumes no axiom.
 
 **Source:** CRPT; from [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
@@ -2534,9 +2534,9 @@ no axiom. It is stated as a theorem (rather than a remark) only because it is a
 named result that appears in cross-references.
 
 ### PA-WN Gives Terminating-Path Witnesses
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T4 | `WN-Tot` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T4 | `WN-Tot` |  | **Specialized** | ↪ |
 **Synopsis:** Under PA-WN, every element has a terminating path to a normal form under the reduction relation. This is a direct consequence of PA-WN and confirms that the convergent aspect is total when ∞_M = ∅.
 
 **Source:** Baader & Nipkow [1998] §2.3 — weak normalisation; restates [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) over [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
@@ -2548,9 +2548,9 @@ terminating →_ρ-path from x to some normal form y. No additional derivation i
 needed. ∎
 
 ### PA-NWF ⟹ νT_{ρ,M} ≠ ∅
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T5 | `NWF-NE` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T5 | `NWF-NE` |  | **Specialized** | ↪ |
 **Synopsis:** Under PA-NWF, the persistent aspect ∞_M is non-empty. This is the minimal content of the non-well-founded axiom.
 
 **Source:** Aczel [1988] Ch. 1 — non-well-foundedness; restates [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) over [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m).
@@ -2565,9 +2565,9 @@ Therefore the persistent aspect is non-empty. ∎
 
 ### Discernibility: Aspect
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R4 | `Disc-Aspect` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R4 | `Disc-Aspect` | | **Derived** | ≅∘ |
 **Synopsis:** Reading the aspect partition as a discernibility classification.
 
 **Source:** CRPT; from [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m) + [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m).
@@ -2583,9 +2583,9 @@ continuously reveals or cycles through distinctions).
 ### The Two-Aspect Completeness Theorem
 
 ### Aspect Completeness — Two Aspects Exactly
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T6 | `Asp-Compl` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T6 | `Asp-Compl` |  | **Novel** | ∅ |
 **Synopsis:** Under PA-WN, every element has a terminating path to a normal form. This is a direct restatement of PA-WN: the axiom asserts that the convergent aspect is all of 𝒰_M when ∞_M = ∅, or that every element in ↓_M has a terminating reduction path.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
@@ -2635,9 +2635,9 @@ existing aspect, determined by CFix(ρ_M) (convergent case) or orbit containment
 (persistent case). Therefore exactly two aspects exist on any fixed instance M. ∎
 
 ### Aspect Notation - Canonical
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R5 | `Asp-Nota` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R5 | `Asp-Nota` |  | **Novel** | ∅ |
 **Synopsis:** The canonical aspect notation: ↓_M (convergent) and ∞_M (persistent) are the primary CRPT notations. The fixed-point theory notations μT_{ρ,M} and νT_{ρ,M} are alternative formal definitions equivalent to ↓_M and ∞_M respectively, used when the fixed-point theoretic perspective clarifies a proof.
 
 **Source:** CRPT; notation for [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m) + [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m).
@@ -2655,9 +2655,9 @@ Formal notation in proofs (when fixed-point theory requires precision):
 The aspect symbols are canonical: ↓_M and ∞_M are used throughout CRPT.
 
 ### Vertical vs Horizontal Infinity: Why σ-Structure is NOT a Third Aspect
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R6 | `Vert-Horiz` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R6 | `Vert-Horiz` |  | **Derived** | ≅∘ |
 **Synopsis:** This remark establishes that the structural relation →_σ does not create a third aspect. Elements connected horizontally (within the same fiber via →_σ) are already classified as convergent or persistent by their position relative to Fix(ρ_M). Horizontal connectivity is not a new aspect; it is a within-aspect structural property.
 
 **Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
@@ -2697,9 +2697,9 @@ Elements can be:
 ## Infinity Duality: Formal Characterization
 
 ### Horizontal-Vertical Infinity Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T7 | `Inf-Dual` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T7 | `Inf-Dual` | | **Novel** | ∅ |
 **Synopsis:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. An instance with no persistent elements necessarily has trivial fiber structure.
 
 **Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -2747,9 +2747,9 @@ regardless of whether elements within f had infinite σ-structure. The entire ho
 
 ### The Infinity Cycle
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R7 | `Infinity-Cycle` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R7 | `Infinity-Cycle` | | **Novel** | ∅ |
 **Synopsis:** Horizontal (σ-branching within a fiber) and vertical (unbounded composition depth) infinity are dual facets of one phenomenon, transformed into one another at successive tower levels.
 
 **Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
@@ -2765,9 +2765,9 @@ This explains why:
 
 ### Inf-Dual Dependency Note
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R8 | `InfDual-DepNote` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.9.R8 | `InfDual-DepNote` | | **Derived** | ≅∘ |
 **Synopsis:** Dependency note: Inf-Dual's proof consumes the R6 Reification apparatus (Reify-Def, Fix-Bas, NFC-TInv); the dependency is forward but acyclic, so the anchor structure stays well-founded.
 
 **Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -2785,9 +2785,9 @@ while proof dependencies remain fully internal to this anchor.
 ## Aspect Exhaustiveness: No Third Paradigm
 
 ### Aspect Exhaustiveness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T8 | `Asp-Exh` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T8 | `Asp-Exh` | | **Novel** | ∅ |
 **Synopsis:** The aspect exhaustion theorem confirms ↓_M ∪ ∞_M = 𝒰_M: every element is either convergent or persistent, with no third possibility. This follows from the universal aspect dichotomy (R0.2.T1) instantiated to the CRPT projection operator.
 
 **Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification); instance of [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy).
@@ -2827,9 +2827,9 @@ No appeal to PA-WN or PA-NWF is needed — the partition is a property of the
 definitions, not of any axiom. ∎
 
 ### Axiom Coverage
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T9 | `Ax-Cov` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T9 | `Ax-Cov` |  | **Novel** | ∅ |
 **Synopsis:** The axiom coverage theorem: the convergent-aspect axioms (PA-WN, PA-Conf, PA-Fix) and persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach), together with the Gateway structure (→_σ interface), cover all structurally distinct cases of the aspect partition.
 
 **Source:** CRPT; from [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness); instance of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage).
@@ -2873,9 +2873,9 @@ The three categories are exhaustive because every element of 𝒰 is in ↓_M or
 ([`Asp-Compl` (R1.9.T6)](CRPT_OMEGA_TOWER_R1.md#aspect-completeness--two-aspects-exactly)), and every property either concerns one aspect or their interaction. ∎
 
 ### No Third Paradigm Within the Substrate Interface
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T10 | `No-3rd` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.9.T10 | `No-3rd` |  | **Novel** | ∅ |
 **Synopsis:** The no-third-aspect theorem: there is no consistent axiom system that would introduce a third aspect beyond ↓_M and ∞_M. Any proposed third class 𝒫_M would either be a subset of ↓_M, a subset of ∞_M, or empty — the aspect dichotomy is logically exhaustive.
 
 **Source:** CRPT; from [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness).
@@ -2930,9 +2930,9 @@ CRPT's scope. The scope distinction is explicit.
 ### Partial Order: ρ_M-Reachability
 
 ### ρ_M-Reachability Preorder
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.10.D1 | `≤_ρ` | ≤_ρ | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.10.D1 | `≤_ρ` | ≤_ρ | **Specialized** | ↪ |
 **Synopsis:** The derivation-height poset (↓_M, ≤_ρ) orders elements of the convergent aspect by their derivation height. This is a well-founded partial order: every non-empty subset has a minimal element (fixed points, at depth 0). It is the induction measure for all structural arguments in R2–R6.
 
 **Source:** Cousot & Cousot [1977] POPL — approximation ordering; reframed over [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -2944,9 +2944,9 @@ x ≤_ρ y :⟺ ∃k ∈ ℕ : ρ_M^k(x) = y
 the reflexive-transitive relation "y is reachable from x by ρ_M iteration."
 
 ### ≤_ρ is a Partial Order under PA-Conf
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.10.L1 | `≤ρ-PO` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.10.L1 | `≤ρ-PO` |  | **Specialized** | ↪ |
 **Synopsis:** The derivation-height order ≤_ρ on ↓_M is a partial order: it is reflexive (d_M(x) ≤ d_M(x)), antisymmetric (x ≤_ρ y and y ≤_ρ x implies d_M(x) = d_M(y)), and transitive. Well-foundedness follows from the fact that d_M takes values in ℕ, which has no infinite descending chains.
 
 **Source:** Cousot & Cousot [1977] POPL — order verification; applied to [`≤_ρ` (R1.10.D1)](CRPT_OMEGA_TOWER_R1.md#ρ_m-reachability-preorder) under [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser).
@@ -2969,9 +2969,9 @@ Under PA-Conf (Church-Rosser),
 
 ### Antisymmetry of ≤_ρ
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.10.R1 | `leq-Antisym` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.10.R1 | `leq-Antisym` | | **Novel** | ∅ |
 **Synopsis:** Antisymmetry of ≤_ρ comes from determinism of ρ_M and finite reachability of fixpoints; PA-Conf appears in the hypothesis only for uniform citation, not as a logical need.
 
 **Source:** CRPT; from [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -2985,9 +2985,9 @@ downstream uses (the reachability poset interacts with Church-Rosser uniqueness 
 ### Rank Function Definition
 
 ### Rank Function / Derivation Height, notation d_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.10.D2 | `d_M` | d_M | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.10.D2 | `d_M` | d_M | **Reframed** | ≈ |
 **Synopsis:** The derivation height d_M(x) counts the minimum ρ_M-steps needed to reach Fix(ρ_M) from x. Depth 0 = already a fixed point; depth 1 = boundary layer (H_O = ⊤ in R2). This gives ↓_M a well-founded rank ordering used throughout the horizon theory.
 
 **Source:** Baader & Nipkow [1998] §2.1 (derivation length / ARS rank); reframed as the derivation height d_M(x) = min{n | ρ_M^n(x) ∈ Fix(ρ_M)}, defined on the convergent aspect, with the strict orbit-monotone property.
@@ -3012,9 +3012,9 @@ to collapse x down to its canonical abstraction CFix(ρ_M)(x).
 
 ### Domain of Derivation Height
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.10.R2 | `dM-Domain` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.10.R2 | `dM-Domain` | | **Novel** | ∅ |
 **Synopsis:** The derivation height is defined exactly on the convergent aspect: for persistent x the defining set is empty and d_M(x) is undefined — its persistent counterpart is the reachability depth n_M.
 
 **Source:** CRPT; from [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -3026,9 +3026,9 @@ empty, so d_M(x) is undefined. The rank function has no meaning for persistent/d
 
 ### Derivation Height in the Native Framework
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.10.R3 | `dM-Native` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.10.R3 | `dM-Native` | | **Derived** | ≅∘ |
 **Synopsis:** How derivation height extends across both aspects in the native framework.
 
 **Source:** CRPT; from [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
@@ -3048,9 +3048,9 @@ In the native aspect-stratified setting (R1.2–R1.5, [`Asp-Strat` (R1.9.D3)](CR
 [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) transfers: derivation height is well-defined on all of 𝒰, with ℕ-values on ↓_M and ∞ on ∞_M. The instance includes the persistent aspect via this extension.
 
 ### d_M is Well-Defined on μT_{ρ,M}
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.10.T1 | `d-WD` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.10.T1 | `d-WD` |  | **Imported** | ≅ |
 **Synopsis:** The derivation height d_M(x) is well-defined on the convergent aspect: for every x ∈ ↓_M the set {n | ρ_M^n(x) ∈ Fix(ρ_M)} is non-empty, so its minimum d_M(x) ∈ ℕ exists.
 
 **Source:** Baader & Nipkow [1998] — well-definedness of reduction length.
@@ -3062,9 +3062,9 @@ non-empty. ℕ is well-ordered, so every non-empty subset of ℕ has a minimum.
 Therefore min S(x) exists and equals d_M(x). ∎
 
 ### Strict Depth Decrease
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.10.T2 | `Depth-Dec` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.10.T2 | `Depth-Dec` |  | **Imported** | ≅ |
 **Synopsis:** Strict depth decrease: for a non-fixpoint convergent element, one projection step reduces derivation height by exactly one — d_M(ρ_M(x)) = d_M(x) − 1. The height strictly decreases along every ρ_M-orbit until the fixpoint is reached.
 
 **Source:** Baader & Nipkow [1998] — strict decrease of reduction length.
@@ -3080,9 +3080,9 @@ Suppose d_M(ρ_M(x)) = j < k-1. Then ρ_M^j(ρ_M(x)) = ρ_M^{j+1}(x) ∈ Fix(ρ_
 with j+1 < k. This contradicts k = min S(x). So d_M(ρ_M(x)) = k-1. ∎
 
 ### Fixpoints have Depth Zero
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.10.T3 | `Fix-D0` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.10.T3 | `Fix-D0` |  | **Imported** | ≅ |
 **Synopsis:** Fixpoints have depth zero: d_M(x) = 0 for every x ∈ Fix(ρ_M), since ρ_M^0(x) = x already lies in Fix(ρ_M). This is the base case of the derivation-height clock.
 
 **Source:** Baader & Nipkow [1998] — normal forms have reduction length zero.
@@ -3092,9 +3092,9 @@ For x ∈ Fix(ρ_M): d_M(x) = 0.
 *Proof.* ρ_M⁰(x) = x ∈ Fix(ρ_M), so 0 ∈ S(x) and d_M(x) = min S(x) = 0. ∎
 
 ### d_M is a Well-Founded Measure on μT_{ρ,M}
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R1.10.C1 | `d-WFM` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R1.10.C1 | `d-WFM` |  | **Imported** | ≅ |
 **Synopsis:** The derivation height induces a well-founded measure on ↓_M: every non-empty subset of ↓_M has a minimal element under ≤_ρ (namely, any element with the minimum d_M value in the subset). This makes structural induction on d_M valid.
 
 **Source:** Baader & Nipkow [1998]; Tarski [1955] — well-founded measure for induction.
@@ -3115,9 +3115,9 @@ measure: derivation height strictly decreases along ρ_M-orbits in μT_{ρ,M}.
 ### Definition
 
 ### Canonical Normal Form Map — Native Form
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.11.D1 | `CFix-NM` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.11.D1 | `CFix-NM` |  | **Novel** | ∅ |
 **Synopsis:** The canonical fixpoint map CFix(ρ_M)(x) = ρ_M^{d_M(x)}(x) is the unique fixed point reachable from x by the canonical number of projection steps. This is the explicit computation that the canonical form map performs.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -3137,9 +3137,9 @@ where the limit for ∞_M elements is taken in the instance topology 𝒯 specif
 
 ### Existence and Uniqueness (Native Form)
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R1 | `CFix-ExUniq-Nat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R1 | `CFix-ExUniq-Nat` | | **Novel** | ∅ |
 **Synopsis:** Existence and uniqueness of the canonical form in native (both-aspect) form.
 
 **Source:** CRPT; from [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence) + [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep).
@@ -3160,9 +3160,9 @@ The definition unifies both aspects: CFix(ρ_M) is a total function on 𝒰, wit
 
 ### Discernibility: Canonical Form
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R2 | `Disc-CFix` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R2 | `Disc-CFix` | | **Derived** | ≅∘ |
 **Synopsis:** Reading CFix(ρ_M)(x) as the canonical discernible representative of x.
 
 **Source:** CRPT; from [`CFix-NM` (R1.11.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-normal-form-map--native-form).
@@ -3178,9 +3178,9 @@ is injective on equivalence classes, ensuring that no discernible information is
 ### Existence and Uniqueness
 
 ### CNF Existence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.11.T1 | `CNF-Ex` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.11.T1 | `CNF-Ex` |  | **Specialized** | ↪ |
 **Synopsis:** Canonical form existence: every convergent element reaches a normal form — for x ∈ ↓_M, ρ_M^{d_M(x)}(x) ∈ NF(→_ρ). Hence the canonical form CFix(ρ_M)(x) exists and is a genuine normal form.
 
 **Source:** Baader & Nipkow [1998] §6.1 — normal-form existence under weak normalisation; applied to [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
@@ -3192,9 +3192,9 @@ Fix(ρ_M) = NF(→_ρ) by [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). 
 
 ### Fix = NF Unconditionally
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R3 | `FixNF-Uncond` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R3 | `FixNF-Uncond` | | **Novel** | ∅ |
 **Synopsis:** Fix(ρ_M) = NF(→_ρ) holds unconditionally by the strengthened C1, so canonical forms are normal forms in every setting, not only under PA-WN.
 
 **Source:** CRPT; from [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
@@ -3205,9 +3205,9 @@ Fix(ρ_M) = NF(→_ρ) unconditionally ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1
 C1 condition). So ρ_M^{d_M(x)}(x) ∈ Fix(ρ_M) = NF(→_ρ) in all settings.
 
 ### CNF Uniqueness — Orbit-Scoped Uniqueness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.11.T2 | `CNF-Uniq` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.11.T2 | `CNF-Uniq` | | **Novel** | ∅ |
 **Synopsis:** Under PA-WN and scoped confluence, the canonical form map CNF_M(x) = ρ_M^{d_M(x)}(x) is the unique element of Fix(ρ_M) reachable from x. Two elements x, y have the same canonical form if and only if they are observationally equivalent (x ≃_M y).
 
 **Source:** CRPT; from [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation); background in Church & Rosser [1936], Baader & Nipkow [1998] §6.1.
@@ -3231,9 +3231,9 @@ Hence no two distinct normal forms can be reached along the ρ_M-orbit. ∎
 
 ### CNF-Uniq Is the Church–Rosser Theorem
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R4 | `CNFUniq-CR` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R4 | `CNFUniq-CR` | | **Novel** | ∅ |
 **Synopsis:** CNF-Uniq is exactly the Church–Rosser theorem for (𝒰_M, →_ρ): under PA-WN + PA-Conf the canonical form map is the normal-form function of a confluent, weakly normalising system.
 
 **Source:** CRPT; from [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness); background in Baader & Nipkow [1998].
@@ -3245,9 +3245,9 @@ for the abstract reduction system (𝒰_M, →_ρ). Under PA-WN + PA-Conf, CFix(
 well-defined total function μT_{ρ,M} → NF(→_ρ).
 
 ### CNF Stability
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.11.T3 | `CNF-Stab` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.11.T3 | `CNF-Stab` |  | **Specialized** | ↪ |
 **Synopsis:** Canonical form stability (idempotence): applying the canonical form map to a canonical form returns it unchanged — CFix(ρ_M)(CFix(ρ_M)(x)) = CFix(ρ_M)(x). Canonical forms are fixed points of the abstraction map.
 
 **Source:** Baader & Nipkow [1998] §6.1 — idempotence of normalisation; applied to [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence).
@@ -3259,9 +3259,9 @@ so ρ_M(CFix(ρ_M)(x)) = CFix(ρ_M)(x). Then d_M(CFix(ρ_M)(x)) = 0 ([`Fix-D0` (
 CFix(ρ_M)(CFix(ρ_M)(x)) = ρ_M⁰(CFix(ρ_M)(x)) = CFix(ρ_M)(x). ∎
 
 ### of the Church-Rosser Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R1.11.C1 | `CR-Cor` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R1.11.C1 | `CR-Cor` |  | **Specialized** | ↪ |
 **Synopsis:** The canonical representative corollary: for each fiber NFC_M(f), the element f itself is the canonical representative — the unique element of NFC_M(f) ∩ Fix(ρ_M). The fixed point f is simultaneously a member of its own fiber and the fiber's canonical form.
 
 **Source:** Church & Rosser [1936]; applied to [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m) + [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence).
@@ -3275,9 +3275,9 @@ immediately from the definitions and the Church-Rosser theorem ([`CNF-Uniq` (R1.
 
 ### Provenance of the CR Corollary
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R5 | `CRCor-Prov` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R5 | `CRCor-Prov` | | **Derived** | ≅∘ |
 **Synopsis:** Provenance note: CR-Cor is a direct consequence of the Church–Rosser theorem applied to ρ_M — imported, not novel.
 
 **Source:** CRPT; from [`CR-Cor` (R1.11.C1)](CRPT_OMEGA_TOWER_R1.md#of-the-church-rosser-theorem).
@@ -3293,9 +3293,9 @@ immediately from the definitions and the Church-Rosser theorem ([`CNF-Uniq` (R1.
 All ingredients are established in §R1.2–R1.5–6. No new axioms are introduced.
 
 ### Level-0 Abstraction
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.11.D2 | `Abs-R0` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.11.D2 | `Abs-R0` |  | **Novel** | ∅ |
 **Synopsis:** The abstraction quotient at R1 (restated from R0): the map x ↦ NFC_M(CNF_M(x)) sends each element to its fiber equivalence class. This is the same construction as the R0 quotient 𝒰/≃_π instantiated to the CRPT projection operator.
 
 **Source:** CRPT; restates the R0 abstraction ([`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence)) via [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form).
@@ -3311,9 +3311,9 @@ Abs_M(x) := CFix(ρ_M)(x)
 where CFix(ρ_M) is the canonical normal form map of [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
 
 ### Abstraction = Recursive Projection
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.11.T4 | `Abs=RP` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.11.T4 | `Abs=RP` |  | **Novel** | ∅ |
 **Synopsis:** Abstraction equals recursive projection: the abstraction map Abs_M(x) is computed by iterating ρ_M — ρ_M^{d_M(x)}(x) on ↓_M (reaching the fixpoint) and lim_{n→∞} ρ_M^n(x) on ∞_M (the topological limit). Abstraction is recursive projection to the canonical form.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m).
@@ -3348,9 +3348,9 @@ iteration to a fixpoint (↓_M) or infinite iteration to a topological limit (�
 
 ### Why "Recursive Projection"
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R6 | `Why-RecProj` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R6 | `Why-RecProj` | | **Derived** | ≅∘ |
 **Synopsis:** Why the term "recursive projection" is precise.
 
 **Source:** CRPT; from [`CNF-Stab` (R1.11.T3)](CRPT_OMEGA_TOWER_R1.md#cnf-stability).
@@ -3368,9 +3368,9 @@ canonical representative. Together they yield the abstraction map Abs_M = CFix(�
 ### WF-Canon: Complete Proofs
 
 ### WF-Canon Complete Proof
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.11.T5 | `WF-Canon-Pf` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.11.T5 | `WF-Canon-Pf` |  | **Novel** | ∅ |
 **Synopsis:** The well-founded canonicalisation proof: under PA-WN and scoped confluence, the canonical form map CNF_M is well-defined on all of ↓_M. The proof proceeds by well-founded induction on derivation height: the base case (fixed points) is immediate, and the inductive step uses scoped confluence to show all reduction paths from x agree on their canonical form.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence) + [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness).
@@ -3409,9 +3409,9 @@ Therefore every fixpoint is the CFix-image of itself, witnessed by itself. ∎
 
 ### CFix Is Surjective onto Fix(ρ_M)
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R7 | `CFix-Surj` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.11.R7 | `CFix-Surj` | | **Novel** | ∅ |
 **Synopsis:** CFix(ρ_M) : ↓_M → Fix(ρ_M) is surjective — immediate from Fix(ρ_M) ⊆ ↓_M (fixpoints have depth 0, [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero)), with no instance-specific assumptions.
 
 **Source:** CRPT; from [`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-canon-complete-proof) + [`Fix-D0` (R1.10.T3)](CRPT_OMEGA_TOWER_R1.md#fixpoints-have-depth-zero).
@@ -3436,9 +3436,9 @@ are required.
 
 
 ### Normal-Form Fiber — Native Form
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.12.D1 | `NFC-NM` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.12.D1 | `NFC-NM` |  | **Novel** | ∅ |
 **Synopsis:** The normal-form fiber NFC_M(f) is the complete preimage of fixed point f under the canonical form map: NFC_M(f) = {x ∈ 𝒰_M | CNF_M(x) = f}. This is the named partition block corresponding to f, containing every element whose projection orbit terminates at f. Fibers partition ↓_M into disjoint observable equivalence classes.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -3458,9 +3458,9 @@ the canonical pre-image (normal-form or limit-point fiber) of y: the set of all 
 Together: NFC_M(y) partitions 𝒰 by destination (normal forms or limits).
 
 ### Church-Rosser Orbit Equivalence, notation ≃_M
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R1.12.D2 | `≃_M` | ≃_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R1.12.D2 | `≃_M` | ≃_M | **Novel** | ∅ |
 **Synopsis:** Observable (orbit) equivalence: x ≃_M y holds when x and y share the same canonical form, CFix(ρ_M)(x) = CFix(ρ_M)(y). It is total and unconditional on ↓_M (CFix is the finitary normal form). On ∞_M, CFix is the topological limit and so requires PA-WN_top; without it the aspect-general observable equivalence is persistent orbit equivalence ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), with which ≃_M agrees on the PA-WN_top sub-class.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -3477,9 +3477,9 @@ x and y are *orbit-equivalent* if they have the same canonical normal form (or l
 
 ### ≃_M and Orbit-Coincidence
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.12.R1 | `EquivM-OrbitCoin` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.12.R1 | `EquivM-OrbitCoin` | | **Novel** | ∅ |
 **Synopsis:** Under PA-Conf, ≃_M coincides with the orbit-coincidence characterisation ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)) and extends directly to the native aspect-stratified setting.
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient).
@@ -3489,9 +3489,9 @@ x and y are *orbit-equivalent* if they have the same canonical normal form (or l
 Under PA-Conf, this definition is equivalent to the orbit-coincidence characterization ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)), and it extends directly to the native aspect-stratified setting. ≃_M is aspect-agnostic: it works identically on both finitary (↓_M) and topological (∞_M) aspects.
 
 ### ≃_M is an Equivalence Relation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.12.T1 | `≃-Eq` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.12.T1 | `≃-Eq` |  | **Novel** | ∅ |
 **Synopsis:** ≃_M is an equivalence relation: observable equivalence is reflexive, symmetric, and transitive on 𝒰_M — immediate from equality of canonical forms CFix(ρ_M).
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -3506,9 +3506,9 @@ Symmetry: if CFix(ρ_M)(x) = CFix(ρ_M)(y), then CFix(ρ_M)(y) = CFix(ρ_M)(x). 
 Transitivity: if CFix(ρ_M)(x) = CFix(ρ_M)(y) and CFix(ρ_M)(y) = CFix(ρ_M)(z), then CFix(ρ_M)(x) = CFix(ρ_M)(z). ✓ ∎
 
 ### Orbit-Coincidence Biconditional under PA-WN + PA-Conf
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R1.12.L1 | `Orb-Bic` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R1.12.L1 | `Orb-Bic` |  | **Novel** | ∅ |
 **Synopsis:** Orbit-coincidence biconditional: for convergent x, y, they have the same canonical form iff their orbits reach a common reduct — CFix(ρ_M)(x) = CFix(ρ_M)(y) ⟺ ∃z with x →_ρ* z and y →_ρ* z. This is the Church-Rosser characterization underlying ≃_M.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-Conf (R1.2.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-conf--confluence--church-rosser) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -3526,9 +3526,9 @@ CFix(ρ_M)(x) = CFix(ρ_M)(y) ⟺ ∃z ∈ 𝒰 : x →_ρ* z ∧ y →_ρ* z
 (⇐) Let z satisfy x →_ρ* z and y →_ρ* z. By PA-WN, pick c₁ ∈ NF(→_ρ) with z →_ρ* c₁; composing paths gives x →_ρ* c₁ and y →_ρ* c₁. Since x →_ρ* CFix(ρ_M)(x) (by [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection)) and CFix(ρ_M)(x) ∈ NF(→_ρ), PA-Conf applied to x yields w with CFix(ρ_M)(x) →_ρ* w and c₁ →_ρ* w. Both CFix(ρ_M)(x) and c₁ are normal forms, so they cannot reduce further; hence w = CFix(ρ_M)(x) = c₁. By the identical argument applied to y, CFix(ρ_M)(y) = c₁. Therefore CFix(ρ_M)(x) = CFix(ρ_M)(y). ✓ ∎
 
 ### CNF-Fiber = Church-Rosser Quotient
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.12.T2 | `CNF=CR` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R1.12.T2 | `CNF=CR` | | **Derived** | ≅∘ |
 **Synopsis:** The canonical representative fiber theorem: CNF_M(x) = CNF_M(y) if and only if x ≃_M y. This is the fundamental connection between the canonical form computation and observational equivalence. The canonical form map is exactly the quotient map from 𝒰_M to its observational equivalence classes.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form); background in Church & Rosser [1936], Baader & Nipkow [1998] §2.7.
@@ -3544,9 +3544,9 @@ That is, the CNF-equality relation ≃_M ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_
 *Proof.* x ≃_M y iff CFix(ρ_M)(x) = CFix(ρ_M)(y) by [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). By [`Orb-Bic` (R1.12.L1)](CRPT_OMEGA_TOWER_R1.md#orbit-coincidence-biconditional-under-pa-wn--pa-conf), CFix(ρ_M)(x) = CFix(ρ_M)(y) iff ∃z ∈ 𝒰 : x →_ρ* z ∧ y →_ρ* z. The composition of these equivalences gives the stated biconditional. ∎
 
 ### Partition into NFC Classes — Native Form
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R1.12.C1 | `NFC-Part-NM` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R1.12.C1 | `NFC-Part-NM` |  | **Derived** | ≅∘ |
 **Synopsis:** The normal-form fiber partition at R1: the collection {NFC_M(f) | f ∈ Fix(ρ_M)} is a partition of ↓_M. Non-emptiness: each f ∈ NFC_M(f). Disjointness: NFC_M(f₁) ∩ NFC_M(f₂) = ∅ when f₁ ≠ f₂. Exhaustiveness: every x ∈ ↓_M belongs to NFC_M(CNF_M(x)). The index set of this partition is Fix(ρ_M) = Q_M.
 
 **Source:** CRPT; from [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form) + [`≃-Eq` (R1.12.T1)](CRPT_OMEGA_TOWER_R1.md#_m-is-an-equivalence-relation).

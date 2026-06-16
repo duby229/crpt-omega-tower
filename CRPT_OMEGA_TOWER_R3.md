@@ -11,9 +11,9 @@ that characterizes the behavioral essence of any element's orbit under ρ_M. It 
 trajectory weighting, structural classification, and aspect membership into a unified behavioral signature.
 
 ### Connection to PA-Prod Observable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.1.R1 | `Prod-Conn` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.1.R1 | `Prod-Conn` |  | **Novel** | ∅ |
 **Synopsis:** The Observable(y) predicate used in PA-Prod is the existential shadow of the path-valuation (PV) observable: PA-Prod's Observable Contract (OC-1/OC-2) guarantees every non-fixpoint ρ_M-step carries non-zero trajectory weight, so the behavioral signature PV(orbit(x)) is well-defined on all orbits in both ↓_M and ∞_M.
 
 **Source:** CRPT; from [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
@@ -32,9 +32,9 @@ the structural guarantee — no silent divergence, no degenerate trajectory weig
 is universal.
 
 ### Coalgebraic Observable / Behavioral Functor
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.1.D1 | `Behav-F` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.1.D1 | `Behav-F` |  | **Imported** | ≅ |
 **Synopsis:** The behavioral functor maps each CRPT instance to its observable triple and maps each homomorphism to the corresponding map between behavioral spaces. Its naturality is scoped, not global: the semantic residue (aspect, canonical class) commutes with every instance homomorphism ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)), while the full triple does not — PV and H are finer than ≃_M and unconstrained by the homomorphism conditions ([`Obs-Pres` (R3.1.T3)](CRPT_OMEGA_TOWER_R3.md#observer-preservation-profile)).
 
 **Source:** Rutten [2000] *Universal coalgebra* — coalgebraic observable / behavioural functor.
@@ -55,9 +55,9 @@ transformation" applies, in CRPT, to the semantic component.
 ### Path Valuation (Trajectory Observable)
 
 ### Path Valuation / Weighted Trajectory Observable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.1.D2 | `PV-Obs` |  | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.1.D2 | `PV-Obs` |  | **Reframed** | ≈ |
 **Synopsis:** The point-value observer assigns a numerical observable value to each element based solely on its current projection-orbit position: the canonical form, derivation height, and horizon profile at that point. It is the simplest observer type — it sees only the element itself, not its history or context.
 
 **Source:** Eilenberg [1974]; Droste, Kuich & Vogler [2009] — weighted path / semiring valuation, reframed as the point-value projection observable.
@@ -87,9 +87,9 @@ The interpretation depends on context:
 ### Horizon Classifier (Structural Observable)
 
 ### Horizon Classifier / Structural Observable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.1.D3 | `HC-Obs` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.1.D3 | `HC-Obs` |  | **Derived** | ≅∘ |
 **Synopsis:** The horizon-constrained observer is a point-value observer that is additionally constrained by the horizon profile: its output changes discontinuously at the H_O boundary (depth 1) and at H_S transitions. This instances observers that react to structural branching.
 
 **Source:** CRPT; from [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -115,9 +115,9 @@ at a non-injective collapse point? Is the collapse ambiguous (indistinguishable)
 ### Aspect Discriminator (Persistence Observable)
 
 ### Aspect Discriminator / Persistence Observable
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.1.D4 | `AD-Obs` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.1.D4 | `AD-Obs` |  | **Novel** | ∅ |
 **Synopsis:** The aspect-dependent observer uses different observation strategies for convergent and persistent elements: induction-based observation for ↓_M elements and coinduction-based observation for ∞_M elements. This is the canonical CRPT observer, implementing the native aspect stratification at the observational level.
 
 **Source:** CRPT; from the aspect partition (`Asp-Strat` R1.9.D3).
@@ -143,9 +143,9 @@ from aperiodic ones (NWF).
 ### The observable triple as Unified Observable
 
 ### Coalgebraic Observable Triple
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.1.D5 | `Obs-Triple` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.1.D5 | `Obs-Triple` | | **Novel** | ∅ |
 **Synopsis:** The observable triple 𝒪_M = (O_M, Gate_M, the orbit signature) is a formal characterisation of the observability structure inherent in instance M. It is not an external measurement device — it reveals the instance's own internal observability architecture. O_M specifies which elements are observable; Gate_M controls access between aspects; the orbit signature assigns comparable signatures to observable elements. Together they determine which elements can be distinguished by any query in the query signature.
 
 **Source:** CRPT; from [`PV-Obs` (R3.1.D2)](CRPT_OMEGA_TOWER_R3.md#path-valuation--weighted-trajectory-observable) + [`HC-Obs` (R3.1.D3)](CRPT_OMEGA_TOWER_R3.md#horizon-classifier--structural-observable) + [`AD-Obs` (R3.1.D4)](CRPT_OMEGA_TOWER_R3.md#aspect-discriminator--persistence-observable).
@@ -182,9 +182,9 @@ residue of 𝒪 is exactly the (aspect, canonical-form) datum recorded by the se
 [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm); the full observer refines it.
 
 ### Coalgebraic Observable is Fully Derived / Constructible
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.1.T1 | `Obs-Const` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.1.T1 | `Obs-Const` | | **Novel** | ∅ |
 **Synopsis:** The observable triple 𝒪_M = (PV, H, D) is fully derived from prior definitions with no new axioms: PV from the path valuation (R3.3), H from the six-class horizon partition (R2.2), D from the aspect partition (R1.9). The observer architecture is a consequence of the substrate, not an independent postulate.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
@@ -202,9 +202,9 @@ The observable triple 𝒪 = (PV, H, D) is constructible from prior definitions 
 All three components are functions defined on previously established structures. No new axioms. ✓ ∎
 
 ### Naturality of the Semantic Residue
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.1.T2 | `Obs-Nat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.1.T2 | `Obs-Nat` | | **Novel** | ∅ |
 **Synopsis:** The semantic projection is natural: for every instance homomorphism Φ : M₁ → M₂, the square Sem(Φ) ∘ π_sem^{M₁} = π_sem^{M₂} ∘ Φ commutes up to ≃ — aspects map to aspects and canonical classes to canonical classes. This is the precise naturality content of the behavioral functor; it lives on the ≃-quotient category, where Φ_E and Φ_ρ supply exactly the two commutations needed.
 
 **Source:** CRPT; from [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Asp-Nat` (R6.11.C1)](CRPT_OMEGA_TOWER_R6.md#naturality-of-aspect-partition).
@@ -228,9 +228,9 @@ cofinally and 𝒯-accumulation points to accumulation points where declared —
 class of x maps into that of Φ(x). Both components of π_sem commute; the square holds. ∎
 
 ### Observer Preservation Profile
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.1.T3 | `Obs-Pres` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.1.T3 | `Obs-Pres` | | **Novel** | ∅ |
 **Synopsis:** What instance homomorphisms preserve of the observable triple, component by component: the aspect D always; the canonical class up to ≃ always; the horizon class H and the path valuation PV in general not — no homomorphism condition constrains them, and ≃-equivalent elements already differ in H within a single instance. This preservation profile is exact: it states everything that is preserved and exhibits the failure for everything that is not.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) + [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) + [`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue).
@@ -262,9 +262,9 @@ false by design: the transportable content is exactly the semantic residue (D, c
 class) — the natural part ([`Obs-Nat` (R3.1.T2)](CRPT_OMEGA_TOWER_R3.md#naturality-of-the-semantic-residue)); H and PV are instance-relative observables.
 
 ### Coalgebraic Terminology & Origins
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.1.R2 | `Coal-Term` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.1.R2 | `Coal-Term` |  | **Specialized** | ↪ |
 **Synopsis:** This remark explains the three alternative names for the observable triple and why 'observable triple' is preferred. 'Orbit characterisation triple' emphasises the orbit-classification function. 'Behavioral signature' emphasises the behavioral identification role. 'observable triple' is preferred because it captures the epistemological role: it represents what can be known about an element by a projection-based observer.
 
 **Source:** Rutten [2000] *Universal Coalgebra*; De Nicola & Hennessy [1984] *Testing Equivalences for Processes*; applied to [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
@@ -283,9 +283,9 @@ Alternative terminology (all equivalent):
 
 ### Discernibility: observable triple
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.1.R3 | `Disc-Obs` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.1.R3 | `Disc-Obs` | | **Derived** | ≅∘ |
 **Synopsis:** Reading the observable triple as a discernibility extractor.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
@@ -311,9 +311,9 @@ This section is the principal place the structural relation →_σ is used. The 
 construction requires the enriched substrate (𝒰, →_ρ, →_σ, 𝒯).
 
 ### Gateway
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.2.D1 | `GW` | GW(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.2.D1 | `GW` | GW(x) | **Novel** | ∅ |
 **Synopsis:** The gateway GW(x) predicate identifies elements that serve as passage points between the convergent aspect ↓_M and the persistent aspect ∞_M. Gateway elements are observable from both sides of the aspect boundary. They are critical for the aspect-connectivity theorem: without gateways, the two aspects would be completely isolated from each other under observation.
 
 **Source:** CRPT; from the aspect partition (`Asp-Strat` R1.9.D3) + [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
@@ -337,9 +337,9 @@ consequence of them. It holds vacuously when ∞_M = ∅.
 
 ### Gateway Reachability vs. PA-Reach
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.2.R1 | `GR-vs-Reach` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.2.R1 | `GR-vs-Reach` | | **Novel** | ∅ |
 **Synopsis:** Gateway reachability (a →_σ property) versus PA-Reach (a ρ_M property).
 
 **Source:** CRPT; from [`GW` (R3.2.D1)](CRPT_OMEGA_TOWER_R3.md#gateway) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -355,9 +355,9 @@ Cross-aspect reachability necessarily uses →_σ rather than →_ρ, because �
 μT_{ρ,M} into μT_{ρ,M} ([`↓-Closed` (R1.9.T1)](CRPT_OMEGA_TOWER_R1.md#_m-is-ρ_m-closed)); this is why GR is stated over →_σ.
 
 ### Aspect Connectedness — RT
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.2.T1 | `Asp-Conn` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.2.T1 | `Asp-Conn` | | **Novel** | ∅ |
 **Synopsis:** The aspect connectivity theorem: under Gateway Reachability, every persistent element is reachable from some convergent element via a gateway. The two aspects are not completely separate worlds — there is always a →_σ-path from the well-founded side to any persistent element. This is a structural property of →_σ, independent of PA-Reach (which constrains ρ_M on ∞_M).
 
 **Source:** CRPT; from [`GW` (R3.2.D1)](CRPT_OMEGA_TOWER_R3.md#gateway) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
@@ -379,9 +379,9 @@ Under Gateway Reachability, μT_{ρ,M} and νT_{ρ,M} are
 ### Value Semiring
 
 ### Value Semiring V
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D1 | `VS` | V | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D1 | `VS` | V | **Imported** | ≅ |
 **Synopsis:** The value semiring V = (V, +, ·, 0, 1) is the coefficient domain for the projection valuation. Standard instances: (ℝ₊, +, ×, 0, 1) for real-valued weights, (ℕ, +, ×, 0, 1) for counting, (𝔹, ∨, ∧, ⊥, ⊤) for Boolean reachability. The projection valuation is parametric in the choice of semiring.
 
 **Source:** Kuich & Salomaa [1986], *Semirings, Automata and Languages* — value semirings; the coefficient domain of [`PV-WF` (R3.3.D4)](CRPT_OMEGA_TOWER_R3.md#projection-valuation--wf).
@@ -392,9 +392,9 @@ V = (V, +, ·, 0, 1) where (V, +, 0) is a commutative monoid, (V, ·, 1) is a mo
 (ℝ₊, +, ×, 0, 1); (ℕ, +, ×, 0, 1); (B, ∨, ∧, ⊥, ⊤) the Boolean semiring.
 
 ### Step Weighting
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D2 | `Step-W` | w(x, y) | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D2 | `Step-W` | w(x, y) | **Specialized** | ↪ |
 **Synopsis:** The step weighting function w assigns a semiring value to each single reduction step x →_ρ y. Multiplicative composition of step weights along a reduction path gives the weight of the entire path. The projection valuation accumulates these weights using the semiring multiplication.
 
 **Source:** Kuich & Salomaa [1986] — weighted transitions; applied to [`VS` (R3.3.D1)](CRPT_OMEGA_TOWER_R3.md#value-semiring-v) over →_ρ.
@@ -403,9 +403,9 @@ A *step weighting* is a function
 w : →_ρ → V assigning a value to each reduction step.
 
 ### Finite Reduction Histories
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D3 | `FRH` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D3 | `FRH` |  | **Specialized** | ↪ |
 **Synopsis:** The set of finite reduction histories ℋ_finite(x) from x is the tree of all finite reduction paths starting at x. Each node of the tree is a reduction step; each leaf is either a normal form or a maximal finite prefix. The projection valuation is defined by summing over all paths in this tree.
 
 **Source:** Baader & Nipkow [1998] — finite reduction sequences; Kuich & Salomaa [1986]; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -418,9 +418,9 @@ histories from x* is:
 The empty history ε_x has x₀ = x and n = 0.
 
 ### Projection Valuation — WF
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D4 | `PV-WF` |  | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D4 | `PV-WF` |  | **Reframed** | ≈ |
 **Synopsis:** The finite reduction history set ℋ_finite(x) and its path enumeration: paths in ℋ_finite(x) are finite sequences x = x₀ →_ρ x₁ →_ρ ... →_ρ xₙ. The empty path ε_x (length 0) has weight 1 (the semiring unit). The projection valuation is the sum of weights of all paths.
 
 **Source:** Kuich & Salomaa [1986] — weighted path valuation; reframed over [`FRH` (R3.3.D3)](CRPT_OMEGA_TOWER_R3.md#finite-reduction-histories) + [`Step-W` (R3.3.D2)](CRPT_OMEGA_TOWER_R3.md#step-weighting).
@@ -438,9 +438,9 @@ PV is the *multiplicative accumulation of step-weights* along the history.
 ### WF Projection Valuation
 
 ### PV-1: WF Existence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.3.T1 | `PV1` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.3.T1 | `PV1` | | **Novel** | ∅ |
 **Synopsis:** The Projection Valuation Theorem: for any semiring V and step-weighting function w, the projection valuation PV_M assigns to each element x ∈ ↓_M the sum PV_M(x) = Σ_{h ∈ ℋ_finite(x)} prod_i(w(hᵢ)) over all finite reduction histories from x. This valuation is well-defined (the sum is finite under PA-WN), invariant under ≃_M (observationally equivalent elements receive equal valuations), and strictly monotone under the projection operator.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + semiring valuations (Kuich & Salomaa [1986]).
@@ -461,9 +461,9 @@ Step 3 (PV-mult): PV(h₁ ∘ h₂) = ∏ w-values along h₁ then h₂ = PV(h�
 by associativity of · in V. ✓ ∎
 
 ### PV-1C: Orbit Valuation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R3.3.C1 | `PV1C` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R3.3.C1 | `PV1C` |  | **Derived** | ≅∘ |
 **Synopsis:** The projection valuation corollary: the projection valuation PV_M is the unique numerical function on 𝒰_M that is (1) invariant under ≃_M, (2) strictly monotone under the projection operator on ↓_M, and (3) constant on persistent orbits after stabilization. These three conditions characterise it up to rescaling.
 
 **Source:** CRPT; from [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -486,9 +486,9 @@ edges along the ρ_M-orbit) and finiteness by PA-WN. ✓ ∎
 ### NWF Projection Valuation
 
 ### Infinite Reduction Histories from x
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D5 | `IRH-x` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D5 | `IRH-x` |  | **Specialized** | ↪ |
 **Synopsis:** The persistent aspect projection valuation extends the finite-history valuation to elements of ∞_M using the scope conditions and the coinductive structure from PA-CoInd. For SC-1 elements, the persistent valuation converges to a limit determined by the periodic orbit's accumulated weight.
 
 **Source:** Baader & Nipkow [1998] — infinite reduction sequences; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m); the persistent counterpart of [`FRH` (R3.3.D3)](CRPT_OMEGA_TOWER_R3.md#finite-reduction-histories).
@@ -499,9 +499,9 @@ For x ∈ νT_{ρ,M}:
 ```
 
 ### PV∞ — NWF Valuation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.3.D6 | `PV∞` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.3.D6 | `PV∞` |  | **Novel** | ∅ |
 **Synopsis:** The infinite projection valuation PV∞(h) := lim_{n→∞} PV(h|_n) extends the projection valuation to infinite reduction histories by taking the limit of finite-prefix valuations in a topologised semiring.
 
 **Source:** CRPT; from [`PV-Obs` (R3.1.D2)](CRPT_OMEGA_TOWER_R3.md#path-valuation--weighted-trajectory-observable); topological extension.
@@ -516,9 +516,9 @@ PV∞(h) := lim_{n→∞} PV(h|_n)
 where h|_n is the finite prefix of h of length n.
 
 ### PV-2: NWF Existence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.3.T2 | `PV2` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.3.T2 | `PV2` |  | **Novel** | ∅ |
 **Synopsis:** Existence of the persistent valuation: under PA-NWF + PA-Prod + SC-1/2/3, the limit valuation PV∞(h) exists and is well-defined for every infinite history h ∈ ℋ_infinite(x). The finite-prefix valuations PV(h|_n) form a determined sequence whose stabilisation is guaranteed by the scope conditions; PV∞ is its limit. This is the persistent counterpart of the finite-history valuation [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence).
 
 **Source:** CRPT; from [`PV∞` (R3.3.D6)](CRPT_OMEGA_TOWER_R3.md#pv--nwf-valuation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Prod (R1.2.Ax6)](CRPT_OMEGA_TOWER_R1.md#pa-prod--productivity--guardedness--observable-content).
@@ -536,9 +536,9 @@ sequence PV(h|_n) stabilises or has a well-defined limiting product under the
 semiring's topology. ✓ ∎
 
 ### PV Duality — DU-3
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.3.T3 | `PV-Dual` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.3.T3 | `PV-Dual` |  | **Novel** | ∅ |
 **Synopsis:** The projection valuation duality theorem: the valuation of a convergent element factors through the valuation of its canonical form — PV_M(x) = w-path(x, CNF_M(x)) · PV_M^{fix}(CNF_M(x)), where w-path is the accumulated weight of the canonical reduction path and PV_M^{fix} is the valuation of the fixpoint's own (constant) history. Element valuation = path contribution times canonical-form contribution.
 
 **Source:** CRPT; from [`PV-WF` (R3.3.D4)](CRPT_OMEGA_TOWER_R3.md#projection-valuation--wf) + [`Step-W` (R3.3.D2)](CRPT_OMEGA_TOWER_R3.md#step-weighting) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -574,9 +574,9 @@ canonical path is the determined ρ_M-orbit. ∎
 
 
 ### Comparison, not joint assumption
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.4.R1 | `WN-NWF-Comp` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.4.R1 | `WN-NWF-Comp` |  | **Novel** | ∅ |
 **Synopsis:** PA-WN and PA-NWF are mutually exclusive only when stated as global axioms over an undifferentiated substrate; in aspect-stratified instances they coexist by scope, PA-WN ranging over the convergent aspect ↓_M and PA-NWF over the persistent aspect ∞_M.
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence); background in WF rewriting (Baader & Nipkow [1998]) and non-well-founded sets (Aczel [1988]).
@@ -600,9 +600,9 @@ theorems (DU-1 through DU-3 below) apply uniformly across all instance profiles;
 instances automatically receive aspect-stratified interpretations by this mechanism.
 
 ### ρ-Predecessor Operator
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.4.D1 | `Pre_ρ-14` | Pre_ρ(X) | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.4.D1 | `Pre_ρ-14` | Pre_ρ(X) | **Specialized** | ↪ |
 **Synopsis:** The ρ-predecessor operator Pre_ρ(X) := { x ∈ 𝒰_M | ρ_M(x) ∈ X } collects the elements whose one-step projection image lands in X. It is the projection-operator instance of the standard predecessor transformer.
 
 **Source:** Cousot & Cousot [1977] POPL — predecessor (pre-) operator; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -613,9 +613,9 @@ Pre_ρ(X) := { x ∈ 𝒰_M | ρ_M(x) ∈ X }.
 ```
 
 ### Aspect Fixpoint Operators
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.4.D2 | `Asp-FPO` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.4.D2 | `Asp-FPO` |  | **Specialized** | ↪ |
 **Synopsis:** The aspect fixpoint operators T_conv(X) := Fix(ρ_M) ∪ Pre_ρ(X) and T_pers(X) := (𝒰_M \ Fix(ρ_M)) ∩ Pre_ρ(X) are monotone transformers on (𝒫(𝒰_M), ⊆) whose least and greatest fixpoints reconstruct the convergent and persistent aspects.
 
 **Source:** Tarski [1955] — lattice fixpoint operators; applied to [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
@@ -628,9 +628,9 @@ T_pers(X) := (𝒰_M \ Fix(ρ_M)) ∩ Pre_ρ(X).
 ```
 
 ### Monotonicity of T_conv and T_pers
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R3.4.L1 | `T-Mono` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R3.4.L1 | `T-Mono` |  | **Specialized** | ↪ |
 **Synopsis:** Both aspect fixpoint operators T_conv and T_pers are monotone on (𝒫(𝒰_M), ⊆), so by Knaster–Tarski each has well-defined least and greatest fixpoints — the precondition for the aspect fixpoint construction.
 
 **Source:** Tarski [1955] — monotonicity (hypothesis of the Knaster–Tarski theorem); applied to [`Pre_ρ-14` (R3.4.D1)](CRPT_OMEGA_TOWER_R3.md#ρ-predecessor-operator).
@@ -641,9 +641,9 @@ T_conv and T_pers are monotone.
 preserves inclusion. Hence T_conv(X) ⊆ T_conv(Y) and T_pers(X) ⊆ T_pers(Y). ∎
 
 ### Aspects as Least/Greatest Fixpoints
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.4.T1 | `Asp-FP` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T1 | `Asp-FP` |  | **Specialized** | ↪ |
 **Synopsis:** Aspects as fixpoints: the convergent aspect ↓_M is the least fixpoint μT_conv and the persistent aspect ∞_M is the greatest fixpoint νT_pers of the aspect operators. This gives the aspect partition an order-theoretic (μ/ν) characterization.
 
 **Source:** Tarski [1955] — least/greatest fixpoints (μ/ν); applied to [`Asp-FPO` (R3.4.D2)](CRPT_OMEGA_TOWER_R3.md#aspect-fixpoint-operators), characterizing the aspects.
@@ -681,9 +681,9 @@ every x ∈ X: x ∉ Fix(ρ_M) and ρ_M(x) ∈ X. Iterating yields ρ_M^n(x) ∈
 for all n, so x ∈ O. Hence X ⊆ O. Therefore O = νT_pers. ∎
 
 ### RP-1 / CP-1 Convention
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.4.D3 | `RP-CP1` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.4.D3 | `RP-CP1` |  | **Specialized** | ↪ |
 **Synopsis:** The RP-1/CP-1 conventions name the two fixpoint disciplines of projection reasoning: RP-1 is convergent-aspect least-fixpoint reasoning through μT_conv, and CP-1 is persistent-aspect greatest-fixpoint reasoning through νT_pers.
 
 **Source:** Cousot & Cousot [1977] POPL — μ/ν fixpoint-reasoning conventions; applied to [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -692,9 +692,9 @@ for all n, so x ∈ O. Hence X ⊆ O. Therefore O = νT_pers. ∎
 `CP-1` denotes NWF greatest-fixpoint projection reasoning on (𝒫(𝒰_M), ⊆) through νT_pers.
 
 ### RP-2 / CP-2 Convention
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.4.D4 | `RP-CP2` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.4.D4 | `RP-CP2` |  | **Specialized** | ↪ |
 **Synopsis:** The RP-2/CP-2 conventions name the two proof principles: RP-2 is induction on derivation height over μT_{ρ,M}, and CP-2 is co-induction via Park's Lemma on T_pers (P ⊆ T_pers(P) ⟹ P ⊆ νT_pers).
 
 **Source:** Cousot & Cousot [1977] POPL — induction/coinduction conventions; Park [1981] for the coinduction principle; applied to [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
@@ -703,9 +703,9 @@ for all n, so x ∈ O. Hence X ⊆ O. Therefore O = νT_pers. ∎
 `CP-2` denotes co-induction via Park's Lemma on T_pers: P ⊆ T_pers(P) ⟹ P ⊆ νT_pers.
 
 ### DU-1: Fixpoint Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.4.T2 | `FP-Dual` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T2 | `FP-Dual` |  | **Specialized** | ↪ |
 **Synopsis:** Fixpoint duality (DU-1): convergent-aspect recursive projection builds least fixpoints μF, while persistent-aspect co-recursive projection builds greatest fixpoints νF; the two are order-duals (smallest pre-fixpoint vs largest post-fixpoint) by Knaster–Tarski. WF reasoning is least-fixpoint reasoning; NWF reasoning is greatest-fixpoint reasoning.
 
 **Source:** Tarski [1955], *A lattice-theoretical fixpoint theorem*; Cousot & Cousot [1977] POPL — μ/ν fixpoint duality; applied to [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints).
@@ -721,9 +721,9 @@ WF reasoning is least-fixpoint reasoning, and NWF reasoning is greatest-fixpoint
 reasoning. ∎
 
 ### DU-2: Induction/Co-Induction Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.4.T3 | `Ind-CoInd` |  | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T3 | `Ind-CoInd` |  | **Specialized** | ↪ |
 **Synopsis:** Induction/co-induction duality (DU-2): well-founded induction over derivation height (RP-2) on the least fixpoint ↓_M and Park-style coinduction (CP-2) on the greatest fixpoint ∞_M are formally dual proof principles, by Knaster–Tarski on the complete lattice (𝒫(𝒰_M), ⊆).
 
 **Source:** Knaster [1928]; Tarski [1955]; Park [1981] LNCS 104 — induction/coinduction duality; applied to [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints).
@@ -743,9 +743,9 @@ P ⊆ T_pers(P) ⟹ P ⊆ νT_pers. The two principles are dual by Knaster-Tarsk
 the complete lattice (𝒫(𝒰_M), ⊆). ∎
 
 ### DU-3: PV Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.4.T4 | `PV-Dual-14` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T4 | `PV-Dual-14` |  | **Novel** | ∅ |
 **Synopsis:** PV duality (DU-3): the WF path valuation PV (over finite histories) and the NWF limit valuation PV∞ (over infinite histories) are one construction at different granularities — PV∞(h) = lim_{n→∞} PV(h|_n). Finite and persistent valuation coincide in the limit.
 
 **Source:** Kuich & Salomaa [1986], *Semirings, Automata and Languages*; Eilenberg [1974], *Automata, Languages and Machines* Vol. A — formal-power-series valuations; applied to [`PV-WF` (R3.3.D4)](CRPT_OMEGA_TOWER_R3.md#projection-valuation--wf).
@@ -778,9 +778,9 @@ identical for convergent and persistent aspects. The sole structural difference 
 
 ### Fold–Unfold Correspondence
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.4.T5 | `Fold-Unfold` | | **Specialized** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T5 | `Fold-Unfold` | | **Specialized** | ↪ |
 **Synopsis:** The two aspects of the WF–NWF duality are exactly the initial-algebra / terminal-coalgebra (fold / unfold) duality of recursion-scheme theory, restricted to CRPT's projection operator. The convergent aspect ↓_M is the initial algebra μ — the home of the catamorphism (fold), realized by well-founded induction on d_M; the persistent aspect ∞_M is the terminal coalgebra ν — the home of the anamorphism (unfold), realized by the coinductive orbit trace. "Aspect" is CRPT's official name for the two sides; fold/unfold is the imported recursion-theoretic identity, proved here, so the name is earned, not borrowed.
 
 **Source:** Meijer, Fokkinga & Paterson [1991] *Functional Programming with Bananas, Lenses, Envelopes and Barbed Wire* — catamorphism/anamorphism (fold/unfold); Hagino [1987] — categorical data types, initial algebra / terminal coalgebra; Rutten [2000] — coalgebra/anamorphism; Tarski [1955] — μ/ν; Park [1981] — coinduction; restricted to [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints).
@@ -825,9 +825,9 @@ complete-classifier level ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnw
 
 
 ### PD-3: Depth Monotonicity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R3.5.C1 | `PD3` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R3.5.C1 | `PD3` |  | **Imported** | ≅ |
 **Synopsis:** Projection decrements derivation height by exactly one off the fixpoint set: for x ∈ μT_{ρ,M} \ Fix(ρ_M), d_M(ρ_M(x)) = d_M(x) − 1. Each projection step moves one rank closer to the canonical form.
 
 **Source:** Baader & Nipkow [1998] — depth monotonicity; via [`Depth-Dec` (R1.10.T2)](CRPT_OMEGA_TOWER_R1.md#strict-depth-decrease).
@@ -838,9 +838,9 @@ d_M(ρ_M(x)) = d_M(x) − 1.
 *Proof.* [`Depth-Dec` (R1.10.T2)](CRPT_OMEGA_TOWER_R1.md#strict-depth-decrease). ∎
 
 ### PD-4: Orbit Non-Injectivity Beyond Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.5.T1 | `PD4` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.5.T1 | `PD4` |  | **Novel** | ∅ |
 **Synopsis:** Orbit non-injectivity beyond the horizon: for j > d_M(x), ρ_M^j collapses x to its canonical fixpoint, so the j-step pre-image of x is exactly its NFC class NFC_M(CFix(ρ_M)(x)). Past the derivation-height horizon the projection is maximally non-injective — no inverse can separate elements of the same fiber.
 
 **Source:** CRPT; from [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient).
@@ -858,9 +858,9 @@ The preimage under ρ_M^j is the entire NFC class; no inverse can distinguish
 elements within it. ∎
 
 ### IH-1: Inversion Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.5.T2 | `IH` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.5.T2 | `IH` |  | **Novel** | ∅ |
 **Synopsis:** The inversion horizon H(x) := d_M(x) is the depth beyond which ρ_M^j cannot invert x: for every j > H(x), x's entire NFC class maps to a single point. It marks where one-step invertibility is irrecoverably lost.
 
 **Source:** CRPT; from [`PD4` (R3.5.T1)](CRPT_OMEGA_TOWER_R3.md#pd-4-orbit-non-injectivity-beyond-horizon).
@@ -874,9 +874,9 @@ H(x) := d_M(x) is the inversion horizon of x ∈ μT_{ρ,M}. For j > H(x):
 *Proof.* [`PD4` (R3.5.T1)](CRPT_OMEGA_TOWER_R3.md#pd-4-orbit-non-injectivity-beyond-horizon) with j > d_M(x). ∎
 
 ### IH-1.1
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R3.5.C2 | `IH1.1` |  | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R3.5.C2 | `IH1.1` |  | **Imported** | ≅ |
 **Synopsis:** The inversion horizon is always finite: H(x) = d_M(x) ∈ ℕ for every x ∈ μT_{ρ,M}, since derivation height is a finite natural number in the convergent aspect.
 
 **Source:** Baader & Nipkow [1998] — finite derivation height; via [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm).
@@ -886,9 +886,9 @@ H(x) = d_M(x) ∈ ℕ for all x ∈ μT_{ρ,M}.
 *Proof.* H(x) := d_M(x) by definition ([`IH` (R3.5.T2)](CRPT_OMEGA_TOWER_R3.md#ih-1-inversion-horizon)); d_M(x) ∈ ℕ by [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm). ∎
 
 ### IH-1.2
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R3.5.C3 | `IH1.2` |  | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Corollary** | R3.5.C3 | `IH1.2` |  | **Derived** | ≅∘ |
 **Synopsis:** The structural horizon coincides with the one-step inversion ambiguity: H_S(x) = ⊤ iff x is not uniquely recoverable from ρ_M(x). The ramification locus is exactly where one-step projection loses injectivity.
 
 **Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); background in Baader & Nipkow [1998], Park [1981].
@@ -902,9 +902,9 @@ H_S(x) = ⊤ iff x is not uniquely recoverable from
 ρ_M(y) = ρ_M(x) iff x cannot be uniquely recovered from ρ_M(x). ∎
 
 ### Co-Projection Depth CPD
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.5.D1 | `CPD` | CPD(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.5.D1 | `CPD` | CPD(x) | **Novel** | ∅ |
 **Synopsis:** The Canonical Period CPD(σ) is the minimal period of a periodic persistent orbit in orbit class σ. For SC-1 elements, CPD(σ) is the first p ≥ 1 such that ρ_M^p(x) ≃_M x for x in class σ. CPD generalises derivation height d_M to the persistent aspect.
 
 **Source:** CRPT; from [`SC4-EP` (R2.3.T1)](CRPT_OMEGA_TOWER_R2.md#sc-4--eventual-periodicity) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -921,9 +921,9 @@ For Type P elements (SC-1), CPD(x) = 1 and N(x) coincides with the SC-1 stabilis
 index. For Type EP elements (SC-4 ∧ ¬SC-1), CPD(x) ≥ 2 ([`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification)).
 
 ### CPD-1: Co-Projection Depth is Finite
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.5.T3 | `CPD-Fin` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.5.T3 | `CPD-Fin` |  | **Novel** | ∅ |
 **Synopsis:** The canonical period is finite: under PA-NWF + PA-Bisim + SC-4, CPD(x) ∈ ℕ for every x in the persistent aspect satisfying SC-4. The bisimulation-quotient orbit is eventually periodic with a finite minimal period.
 
 **Source:** CRPT; from [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
@@ -943,9 +943,9 @@ all k ≥ 0. The orbit on S is periodic. The minimum period p_min ≤ p is well-
 and finite. N(x) exists in ℕ by [`SC4-EP` (R2.3.T1)](CRPT_OMEGA_TOWER_R2.md#sc-4--eventual-periodicity) (eventual periodicity). Hence CPD(x) = p_min ∈ ℕ. ∎
 
 ### CIH-1: Co-Inversion Horizon
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.5.T4 | `CIH` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.5.T4 | `CIH` |  | **Novel** | ∅ |
 **Synopsis:** The Canonical Inversion Horizon CIH(x) is the derivation height at which the orbit of x reaches its canonical inversion point. Elements with CIH(x) = 1 are at the boundary between the convergent and persistent aspects; those with larger CIH have a longer convergent prefix before entering their persistent cycle.
 
 **Source:** CRPT; from [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd) + [`SC4-EP` (R2.3.T1)](CRPT_OMEGA_TOWER_R2.md#sc-4--eventual-periodicity) + [`CPD-Fin` (R3.5.T3)](CRPT_OMEGA_TOWER_R3.md#cpd-1-co-projection-depth-is-finite).
@@ -985,9 +985,9 @@ WF projections are RP-1 (least-fixpoint based) and NWF projections are CP-1
 (greatest-fixpoint based).
 
 ### SP-1: Closure
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.6.T1 | `SP1` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.6.T1 | `SP1` |  | **Novel** | ∅ |
 **Synopsis:** The self-projection theorem: the observable triple 𝒪_M, when treated as an element of a suitable CRPT instance of observable triples, is a fixed point of the projection operator on that instance. The observer structure is self-consistent: observing the observer produces the same observer. This is the first instance of CRPT's self-referential closure, culminating in Rω.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
@@ -1033,9 +1033,9 @@ projection), which satisfies RP-1. This is covered by Case 1 with F₂ constant.
 In all four cases the composition is a valid projection operator. ∎
 
 ### SP-2: Fixpoint
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.6.T2 | `SP2` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.6.T2 | `SP2` |  | **Novel** | ∅ |
 **Synopsis:** Self-Projection Theorem SP2: the observable triple 𝒪_M, when regarded as an element of the meta-observer instance, satisfies the observer consistency condition with respect to its own classification. The observable triple consistently classifies the projection system that defines it — there is no self-referential inconsistency in applying the observer framework to the observer itself.
 
 **Source:** CRPT; from [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure).
@@ -1050,9 +1050,9 @@ stabilises by well-foundedness of ℕ at some k with d_M(xₖ) = d_M(xₖ₊₁)
 proj(xₖ) = xₖ. NWF case: PA-CoInd gives νF.(νF.x) ≃_M νF.x (maximality). ∎
 
 ### Admissible Encoding
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.6.D1 | `Enc` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.6.D1 | `Enc` |  | **Novel** | ∅ |
 **Synopsis:** An admissible encoding Enc : Terms(CRPT) × 𝒰_M → 𝒰_M represents CRPT-computable terms as substrate elements, subject to injectivity on terms, WF and NWF faithfulness (it reduces to the term's projection result in each aspect), and compositionality.
 
 **Source:** CRPT; from [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
@@ -1076,9 +1076,9 @@ terms (built from variables, ρ_M, composition, and fixpoint constructors), sati
 - **(Enc-4) Compositionality:** Enc(t₁ ∘ t₂, x) ≃_M Enc(t₁, Enc(t₂, x)).
 
 ### SP-3: Conditional Universality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.6.T3 | `SP3` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.6.T3 | `SP3` |  | **Novel** | ∅ |
 **Synopsis:** Self-Projection Theorem SP3: under the encoding Enc, the image Enc(𝒪_M) is a fixed point of the projection operator on M'. This is the formal content of Self-Projection: the observable triple is stable under the meta-projection, confirming that the observer architecture does not change when projected through its own observational lens.
 
 **Source:** CRPT; from [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
@@ -1095,9 +1095,9 @@ gives the infinite path approximating proj(x). Compositions: Enc-4. ∎
 
 ### SP-3 Under the Enc Hypothesis
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R3.6.R1 | `SP3-Enc` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R3.6.R1 | `SP3-Enc` | | **Novel** | ∅ |
 **Synopsis:** SP-3 holds as a theorem under the explicit Enc (encoding) hypothesis.
 
 **Source:** CRPT; from [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure).
@@ -1117,9 +1117,9 @@ Enc is verified for λ-calculus (Church encoding), ZFC (ordinal coding), and coa
 
 
 ### ρ_M-Perturbation
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.7.D1 | `Perturb` | δρ_M | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.7.D1 | `Perturb` | δρ_M | **Novel** | ∅ |
 **Synopsis:** A perturbation of the projection operator ρ_M is a map ρ'_M satisfying C1–C2 that differs from ρ_M at only finitely many points. Perturbations are the local modifications of the dynamics whose observational detectability the rest of R3.7 analyzes.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
@@ -1131,9 +1131,9 @@ A *perturbation* of ρ_M is a function
 |{x ∈ 𝒰_M | ρ'_M(x) ≠ ρ_M(x)}| < ∞ (finitely many points differ).
 
 ### CPEP
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.7.D2 | `CPEP` | CPEP | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.7.D2 | `CPEP` | CPEP | **Novel** | ∅ |
 **Synopsis:** A substrate has the Coherent Perturbation Existence Property (CPEP) if every ρ_M-perturbation leaves the persistent canonical orbit invariant CNF∞ unchanged — i.e. no finite perturbation of ρ_M is detectable in the orbit tails of the persistent aspect.
 
 **Source:** CRPT; from [`Perturb` (R3.7.D1)](CRPT_OMEGA_TOWER_R3.md#ρ_m-perturbation) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -1146,9 +1146,9 @@ CNF∞_{M'}(x) = CNF∞_M(x) for all x ∈ νT_{ρ,M} (the canonical orbit invar
 perturbation-stable).
 
 ### CPEP is Independent of PA-*
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.7.T1 | `CPEP-Ind` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.7.T1 | `CPEP-Ind` |  | **Novel** | ∅ |
 **Synopsis:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. Witnessed by two instances (M_cohere satisfying CPEP, M_absorb failing it) that both satisfy all PA-* axioms.
 
 **Source:** CRPT; from [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep); independence via the M_cohere / M_absorb counterinstances.
@@ -1196,9 +1196,9 @@ NFC class is the normal-form fiber NFC_M(f) = μT_{ρ,M} ([`≃-Eq` (R1.12.T1)](
 CPEP holds trivially. ✓ ∎
 
 ### Reflective/Absorbing
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R3.7.D3 | `Refl-Abs-D` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R3.7.D3 | `Refl-Abs-D` |  | **Novel** | ∅ |
 **Synopsis:** A substrate is *reflective* if every non-fixpoint convergent element admits a coherent perturbation into the persistent aspect whose persistent canonical form CNF∞ matches its convergent canonical form; it is *absorbing* if no such perturbation exists. This dichotomy classifies how perturbations propagate to orbit tails.
 
 **Source:** CRPT; from [`Perturb` (R3.7.D1)](CRPT_OMEGA_TOWER_R3.md#ρ_m-perturbation) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
@@ -1211,9 +1211,9 @@ CNF∞_M(x') = [CFix(ρ_M)(x)]_≈. It is *absorbing* if for all such perturbati
 CNF∞_M(x') ≠ [CFix(ρ_M)(x)]_≈.
 
 ### Reflective/Absorbing Dichotomy
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R3.7.T2 | `Refl-Abs-T` |  | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.7.T2 | `Refl-Abs-T` |  | **Novel** | ∅ |
 **Synopsis:** The reflective/absorbing dichotomy determines CPEP: a reflective substrate satisfies CPEP, an absorbing substrate fails it, and mixed substrates satisfy only partial CPEP (the ∀x condition fails). This links the perturbation-propagation classification to the coherent-perturbation property.
 
 **Source:** CRPT; from [`Refl-Abs-D` (R3.7.D3)](CRPT_OMEGA_TOWER_R3.md#reflectiveabsorbing) + [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep).

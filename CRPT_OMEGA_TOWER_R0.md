@@ -12,9 +12,9 @@ A reader may read R0 without any prior knowledge of CRPT.
 ## R0.1 — Projection Systems and Fibers
 
 ### Projection System
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.1.D1 | `ProjSys` | Π = (𝒰, π, →_σ) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.1.D1 | `ProjSys` | Π = (𝒰, π, →_σ) | **Novel** | ∅ |
 **Synopsis:** A projection system Π = (𝒰, π, →_σ) is the minimal structure in which CRPT operates: a universe 𝒰 of elements, a projection map π, and a structural relation →_σ encoding observational connectivity. It is the universal template from which every concrete CRPT instance is an instance. R0 develops all foundational theorems at this level of generality before any axioms are imposed.
 
 **Source:** CRPT; foundational — the universal projection-system abstraction (𝒰, π, →_σ).
@@ -36,9 +36,9 @@ Existence of CNF_π(x) is not assumed universally; it is established by R0.2
 for elements of Conv(π).
 
 ### Fiber and Observable Equivalence
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.1.D2 | `Fiber` | L_π(x), ≃_π | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.1.D2 | `Fiber` | L_π(x), ≃_π | **Reframed** | ≈ |
 **Synopsis:** The fiber L_π(x) is the set of all elements that project to the same image as x under π — the complete 'equivalence class' of x with respect to the projection. The observable equivalence ≃_π relates exactly those elements that share a fiber. This makes fibers the primary observational grouping in any projection system.
 
 **Source:** Lawvere & Schanuel [2009] *Conceptual Mathematics*; Awodey [2010] *Category Theory* §1.4 — fiber / preimage equivalence.
@@ -58,9 +58,9 @@ equality of CNF_π values). The equivalence class [x]_{≃_π} = L_π(x).
 
 ### Fiber as Information Complement
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.1.R1 | `Fiber-InfoComp` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R0.1.R1 | `Fiber-InfoComp` | | **Novel** | ∅ |
 **Synopsis:** The fiber L_π(x) measures information compression: it collects everything π cannot distinguish from x at the canonical level, so larger fibers mean coarser projection.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
@@ -73,9 +73,9 @@ more information the projection loses at x. The fiber is the exact certificate o
 the observability boundary at x — established formally by R0.1.T1 below.
 
 ### π-Observability
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.1.D3 | `Obs_π` | Obs_π(I, x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.1.D3 | `Obs_π` | Obs_π(I, x) | **Novel** | ∅ |
 **Synopsis:** An invariant I is π-observable at x when it is constant on x's fiber — ∀z ∈ L_π(x): I(z) = I(x). Observability is the property of being determined by the projection image rather than by the specific element.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
@@ -90,9 +90,9 @@ globally π-observable  :⟺  π-observable at every x ∈ 𝒰
 ```
 
 ### Fiber Completeness
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.1.T1 | `Fiber-Compl` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.1.T1 | `Fiber-Compl` | | **Novel** | ∅ |
 **Synopsis:** The Fiber Completeness theorem establishes the exact equivalence between three things: x and y being in the same fiber, the invariant f failing to be π-observable at x, and the projection factoring through the quotient 𝒰/≃_π. These are not merely related — they are logically equivalent. Fiber membership, observability failure, and quotient factoring are the same phenomenon viewed differently.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability).
@@ -132,9 +132,9 @@ then I(z) is determined by [z]_{≃_π}, so z ≃_π x ⟹ I(z) = I(x). ∎
 L_π(x), so the witness must be in L_π(x). ∎
 
 ### Reification Monotonicity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.1.T2 | `Reify-Mono` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.1.T2 | `Reify-Mono` | | **Imported** | ≅ |
 **Synopsis:** When one projection system refines another (its fibers are finer), the preimage map is monotone: coarser observability means larger fibers means more preimages. This is the order-theoretic foundation for the tower construction, where each reification level has a finer fiber structure than the level below.
 
 **Source:** Birkhoff [1940] *Lattice Theory* — monotonicity of preimage under equivalence refinement.
@@ -146,9 +146,9 @@ then L_{π₁}(x) ⊆ L_{π₂}(x) for all x. Finer projections produce smaller 
 ⟹ z ∈ L_{π₂}(x). ∎
 
 ### CRPT Fiber Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.1.T3 | `CRPT-Fiber` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.1.T3 | `CRPT-Fiber` | | **Derived** | ≅∘ |
 **Synopsis:** This theorem confirms that the CRPT normal-form fiber NFC_M(f) is exactly the R0 fiber construction instantiated to the CRPT projection operator. Every result proved for fibers in R0 applies directly to normal-form fibers in R1 and above.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form).
@@ -177,9 +177,9 @@ elements. This partition precedes every axiom — it follows from the definition
 iteration and excluded middle alone.*
 
 ### Convergent and Persistent Elements
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.2.D1 | `Conv`, `Pers` | Conv(π), Pers(π) | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.2.D1 | `Conv`, `Pers` | Conv(π), Pers(π) | **Reframed** | ≈ |
 **Synopsis:** Convergent elements are those whose projection orbit reaches a fixed point in finitely many steps. This is the pre-axiomatic definition of the convergent aspect ↓_M: it depends only on the projection map and the definition of fixed point, requiring no axioms to state.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That*; Terese [2003] — weak normalisation, reframed as the convergent/persistent aspect partition.
@@ -198,9 +198,9 @@ defined by R0.8.
 
 ### Aspects Prior to Axioms
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.2.R1 | `Asp-PreAx` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R0.2.R1 | `Asp-PreAx` | | **Novel** | ∅ |
 **Synopsis:** The fate dichotomy is pre-axiomatic: Conv(π) ∪ Pers(π) = 𝒰 follows from the definitions and excluded middle alone; axioms populate the aspects, they never create the dichotomy.
 
 **Source:** CRPT; from `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
@@ -214,9 +214,9 @@ by this prior structure: their tripartite coverage (R0.2.T2) is forced by the
 dichotomy's existence.
 
 ### Universal Aspect Dichotomy
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.2.T1 | `Aspect-Dich` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.2.T1 | `Aspect-Dich` | | **Novel** | ∅ |
 **Synopsis:** The aspect dichotomy theorem establishes that Conv(π) ∪ Pers(π) = 𝒰 is a logical truth following from the definition of iteration and excluded middle, not from any axiom. This means the aspect partition is prior to and independent of the PA-* axiom system of R1.
 
 **Source:** CRPT; from `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
@@ -232,9 +232,9 @@ dichotomy's existence.
 (2). No axiom is used; the proof is purely set-theoretic. ∎
 
 ### Universal Axiom Coverage
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.2.T2 | `Ax-Cov-U` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.2.T2 | `Ax-Cov-U` | | **Novel** | ∅ |
 **Synopsis:** Any complete theory of a projection system — one that proves all true statements about convergent elements, persistent elements, and their interaction — must include at least three families of axioms: one governing the convergent aspect, one governing the persistent aspect, and one governing the interface between them. This metatheorem motivates the three-family structure of the PA-* axioms in R1.
 
 **Source:** CRPT; from [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy).
@@ -277,9 +277,9 @@ absent type-(i) axioms, termination cannot be proved; absent type-(ii), no
 coinductive reasoning; absent type-(iii), no cross-aspect structure. ∎
 
 ### Conv(π) is π-Closed
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lemma** | R0.2.L1 | `Conv-Closed` | | **Imported** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lemma** | R0.2.L1 | `Conv-Closed` | | **Imported** | ≅ |
 **Synopsis:** The convergent aspect is closed under the projection operator: if x converges and x reduces to y, then y also converges (in one fewer step). This is a standard ARS result transplanted to the CRPT setting.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* — weakly normalising elements are closed under reduction.
@@ -290,9 +290,9 @@ coinductive reasoning; absent type-(iii), no cross-aspect structure. ∎
 If n ≥ 1: π^{n−1}(π(x)) = π^n(x) ∈ Fix(π), so π(x) ∈ Conv(π). ∎
 
 ### CRPT Aspect Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.2.T3 | `CRPT-Aspects` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.2.T3 | `CRPT-Aspects` | | **Derived** | ≅∘ |
 **Synopsis:** This instance theorem confirms that the PA-* axiom families in R1 — convergent-aspect (PA-WN, PA-Conf, PA-Fix) and persistent-aspect (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach) — together with the Gateway structure governing the aspect interface, correspond exactly to the coverage classes required by the Tripartite Coverage metatheorem.
 
 **Source:** CRPT; from [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage); CRPT instance with ↓_M, ∞_M.
@@ -323,9 +323,9 @@ distinguished from their fiber-siblings? The horizon predicates answer this for
 any projection system.*
 
 ### Universal Horizon Predicates
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.3.D1 | `H_S^π`, `H_I^π`, `H_O^π` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.3.D1 | `H_S^π`, `H_I^π`, `H_O^π` | | **Novel** | ∅ |
 **Synopsis:** The universal horizon predicates H_S^π, H_I^π, H_O^π are the projection-system-level forms of the structural, invariant, and depth horizons, defined for any projection system Π via fibers and the projection map. They specialize to the CRPT horizons H_S, H_I, H_O.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
@@ -364,9 +364,9 @@ invisible.
 
 ### Boundary Layer vs. H_O^π
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.3.R1 | `BdyLayer-HO` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R0.3.R1 | `BdyLayer-HO` | | **Novel** | ∅ |
 **Synopsis:** The boundary-layer predicate H_∂^π(x) := (d_π(x) = 1) is distinct from H_O^π: it marks non-fixpoints one step from canonical form, not canonical representatives with non-trivial fibers.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
@@ -380,9 +380,9 @@ concerns fixpoints with non-trivial fibers. They classify elements at different
 positions in 𝒰 and must not be conflated.
 
 ### Universal Horizon Indicators
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.3.T1 | `Horiz-Ind` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.3.T1 | `Horiz-Ind` | | **Novel** | ∅ |
 **Synopsis:** The Universal Horizon Indicators theorem proves that H_S^π, H_I^π, and H_O^π are the three minimal independent boolean predicates that together classify every element's position in the fiber structure of any projection system. Any finer classification would require additional non-fiber information.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness).
@@ -409,9 +409,9 @@ their observable derived properties (depth or signature).*
 (c) and (d) are the two exhaustive cases under H_S^π = ⊤ by definition of H_I^π. ∎
 
 ### H_I Well-Definedness — Universal Kernel Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.3.T2 | `H_I-WD-U` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.3.T2 | `H_I-WD-U` | | **Novel** | ∅ |
 **Synopsis:** H_I^π is well-defined — its value does not depend on which representative of a fiber one picks to compare signatures. This is proved by the two-case kernel theorem: when a fiber is a singleton (H_S^π = ⊥), H_I^π is vacuously satisfied; when the fiber is non-trivial, signature uniformity is a property of the fiber, not of any particular element.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
@@ -440,9 +440,9 @@ Case 2: Fix z₁, z₂ ∈ K with d_π(z₁) ≠ d_π(z₂). Then sig_π(z₁) �
 z ∈ K. Uniqueness: the ⊥ assignment is the only one satisfying the condition. ∎
 
 ### Orbit Non-Invariance of H_S^π and H_I^π
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.3.T3 | `H-Orbit-NonInv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.3.T3 | `H-Orbit-NonInv` | | **Novel** | ∅ |
 **Synopsis:** The orbit non-invariance theorem establishes that H_S^π and H_I^π are generally not preserved under projection steps — an element's horizon class can change as its orbit progresses. Only H_O^π is orbit-invariant in one direction (it becomes ⊥ after one step). This shows that horizon predicates classify positions in the graph, not properties of individual elements.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
@@ -471,9 +471,9 @@ any non-degenerate projection system.
 = min{m − 1 | π^m(x) ∈ Fix(π)} = d_π(x) − 1 for x ∉ Fix(π). ∎
 
 ### H_I as SOL Activity Indicator
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.3.T4 | `H_I-SOL` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.3.T4 | `H_I-SOL` | | **Novel** | ∅ |
 **Synopsis:** H_I^π = ⊤ is the exact condition under which the theory T(Π) requires second-order logic to express certain structural properties. When fibers are non-uniform (H_I^π = ⊥), the structural differences between siblings are first-order expressible. This connects the horizon predicates to the logical expressive power of the theory.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + [`SOL-Nec-U` (R0.7.T1)](CRPT_OMEGA_TOWER_R0.md#universal-sol-necessity).
@@ -498,9 +498,9 @@ terms of d_π comparisons — no bisimilarity quantification is needed. ∎
 *Cross-reference: Full proof at [`SOL-Nec-U` (R0.7.T1)](CRPT_OMEGA_TOWER_R0.md#universal-sol-necessity); CRPT instance: `H_I-WD` R2.1.T2.*
 
 ### CRPT Horizon Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.3.T5 | `CRPT-Horiz` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.3.T5 | `CRPT-Horiz` | | **Derived** | ≅∘ |
 **Synopsis:** This instance theorem confirms that the CRPT horizon predicates H_S, H_I, H_O defined in R2 are exact instances of H_S^π, H_I^π, H_O^π with π = the projection operator and the fiber structure given by normal-form fibers.
 
 **Source:** CRPT; from [`Horiz-Ind` (R0.3.T1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-indicators) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i).
@@ -525,9 +525,9 @@ logically distinct classes, that one is provably empty in any standard projectio
 system, and that no coarser scheme preserves all observability distinctions.*
 
 ### Classification Predicates
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.4.D1 | `Q1`, `Q2`, `Q3` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.4.D1 | `Q1`, `Q2`, `Q3` | | **Novel** | ∅ |
 **Synopsis:** The classification predicate Q1(x) = (x ∈ Fix(π)) identifies fixed points — elements the projection operator leaves unchanged. These are the anchors of the fiber structure and the reference points for all other classification predicates.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
@@ -542,9 +542,9 @@ Q3(x)  :=  H_I^π(x)           [invisible ramification; defined only when Q2(x) 
 ```
 
 ### Boolean Stratification Theorem
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.4.T1 | `Bool-Strat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.4.T1 | `Bool-Strat` | | **Novel** | ∅ |
 **Synopsis:** The Boolean Stratification theorem proves that the six Boolean combinations of Q1, Q2, Q3 yield exactly five non-empty classes — the sixth (Class F: Q2 = ⊥ ∧ Q3 = ⊤) is logically empty. This is the universal proof that the CRPT six-class partition is complete and non-redundant.
 
 **Source:** CRPT; from `Q1`, `Q2`, [`Q3` (R0.4.D1)](CRPT_OMEGA_TOWER_R0.md#classification-predicates).
@@ -588,9 +588,9 @@ all x, which on Fix(π) means π(f) = f always), then z ∈ L_π(f) ∩ Fix(π) 
 Contradiction with Q2(f) = ⊤. Class F = ∅. ✓ ∎
 
 ### Uniqueness of the Six-Class Scheme
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.4.T2 | `Six-Uniq` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.4.T2 | `Six-Uniq` | | **Novel** | ∅ |
 **Synopsis:** The minimality theorem proves that the five-class scheme is the minimum: no proper subset of five classes suffices to classify all elements of all projection systems. Every class has a witness instance where it is non-empty. The classification is neither over-fine nor under-fine.
 
 **Source:** CRPT; from [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem).
@@ -614,9 +614,9 @@ Any merger of two distinct classes removes a distinction that is required by
 [`Horiz-Ind` (R0.3.T1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-indicators) to be maintained for a complete HOA. ∎
 
 ### CRPT Classification Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.4.T3 | `CRPT-Class` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.4.T3 | `CRPT-Class` | | **Derived** | ≅∘ |
 **Synopsis:** This instance theorem connects the R0 universal Boolean stratification to the CRPT six-class partition in R2, confirming that the CRPT partition inherits the completeness, non-redundancy, and minimality properties proved in R0.
 
 **Source:** CRPT; from [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem) + [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates).
@@ -642,9 +642,9 @@ consecutive tower levels. This section states and proves the universal version
 of this duality.*
 
 ### Tower Reification of a Projection System
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.5.D1 | `TowerReify` | Reify(Π) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.5.D1 | `TowerReify` | Reify(Π) | **Novel** | ∅ |
 **Synopsis:** The Universal Tower Reification construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. This is the universal template for the CRPT Reification operator defined concretely in R6.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence); free-monoid left-strip construction.
@@ -664,9 +664,9 @@ The fixpoints of π' are exactly the atomic fiber representatives 𝒰/≃_π.
 The orbit depth d_{π'}(a₁ · … · aₙ) = n − 1.
 
 ### Universal Inf-Dual
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T1 | `Inf-Dual-U` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.5.T1 | `Inf-Dual-U` | | **Novel** | ∅ |
 **Synopsis:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. This is the universal form of the CRPT tower's horizontal-vertical duality.
 
 **Source:** CRPT; from [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system).
@@ -703,9 +703,9 @@ horizontal structure.
 tower reification. Double application recovers the original quotient structure. ∎
 
 ### Reification Quotient Invariant
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T2 | `Reify-Quot-Inv` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.5.T2 | `Reify-Quot-Inv` | | **Novel** | ∅ |
 **Synopsis:** The query signature — the abstraction quotient consisting of fiber-equivalence classes — is invariant under the Tower Reification: the fiber structure of the reified system is isomorphic to the fiber structure of the original. This universal theorem is the foundation for the NFC Tower Invariance theorem proved concretely in R6.7.
 
 **Source:** CRPT; from [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system).
@@ -721,9 +721,9 @@ distinct ≃_π-classes in 𝒰, the map is a bijection. It preserves the projec
 structure by construction of π'. ∎
 
 ### CRPT Inf-Dual Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T3 | `CRPT-InfDual` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.5.T3 | `CRPT-InfDual` | | **Novel** | ∅ |
 **Synopsis:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality.
 
 **Source:** CRPT; from [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
@@ -747,9 +747,9 @@ version, which grounds the two-relation substrate design of R1. **Scope division
 instance-level statement is [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality); the tower-level theory is R6.9.*
 
 ### Static Horizontal-Vertical Duality
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.6.T1 | `HV-Dual-Static` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.6.T1 | `HV-Dual-Static` | | **Novel** | ∅ |
 **Synopsis:** The static horizontal-vertical duality theorem establishes that in any projection system the reduction relation governs the vertical (observable, canonical-form) dimension while the structural relation governs the horizontal (unobservable, within-fiber) dimension. These two dimensions are structurally independent.
 
 **Source:** CRPT; from [`ProjSys` (R0.1.D1)](CRPT_OMEGA_TOWER_R0.md#projection-system).
@@ -782,9 +782,9 @@ position (the horizontal record differs). ∎
 
 ### Relation to Inf-Dual
 
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.6.R1 | `HVDual-InfDual` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R0.6.R1 | `HVDual-InfDual` | | **Derived** | ≅∘ |
 **Synopsis:** How the static HV-duality (R0.6.T1) relates to the dynamic Inf-Dual.
 
 **Source:** CRPT; from [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual).
@@ -800,9 +800,9 @@ the two-relation design of the CRPT substrate (R1.1.D1) — the split between th
 full categorical HV-Duality theorem of R6 (R6.9.T1).
 
 ### CRPT HV Duality Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.6.T2 | `CRPT-HV-Static` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.6.T2 | `CRPT-HV-Static` | | **Novel** | ∅ |
 **Synopsis:** Instance theorem: the CRPT horizontal-vertical duality is the instantiation of the static duality to the CRPT substrate.
 
 **Source:** CRPT; from [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate).
@@ -826,9 +826,9 @@ identifies the two and only two primitive sources of SOL, and proves that the
 SOL boundary is detected precisely by H_I^π.*
 
 ### Universal SOL Necessity
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.7.T1 | `SOL-Nec-U` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.7.T1 | `SOL-Nec-U` | | **Novel** | ∅ |
 **Synopsis:** SOL necessity (universal): any theory of a projection system that expresses all π-observable properties and names the within-fiber →_σ-structure at an H_I^π-positive fixpoint must use second-order logic — first-order logic cannot capture it.
 
 **Source:** CRPT, building on Immerman [1986] (transitive closure inexpressible in FOL); Fagin et al. [1995] *Reasoning About Knowledge*; Milner [1980]; Park [1981]; the identification of exactly two primitive SOL sources is CRPT-original.
@@ -886,9 +886,9 @@ instance-specific properties beyond ρ, →_ρ, →_σ, 𝒯). The theorem is ab
 sources within the projection framework**, not absolute closure over all possible SOL. ∎
 
 ### Finite-Instance Collapse
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.7.T2 | `Finite-Collapse` | | **Derived** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.7.T2 | `Finite-Collapse` | | **Derived** | ≅∘ |
 **Synopsis:** For finite projection systems, all SOL expressibility collapses to first-order: transitive closure is computable (BFS, Cormen et al. [2009]) and bisimulation is decidable by partition refinement (Hopcroft [1971]). The SOL sources identified above only matter for infinite systems.
 
 **Source:** Cormen et al. [2009] *Introduction to Algorithms* (BFS for transitive closure); Hopcroft [1971] (partition refinement for bisimulation) — reframed as FOL-exact finite-instance collapse.
@@ -907,9 +907,9 @@ over the finite state space. All three are FO-definable on the specific finite
 instance (though not FO-definable over the class of all instances). ∎
 
 ### CRPT SOL Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.7.T3 | `CRPT-SOL` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.7.T3 | `CRPT-SOL` | | **Novel** | ∅ |
 **Synopsis:** Instance theorem: the 14 SOL-requiring assumptions in T_CRPT (listed in R4) map exactly to the two universal SOL sources, confirming that the CRPT theory requires no additional logical resources beyond what any projection-system theory needs.
 
 **Source:** CRPT; from [`SOL-Nec-U` (R0.7.T1)](CRPT_OMEGA_TOWER_R0.md#universal-sol-necessity) + [`T_CRPT` (R4.3.D11)](CRPT_OMEGA_TOWER_R4.md#crpt-theory-t_crpt).
@@ -948,9 +948,9 @@ defined by finite iteration. This section defines when a persistent element admi
 an asymptotic canonical form and proves the three-tier stratification that results.*
 
 ### Stable Canonical Form for Persistent Elements
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.8.D1 | `SC-Form` | L_∞^π(x) | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.8.D1 | `SC-Form` | L_∞^π(x) | **Novel** | ∅ |
 **Synopsis:** The Stable Canonical Form for persistent elements is the topological limit of the projection orbit — the point in the universe (if it exists) that the orbit accumulates at. This pre-axiomatic notion provides the target for PA-CoInd's coinductive canonical form before any axiom system is invoked.
 
 **Source:** CRPT; from [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements) + topological limit (Munkres [2000]).
@@ -966,9 +966,9 @@ Denote by SC(Π) ⊆ Pers(π) the set of persistent elements admitting a stable
 canonical form.
 
 ### Universal Stability Three-Tier Stratification
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.8.T1 | `SC-Strat-U` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.8.T1 | `SC-Strat-U` | | **Novel** | ∅ |
 **Synopsis:** Persistent elements stratify into three tiers by how their orbit behaves asymptotically: unconditionally stable (orbit is eventually constant), Cauchy-convergent (orbit is Cauchy in the topology), and axiom-requiring (neither of the above — requires PA-CoInd for any canonical treatment). This stratification is universal, not CRPT-specific.
 
 **Source:** CRPT; from [`SC-Form` (R0.8.D1)](CRPT_OMEGA_TOWER_R0.md#stable-canonical-form-for-persistent-elements).
@@ -1007,9 +1007,9 @@ single L exists satisfying both the shift-invariance condition and the convergen
 condition. Therefore x ∉ SC(Π). ∎
 
 ### CRPT Stability Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.8.T2 | `CRPT-SC` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.8.T2 | `CRPT-SC` | | **Novel** | ∅ |
 **Synopsis:** Instance theorem: the CRPT persistent canonical form CNF∞_M and the scope conditions SC-1 through SC-4 are the CRPT instantiation of the universal three-tier stratification.
 
 **Source:** CRPT; from [`SC-Strat-U` (R0.8.T1)](CRPT_OMEGA_TOWER_R0.md#universal-stability-three-tier-stratification) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation).
@@ -1042,9 +1042,9 @@ SC-Imp (R5.3.T1).*
 This section defines the morphism conditions universally and proves category laws.*
 
 ### Morphism of Projection Systems
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.9.D1 | `ProjMor` | Φ : Π₁ → Π₂ | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | R0.9.D1 | `ProjMor` | Φ : Π₁ → Π₂ | **Reframed** | ≈ |
 **Synopsis:** A morphism of projection systems is a function between universes that preserves all four components: the reduction relation (Φ-R), observable equivalence (Φ-≃), the projection map (Φ-π), and the structural relation (Φ-L). These conditions make projection systems into a category where structure-preserving maps are precisely the CRPT homomorphisms of R4.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician* §I.1 — morphisms of structured sets, reframed as projection-system morphisms.
@@ -1070,9 +1070,9 @@ A *morphism* Φ : Π₁ → Π₂ between projection systems is a function
 ```
 
 ### Universal Projection Category ProjSys
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.9.T1 | `ProjSys-Cat` | **ProjSys** | **Reframed** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.9.T1 | `ProjSys-Cat` | **ProjSys** | **Reframed** | ≈ |
 **Synopsis:** The category ProjSys has projection systems as objects and projection system morphisms as morphisms. Inst_CRPT is the full subcategory of ProjSys whose objects satisfy the PA-* axioms of R1. This situates CRPT within the broader landscape of projection-based mathematical structures.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician*; Awodey [2010] *Category Theory* — large-category construction; the morphism conditions (Φ-R), (Φ-≃), (Φ-π), (Φ-L) are CRPT-original.
@@ -1093,9 +1093,9 @@ then Φ_𝒰(x) ≃_{π₂} Φ_𝒰(y) by Φ, and Ψ_𝒰(Φ_𝒰(x)) ≃_{π₃
 Category laws are inherited from function composition. ∎
 
 ### CRPT Inst_CRPT Instance
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.9.T2 | `CRPT-InstCat` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.9.T2 | `CRPT-InstCat` | | **Novel** | ∅ |
 **Synopsis:** This theorem formally establishes Inst_CRPT as a full subcategory of ProjSys: every CRPT instance is a projection system, and every CRPT homomorphism is a projection system morphism. The CRPT category inherits the categorical structure of ProjSys.
 
 **Source:** CRPT; from [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`ProjMor` (R0.9.D1)](CRPT_OMEGA_TOWER_R0.md#morphism-of-projection-systems); the instance-level category is presented at [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) with [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
@@ -1125,9 +1125,9 @@ tower-level certificate — the ω-tower as a CRPT instance — is Rω.5, anchor
 [`CRPT-Self-Cons` (R0.10.T2)](CRPT_OMEGA_TOWER_R0.md#crpt-self-consistency).*
 
 ### Meta-HOA Self-Consistency
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.10.T1 | `HOA-Self-Cons` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.10.T1 | `HOA-Self-Cons` | | **Novel** | ∅ |
 **Synopsis:** When the CRPT classification machinery (the HOA — the Horizon-Observer Architecture) is applied to the collection of all R0 constructs as elements of a projection system, it terminates. The unique fixed point is R0.1.D1 (the projection system definition itself), classified as Class E. This foreshadows the full self-application proved in Rω.
 
 **Source:** CRPT; from [`ProjSys-Cat` (R0.9.T1)](CRPT_OMEGA_TOWER_R0.md#universal-projection-category-projsys) + [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem).
@@ -1158,9 +1158,9 @@ sig_{π_{HOA}} values differ. No infinite regress: the dependency relation on
 𝒰_{HOA} is well-founded (no circular definitions in R0). ∎
 
 ### CRPT Self-Consistency
-| Type | Label | Tag | Notation | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.10.T2 | `CRPT-Self-Cons` | | **Novel** |
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.10.T2 | `CRPT-Self-Cons` | | **Novel** | ∅ |
 **Synopsis:** This theorem confirms that the ω-tower anchor, when treated as a projection system under its own dependency relation, satisfies all R0 projection-system axioms and has the level-index function as its rank. The self-application of Rω follows directly.
 
 **Source:** CRPT; from [`HOA-Self-Cons` (R0.10.T1)](CRPT_OMEGA_TOWER_R0.md#meta-hoa-self-consistency).
