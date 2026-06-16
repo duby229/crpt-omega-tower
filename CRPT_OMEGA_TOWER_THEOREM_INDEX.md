@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc8 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 169 definitions · 257 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms
+**Total:** 171 definitions · 259 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms
 
 ---
 
@@ -283,6 +283,10 @@
 | **Rω.8.T3** | **Fibers, Instances, and Statuses Are One Construction** | **`Fiber-Unif`** | **Theorem** |
 | **Rω.8.R1** | **The Census Discipline** | **`Sect-Census`** | **Remark** |
 | **Rω.8.R2** | **The Sameness Schema, Applied** | **`Sameness-App`** | **Remark** |
+| **Rω.9.D1** | **The Import Substrate** | **`Imp-Sub`** | **Definition** |
+| **Rω.9.D2** | **The Axiomatic Payload Map χ_imp** | **`Ax-Map`** | **Definition** |
+| **Rω.9.T1** | **Axiomatic Tracking** | **`Imp-Track`** | **Theorem** |
+| **Rω.9.T2** | **Import-Reify Naturality** | **`Imp-Reify`** | **Theorem** |
 
 > **Bold rows** indicate theorems added at the Rω level.
 

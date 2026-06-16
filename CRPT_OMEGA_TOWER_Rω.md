@@ -1089,6 +1089,64 @@ In each case the classifying map ρ_level is a projection and "to classify x" is
 
 ---
 
+## Rω.9 — Internalizing the Imports
+
+*Purpose.* This section refines [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) by resolving the off-document support of its primitives. A construct of status **Imported** transports an external axiom, cited in prose; in Spec-Sub it is a root (Spec-Depth 0) precisely because that support lies outside 𝒰_spec. Here the external axioms are adjoined as explicit primitives, the per-axiom footprint becomes a computable fiber, and the import structure is shown to transform naturally under reification — the imported invariants become the atoms of the reified tower. **Scope, stated honestly:** this makes the imported axiomatic payload *trackable and auditable*; it does **not** eliminate the imports. CRPT credits its foundations ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)), it does not dissolve them; internalizing the imports relocates the reflexivity into the same pure-WF self-model Spec-Sub already inhabits.*
+
+### The Import Substrate
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.9.D1 | `Imp-Sub` | 𝒰_spec⁺ | **Novel** | ∅ |
+**Synopsis:** The import substrate adjoins the external axiomatic sources to the self-substrate as primitives. Let 𝒜_ext be the external sources cited by constructs of status Imported ([`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification)). The import-extended self-substrate is 𝒰_spec⁺ = 𝒰_spec ⊔ 𝒜_ext with an extended anchor ρ_spec⁺ that fixes each external source (ρ_spec⁺(a) = a, so 𝒜_ext ⊆ Fix(ρ_spec⁺)) and sends each Imported construct to the external axiom it transports. The roots of Spec-Sub whose support was off-document thereby acquire explicit anchors one rank below the document.
+
+**Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification).
+
+*Novelty Note.* **Basis (credited):** [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification). **New:** the explicit adjunction of the external axiomatic sources as substrate primitives, resolving the off-document support that Spec-Sub leaves as prose citations. **Why it does not follow:** Spec-Sub reads the document as a self-instance but stops at its boundary — imports remain off-document prose; making them elements of an extended substrate is a construction, not entailed by Spec-Sub.
+
+Spec-Sub is recovered as the restriction of 𝒰_spec⁺ to 𝒰_spec. The extension is conservative on the document: it adds elements strictly below the existing roots and changes no in-document anchor, so [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) and the rank/depth structure are preserved; the only new fibers are the import footprints below depth 0.
+
+### The Axiomatic Payload Map χ_imp
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.9.D2 | `Ax-Map` | χ_imp : Imp → 𝒜_ext | **Novel** | ∅ |
+**Synopsis:** The axiomatic payload map χ_imp sends each Imported construct to the external axiom it transports. It is **well-defined** because the Imported obligation ([`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification)) already requires a single precise source — exact transport of one external construct. It is **many-to-one, not injective**: several CRPT constructs may rest on one source, and the fiber χ_imp⁻¹(a) is exactly the **footprint** of axiom a — every construct that imports it. A construct c *inherits* a iff its ρ_spec⁺-orbit terminates at a, i.e. CNF_{spec⁺}(c) = a.
+
+**Source:** CRPT; from [`Imp-Sub` (Rω.9.D1)](CRPT_OMEGA_TOWER_Rω.md#the-import-substrate) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification).
+
+*Novelty Note.* **Basis (credited):** [`Imp-Sub` (Rω.9.D1)](CRPT_OMEGA_TOWER_Rω.md#the-import-substrate) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification). **New:** the map from Imported constructs to their external axioms, with its fibers identified as per-axiom footprints and inheritance recast as orbit-termination CNF_{spec⁺}(c) = χ_imp(a). **Why it does not follow:** the Status obligation guarantees a source *exists and is precise* but does not assemble the sources into a substrate map or define inheritance as a reduction-orbit property; that is introduced here.
+
+By [`Fiber-Unif` (Rω.8.T3)](CRPT_OMEGA_TOWER_Rω.md#fibers-instances-and-statuses-are-one-construction) the footprints are once again **fibers** — now of χ_imp, the projection onto external support. No claim is made that χ_imp detects axiom *independence* or branching: it records *which* axiom each construct transports, not the deductive geometry of the external theory, which is not visible to ρ_spec⁺.
+
+### Axiomatic Tracking
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.9.T1 | `Imp-Track` | | **Derived** | ≅∘ |
+**Synopsis:** The imported axiomatic payload is computable and auditable: the footprints {χ_imp⁻¹(a) : a ∈ 𝒜_ext} partition the Imported constructs, and 𝒜_ext together with this partition is read off the Source lines exactly as the section census is. This replaces an assumed "faithful embedding" of imports with an explicit fiber decomposition over 𝒜_ext — the import footprint is measured, not assumed.
+
+**Source:** CRPT; from [`Ax-Map` (Rω.9.D2)](CRPT_OMEGA_TOWER_Rω.md#the-axiomatic-payload-map-χ_imp) + [`Imp-Sub` (Rω.9.D1)](CRPT_OMEGA_TOWER_Rω.md#the-import-substrate) + [`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline).
+
+*Derivation:* composed from [`Ax-Map` (Rω.9.D2)](CRPT_OMEGA_TOWER_Rω.md#the-axiomatic-payload-map-χ_imp) (whose fibers are the footprints) + [`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline) (Source lines are mechanically readable); no content beyond the composition.
+
+*Proof.* χ_imp is a total function on the Imported constructs ([`Ax-Map` (Rω.9.D2)](CRPT_OMEGA_TOWER_Rω.md#the-axiomatic-payload-map-χ_imp)), so its fibers {χ_imp⁻¹(a)} partition its domain. Each value χ_imp(c) is the external source named on c's `**Source:**` line, which the census already extracts mechanically ([`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline)); hence 𝒜_ext and the partition are computable from the document set. The payload of any a is the cardinality and content of χ_imp⁻¹(a). ∎
+
+*Scope.* Tracking is not elimination: the partition *measures* the imports; it does not discharge them. The well-foundedness of the document is unaffected — 𝒜_ext sits at the leaves, and no import anchor points back into the document.
+
+### Import-Reify Naturality
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.9.T2 | `Imp-Reify` | | **Derived** | ≅∘ |
+**Synopsis:** Reification carries the import structure **naturally, not invariantly**. The self-instance is pure well-founded ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)), so Reify applies to it. By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics), Fix(ρ_{Reify(M)}) = ι_M(Q_M): every fixpoint maps to a one-atom word. Since 𝒜_ext ⊆ Fix(ρ_spec⁺), the import primitives map under reification to atoms — for each external axiom a, Reify(a) ≃ ι(a). Inheritance is therefore preserved **up to the canonical inclusion ι**, not held fixed; the imported invariants become the atoms of the reified tower.
+
+**Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) + [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf) + [`Imp-Sub` (Rω.9.D1)](CRPT_OMEGA_TOWER_Rω.md#the-import-substrate).
+
+*Derivation:* composed from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) restricted to 𝒜_ext ⊆ Fix(ρ_spec⁺), with functoriality from [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) and well-foundedness preservation from [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf); no content beyond the composition.
+
+*Proof.* The self-instance is pure-WF ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)) and Imp-Sub adjoins only fixpoints below the leaves, so 𝒰_spec⁺ is pure-WF and Reify applies, preserving that structure ([`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf)). By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) the fixpoints of the reified operator are exactly ι(Q_{spec⁺}), the one-atom words; restricting to 𝒜_ext ⊆ Fix(ρ_spec⁺) gives Reify(a) ≃ ι(a) for each a. Functoriality ([`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt)) makes the square commute: reifying the spec and then reading imports equals reading imports and then including via ι. Strict invariance fails because ι is not the identity — the substrate genuinely changes. ∎
+
+*Consequence.* This is the earned form of the founding intuition that laws are invariants reified from an unobservable substrate: the imported axioms are the fixpoints — the invariants surviving projection ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)) — and reification installs them as the atoms, the irreducible individuals, of the next level of the tower ([`Reify-Earned` (R6.5.R3)](CRPT_OMEGA_TOWER_R6.md#the-name-reification-is-earned)). The correspondence is stated up to ι and proved, not asserted.
+
+---
+
 ## References
 
 [1] F. Baader and T. Nipkow. *Term Rewriting and All That*. Cambridge University Press, 1998.

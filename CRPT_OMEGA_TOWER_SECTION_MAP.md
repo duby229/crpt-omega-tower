@@ -2,7 +2,7 @@
 
 **Companion of:** [`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline) — the computable fiber structure of [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate).  
 **Generated from:** the Source lines of the document set; regenerate whenever constructs are added or moved.  
-**Constructs:** 565 · **Primitives (Spec-Depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
+**Constructs:** 569 · **Primitives (Spec-Depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
 
 ## Legend
 
@@ -15,8 +15,8 @@ Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind
 
 ## Global composition
 
-**By type:** 169 definitions · 257 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms  
-**By provenance (status → sameness):** 53 Imported ≅ · 39 Specialized ↪ · 14 Reframed ≈ · 69 Derived ≅∘ · 390 Novel ∅
+**By type:** 171 definitions · 259 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms  
+**By provenance (status → sameness):** 53 Imported ≅ · 39 Specialized ↪ · 14 Reframed ≈ · 71 Derived ≅∘ · 392 Novel ∅
 
 ## Rank summary
 
@@ -29,7 +29,7 @@ Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind
 | R4 | Instance algebra & model theory | 5 | 66 | 0–4 |
 | R5 | Persistent invariants | 6 | 74 | 1–6 |
 | R6 | Abstraction-quotient & tower (collapse + reification) | 13 | 106 | 0–6 |
-| Rω | Self-application | 8 | 28 | 1–5 |
+| Rω | Self-application | 9 | 32 | 1–5 |
 
 ## Section census
 
@@ -99,3 +99,4 @@ Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind
 | Rω.6 | The Anchor as the Fractal It Describes | 4 | 0 | 3 | 1 |  | 3–4 | ∅ |
 | Rω.7 | Supplementary Lemmas | 7 | 0 | 3 | 4 |  | 2–5 | ∅ |
 | Rω.8 | Self-Sectioning of the Tower | 9 | 4 | 3 | 2 |  | 1–3 | ∅ |
+| Rω.9 | Internalizing the Imports | 4 | 2 | 2 | 0 |  | 2–4 | ∅ |
