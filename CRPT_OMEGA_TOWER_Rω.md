@@ -996,6 +996,52 @@ source's meaning violates its own import; a "Novel" construct that merely compos
 anchors dilutes the theory's real novelty claims. The census validates status values
 and, where stated, the body obligations.
 
+### The Sameness Schema
+| Type | Label | Tag | Notation | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.8.D4 | `Sameness` | ≈ / ≅ / ↪ | **Novel** |
+**Synopsis:** A three-tier classification of when two objects are *the same*, each tier importing an existing CRPT relation: **bisimilar** (≈, same observable behaviour — no observation distinguishes them), **isomorphic** (≅, same structure — a structure-preserving bijection), and **faithful-embedding** (↪, same kind — a structure-and-observation-preserving injection of one into the other). The tiers are ordered by what is shared: ≅ ⟹ ≈ (an isomorphism preserves all observations), and ≅ holds exactly when ↪ holds both ways and is saturated. The schema is the single notion of identity-up-to that the theory uses at every level — fibers, instances, and the provenance statuses themselves.
+
+**Source:** CRPT; from [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding).
+
+*Novelty Note.* **Basis (credited):** the three relations [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity), [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism), [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) and their relationship [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) (isomorphism = saturated faithful embedding). **New:** the recognition that these are *one schema* — three tiers of a single sameness relation — applicable uniformly to fibers, instances, and provenance statuses ([`Sameness-App` (Rω.8.R2)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema-applied)). **Why it does not follow:** the basis supplies the three relations separately and for instances only; their unification into one graded notion and its extension to the meta-level of statuses is the contribution, not entailed by the parts.
+
+The three tiers, with their imported witnesses:
+
+| Tier | Reads | Relation | Imported as | Shape |
+|---|---|---|---|---|
+| **bisimilar** | same observable behaviour | ≈ | [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) | equivalence |
+| **isomorphic** | same structure | ≅ | [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) | equivalence |
+| **faithful-embedding** | same kind (sub-/super-) | ↪ | [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) | preorder |
+
+**Entailment.** ≅ ⟹ ≈ (structure-sameness implies behaviour-sameness, since an isomorphism transports observations); and by [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding), x ≅ y iff x ↪ y and y ↪ x with the embedding saturated. Thus ≅ is the meet of the two-way ↪ and the strongest tier; ≈ and ↪ are the independent weakenings along the *behaviour* and the *kind* axes respectively.
+
+### The Sameness Schema, Applied
+| Type | Label | Tag | Notation | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Remark** | Rω.8.R2 | `Sameness-App` | | **Derived** |
+**Synopsis:** The sameness schema applied to the three classes of CRPT object. **Fibers:** the ≃_M-fiber relation *is* the bisimilar tier at element level (two elements share a fiber iff bisimilar). **Instances:** the three tiers are realized by `CNF∞-BQF`, `Iso`, and `Inst-Emb`, and `Iso-Sat` already proves ≅ = saturated ↪ there. **Provenance statuses:** a construct's status is exactly its sameness-tier *relative to its Source* — Imported = isomorphic, Specialized = faithful-embedding, Reframed = bisimilar, Derived = isomorphic to the composite of its anchors, Novel = no sameness to any source. The five statuses are therefore the schema read at the meta-level.
+
+**Source:** CRPT; from [`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema) + [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) + [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding).
+
+*Derivation:* composed from [`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema) applied in turn to the fiber relation [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m), the instance relations [`CNF∞-BQF` (R4.1.T5)](CRPT_OMEGA_TOWER_R4.md#cnf-as-bisimulation-quotient-fixpoint) / [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) / [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding), and the status criteria of [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification); no content beyond the composition.
+
+**Fibers.** At the element level the bisimilar tier is primitive: by [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m), x and y lie in the same canonical fiber iff x ≈ y. Two *fibers* are then isomorphic iff their internal orbit structures correspond by a ρ-respecting bijection, and one faithfully embeds in another iff its orbit structure includes into the other's — the schema, one level up from elements.
+
+**Instances.** The three tiers are exactly the instance-level relations the algebra already supplies: bisimilar = same observable dynamics ([`CNF∞-BQF` (R4.1.T5)](CRPT_OMEGA_TOWER_R4.md#cnf-as-bisimulation-quotient-fixpoint)), isomorphic = [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism), faithful-embedding = instantiation [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding). The entailment ≅ = saturated ↪ is not assumed but *proved* here by [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding); ≅ ⟹ ≈ because an isomorphism transports observation traces.
+
+**Provenance statuses (the fold-in).** Read each construct against its primary Source under the schema and the five statuses of [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) fall out as the tiers:
+
+| Status | Sameness to Source | Why |
+|---|---|---|
+| **Imported** | **isomorphic** (≅) | term, notation, and meaning preserved exactly — same structure and meaning as the source |
+| **Specialized** | **faithful-embedding** (↪) | the CRPT construct is the source restricted to a domain — the same kind, embedded as a sub-construct |
+| **Reframed** | **bisimilar** (≈) | maximal import with a minimal delta: observable meaning preserved, structure reframed |
+| **Derived** | **isomorphic to the composite** | sameness, but to the join of its prior anchors rather than to one external source |
+| **Novel** | **no sameness** to any source | incomparable: only a credited basis, which the *Novelty Note*'s "why it does not follow" certifies it is **not** the same as |
+
+So the provenance system is not a separate convention bolted onto the theory: it is the sameness schema evaluated at the meta-level, with the construct on one side and its Source on the other. A misfiled status is a sameness claim that fails its tier — an "Imported" that is only bisimilar to its source has changed meaning; a "Novel" that is in fact isomorphic to a composite of its anchors is really Derived — which is precisely the defect [`Status` (Rω.8.D3)](CRPT_OMEGA_TOWER_Rω.md#the-status-classification) warns of, now stated as a sameness mismatch.
+
 ### The Census Discipline
 
 | Type | Label | Tag | Notation | Status |

@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc7 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 168 definitions · 256 theorems/lemmas/corollaries · 128 remarks · 9 projection axioms
+**Total:** 169 definitions · 256 theorems/lemmas/corollaries · 129 remarks · 9 projection axioms
 
 ---
 
@@ -59,7 +59,6 @@
 | R1.7.Ax1 | PA-WN_top — Topological Weak Normalisation | `PA-WN_top` | Axiom |
 | R1.7.T2 | Independence of PA-WN_top | `WNtop-Ind` | Theorem |
 | R1.7.R1 | Topological Structure as Substrate Data | `Top-Inst` | Remark |
-
 | R1.8.D1 | Projection Operator ρ_M | `ρ_M` | Definition |
 | R1.8.D2 | Iterated Projection ρ_M^n | `ρ^n` | Definition |
 | R1.8.D3 | Fixed-Point Set Fix(ρ_M) | `Fix` | Definition |
@@ -279,8 +278,10 @@
 | **Rω.8.T1** | **Sections are Fibers** | **`Self-Sect`** | **Theorem** |
 | **Rω.8.D2** | **Rank Stratification of the Specification** | **`Spec-Depth`** | **Definition** |
 | **Rω.8.D3** | **The Status Classification** | **`Status`** | **Definition** |
+| **Rω.8.D4** | **The Sameness Schema** | **`Sameness`** | **Definition** |
 | **Rω.8.T2** | **Ranks versus Levels** | **`Rank-vs-Depth`** | **Theorem** |
 | **Rω.8.R1** | **The Census Discipline** | **`Sect-Census`** | **Remark** |
+| **Rω.8.R2** | **The Sameness Schema, Applied** | **`Sameness-App`** | **Remark** |
 
 > **Bold rows** indicate theorems added at the Rω level.
 
