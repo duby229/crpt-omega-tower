@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc7 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 168 definitions · 255 theorems/lemmas/corollaries · 127 remarks · 9 projection axioms
+**Total:** 168 definitions · 256 theorems/lemmas/corollaries · 127 remarks · 9 projection axioms
 
 ---
 
@@ -129,7 +129,8 @@
 | R3.3.D1–D4 | Projection Valuation (VS, Step-W, FRH, PV-WF) | `PV1...PV-WF` | Definitions |
 | R3.3.T1 | Projection Valuation Theorem | `PV1` | Theorem |
 | R3.3.C1 | PV Corollary | `PV1C` | Corollary |
-| R3.4.T1–T5 | Five Duality Theorems | `Dual-1...Dual-5` | Theorems |
+| R3.4.T1–T4 | Duality Theorems (regimes-as-fixpoints, μ/ν, induction/coinduction, PV) | Multiple | Theorems |
+| R3.4.T5 | Fold–Unfold Correspondence | `Fold-Unfold` | Theorem |
 | R3.5.D1–D3 | Inversion Horizon / CPD / CIH | `Inv-Hor`, `CPD`, `CIH` | Definitions |
 | R3.5.T1–T2 | Inversion Theorems | `Inv-1`, `Inv-2` | Theorems |
 | R3.6.T1 | Self-Projection Theorem | `SP1` | Theorem |

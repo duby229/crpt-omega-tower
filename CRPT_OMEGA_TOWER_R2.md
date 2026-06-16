@@ -1721,11 +1721,11 @@ transient returns the same canonical observable — is the dual of [`CNF-Stab` (
 
 **Source:** CRPT; from `CNF-Ex`/`CNF-Uniq`/`CNF-Stab` (R1.11.T1–T3) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + `CPer-Ex`/`CPer-Uniq`/`CPer-Stab` (R2.3.T6–T8) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi).
 
-*Novelty Note.* **Basis (credited):** [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi). **New:** The convergent and persistent canonical-form theories are dual, but the duality is *graded*. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** the duality itself is imported — it is the initial-algebra/terminal-coalgebra, fold/unfold, μ/ν, induction/coinduction duality ([`Fold-Unfold` (R3.4.T5)](CRPT_OMEGA_TOWER_R3.md#foldunfold-correspondence); [`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints); [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality); Tarski [1955]; Park [1981]; Meijer–Fokkinga–Paterson [1991]) — together with [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient), [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility), [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi). **New:** *only the grading* — that the imported duality is exact at the total-representative level but *necessarily* asymmetric at the complete-classifier level (single invariant CFix on ↓_M; a forced hierarchy on ∞_M). **Why it does not follow:** the imported fold/unfold duality predicts symmetry; the asymmetry is a CRPT theorem (SC-Imp) about ∞_M that the import does not supply.
 
 The correspondence:
 
-| | Convergent (↓_M, μ, induction) | Persistent (∞_M, ν, coinduction) |
+| | Convergent aspect (↓_M, μ, fold, induction) | Persistent aspect (∞_M, ν, unfold, coinduction) |
 |---|---|---|
 | Totality axiom | PA-WN | PA-Reach (universal) |
 | Mode | recurrence (PA-WN, depth d_M); convergence degenerate | recurrence or convergence or composite (PA-Reach realizations, mirrored) |

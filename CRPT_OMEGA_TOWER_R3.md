@@ -776,6 +776,47 @@ not a provable proposition.
 vocabulary — ρ_M, derivation height, CNF/CNF∞, PV, horizon classification — is structurally
 identical for convergent and persistent regimes. The sole structural difference is PA-WN vs PA-NWF.
 
+### Fold–Unfold Correspondence
+
+| Type | Label | Tag | Notation | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R3.4.T5 | `Fold-Unfold` | | **Specialized** |
+**Synopsis:** The two aspects of the WF–NWF duality are exactly the initial-algebra / terminal-coalgebra (fold / unfold) duality of recursion-scheme theory, restricted to CRPT's projection operator. The convergent aspect ↓_M is the initial algebra μ — the home of the catamorphism (fold), realized by well-founded induction on d_M; the persistent aspect ∞_M is the terminal coalgebra ν — the home of the anamorphism (unfold), realized by the coinductive orbit trace. "Aspect" is CRPT's official name for the two sides; fold/unfold is the imported recursion-theoretic identity, proved here, so the name is earned, not borrowed.
+
+**Source:** Meijer, Fokkinga & Paterson [1991] *Functional Programming with Bananas, Lenses, Envelopes and Barbed Wire* — catamorphism/anamorphism (fold/unfold); Hagino [1987] — categorical data types, initial algebra / terminal coalgebra; Rutten [2000] — coalgebra/anamorphism; Tarski [1955] — μ/ν; Park [1981] — coinduction; restricted to [`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints).
+
+*Specialization clause:* the general form is the initial-algebra/terminal-coalgebra (fold/unfold) duality of an endofunctor (Meijer–Fokkinga–Paterson [1991]; Hagino [1987]); here it is restricted to the projection endofunctor's two fixpoints ↓_M = μ and ∞_M = ν, with no change to the recursion-scheme content.
+
+The two aspects coincide with the fold/unfold duality term-for-term:
+
+| | Convergent aspect ↓_M | Persistent aspect ∞_M |
+|---|---|---|
+| Lattice fixpoint | μT — least ([`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints)) | νT — greatest ([`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints)) |
+| Categorical | initial algebra (Lambek) | terminal coalgebra |
+| Recursion scheme | **catamorphism** (fold) | **anamorphism** (unfold) |
+| Proof principle | induction (RP-2) | coinduction (CP-2) ([`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality)) |
+| ρ_M reads as | folding the orbit down to its fixpoint (depth d_M) | unfolding x into its orbit trace OT(x) |
+
+*Proof.* By [`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints), ↓_M = μT_{ρ,M} (least fixpoint) and ∞_M = νT_{ρ,M}
+(greatest fixpoint) of the monotone regime operator on (𝒫(𝒰_M), ⊆). By Lambek's lemma
+the least fixpoint carries the **initial algebra** structure and the greatest the
+**terminal coalgebra** structure of the associated endofunctor (Hagino [1987]). The
+unique map *out of* the initial algebra is the catamorphism (fold), and CRPT realizes it
+as well-founded induction on the derivation height d_M (RP-2, [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality)):
+every convergent element folds in d_M(x) steps to CFix(x). The unique map *into* the
+terminal coalgebra is the anamorphism (unfold), and CRPT realizes it as the orbit trace
+OT(x) = ([ρ_M^n(x)]_≈)_n ([`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) — the coinductively generated stream),
+the unfold of x along ρ_M. Thus the convergent aspect *is* the fold side and the
+persistent aspect *is* the unfold side of the standard recursion-scheme duality; the
+identification is exact, and ρ_M is the shared structure map (fold-step on ↓_M,
+unfold-step on ∞_M). ∎
+
+*Consequence.* The official name **aspect** denotes the two sides; this theorem certifies
+that they are the fold and unfold of recursion-scheme theory — so the duality is imported
+(Meijer–Fokkinga–Paterson; Hagino; Rutten; Tarski; Park), not a CRPT invention. CRPT's
+own contribution to the duality is only its *graded* failure of symmetry at the
+complete-classifier level ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)).
+
 ---
 
 ## R3.5 — Projection Depth and Inversion Horizon
