@@ -8,9 +8,9 @@
 ## Overview: What Is This Document?
 
 This document provides a **unified map** of the entire ω-tower specification (R0–Rω). It shows:
-- **What each level does** (purpose, scope, dependencies)
+- **What each rank does** (purpose, scope, dependencies)
 - **How levels depend on each other** (formal dependency graph)
-- **What symbols recur across levels** (cross-level glossary)
+- **What symbols recur across ranks** (cross-level glossary)
 - **Where key theorems appear** (theorem cross-reference by topic)
 
 This is **not** a substitute for reading the tower itself—it's a **navigation aid** for finding concepts and understanding the architecture.
@@ -296,7 +296,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 }
 ```
 
-**For specific levels, cite the level and theorem:**
+**For specific ranks, cite the rank and theorem:**
 
 ```
 Example: "By Theorem R3.2.T1 [No-F] (CRPT2026), Class F is empty..."

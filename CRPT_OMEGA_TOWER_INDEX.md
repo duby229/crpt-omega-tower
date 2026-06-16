@@ -1,6 +1,6 @@
 # CRPT — Abstract Anchor: Omega Tower Specification Index
 
-This is the canonical multi-file specification for the CRPT ω-indexed tower. Each level is presented in its own file for clarity and modularity. All files in this index together constitute the sole source of truth for the CRPT abstract anchor.
+This is the canonical multi-file specification for the CRPT ω-indexed tower. Each rank is presented in its own file for clarity and modularity. All files in this index together constitute the sole source of truth for the CRPT abstract anchor.
 
 ## Structure
 
@@ -55,7 +55,7 @@ R6          ← R0–R6
 Rω          ← R0–R6 (all prior levels)
 ```
 
-See each file for the full details of that level.
+See each file for the full details of that rank.
 
 - [# R6 — Tower Construction, Horizontal-Vertical Duality, and Fractality](CRPT_OMEGA_TOWER_R6.md)
   *The Free Monoidal Algebra FMA(Q_M) (R6.4), the Lift operator (R6.5), Fixpoints-to-Basics (R6.5), horizon inheritance (R6.5), PA-* preservation (R6.6), the Tower sequence (R6.7), faithful embedding (R6.7), NWF-extended Lift* (R6.8), Horizontal-Vertical Duality (R6.9), discriminability (R6.9), tower ω-category (R6.10), axiom consistency (R6.11), tail self-similarity and CRPT-Fractal theorem (R6.8). **CRPT additions:** R6.9 supplementary lemmas (`Prop-σ-Lift`, `Lift-Red-Struc`, `Lift-Pure-WF`, `Tower-Inf`, `Q_M-Card`).*

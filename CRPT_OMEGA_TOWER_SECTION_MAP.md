@@ -1,10 +1,10 @@
 # CRPT ω-Tower — Section Map (Fiber, Rank & Depth Census)
 
-**Companion of:** `Sect-Census` (Rω.8.R1) — the computable fiber structure of `Spec-Sub` (Rω.8.D1).  
+**Companion of:** [`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline) — the computable fiber structure of [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate).  
 **Generated from:** the Source lines of the document set; regenerate whenever constructs are added or moved.  
 **Constructs:** 558 · **Primitives (depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
 
-The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · R1 projection substrate (merged: operator+axioms) · R2 horizon/classification · R3 observer · R4 instance algebra · R5 persistent invariants · R6 abstraction-quotient & tower (merged: collapse+lift) · Rω self-application. Remarks are excluded from the rank-bearing anchor graph (`Spec-Sub` (Rω.8.D1)); *depth* is the finer derivation-height measure (`Spec-Depth` (Rω.8.D2)).
+The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · R1 projection substrate (merged: operator+axioms) · R2 horizon/classification · R3 observer · R4 instance algebra · R5 persistent invariants · R6 abstraction-quotient & tower (merged: collapse+lift) · Rω self-application. Remarks are excluded from the rank-bearing anchor graph ([`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate)); *depth* is the finer derivation-height measure ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)).
 
 | Section | Title | Size | Internal | Roots | Depth span |
 |---|---|---:|---:|---:|---|

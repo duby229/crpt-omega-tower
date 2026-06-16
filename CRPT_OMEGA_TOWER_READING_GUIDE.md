@@ -190,24 +190,24 @@ After each level, ask:
 ## Reading Prerequisite Diagram
 
 ```
-                         R0
+                         R0  (universal framework)
                          |
         _________________|_________________
         |                 |                |
         v                 v                v
-        R1                R1              R1
+        R1                R1              R1   (projection substrate)
         |                 |                |
         v                 v                v
-    R1+R2,R3           R1+R2+R3         R1+R2+R3
+      R2, R3            R2, R3           R2, R3  (classification, observer)
         |                 |                |
         v                 v                v
-    R4+R5+R6           R4+R6           [Skip R4-R5]
+     R4, R5             R4             [skip R4–R5]
         |                 |                |
         v                 v                v
-        R6                R6               R6
+        R6                R6               R6   (quotient & tower)
         |                 |                |
         v                 v                v
-        Rω                Rω               Rω
+        Rω                Rω               Rω   (self-application)
 
     (Pure Math)       (Categorist)   (Comp. Sci.)
 ```

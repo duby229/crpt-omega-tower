@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc7 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 168 definitions · 255 theorems/lemmas/corollaries · 126 remarks · 9 projection axioms
+**Total:** 168 definitions · 255 theorems/lemmas/corollaries · 127 remarks · 9 projection axioms
 
 ---
 
@@ -44,6 +44,7 @@
 | R1.1.T1 | Observation Labelling Well-Defined and Anchored | `Obs-Lab-WD` | Theorem |
 | R1.1.L1 | Bisimulation Union Closure | `Bisim-Union` | Lemma |
 | R1.1.L2 | Bisimilarity is Equivalence Relation | `≈-Eq` | Lemma |
+| R1.1.R5 | The Minimal Interpretation of CRPT | `Min-Interp` | Remark |
 | R1.3.D1 | Continuous Persistence | `CPer` | Definition |
 | R1.3.T1 | PA-Reach Observable Extension | `Reach-ObsExt` | Theorem |
 | R1.3.T2 | Finitary Realization of PA-Reach | `Reach-Fin` | Theorem |

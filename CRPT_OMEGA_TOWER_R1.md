@@ -295,6 +295,44 @@ Every subsequent CRPT construct — horizons, the six-class partition, the obser
 triple, the lift — can be understood as characterizing the architecture of
 discernibility induced by ≈ and ρ_M.
 
+### The Minimal Interpretation of CRPT
+
+| Type | Label | Tag | Notation | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.1.R5 | `Min-Interp` | | **Novel** |
+**Synopsis:** What CRPT is, minimally: the recursive projection of a structure onto its discernible content. The operation is recursive projection — the deterministic discrete dynamical system (𝒰, ρ_M); the semantic ground is discernibility; abstraction and observation are the two readings of the one operation, not separate theories; the operation is intrinsically dual (it resolves two ways — convergence or persistence); and composition nests projections into the tower. The genuine novelty is the unification of these under one operator, plus the graded WF/NWF duality and the self-application; the parts are imported.
+
+**Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality).
+
+*Novelty Note.* **Basis (credited):** discrete dynamical systems (Birkhoff [1927]; Bhatia & Szegő [1970] — a set with a self-map, here (𝒰, ρ_M)); abstract interpretation (Cousot & Cousot [1977]); abstract rewriting (Baader & Nipkow [1998]); the fixed-point / induction–coinduction duality (Tarski [1955]; Park [1981]); coalgebraic observation (Rutten [2000]). **New:** the *identification* — that abstraction, observation, and discernibility-collapse are one operation (recursive projection), read three ways, over a structure's discernible content. **Why it does not follow:** each source supplies one reading in isolation; that they are the *same* operator, dual by construction and composable into a tower, is the synthesis the theory asserts and the rest of the tower discharges.
+
+Stripped to its core, **CRPT is the recursive projection of a structure onto its
+discernible content.**
+
+- **Operation — recursive projection.** The primitive is ρ_M iterated. The pair
+  (𝒰_M, ρ_M) is a *deterministic discrete dynamical system* (a set with a self-map);
+  CRPT's orbits, fixpoints, ω-limits, and recurrence are that theory's, imported and
+  credited ([`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m)).
+- **Semantic ground — discernibility.** ρ_M collapses the indiscernible one step at a
+  time; its fixpoints are the maximally-discernible canonical observations. Observable
+  equivalence ≃_M is indiscernibility; ≈ is its finest form ([`Disc-Bisim` (R1.1.R4)](CRPT_OMEGA_TOWER_R1.md#discernibility-bisimilarity)).
+- **Two readings, one operation.** *Abstraction* is ρ_M read upward — forgetting detail
+  toward the canonical form ([`RP=Abs` (R1.8.T4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection--abstraction)); *observation* is its fixpoints read as
+  residue — what is seen (R3.1). These are not separate theories; they are the same
+  operator viewed from the two ends.
+- **Intrinsically dual.** Recursive projection resolves two ways: an orbit **converges**
+  (reaches a fixpoint — the μ, well-founded, inductive side) or **persists** (never does
+  — the ν, non-well-founded, coinductive side). This is the **projection duality**
+  ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)) — the induction/coinduction duality made dynamical — and is
+  the structure the convergent and persistent *duals* ↓_M / ∞_M carry.
+- **Composition — the tower.** Projections nest: an instance's canonical observations
+  become the atoms of the next (the C in *Compositional*), giving the ω-tower.
+
+The genuine novelty of CRPT is therefore not any single part — discrete dynamical
+systems, abstract interpretation, ARS, coalgebra, and fixed-point duality are all
+imported — but their **unification** under one operator, together with the graded WF/NWF
+canonical-form duality ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)) and the self-application (Rω).
+
 ---
 
 ## R1.2 — The Axiom System
@@ -1911,9 +1949,9 @@ subscripted by M. The subscript _M is a parameter label, not an acronym.
 | **Definition** | R1.8.D1 | `ρ_M` | ρ_M | **Reframed** |
 **Synopsis:** The projection operator ρ_M is the deterministic, single-valued function that computes canonical form one step at a time. It satisfies three conditions: C1 (determinism: ρ_M selects exactly one successor), C2 (bisimulation equivariance: bisimilar inputs produce bisimilar outputs), and C3 (fixpoint stability: ρ_M(x) = x for all x ∈ Fix(ρ_M)). Iterating the projection operator produces the canonical form.
 
-**Source:** Cousot & Cousot [1977] POPL — the abstraction step; reframed as the deterministic projection strategy over [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate).
+**Source:** Cousot & Cousot [1977] POPL — the abstraction step; Baader & Nipkow [1998] §9 — the ARS reduction strategy; Birkhoff [1927], Bhatia & Szegő [1970] — **(𝒰_M, ρ_M) is a deterministic discrete dynamical system** (a set with a self-map); reframed as the deterministic projection strategy over [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate).
 
-*Reframing Note.* **Source form:** the ARS one-step reduction *strategy* (Baader & Nipkow [1998] §9 — a deterministic selector of reduction steps) and the abstract-interpretation *abstraction step* (Cousot & Cousot [1977] — one application of the abstraction map). **CRPT form:** the projection operator ρ_M, packaged by C1–C3. **The delta:** nothing in the mathematics — a deterministic strategy over →_ρ whose iteration computes canonical forms — and everything in the reading: CRPT reads canonicalization as **information projection** (each step erases indiscernible structure, [`Disc-Proj` (R1.8.R6)](CRPT_OMEGA_TOWER_R1.md#discernibility-projection-step)). This is the theory's founding move: the operator that rewriting reads as "reducing toward normal form" and abstract interpretation reads as "abstracting toward a fixpoint" is read here as "projecting onto observable content". **Justification:** conceptual, stated as such — the projection reading is what lets one operator carry the WF canonical-form theory (R1.11), the persistent destination theory ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization)), and the observer architecture (R3.1) at once.
+*Reframing Note.* **Source form:** three coincident imports — the ARS one-step reduction *strategy* (Baader & Nipkow [1998] §9 — a deterministic selector of reduction steps), the abstract-interpretation *abstraction step* (Cousot & Cousot [1977] — one application of the abstraction map), and the *self-map of a deterministic discrete dynamical system* (Birkhoff [1927]; Bhatia & Szegő [1970] — from which CRPT's orbits, fixpoints, ω-limits, and recurrence are imported wholesale). **CRPT form:** the projection operator ρ_M, packaged by C1–C3. **The delta:** nothing in the mathematics — a deterministic strategy over →_ρ whose iteration computes canonical forms — and everything in the reading: CRPT reads canonicalization as **information projection** (each step erases indiscernible structure, [`Disc-Proj` (R1.8.R6)](CRPT_OMEGA_TOWER_R1.md#discernibility-projection-step)). This is the theory's founding move: the operator that rewriting reads as "reducing toward normal form" and abstract interpretation reads as "abstracting toward a fixpoint" is read here as "projecting onto observable content". **Justification:** conceptual, stated as such — the projection reading is what lets one operator carry the WF canonical-form theory (R1.11), the persistent destination theory ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization)), and the observer architecture (R3.1) at once.
 
 The *projection operator* of M is a total function ρ_M : 𝒰_M → 𝒰_M satisfying:
 
