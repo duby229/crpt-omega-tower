@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc7 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 169 definitions · 256 theorems/lemmas/corollaries · 129 remarks · 9 projection axioms
+**Total:** 169 definitions · 257 theorems/lemmas/corollaries · 129 remarks · 9 projection axioms
 
 ---
 
@@ -280,6 +280,7 @@
 | **Rω.8.D3** | **The Status Classification** | **`Status`** | **Definition** |
 | **Rω.8.D4** | **The Sameness Schema** | **`Sameness`** | **Definition** |
 | **Rω.8.T2** | **Ranks versus Levels** | **`Rank-vs-Depth`** | **Theorem** |
+| **Rω.8.T3** | **Fibers, Instances, and Statuses Are One Construction** | **`Fiber-Unif`** | **Theorem** |
 | **Rω.8.R1** | **The Census Discipline** | **`Sect-Census`** | **Remark** |
 | **Rω.8.R2** | **The Sameness Schema, Applied** | **`Sameness-App`** | **Remark** |
 
