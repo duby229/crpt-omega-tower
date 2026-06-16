@@ -1,8 +1,8 @@
-# R5 — Persistent Orbit Invariants, NWF Horizons, and Regime-Type Determinacy
+# R5 — Persistent Orbit Invariants, NWF Horizons, and Aspect-Type Determinacy
 
 ## R5.1 — Asymptotic Orbit Invariants (AOI)
 
-*Purpose.* Asymptotic Orbit Invariants. This section develops the three-level hierarchy of asymptotic orbit invariants (AOI) for elements in the persistent regime ∞_M. The orbit trace OT(x) tracks the sequence of six-class labels visited; the orbit spectrum OS_M(x) captures asymptotic frequencies; and the orbit complexity OC(x) characterises the full structural behavior. Each level strictly refines the previous. The AOI Master Theorem proves this hierarchy is minimal and complete for bisimulation-invariant classification of persistent orbits. The AOI is the **analysis layer** of the persistent regime ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#regimes-and-canonicalization-modes)): not a reach mechanism but the invariant theory of the asymptotic destination, defined for every persistent element and finitely presentable in either mode — under recurrence the destination cycle presents it, under convergence the limit does ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization)).*
+*Purpose.* Asymptotic Orbit Invariants. This section develops the three-level hierarchy of asymptotic orbit invariants (AOI) for elements in the persistent aspect ∞_M. The orbit trace OT(x) tracks the sequence of six-class labels visited; the orbit spectrum OS_M(x) captures asymptotic frequencies; and the orbit complexity OC(x) characterises the full structural behavior. Each level strictly refines the previous. The AOI Master Theorem proves this hierarchy is minimal and complete for bisimulation-invariant classification of persistent orbits. The AOI is the **analysis layer** of the persistent aspect ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)): not a reach mechanism but the invariant theory of the asymptotic destination, defined for every persistent element and finitely presentable in either mode — under recurrence the destination cycle presents it, under convergence the limit does ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization)).*
 
 
 The following extends the orbit invariant theory of R2.3 to aperiodic orbits
@@ -145,7 +145,7 @@ theory for general aperiodic orbits, but is approximable for SC-4 orbits. ✓ �
 
 ## R5.2 — Orbit-Type Classification of ∞_M
 
-*Purpose.* Unconditional Orbit-Type Classification. This section partitions ∞_M unconditionally — without assuming any scope condition — into three types: Asymptotically Periodic (AP), Eventually Periodic (EP), and Properly Persistent (P). This partition is prior to and independent of the AOI hierarchy; it stratifies the persistent regime by the qualitative long-run behavior of the projection operator, not by any canonical invariant value.*
+*Purpose.* Unconditional Orbit-Type Classification. This section partitions ∞_M unconditionally — without assuming any scope condition — into three types: Asymptotically Periodic (AP), Eventually Periodic (EP), and Properly Persistent (P). This partition is prior to and independent of the AOI hierarchy; it stratifies the persistent aspect by the qualitative long-run behavior of the projection operator, not by any canonical invariant value.*
 
 
 The analysis tools of R2.2, R2.3, and R5.1 for ∞_M elements all depend on stabilisation
@@ -158,7 +158,7 @@ fails, ∞_M elements may lack topological convergence, and the twelve-class par
 
 This section provides an **unconditional classification** of ∞_M elements that requires
 only PA-NWF + PA-Bisim — no SC conditions, no PA-WN_top. It establishes a three-tier
-analysis framework for the persistent regime, with each tier activating as additional
+analysis framework for the persistent aspect, with each tier activating as additional
 structure is assumed.
 
 ### Orbit-Type Classification (Unconditional)
@@ -249,11 +249,11 @@ Every x ∈ ∞_M falls into exactly one type. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.2.D2 | `3-Tier` | | **Novel** |
-**Synopsis:** The Three-Tier Classification Schema organises the persistent regime theory by the strength of assumptions required: Tier 1 (unconditional, PA-NWF + PA-Bisim only) gives orbit types AP/EP/P; Tier 2 (SC-4 conditions) adds CNF∞_M, CPD, and the NWF six-class partition A*–E*; Tier 3 (PA-WN_top) adds topological limit classification.
+**Synopsis:** The Three-Tier Classification Schema organises the persistent aspect theory by the strength of assumptions required: Tier 1 (unconditional, PA-NWF + PA-Bisim only) gives orbit types AP/EP/P; Tier 2 (SC-4 conditions) adds CNF∞_M, CPD, and the NWF six-class partition A*–E*; Tier 3 (PA-WN_top) adds topological limit classification.
 
 **Source:** CRPT; from [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence).
 
-*Novelty Note.* **Basis (credited):** [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence). **New:** The Three-Tier Classification Schema organises the persistent regime theory by the strength of assumptions required: Tier 1 (unconditional, PA-NWF + PA-Bisim only) gives orbit types AP/EP/P; Tier 2 (SC-4 conditions) adds CNF∞_M, CPD, and the NWF six-class partition A*–E*; Tier 3 (PA-WN_top) adds topological limit classification. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`OTC` (R5.2.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-classification) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient) + [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence). **New:** The Three-Tier Classification Schema organises the persistent aspect theory by the strength of assumptions required: Tier 1 (unconditional, PA-NWF + PA-Bisim only) gives orbit types AP/EP/P; Tier 2 (SC-4 conditions) adds CNF∞_M, CPD, and the NWF six-class partition A*–E*; Tier 3 (PA-WN_top) adds topological limit classification. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 The analysis of ∞_M
 elements is organised into three tiers, each activating with additional structural
@@ -693,7 +693,7 @@ For every x ∈ ∞_M, AOI₁(x) exists and is uniquely determined.
 OT_M(x) = ([ρ_M^n(x)]_≈)_{n∈ℕ} is well-defined:
 - ρ_M^n(x) is well-defined for all n (ρ_M is a total function on 𝒰_M, and
   x ∈ ∞_M ⟹ ρ_M^n(x) ∈ ∞_M by [`Refl-Abs-T` (R3.7.T2)](CRPT_OMEGA_TOWER_R3.md#reflectiveabsorbing-dichotomy),
-  persistent regime closure).
+  persistent aspect closure).
 - [ρ_M^n(x)]_≈ is a well-defined bisimulation class (≈ is an equivalence
   relation on 𝒰_M by [`≈-Eq` (R1.1.L2)](CRPT_OMEGA_TOWER_R1.md#-is-an-equivalence-relation), with ≈ defined at [`Bisim~` (R1.1.D7)](CRPT_OMEGA_TOWER_R1.md#bisimilarity)).
 
@@ -2109,7 +2109,7 @@ into the three-level AOI theory.
 
 ## R5.4 — NWF Horizon Partition
 
-*Purpose.* NWF Horizon Predicates and Six-Class Partition for ∞_M. This section lifts the three horizon predicates H_S, H_I, H_O from the convergent regime ↓_M to the persistent regime ∞_M, obtaining H_S*, H_I*, H_O*. The lifted predicates use only **asymptotic invariants** — bisimilarity ≈ ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)), persistent orbit equivalence ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), and the canonical period CPD ([`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)) — in place of CNF_M; they are therefore total on all of ∞_M under SC-4 and do **not** invoke PA-WN_top or any topological-limit fiber. Where PA-WN_top holds, ≃∞ coincides with the topological-limit fiber ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)), recovering the topological reading on that sub-class. The resulting NWF six-class partition A*–F* mirrors the convergent-regime partition, with Class F* again provably empty.*
+*Purpose.* NWF Horizon Predicates and Six-Class Partition for ∞_M. This section lifts the three horizon predicates H_S, H_I, H_O from the convergent aspect ↓_M to the persistent aspect ∞_M, obtaining H_S*, H_I*, H_O*. The lifted predicates use only **asymptotic invariants** — bisimilarity ≈ ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)), persistent orbit equivalence ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), and the canonical period CPD ([`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)) — in place of CNF_M; they are therefore total on all of ∞_M under SC-4 and do **not** invoke PA-WN_top or any topological-limit fiber. Where PA-WN_top holds, ≃∞ coincides with the topological-limit fiber ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)), recovering the topological reading on that sub-class. The resulting NWF six-class partition A*–F* mirrors the convergent-aspect partition, with Class F* again provably empty.*
 
 
 The six-class partition of R2.2 covers μT_{ρ,M}. The following covers νT_{ρ,M}.
@@ -2119,9 +2119,9 @@ All proofs in this section are self-contained.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D1 | `H_S*` | H_S*(x) | **Novel** |
-**Synopsis:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. This is the persistent-regime lifting of H_S, replacing the NFC fiber with the asymptotic (ω-limit) fiber — total on all of ∞_M, with no appeal to PA-WN_top.
+**Synopsis:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. This is the persistent-aspect lifting of H_S, replacing the NFC fiber with the asymptotic (ω-limit) fiber — total on all of ∞_M, with no appeal to PA-WN_top.
 
-**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-regime lifting via [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence).
+**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-aspect lifting via [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence).
 
 *Novelty Note.* **Basis (credited):** [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence). **New:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
@@ -2134,7 +2134,7 @@ H_S*(x) :⟺ ∃y ∈ ∞_M : y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D2 | `H_I*` | H_I*(x) | **Novel** |
-**Synopsis:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. This is the persistent-regime lifting of H_I, stated with asymptotic invariants only.
+**Synopsis:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. This is the persistent-aspect lifting of H_I, stated with asymptotic invariants only.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon).
 
@@ -2149,11 +2149,11 @@ H_I*(x) :⟺ H_S*(x) ∧ ∀y : (y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)) ⟹ sig_M*(
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D3 | `H_O*` | H_O*(x) | **Novel** |
-**Synopsis:** The NWF Depth Horizon H_O*(x) for persistent elements identifies boundary elements: H_O*(x) = ⊤ when the canonical period CPD(σ) = 1 (x has a period-1 persistent orbit, making it 'adjacent' to the fixed-point regime). This is the persistent-regime analogue of H_O(x) = (d_M(x) = 1) for convergent elements.
+**Synopsis:** The NWF Depth Horizon H_O*(x) for persistent elements identifies boundary elements: H_O*(x) = ⊤ when the canonical period CPD(σ) = 1 (x has a period-1 persistent orbit, making it 'adjacent' to the fixed-point aspect). This is the persistent-aspect analogue of H_O(x) = (d_M(x) = 1) for convergent elements.
 
 **Source:** CRPT; from [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd).
 
-*Novelty Note.* **Basis (credited):** [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd). **New:** The NWF Depth Horizon H_O*(x) for persistent elements identifies boundary elements: H_O*(x) = ⊤ when the canonical period CPD(σ) = 1 (x has a period-1 persistent orbit, making it 'adjacent' to the fixed-point regime). **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
+*Novelty Note.* **Basis (credited):** [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) + [`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd). **New:** The NWF Depth Horizon H_O*(x) for persistent elements identifies boundary elements: H_O*(x) = ⊤ when the canonical period CPD(σ) = 1 (x has a period-1 persistent orbit, making it 'adjacent' to the fixed-point aspect). **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
 ```
 H_O*(x) :⟺ CPD(x) = 1
@@ -2185,7 +2185,7 @@ Classify x ∈ νT_{ρ,M} under PA-NWF + PA-Bisim + SC-4:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R5.4.T1 | `NWF-6P` | | **Novel** |
-**Synopsis:** The NWF Six-Class Partition theorem: A*–F* is an exhaustive disjoint partition of ∞_M, with Class F* provably empty by the same argument as Class F for ↓_M. Five non-empty classes remain. This theorem is the persistent-regime mirror of the convergent-regime six-class partition theorem.
+**Synopsis:** The NWF Six-Class Partition theorem: A*–F* is an exhaustive disjoint partition of ∞_M, with Class F* provably empty by the same argument as Class F for ↓_M. Five non-empty classes remain. This theorem is the persistent-aspect mirror of the convergent-aspect six-class partition theorem.
 
 **Source:** CRPT; from [`A*-F*` (R5.4.D4)](CRPT_OMEGA_TOWER_R5.md#six-nwf-classes-af) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
 
@@ -2214,98 +2214,98 @@ Exactly 6 satisfiable combinations, covering all x ∈ νT_{ρ,M}. ✓ ∎
 
 ---
 
-## R5.5 — Regime-Type Determinacy
+## R5.5 — Aspect-Type Determinacy
 
-*Purpose.* Regime-Type Determinacy. This section establishes that a substrate's regime type — WF, NWF, or Mixed — is an objective structural consequence of its projection operator, not an assumption or a choice. It proves regime type is decidable for finite substrates, undecidable in general, and not internally expressible, and that exactly three regime types exist (no fourth). The element-level dichotomy ↓_M ⊔ ∞_M = 𝒰_M ([`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition)) remains exhaustive throughout.*
+*Purpose.* Aspect-Type Determinacy. This section establishes that a substrate's aspect type — WF, NWF, or Mixed — is an objective structural consequence of its projection operator, not an assumption or a choice. It proves aspect type is decidable for finite substrates, undecidable in general, and not internally expressible, and that exactly three aspect types exist (no fourth). The element-level dichotomy ↓_M ⊔ ∞_M = 𝒰_M ([`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition)) remains exhaustive throughout.*
 
 
-### RTD — Regime-Type Determinacy
+### ATD — Aspect-Type Determinacy
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R5.5.D1 | `RTD` | RTD | **Novel** |
-**Synopsis:** Regime-type determinacy: a substrate's regime type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is an objective structural consequence of (𝒰_M, ρ_M), fixed by which elements have ρ_M-orbits that reach Fix(ρ_M). It is determined by the substrate, never assumed or selected.
+| **Definition** | R5.5.D1 | `ATD` | ATD | **Novel** |
+**Synopsis:** Aspect-type determinacy: a substrate's aspect type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is an objective structural consequence of (𝒰_M, ρ_M), fixed by which elements have ρ_M-orbits that reach Fix(ρ_M). It is determined by the substrate, never assumed or selected.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection).
 
-*Novelty Note.* **Basis (credited):** [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection). **New:** Regime-type determinacy: a substrate's regime type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is an objective structural consequence of (𝒰_M, ρ_M), fixed by which elements have ρ_M-orbits that reach Fix(ρ_M). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection). **New:** Aspect-type determinacy: a substrate's aspect type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is an objective structural consequence of (𝒰_M, ρ_M), fixed by which elements have ρ_M-orbits that reach Fix(ρ_M). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-A substrate's regime type
+A substrate's aspect type
 (WF: νT_{ρ,M} = ∅; NWF: μT_{ρ,M} = ∅; Mixed: both non-empty) is a *structural consequence*
 of the substrate (𝒰_M, →_ρ, →_σ, ρ_M), not a choice.
 
-### Regime Type is Substrate-Determined
+### Aspect Type is Substrate-Determined
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T1 | `RTD-Det` | | **Novel** |
-**Synopsis:** The regime type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the regime type is read off the substrate rather than selected by the axiom profile.
+| **Theorem** | R5.5.T1 | `ATD-Det` | | **Novel** |
+**Synopsis:** The aspect type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile.
 
-**Source:** CRPT; from [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
+**Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
 
-*Novelty Note.* **Basis (credited):** [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** The regime type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the regime type is read off the substrate rather than selected by the axiom profile. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** The aspect type of a model is determined by its substrate: the partition ↓_M ⊔ ∞_M is computed from ρ_M and Fix(ρ_M) before any axiom is imposed, so the aspect type is read off the substrate rather than selected by the axiom profile. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-The regime type of a model is
+The aspect type of a model is
 determined by its substrate: whether ρ_M-orbits terminate (WF), all diverge (NWF),
 or some do each (Mixed) is fixed by ρ_M and the reduction relation, not by the axiom family assumed.
 
 *Proof.* μT_{ρ,M} := {x | ∃n : ρ_M^n(x) ∈ Fix(ρ_M)} is defined purely from ρ_M. The
 partition μT_{ρ,M} ∐ νT_{ρ,M} is determined before any axiom is imposed (Remark R1.9.R3). ∎
 
-### Regime Type is Decidable for Finite Substrates
+### Aspect Type is Decidable for Finite Substrates
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T2 | `RTD-Dec` | | **Novel** |
-**Synopsis:** For a finite substrate (|𝒰_M| < ∞) the regime type is decidable: each element's ρ_M-orbit either reaches Fix(ρ_M) within |𝒰_M| steps or enters a fixpoint-free cycle, so ↓_M / ∞_M membership — and hence WF / NWF / Mixed — is decided by bounded orbit exploration.
+| **Theorem** | R5.5.T2 | `ATD-Dec` | | **Novel** |
+**Synopsis:** For a finite substrate (|𝒰_M| < ∞) the aspect type is decidable: each element's ρ_M-orbit either reaches Fix(ρ_M) within |𝒰_M| steps or enters a fixpoint-free cycle, so ↓_M / ∞_M membership — and hence WF / NWF / Mixed — is decided by bounded orbit exploration.
 
-**Source:** CRPT; from [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy) + the regime partition (R1.9).
+**Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + the aspect partition (R1.9).
 
-*Novelty Note.* **Basis (credited):** [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy). **New:** For a finite substrate (|𝒰_M| < ∞) the regime type is decidable: each element's ρ_M-orbit either reaches Fix(ρ_M) within |𝒰_M| steps or enters a fixpoint-free cycle, so ↓_M / ∞_M membership — and hence WF / NWF / Mixed — is decided by bounded orbit exploration. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy). **New:** For a finite substrate (|𝒰_M| < ∞) the aspect type is decidable: each element's ρ_M-orbit either reaches Fix(ρ_M) within |𝒰_M| steps or enters a fixpoint-free cycle, so ↓_M / ∞_M membership — and hence WF / NWF / Mixed — is decided by bounded orbit exploration. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For finite substrates (|𝒰_M| < ∞):
-the regime type is decidable by exhaustive orbit computation.
+the aspect type is decidable by exhaustive orbit computation.
 
 *Proof.* Suppose |𝒰_M| = N < ∞. For each x ∈ 𝒰_M, compute the ρ_M-orbit
 x, ρ_M(x), ρ_M²(x), ... . Since 𝒰_M is finite, every orbit either:
 1) reaches Fix(ρ_M) in at most N steps (convergent), or
 2) enters a non-trivial cycle disjoint from Fix(ρ_M) (persistent).
 Thus membership in ↓_M vs ∞_M is decidable for each x by bounded exploration.
-After classifying all x, decide regime type:
+After classifying all x, decide aspect type:
 - WF iff ∞_M = ∅
 - NWF iff ↓_M = ∅
 - Mixed iff both are non-empty.
-Hence regime type is decidable on finite substrates. ∎
+Hence aspect type is decidable on finite substrates. ∎
 
-### Regime Type is Undecidable in General
+### Aspect Type is Undecidable in General
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T3 | `RTD-Und` | | **Derived** |
-**Synopsis:** For infinite substrates the regime type is undecidable in general: deciding ↓_M-membership — whether a ρ_M-orbit ever reaches a fixpoint — reduces to the halting problem (Rice's theorem).
+| **Theorem** | R5.5.T3 | `ATD-Und` | | **Derived** |
+**Synopsis:** For infinite substrates the aspect type is undecidable in general: deciding ↓_M-membership — whether a ρ_M-orbit ever reaches a fixpoint — reduces to the halting problem (Rice's theorem).
 
-**Source:** CRPT; from [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy); via Rice's theorem (Rice [1953]).
+**Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy); via Rice's theorem (Rice [1953]).
 
-*Derivation:* composed from [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy); no content beyond the composition.
+*Derivation:* composed from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy); no content beyond the composition.
 
-For infinite substrates: regime
+For infinite substrates: aspect
 membership (x ∈ ↓_M?) is undecidable in general (reduces to the halting problem).
 
 *Proof.* By Rice's theorem: ↓_M membership is a non-trivial semantic property of
 the function ρ_M viewed as a computable map, hence undecidable. ∎
 
-### Regime-Type Non-Internalisability
+### Aspect-Type Non-Internalisability
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T4 | `RTD-NI` | | **Novel** |
-**Synopsis:** Regime-type determinacy is not internally expressible: the statement 'every substrate's regime type is determined by its ρ_M' quantifies over all substrates and is a meta-level schema, not a theorem provable inside any single CRPT instantiation (encodings via [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) carry syntactic structure, not semantic orbit structure).
+| **Theorem** | R5.5.T4 | `ATD-NI` | | **Novel** |
+**Synopsis:** Aspect-type determinacy is not internally expressible: the statement 'every substrate's aspect type is determined by its ρ_M' quantifies over all substrates and is a meta-level schema, not a theorem provable inside any single CRPT instantiation (encodings via [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) carry syntactic structure, not semantic orbit structure).
 
-**Source:** CRPT; from [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy) + [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality).
+**Source:** CRPT; from [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality).
 
-*Novelty Note.* **Basis (credited):** [`RTD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#rtd--regime-type-determinacy) + [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality). **New:** Regime-type determinacy is not internally expressible: the statement 'every substrate's regime type is determined by its ρ_M' quantifies over all substrates and is a meta-level schema, not a theorem provable inside any single CRPT instantiation (encodings via [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) carry syntactic structure, not semantic orbit structure). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`ATD` (R5.5.D1)](CRPT_OMEGA_TOWER_R5.md#atd--aspect-type-determinacy) + [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) + [`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality). **New:** Aspect-type determinacy is not internally expressible: the statement 'every substrate's aspect type is determined by its ρ_M' quantifies over all substrates and is a meta-level schema, not a theorem provable inside any single CRPT instantiation (encodings via [`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding) carry syntactic structure, not semantic orbit structure). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-RTD cannot be expressed as a theorem
-within any single CRPT instantiation: determining the regime type of a substrate M
+ATD cannot be expressed as a theorem
+within any single CRPT instantiation: determining the aspect type of a substrate M
 requires examining M from the outside (as a CRPT object), not from within M's own
 logical language.
 
-*Proof.* We prove that the statement "for every substrate E, the regime type of E is
+*Proof.* We prove that the statement "for every substrate E, the aspect type of E is
 determined by its structural properties" cannot be expressed as a theorem within any
 single CRPT instantiation M₀.
 
@@ -2314,8 +2314,8 @@ single CRPT instantiation M₀.
 relationships under →_ρ, →_σ, ρ_{M₀}, ≈. It can express "x ∈ ℬ_{M₀}" and "x ∈ 𝒪_{M₀}"
 for specific x ∈ 𝒰_{M₀} (these are ∃n:... and ∀n:... formulas, respectively).
 
-**Step 2 (Universality barrier).** The RTD statement is:
-∀E=(𝒰_E, →_ρ^E, →_σ^E, ρ_E) [satisfying C1, C2]: the regime type of E is determined by ρ_E.
+**Step 2 (Universality barrier).** The ATD statement is:
+∀E=(𝒰_E, →_ρ^E, →_σ^E, ρ_E) [satisfying C1, C2]: the aspect type of E is determined by ρ_E.
 
 This quantifies over all possible substrates E — i.e., it is a second-order statement
 ranging over functions ρ_E : 𝒰_E → 𝒰_E for all possible universes 𝒰_E. The language
@@ -2326,41 +2326,41 @@ by PA-* axioms (Remark R3.6.R1). Without Enc, 𝒰_{M₀} cannot name arbitrary 
 
 **Step 3 (SP-3 conditional).** If M₀ has an admissible encoding Enc ([`Enc` (R3.6.D1)](CRPT_OMEGA_TOWER_R3.md#admissible-encoding)),
 then by SP-3 ([`SP3` (R3.6.T3)](CRPT_OMEGA_TOWER_R3.md#sp-3-conditional-universality)), all CRPT-computable projections are representable in
-𝒰_{M₀}. One might try to represent "the regime type of an encoded substrate" using Enc.
+𝒰_{M₀}. One might try to represent "the aspect type of an encoded substrate" using Enc.
 However: Enc encodes *terms* (syntactic CRPT constructions), not arbitrary semantic
-objects. The regime type of an arbitrary substrate E depends on which elements of 𝒰_E
-have terminating ρ_E-orbits — this is a semantic property ([`RTD-Und` (R5.5.T3)](CRPT_OMEGA_TOWER_R5.md#regime-type-is-undecidable-in-general): undecidable
+objects. The aspect type of an arbitrary substrate E depends on which elements of 𝒰_E
+have terminating ρ_E-orbits — this is a semantic property ([`ATD-Und` (R5.5.T3)](CRPT_OMEGA_TOWER_R5.md#aspect-type-is-undecidable-in-general): undecidable
 for infinite substrates). An encoding of E inside 𝒰_{M₀} via Enc carries only the
-syntactic structure, not the semantic orbit structure. So RTD's universality cannot be
+syntactic structure, not the semantic orbit structure. So ATD's universality cannot be
 recovered from Enc alone.
 
-**Step 4 (Conclusion).** The RTD quantifies over all substrates — a model beyond any
+**Step 4 (Conclusion).** The ATD quantifies over all substrates — a model beyond any
 fixed instantiation. No fixed logical language ℒ_{M₀} with fixed universe 𝒰_{M₀} can express
-this universality. RTD is a schema in the meta-language (the language we use here, in
+this universality. ATD is a schema in the meta-language (the language we use here, in
 this document, which quantifies over all CRPT models simultaneously). ∎
 
-### Regime-Type Trichotomy
+### Aspect-Type Trichotomy
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R5.5.T5 | `RegType-Tri` | | **Novel** |
-**Synopsis:** Regime-type trichotomy: every substrate is exactly one of WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — three regime types, with no fourth. At the element level the dichotomy ↓_M ⊔ ∞_M = 𝒰_M is [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
+| **Theorem** | R5.5.T5 | `AspType-Tri` | | **Novel** |
+**Synopsis:** Aspect-type trichotomy: every substrate is exactly one of WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — three aspect types, with no fourth. At the element level the dichotomy ↓_M ⊔ ∞_M = 𝒰_M is [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
 
 **Source:** CRPT; from [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition).
 
-*Novelty Note.* **Basis (credited):** [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** Regime-type trichotomy: every substrate is exactly one of WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — three regime types, with no fourth. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition). **New:** Aspect-type trichotomy: every substrate is exactly one of WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — three aspect types, with no fourth. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Beyond WF, NWF, and Mixed, there is no fourth
-regime type within the substrate interface. Every substrate has 𝒰_M = ↓_M ∐ ∞_M
+aspect type within the substrate interface. Every substrate has 𝒰_M = ↓_M ∐ ∞_M
 by classical excluded middle (Remark R1.9.R3).
 
 *Proof.* By [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition), every element of 𝒰_M belongs to exactly one of ↓_M or ∞_M.
-Therefore a substrate is completely determined at regime level by the pair of
+Therefore a substrate is completely determined at aspect level by the pair of
 emptiness conditions (↓_M = ∅?, ∞_M = ∅?):
 - (↓_M≠∅, ∞_M=∅): WF
 - (↓_M=∅, ∞_M≠∅): NWF
 - (↓_M≠∅, ∞_M≠∅): Mixed
 The case (↓_M=∅, ∞_M=∅) is impossible since 𝒰_M = ↓_M ∐ ∞_M and models under
-discussion have non-empty universe. Hence exactly three regime types exist. ∎
+discussion have non-empty universe. Hence exactly three aspect types exist. ∎
 
 ## R5.6 — Model Classification and Degeneracy
 
@@ -2457,14 +2457,14 @@ model-by-model and remain valid independently of any global existence claim.
 | **Theorem** | R5.6.T1 | `Class-Meta` | | **Novel** |
 **Synopsis:** The Classification Metatheorem: every CRPT model M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties.
 
-**Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`RTD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#regime-type-non-internalisability).
+**Source:** CRPT; from [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability).
 
-*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`RTD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#regime-type-non-internalisability). **New:** The Classification Metatheorem: every CRPT model M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.md#degenerate-invariant) + [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability). **New:** The Classification Metatheorem: every CRPT model M has a well-defined six-class partition (by the Six-Class Partition theorem in R2.2), possibly degenerate (some classes empty), and this partition is the unique minimal bisimulation-invariant classification structure — no coarser classification captures strictly less information, and no finer classification is needed to express all bisimulation-invariant properties. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 The degeneracy profile of any
 model M — computed by applying §R1.8–23 to M — is a *meta-level* object. No model M
 can compute its own complete degeneracy profile from within its own internal structure.
-This is the RTD Non-Internalisability theorem ([`RTD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#regime-type-non-internalisability)) applied to the
+This is the ATD Non-Internalisability theorem ([`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability)) applied to the
 classification instrument.
 
 *Proof.* The degeneracy profile of M includes, for each anchor invariant I, whether
@@ -2474,8 +2474,8 @@ I_M is trivial or non-trivial in M ([`Dege-Inv` (R5.6.D1)](CRPT_OMEGA_TOWER_R5.m
 Step (a) requires quantifying over M as a mathematical object — a perspective
 available only from the meta-level (the language of this document, which ranges
 over all models). Step (b) requires knowing what "trivial" means for each
-invariant, which is defined in R5.4 using the full anchor machinery. By [`RTD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#regime-type-non-internalisability)
-(RTD Non-Internalisability), no fixed instantiation M can internally express
+invariant, which is defined in R5.4 using the full anchor machinery. By [`ATD-NI` (R5.5.T4)](CRPT_OMEGA_TOWER_R5.md#aspect-type-non-internalisability)
+(ATD Non-Internalisability), no fixed instantiation M can internally express
 statements ranging over all possible substrates. The degeneracy profile inherits
 this limitation: it is a meta-level statement about M, not an internal statement
 within M. ∎

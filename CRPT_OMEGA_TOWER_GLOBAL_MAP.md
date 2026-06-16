@@ -22,7 +22,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Level | Purpose | Dependence |
 |-------|---------|-----------|
 | **R0** | Universal projection framework (π-systems, fibers, observability) | None |
-| **R1** | CRPT substrate instantiation + regime partition (convergent/persistent) | R0 |
+| **R1** | CRPT substrate instantiation + aspect partition (convergent/persistent) | R0 |
 | **R2–R3** | Horizon predicates (H_S, H_I, H_O) + observer architecture (six-class partition) | R1 |
 | **R4–R5** | Model algebra and homomorphism theory | R1–R3 |
 | **R6** | Categorical collapse operator and functoriality | R4–R5 |
@@ -90,8 +90,8 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | CFix(ρ_M) | Canonical fixpoint | R1 | R1–Rω |
 | NFC_M(f) | Normal-form fiber | R1 | R1–Rω |
 | ≃_M | Observable equivalence in M | R1 | R1–Rω |
-| ↓_M | Convergent regime | R1 | R1–Rω |
-| ∞_M | Persistent regime | R1 | R1–Rω |
+| ↓_M | Convergent aspect | R1 | R1–Rω |
+| ∞_M | Persistent aspect | R1 | R1–Rω |
 | d_M(x) | Derivation height | R1 | R1–Rω |
 
 ### Horizon Predicates & Observer
@@ -143,11 +143,11 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 - **R0.1.T2 [Lift-Mono]:** Lift monotonicity—finer projections yield smaller lifts
 - **R0.1.T3 [Univ-Ind]:** H_S, H_I, H_O as universal indicators (R0 framework applies everywhere)
 
-### CRPT Substrate & Regimes (R1)
+### CRPT Substrate & Aspects (R1)
 
 - **R1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-Fix)
-- **R1.9.T1 [Regime-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into regimes)
-- **R1.9.T2 [Regime-Prop]:** Regime properties (disjointness, exhaustiveness)
+- **R1.9.T1 [Aspect-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into aspects)
+- **R1.9.T2 [Aspect-Prop]:** Aspect properties (disjointness, exhaustiveness)
 - **R1.10.T1 [Depth-Dec]:** Derivation height decreases under ρ_M iteration
 
 ### Horizons & Observability (R2)
@@ -165,7 +165,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Model Algebra (R4)
 
 - **R4.2.T1 [Mod-Cat]:** Mod_CRPT forms a category (objects=models, morphisms=homomorphisms)
-- **R4.2.T1 [Iso-Hor]:** Regime-restricted isomorphisms preserve horizons
+- **R4.2.T1 [Iso-Hor]:** Aspect-restricted isomorphisms preserve horizons
 - **R4.4.T1 [Hom-Compose]:** Homomorphism composition is associative
 
 ### Collapse & Functoriality (R6)
@@ -202,8 +202,8 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Fiber | L_π(x) | R0.1.D2 |
 | Observable equivalence | ≃_π | R0.1.D2 |
 | Observability | Obs_π(I,x) | R0.1.D3 |
-| Convergent regime | Conv(π) | R0.2.D1 |
-| Persistent regime | Pers(π) | R0.2.D2 |
+| Convergent aspect | Conv(π) | R0.2.D1 |
+| Persistent aspect | Pers(π) | R0.2.D2 |
 
 ### CRPT Instantiation (R1)
 
@@ -213,7 +213,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Reduction relation | →_ρ | R1.1.D1 |
 | Structural relation | →_σ | R1.1.D1 |
 | Projection operator | ρ_M | R1.8.D1 |
-| Regime partition | ↓_M, ∞_M | R1.9.D1, R1.9.D2 |
+| Aspect partition | ↓_M, ∞_M | R1.9.D1, R1.9.D2 |
 | Derivation height | d_M(x) | R1.10.D1 |
 | Canonical normal form | CNF_M(x) | R1.8.D1 |
 | Canonical fixpoint | CFix(ρ_M)(x) | R1.8.D1 |

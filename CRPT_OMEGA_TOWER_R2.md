@@ -118,7 +118,7 @@ the orbit signature observable
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.1.D4 | `H_O` | H_O(x) | **Novel** |
-**Synopsis:** The depth horizon H_O(x) = ⊤ when d_M(x) = 1: element x is exactly one projection step from a fixed point. H_O identifies the boundary layer of the convergent regime — elements adjacent to Fix(ρ_M). These are the elements whose immediate projection image is already canonical.
+**Synopsis:** The depth horizon H_O(x) = ⊤ when d_M(x) = 1: element x is exactly one projection step from a fixed point. H_O identifies the boundary layer of the convergent aspect — elements adjacent to Fix(ρ_M). These are the elements whose immediate projection image is already canonical.
 
 **Source:** CRPT; from `d_M` (derivation height, R1.10.D2).
 
@@ -159,19 +159,19 @@ directly.
 *Novelty Note.* **Basis (credited):** [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o). **New:** The orbit signature sig_M(x) aggregates the observable features of x's reduction orbit into a single comparable value. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
-The orbit signature extends to all of 𝒰 in a regime-dependent form:
+The orbit signature extends to all of 𝒰 in a aspect-dependent form:
 
 **For x ∈ ↓_M:**
 ```
 sig_M(x) := (↓, H_S(x), H_I(x), d_M(x), CFix(ρ_M)(x)) ∈ {↓} × {⊤,⊥} × {⊤,⊥} × ℕ × NF(→_ρ)
 ```
-The finitary operative signature: regime tag (↓), ramification status (H_S), invariant-invisibility (H_I), abstraction depth (derivation height), and target normal form (CFix(ρ_M)).
+The finitary operative signature: aspect tag (↓), ramification status (H_S), invariant-invisibility (H_I), abstraction depth (derivation height), and target normal form (CFix(ρ_M)).
 
 **For x ∈ ∞_M:**
 ```
 sig_M(x) := (∞, [OT^obs_M(x)]_{~tail}) ∈ {∞} × ((NF(→_ρ) ⊔ O_M)^ω / ~_tail)
 ```
-The persistent operative signature: regime tag (∞) and the **tail class of the
+The persistent operative signature: aspect tag (∞) and the **tail class of the
 observation trace** OT^obs_M(x) = (obs(ρ_M^n(x)))_{n∈ℕ} ([`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling),
 [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces)) — what the orbit emits, up to finite prefix. Every comparison the
 signature supports is an equality of traces, matching the theory's native discernibility
@@ -198,20 +198,20 @@ when their traces are tail-equivalent ([`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5
 instantiation-level content carried through O_M — the signature itself never compares
 real sequences or exponents, only traces for equality.
 
-### Orbit Signature Is Regime-Stratified
+### Orbit Signature Is Aspect-Stratified
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.1.R4 | `sig-RegStrat` | | **Novel** |
-**Synopsis:** The orbit signature is regime-stratified in the native framework.
+**Synopsis:** The orbit signature is aspect-stratified in the native framework.
 
 **Source:** CRPT; from [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
 
-*Novelty Note.* **Basis (credited):** [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form). **New:** The orbit signature is regime-stratified in the native framework. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form). **New:** The orbit signature is aspect-stratified in the native framework. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-In the native regime-stratified framework, the orbit signature is regime-stratified. The H_S and H_I horizons apply to ↓_M elements (finitary branching structure); ∞_M elements instead carry their asymptotic information — the tail class of the observation trace ([`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling)). Both components are observable (orbit-distinguishable) and capture the element's "behavioral signature."
+In the native aspect-stratified framework, the orbit signature is aspect-stratified. The H_S and H_I horizons apply to ↓_M elements (finitary branching structure); ∞_M elements instead carry their asymptotic information — the tail class of the observation trace ([`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling)). Both components are observable (orbit-distinguishable) and capture the element's "behavioral signature."
 
-For pure-WF specialization: pure WF models have ∞_M = ∅, so sig_M(x) always takes the first form (↓-regime, WF horizons).
+For pure-WF specialization: pure WF models have ∞_M = ∅, so sig_M(x) always takes the first form (↓-aspect, WF horizons).
 
 ### Discernibility: Orbit Signature
 
@@ -532,7 +532,7 @@ For x ∈ 𝒰_M, define its
 H(x) := (H_S(x), H_I(x), H_O(x), Reg(x))
 ```
 where H_S, H_I, H_O are the horizon predicates (Definitions 8.1–8.3) and
-Reg(x) ∈ {↓, ∞} is the regime tag from [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification). Let Class(x) ∈ {A,B,C,D,E,F}
+Reg(x) ∈ {↓, ∞} is the aspect tag from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). Let Class(x) ∈ {A,B,C,D,E,F}
 be the six-class label determined by the Q1/Q2/Q3 pattern (R2.2).
 
 ### Horizons as Abstraction Limits
@@ -607,7 +607,7 @@ signature can still distinguish them: the collapse is resolvable. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.1.R11 | `Hor-InfStory` | | **Derived** |
-**Synopsis:** How horizons are described on the persistent regime ∞_M.
+**Synopsis:** How horizons are described on the persistent aspect ∞_M.
 
 **Source:** CRPT; from [`Hor-Abs` (R2.1.T3)](CRPT_OMEGA_TOWER_R2.md#horizons-as-abstraction-limits) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
 
@@ -617,11 +617,11 @@ signature can still distinguish them: the collapse is resolvable. ✓ ∎
 (where H_S, H_I, H_O are directly defined). For ∞_M elements, the native form
 of the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)) replaces the Boolean horizon predicates with the
 **observation trace** — what the orbit emits, up to finite prefix ([`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling)).
-The analogue of H_S in the persistent regime is non-injectivity of the limit
+The analogue of H_S in the persistent aspect is non-injectivity of the limit
 map: multiple ∞_M elements can share the same limit point (distinct approach
 orbits to the same attractor). The analogue of H_I is whether the observation
 traces of co-limiting elements are tail-equivalent ([`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces)) —
-indistinguishable approaches. By [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), these persistent-regime structures
+indistinguishable approaches. By [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), these persistent-aspect structures
 are transformed into vertical (depth) structure at the next tower level, connecting
 the horizon theory of R2.1 to the tower theory of R6.4.
 
@@ -680,7 +680,7 @@ The definition of H_I(x) uses sig_M(z) for z ∈ ker(ρ_M, ρ_M(x)). By definiti
 the orbit signature is the same for x and y: sig_M(x) = sig_M(y) by (3).
 
 H_S(x) = |ker(ρ_M, ρ_M(x))| > 1 (by [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s)). 
-Since ≃_M is defined via SIG-DEP and C2, and the orbit signature depends on H_S, H_I, derivation height (for ↓_M regime),
+Since ≃_M is defined via SIG-DEP and C2, and the orbit signature depends on H_S, H_I, derivation height (for ↓_M aspect),
 we have: H_S(x) = H_S(y) by (3), since sig_M(x) = sig_M(y) includes the H_S component.
 
 So H_S(x) = H_S(y). ✓
@@ -976,15 +976,15 @@ Since ker(ρ_M, f) is not derivation height-uniform, H_I(f) = ⊥. This contradi
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.2.R3 | `Fstar-Distinct` | | **Derived** |
-**Synopsis:** Why the NWF-regime Class F* is distinct from the WF Class F.
+**Synopsis:** Why the NWF-aspect Class F* is distinct from the WF Class F.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
 
 *Derivation:* composed from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form); no content beyond the composition.
 
-The NWF-regime analogue Class F* (R5.4) is a distinct class and may be
+The NWF-aspect analogue Class F* (R5.4) is a distinct class and may be
 occupied; the argument above uses d_M(z) = 1 for non-fixpoint ρ_M-preimages of a convergent-
-regime fixpoint, a property specific to ↓_M. The logical class definition is retained in
+aspect fixpoint, a property specific to ↓_M. The logical class definition is retained in
 [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) because class emptiness is a model-semantic property, not a structural
 inconsistency: Class F is a provably unoccupied logical slot in every deterministic CRPT model.
 
@@ -994,22 +994,22 @@ stratifies elements by abstraction depth; see the orbit signature ([`sig_M-NM` (
 
 ---
 
-## Native Regime Extension: Twelve-Class Partition (6 per Regime)
+## Native Aspect Extension: Twelve-Class Partition (6 per Aspect)
 
-The six-class partition (R2.2–9.2) applies to the convergent regime ↓_M. In the native regime-stratified framework (R1.2–R1.5, [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)), a parallel six-class partition applies to the persistent regime ∞_M, yielding a **twelve-class total partition** of 𝒰.
+The six-class partition (R2.2–9.2) applies to the convergent aspect ↓_M. In the native aspect-stratified framework (R1.2–R1.5, [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)), a parallel six-class partition applies to the persistent aspect ∞_M, yielding a **twelve-class total partition** of 𝒰.
 
-### The Partition Is Regime-Stratified
+### The Partition Is Aspect-Stratified
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.2.R4 | `Part-RegStrat` | | **Novel** |
-**Synopsis:** The twelve-class partition is regime-stratified, never regime-mixed: each element belongs to exactly one regime and to one class within that regime's six-class table.
+**Synopsis:** The twelve-class partition is aspect-stratified, never aspect-mixed: each element belongs to exactly one aspect and to one class within that aspect's six-class table.
 
-**Source:** CRPT; from [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification).
+**Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
 
-*Novelty Note.* **Basis (credited):** [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification). **New:** The twelve-class partition is regime-stratified, never regime-mixed: each element belongs to exactly one regime and to one class within that regime's six-class table. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). **New:** The twelve-class partition is aspect-stratified, never aspect-mixed: each element belongs to exactly one aspect and to one class within that aspect's six-class table. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The partition is regime-stratified, not regime-mixed: each element belongs to exactly one regime (↓_M or ∞_M by [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)) and thus to exactly one class within that regime's six-class partition.
+The partition is aspect-stratified, not aspect-mixed: each element belongs to exactly one aspect (↓_M or ∞_M by [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)) and thus to exactly one class within that aspect's six-class partition.
 
 ### Topological Horizons on ∞_M (Parallel to H_S, H_I)
 
@@ -1019,11 +1019,11 @@ For x ∈ ∞_M, define topological analogues of the structural horizons:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D3 | `H_S^top` | H_S^{top} | **Novel** |
-**Synopsis:** The persistent regime analogues of the horizon predicates H_S^{top}, H_I^{top}, H_O^{top} are defined for elements of ∞_M using the topological limit structure from PA-WN_top in place of the canonical form. These are the R2 predecessors of the full NWF horizon predicates developed in R5.
+**Synopsis:** The persistent aspect analogues of the horizon predicates H_S^{top}, H_I^{top}, H_O^{top} are defined for elements of ∞_M using the topological limit structure from PA-WN_top in place of the canonical form. These are the R2 predecessors of the full NWF horizon predicates developed in R5.
 
-**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-regime form.
+**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-aspect form.
 
-*Novelty Note.* **Basis (credited):** [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s). **New:** The persistent regime analogues of the horizon predicates H_S^{top}, H_I^{top}, H_O^{top} are defined for elements of ∞_M using the topological limit structure from PA-WN_top in place of the canonical form. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
+*Novelty Note.* **Basis (credited):** [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s). **New:** The persistent aspect analogues of the horizon predicates H_S^{top}, H_I^{top}, H_O^{top} are defined for elements of ∞_M using the topological limit structure from PA-WN_top in place of the canonical form. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
 For x ∈ ∞_M:
 ```
@@ -1036,9 +1036,9 @@ Measures whether the limit point is topologically "ramified" (appears as limit o
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D4 | `H_I^top` | H_I^{top} | **Novel** |
-**Synopsis:** The topological invariant horizon H_I^{top}(x) for elements of ∞_M is defined using the topological limit structure from PA-WN_top: H_I^{top}(x) = ⊤ when the approach orbits sharing x's topological limit are observationally uniform — their observation traces are pairwise tail-equivalent. This is the persistent-regime analogue of H_I, stated as a CRPT-native trace equality.
+**Synopsis:** The topological invariant horizon H_I^{top}(x) for elements of ∞_M is defined using the topological limit structure from PA-WN_top: H_I^{top}(x) = ⊤ when the approach orbits sharing x's topological limit are observationally uniform — their observation traces are pairwise tail-equivalent. This is the persistent-aspect analogue of H_I, stated as a CRPT-native trace equality.
 
-**Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) + [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces); persistent-regime form.
+**Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) + [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces); persistent-aspect form.
 
 *Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Obs-Lab` (R1.1.D8)](CRPT_OMEGA_TOWER_R1.md#observation-labelling) + [`Tail-Eq` (R5.3.D2)](CRPT_OMEGA_TOWER_R5.md#tail-equivalence-on-traces). **New:** The topological invariant horizon H_I^{top}(x) for elements of ∞_M is defined using the topological limit structure from PA-WN_top: H_I^{top}(x) = ⊤ when the approach orbits sharing x's topological limit are observationally uniform — their observation traces are pairwise tail-equivalent. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
@@ -1062,7 +1062,7 @@ Define predicates Q1^{top}, Q2^{top}, Q3^{top}:
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D5 | `Q-top` | Q1^{top}, Q2^{top}, Q3^{top} | **Novel** |
-**Synopsis:** The topological classification predicates Q1^{top}, Q2^{top}, Q3^{top} for ∞_M elements: Q1^{top}(x) = (x ∈ Fix(ρ_M^p)) for the canonical period p; Q2^{top}(x) = H_S^{top}(x); Q3^{top}(x) = H_I^{top}(x). These are the persistent-regime analogues of the convergent-regime classification predicates Q1, Q2, Q3.
+**Synopsis:** The topological classification predicates Q1^{top}, Q2^{top}, Q3^{top} for ∞_M elements: Q1^{top}(x) = (x ∈ Fix(ρ_M^p)) for the canonical period p; Q2^{top}(x) = H_S^{top}(x); Q3^{top}(x) = H_I^{top}(x). These are the persistent-aspect analogues of the convergent-aspect classification predicates Q1, Q2, Q3.
 
 **Source:** CRPT; from [`H_S^top` (R2.2.D3)](CRPT_OMEGA_TOWER_R2.md#topological-structural-horizon-h_stop) + [`H_I^top` (R2.2.D4)](CRPT_OMEGA_TOWER_R2.md#convergence-rate-invisibility-horizon-h_itop).
 
@@ -1084,11 +1084,11 @@ where **Lim_M := range(CFix(ρ_M)) ∩ Limits(𝒯) ∩ ∞_M** is the set of li
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D6 | `12-Part` | 12-classes | **Novel** |
-**Synopsis:** The twelve-class partition definition for the combined model M (both regimes): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. This is the full classification framework when both regimes are non-empty.
+**Synopsis:** The twelve-class partition definition for the combined model M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. This is the full classification framework when both aspects are non-empty.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates).
 
-*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates). **New:** The twelve-class partition definition for the combined model M (both regimes): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`Q-top` (R2.2.D5)](CRPT_OMEGA_TOWER_R2.md#_m-boolean-predicates). **New:** The twelve-class partition definition for the combined model M (both aspects): the six-class partition of ↓_M and the six-class partition of ∞_M (Classes A*–E* analogously) together give twelve classes. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 Elements of ∞_M partition into six classes by (Q1^{top}, Q2^{top}, Q3^{top}):
 
@@ -1133,7 +1133,7 @@ Under native axiom system (PA-WN globally, PA-WN_top on ∞_M, PA-Conf on all):
 ```
 
 *Proof.* 
-**Regime Partition Exhaustiveness:** By [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition), 𝒰 = ↓_M ∐ ∞_M ([`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)).
+**Aspect Partition Exhaustiveness:** By [`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition), 𝒰 = ↓_M ∐ ∞_M ([`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)).
 **Within ↓_M:** Classes A–F partition ↓_M ([`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification)), exhaustive and exclusive.
 **Within ∞_M:** Classes A_∞–F_∞ partition ∞_M by the same stratified Boolean logic applied to topological horizons.
  - Q1^{top} ∈ {⊤, ⊥}: partitions ∞_M into limit points vs. non-limits (2 parts)
@@ -1145,11 +1145,11 @@ Under native axiom system (PA-WN globally, PA-WN_top on ∞_M, PA-Conf on all):
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T4 | `WF-Back` |  | **Novel** |
-**Synopsis:** The well-founded backwards theorem: the six-class partition of ↓_M is recovered from the twelve-class partition by restricting to the convergent-regime classes A through E. The convergent-regime partition is the special case of the twelve-class partition where the persistent-regime classes are all empty.
+**Synopsis:** The well-founded backwards theorem: the six-class partition of ↓_M is recovered from the twelve-class partition by restricting to the convergent-aspect classes A through E. The convergent-aspect partition is the special case of the twelve-class partition where the persistent-aspect classes are all empty.
 
 **Source:** CRPT; from [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition).
 
-*Novelty Note.* **Basis (credited):** [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition). **New:** The well-founded backwards theorem: the six-class partition of ↓_M is recovered from the twelve-class partition by restricting to the convergent-regime classes A through E. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition). **New:** The well-founded backwards theorem: the six-class partition of ↓_M is recovered from the twelve-class partition by restricting to the convergent-aspect classes A through E. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For pure WF (PA-WN globally, ∞_M = ∅):
 ```
@@ -1160,11 +1160,11 @@ All theorems referencing classes A–F remain unchanged
 
 *Proof.* If ∞_M = ∅, then no element satisfies Q1^{top}. By [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition), classes A_∞–F_∞ are empty. The native partition reduces to the classical six-class partition. ✓ ∎
 
-### Signature Stratification Across Both Regimes
+### Signature Stratification Across Both Aspects
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R2.2.C1 | `Sig-Strat` |  | **Derived** |
-**Synopsis:** The signature stratification corollary: the orbit signature stratifies the twelve-class partition into a two-dimensional grid — convergent/persistent (regime dimension) × A/B/C/D/E (class dimension). The horizon predicates give the class dimension; the regime indicator gives the first dimension.
+**Synopsis:** The signature stratification corollary: the orbit signature stratifies the twelve-class partition into a two-dimensional grid — convergent/persistent (aspect dimension) × A/B/C/D/E (class dimension). The horizon predicates give the class dimension; the aspect indicator gives the first dimension.
 
 **Source:** CRPT; from [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
 
@@ -1175,9 +1175,9 @@ The orbit signature sig_M ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-s
 ↓_M elements: sig_M(x) = (↓, H_S(x), H_I(x), d_M(x), CFix(ρ_M)(x))
 ∞_M elements: sig_M(x) = (∞, [OT^obs_M(x)]_{~tail})
 ```
-stratifies 𝒰 into 12 classes by (regime, horizon-parameters).
+stratifies 𝒰 into 12 classes by (aspect, horizon-parameters).
 
-*Proof.* The first component of sig_M is the regime tag, and the regimes partition 𝒰 ([`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)); within each regime the remaining signature components determine the six-class membership — via (H_S, H_I, d_M, CFix) on ↓_M ([`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification)) and via the trace tail class on ∞_M ([`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition)). The partition is therefore the 2 × 6 grid stated. ∎
+*Proof.* The first component of sig_M is the aspect tag, and the aspects partition 𝒰 ([`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)); within each aspect the remaining signature components determine the six-class membership — via (H_S, H_I, d_M, CFix) on ↓_M ([`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification)) and via the trace tail class on ∞_M ([`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition)). The partition is therefore the 2 × 6 grid stated. ∎
 
 ---
 
@@ -1186,8 +1186,8 @@ stratifies 𝒰 into 12 classes by (regime, horizon-parameters).
 *Purpose.* Horizon Profile. This section packages the three horizon predicates into a single combined indicator the horizon profile(x) — the horizon profile — for use in the observer framework of R3. The horizon profile is a function of the Boolean triple (H_S, H_I, H_O) and is the input to the observer's Gate and sig functions.*
 
 
-The construction in §R1.8–9 covers the convergent regime ↓_M (equivalently, μT_{ρ,M} in the pure-WF profile).
-This section covers the persistent regime ∞_M (equivalently, νT_{ρ,M} in the native stratified profile).
+The construction in §R1.8–9 covers the convergent aspect ↓_M (equivalently, μT_{ρ,M} in the pure-WF profile).
+This section covers the persistent aspect ∞_M (equivalently, νT_{ρ,M} in the native stratified profile).
 
 ### Hybrid Framework: Two Canonical Forms
 
@@ -1196,17 +1196,17 @@ This section covers the persistent regime ∞_M (equivalently, νT_{ρ,M} in the
 | **Remark** | R2.3.R1 | `Hybrid-TwoCanon` | | **Novel** |
 **Synopsis:** The hybrid framework of two canonical abstraction forms, CFix and CNF∞.
 
-**Source:** CRPT; from [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification).
+**Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
 
-*Novelty Note.* **Basis (credited):** [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification). **New:** The hybrid framework of two canonical abstraction forms, CFix and CNF∞. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). **New:** The hybrid framework of two canonical abstraction forms, CFix and CNF∞. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 
-In the hybrid framework ([`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification), R1.4), every element has a canonical abstraction:
+In the hybrid framework ([`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification), R1.4), every element has a canonical abstraction:
 
-- **For x ∈ ↓_M (convergent regime):** CFix(ρ_M)(x) ∈ NF(→_ρ), finitary normal form. Computed by finite ρ_M-iteration: ρ_M^{d_M(x)}(x). (Classical form.)
-- **For x ∈ ∞_M (persistent regime):** CFix(ρ_M)(x) ∈ Limits(𝒯), topological limit point. Computed as lim_{n→∞} ρ_M^n(x) under PA-WN_top. (Native extension.)
+- **For x ∈ ↓_M (convergent aspect):** CFix(ρ_M)(x) ∈ NF(→_ρ), finitary normal form. Computed by finite ρ_M-iteration: ρ_M^{d_M(x)}(x). (Classical form.)
+- **For x ∈ ∞_M (persistent aspect):** CFix(ρ_M)(x) ∈ Limits(𝒯), topological limit point. Computed as lim_{n→∞} ρ_M^n(x) under PA-WN_top. (Native extension.)
 
-The canonical orbit invariant CNF∞_M(x), defined in this section, is an alternative notation/characterization for the persistent-regime case, emphasizing that it is the **infinite-time** analog of the finitary canonical form. Both forms together provide a complete abstraction map:
+The canonical orbit invariant CNF∞_M(x), defined in this section, is an alternative notation/characterization for the persistent-aspect case, emphasizing that it is the **infinite-time** analog of the finitary canonical form. Both forms together provide a complete abstraction map:
 
 ```
 CFix(ρ_M) : 𝒰 → (NF(→_ρ) ∪ Limits(𝒯))
@@ -1214,7 +1214,7 @@ CFix(ρ_M) : 𝒰 → (NF(→_ρ) ∪ Limits(𝒯))
  { lim_{n→∞} ρ_M^n(x) [≡ CNF∞_M(x)] if x ∈ ∞_M
 ```
 
-No element of 𝒰 is outside the reach of one of these two forms ([`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition): 𝒰 = ↓_M ∐ ∞_M). The persistent regime ∞_M is governed by PA-WN_top ([`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), R1.4), which guarantees the topological limit exists; uniqueness follows from [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. the explicit TopSep(𝒯) requirement. See also R2.2 for the twelve-class partition stratifying both regimes.
+No element of 𝒰 is outside the reach of one of these two forms ([`Part` (R1.9.T3)](CRPT_OMEGA_TOWER_R1.md#partition): 𝒰 = ↓_M ∐ ∞_M). The persistent aspect ∞_M is governed by PA-WN_top ([`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), R1.4), which guarantees the topological limit exists; uniqueness follows from [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. the explicit TopSep(𝒯) requirement. See also R2.2 for the twelve-class partition stratifying both aspects.
 
 ### Stabilisation Conditions (Dynamical Systems Formulation)
 
@@ -1230,7 +1230,7 @@ of this orbit under a quotient map Q is $Q(\text{Orb}(x)) = (Q(x), Q(ρ_M(x)), Q
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.3.D1 | `ω-Lim` | ω(f, x) | **Specialized** |
-**Synopsis:** The ω-limit set ω_≈(x) of a persistent element x is the set of bisimulation classes visited infinitely often by the projection orbit: ω_≈(x) = {[y]_≈ | ∀n ∃k ≥ n : [ρ_M^k(x)]_≈ = [y]_≈}. This is the persistent-regime analogue of the canonical form: it captures the 'destination' of the persistent orbit in the long run.
+**Synopsis:** The ω-limit set ω_≈(x) of a persistent element x is the set of bisimulation classes visited infinitely often by the projection orbit: ω_≈(x) = {[y]_≈ | ∀n ∃k ≥ n : [ρ_M^k(x)]_≈ = [y]_≈}. This is the persistent-aspect analogue of the canonical form: it captures the 'destination' of the persistent orbit in the long run.
 
 **Source:** Birkhoff [1927]; Bhatia & Szegő [1970] — ω-limit sets of discrete dynamical systems; applied to [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
 
@@ -1373,7 +1373,7 @@ giving SC-2(x) and SC-3(x). ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.3.D6 | `CNF∞-Def` | CNF∞_M(x) | **Novel** |
-**Synopsis:** The persistent canonical form CNF∞_M(x) is defined for SC-1 elements as the unique bisimulation class in ω_≈(x) that is a fixed point of the p-fold iterated projection operator (where p = CPD(σ)). It is the persistent-regime canonical form: the stable reference point of the eventually-periodic orbit.
+**Synopsis:** The persistent canonical form CNF∞_M(x) is defined for SC-1 elements as the unique bisimulation class in ω_≈(x) that is a fixed point of the p-fold iterated projection operator (where p = CPD(σ)). It is the persistent-aspect canonical form: the stable reference point of the eventually-periodic orbit.
 
 **Source:** CRPT; from [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
 
@@ -1560,11 +1560,11 @@ constructively tractable approximation from which [`Lift∞` (R6.8.D2)](CRPT_OME
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.3.D9 | `Sem` | Sem(M) | **Novel** |
-**Synopsis:** The unified semantic domain Sem(M) := Q_M ⊔ Q∞_M is the disjoint union of the convergent orbit quotient and the persistent orbit quotient, with a regime-aware semantic projection π_sem : 𝒰_M → Sem(M). It records the observable triple's ≃_M-invariant residue — each element's regime and orbit-equivalence class — which the full observer then refines.
+**Synopsis:** The unified semantic domain Sem(M) := Q_M ⊔ Q∞_M is the disjoint union of the convergent orbit quotient and the persistent orbit quotient, with a aspect-aware semantic projection π_sem : 𝒰_M → Sem(M). It records the observable triple's ≃_M-invariant residue — each element's aspect and orbit-equivalence class — which the full observer then refines.
 
 **Source:** CRPT; from [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`Ab-Quot-28` (R6.5.D1)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient).
 
-*Novelty Note.* **Basis (credited):** [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`Ab-Quot-28` (R6.5.D1)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient). **New:** The unified semantic domain Sem(M) := Q_M ⊔ Q∞_M is the disjoint union of the convergent orbit quotient and the persistent orbit quotient, with a regime-aware semantic projection π_sem : 𝒰_M → Sem(M). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`Ab-Quot-28` (R6.5.D1)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient). **New:** The unified semantic domain Sem(M) := Q_M ⊔ Q∞_M is the disjoint union of the convergent orbit quotient and the persistent orbit quotient, with a aspect-aware semantic projection π_sem : 𝒰_M → Sem(M). **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 ```
 Sem(M)  :=  Q_M  ⊔  Q∞_M
@@ -1574,7 +1574,7 @@ the persistent orbit quotient. The *semantic projection* π_sem : 𝒰_M → Sem
 - For x ∈ ↓_M: π_sem(x) := [x]_{≃_M} ∈ Q_M
 - For x ∈ ∞_M: π_sem(x) := ω_≈(x) ∈ Q∞_M
 
-π_sem is surjective and regime-aware. Under PA-Bisim (which makes ≈ = identity in
+π_sem is surjective and aspect-aware. Under PA-Bisim (which makes ≈ = identity in
 models), π_sem is well-defined on individual elements; at the abstract level, ≈-bisimilar
 elements map to the same class.
 
@@ -1583,16 +1583,16 @@ elements map to the same class.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R2.3.R3 | `Sem-Base` | | **Novel** |
-**Synopsis:** Sem(M) records the ≃_M-invariant residue of the observable triple — its (regime, canonical-form) datum — not the full observer.
+**Synopsis:** Sem(M) records the ≃_M-invariant residue of the observable triple — its (aspect, canonical-form) datum — not the full observer.
 
 **Source:** CRPT; from [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple).
 
-*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple). **New:** Sem(M) records the ≃_M-invariant residue of the observable triple — its (regime, canonical-form) datum — not the full observer. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple). **New:** Sem(M) records the ≃_M-invariant residue of the observable triple — its (aspect, canonical-form) datum — not the full observer. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 Sem(M) is the **canonical-form base** for the observable triple [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple):
-the semantic projection π_sem records each element's regime and orbit-equivalence
+the semantic projection π_sem records each element's aspect and orbit-equivalence
 class (its convergent class in Q_M or persistent ω-limit class in Q∞_M). This is exactly
-the **≃_M-invariant residue** of the observer — the regime component D and the canonical
+the **≃_M-invariant residue** of the observer — the aspect component D and the canonical
 form. The *full* observer 𝒪 does **not** factor through π_sem: its behavioural valuation PV
 and horizon class H separate elements *within* a single ≃_M class ([`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple)),
 so 𝒪 factors through the strictly finer bisimilarity ≈ ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)), not through
@@ -1603,7 +1603,7 @@ domains respectively.
 
 ### Persistent Canonical Form: Total Dual and Hierarchical Completeness
 
-*Purpose.* The convergent regime has a clean canonical-form theory: a total rank d_M
+*Purpose.* The convergent aspect has a clean canonical-form theory: a total rank d_M
 ([`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm)), a total canonical form CFix with existence/uniqueness/stability
 (`CNF-Ex`/`CNF-Uniq`/`CNF-Stab` (R1.11.T1–T3)), and a *single* complete ≃-invariant
 ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)). This subsection supplies the persistent dual at the level where a
@@ -1721,7 +1721,7 @@ transient returns the same canonical observable — is the dual of [`CNF-Stab` (
 
 **Source:** CRPT; from `CNF-Ex`/`CNF-Uniq`/`CNF-Stab` (R1.11.T1–T3) + [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) + `CPer-Ex`/`CPer-Uniq`/`CPer-Stab` (R2.3.T6–T8) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi).
 
-*Novelty Note.* **Basis (credited):** the duality itself is imported — it is the initial-algebra/terminal-coalgebra, fold/unfold, μ/ν, induction/coinduction duality ([`Fold-Unfold` (R3.4.T5)](CRPT_OMEGA_TOWER_R3.md#foldunfold-correspondence); [`Reg-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#regimes-as-leastgreatest-fixpoints); [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality); Tarski [1955]; Park [1981]; Meijer–Fokkinga–Paterson [1991]) — together with [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient), [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility), [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi). **New:** *only the grading* — that the imported duality is exact at the total-representative level but *necessarily* asymmetric at the complete-classifier level (single invariant CFix on ↓_M; a forced hierarchy on ∞_M). **Why it does not follow:** the imported fold/unfold duality predicts symmetry; the asymmetry is a CRPT theorem (SC-Imp) about ∞_M that the import does not supply.
+*Novelty Note.* **Basis (credited):** the duality itself is imported — it is the initial-algebra/terminal-coalgebra, fold/unfold, μ/ν, induction/coinduction duality ([`Fold-Unfold` (R3.4.T5)](CRPT_OMEGA_TOWER_R3.md#foldunfold-correspondence); [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints); [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality); Tarski [1955]; Park [1981]; Meijer–Fokkinga–Paterson [1991]) — together with [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient), [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility), [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi). **New:** *only the grading* — that the imported duality is exact at the total-representative level but *necessarily* asymmetric at the complete-classifier level (single invariant CFix on ↓_M; a forced hierarchy on ∞_M). **Why it does not follow:** the imported fold/unfold duality predicts symmetry; the asymmetry is a CRPT theorem (SC-Imp) about ∞_M that the import does not supply.
 
 The correspondence:
 
@@ -1738,7 +1738,7 @@ The correspondence:
 | What stabilizes | the orbit (reaches Fix) | the orbit *signature* (orbit continues) |
 
 **(i) Total-representative duality (1:1).** The rows above through "Ex/Uniq/Stab"
-correspond exactly under the substitution σ_dual of [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms): each convergent
+correspond exactly under the substitution σ_dual of [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms): each convergent
 statement maps to the established persistent statement and back, with PA-WN ↔ PA-Reach as
 the totality precondition. This level of the duality is symmetric.
 
@@ -1751,8 +1751,8 @@ function classifies the aperiodic orbits. The complete persistent classifier is 
 
 *Proof.* (i) is the conjunction of `CNF-Ex`/`CNF-Uniq`/`CNF-Stab` (R1.11.T1–T3) with their
 duals `CPer-Ex`/`CPer-Uniq`/`CPer-Stab` (R2.3.T6–T8), matched clause-for-clause by the
-σ_dual table of [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms); the totality preconditions PA-WN and PA-Reach are
-dual and each universal on its regime. (ii) is [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) on the WF side and
+σ_dual table of [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms); the totality preconditions PA-WN and PA-Reach are
+dual and each universal on its aspect. (ii) is [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) on the WF side and
 [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) on the NWF side: the latter forbids a single complete invariant, and the
 AOI hierarchy ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) supplies the complete classifier that SC-Imp shows
 must be hierarchical. ∎
@@ -1768,7 +1768,7 @@ must be hierarchical. ∎
 
 *Derivation:* composed from [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility); no content beyond the composition.
 
-The persistent regime is
+The persistent aspect is
 *genuinely* richer than the convergent one: a convergent orbit ends (reaches a fixpoint),
 discarding its history, so one terminal value (CFix) suffices; a persistent orbit never
 ends, and its asymptotic behaviour can carry unbounded structure (aperiodic class

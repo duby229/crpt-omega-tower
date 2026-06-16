@@ -19,11 +19,11 @@
 | R0.1.T1 | Fiber Completeness | `Fiber-Compl` | Theorem |
 | R0.1.T2 | Lift Monotonicity | `Lift-Mono` | Theorem |
 | R0.1.T3 | CRPT as Fiber Instance | `CRPT-Fiber` | Theorem |
-| R0.2.D1 | Convergent & Persistent Regime | `Conv`, `Pers` | Definition |
-| R0.2.T1 | Regime Dichotomy | `Regime-Dich` | Theorem |
+| R0.2.D1 | Convergent & Persistent Aspect | `Conv`, `Pers` | Definition |
+| R0.2.T1 | Aspect Dichotomy | `Aspect-Dich` | Theorem |
 | R0.2.T2 | Universal Axiom Coverage | `Ax-Cov-U` | Theorem |
-| R0.2.L1 | Conv-Regime Closure | `Conv-Closed` | Lemma |
-| R0.2.T3 | CRPT Regimes as Instance | `CRPT-Regimes` | Theorem |
+| R0.2.L1 | Conv-Aspect Closure | `Conv-Closed` | Lemma |
+| R0.2.T3 | CRPT Aspects as Instance | `CRPT-Aspects` | Theorem |
 | R0.3.D1 | Universal Horizon Predicates | `H_S^π`, `H_I^π`, `H_O^π` | Definition |
 | R0.3.T1 | Horizon Universality | `Horiz-Ind` | Theorem |
 | R0.3.T2 | H_I Well-Definedness (Universal) | `H_I-WD-U` | Theorem |
@@ -50,8 +50,8 @@
 | R1.3.T2 | Finitary Realization of PA-Reach | `Reach-Fin` | Theorem |
 | R1.3.T3 | Topological Realization of PA-Reach | `Reach-Top` | Theorem |
 | R1.3.T4 | Decomposition of PA-Reach Realizations | `Reach-Decomp` | Theorem |
-| R1.4.D1 | Regimes and Canonicalization Modes | `Mode` | Definition |
-| R1.4.T1 | Regime Coexistence and Mode Coverage | `Mode-Comp` | Theorem |
+| R1.4.D1 | Aspects and Canonicalization Modes | `Mode` | Definition |
+| R1.4.T1 | Aspect Coexistence and Mode Coverage | `Mode-Comp` | Theorem |
 | R1.4.T2 | Native CC | `Nat-CC` | Theorem |
 | R1.7.D1 | Topological Separation | `TopSep` | Definition |
 | R1.7.D2 | Topological Limit Structure | `Top-Lim` | Definition |
@@ -73,11 +73,11 @@
 | R1.9.D1 | Predecessors Pre_ρ | `Pre_ρ` | Definition |
 | R1.9.D2 | Convergent/Persistent Templates | `T^{conv/pers}` | Definition |
 | R1.9.L1 | Level Monotonicity | `L-Mono` | Lemma |
-| R1.9.D3 | Native Regime Stratification | `Reg-Strat` | Definition |
-| R1.9.D4 | Convergent Regime ↓_M | `↓_M` | Definition |
-| R1.9.D5 | Persistent Regime ∞_M | `∞_M` | Definition |
+| R1.9.D3 | Native Aspect Stratification | `Asp-Strat` | Definition |
+| R1.9.D4 | Convergent Aspect ↓_M | `↓_M` | Definition |
+| R1.9.D5 | Persistent Aspect ∞_M | `∞_M` | Definition |
 | R1.9.T7 | Infinity Duality | `Inf-Dual` | Theorem |
-| R1.9.T8 | Regime Exhaustion | `Reg-Exh` | Theorem |
+| R1.9.T8 | Aspect Exhaustion | `Asp-Exh` | Theorem |
 | R1.10.D2 | Derivation Height d_M | `d_M` | Definition |
 | R1.10.T1 | Depth Poset | `d-WD` | Theorem |
 | R1.11.D1 | Canonical Form Map CNF_M / CFix | `CFix-NM` | Definition |
@@ -119,17 +119,17 @@
 | R3.1.D1 | Behavioral Functor | `Behav-F` | Definition |
 | R3.1.D2 | Point-Value Observer | `PV-Obs` | Definition |
 | R3.1.D3 | Horizon-Constrained Observer | `HC-Obs` | Definition |
-| R3.1.D4 | Regime-Dependent Observer | `RD-Obs` | Definition |
+| R3.1.D4 | Aspect-Dependent Observer | `AD-Obs` | Definition |
 | R3.1.D5 | observable triple 𝒪_M | `Obs-Triple` | Definition |
 | R3.1.T1 | Observer Consistency | `Obs-Const` | Theorem |
 | R3.1.T2 | Naturality of the Semantic Residue | `Obs-Nat` | Theorem |
 | R3.1.T3 | Observer Preservation Profile | `Obs-Pres` | Theorem |
 | R3.2.D1 | Gateway GW | `GW` | Definition |
-| R3.2.T1 | Regime Connectivity | `Reg-Conn` | Theorem |
+| R3.2.T1 | Aspect Connectivity | `Asp-Conn` | Theorem |
 | R3.3.D1–D4 | Projection Valuation (VS, Step-W, FRH, PV-WF) | `PV1...PV-WF` | Definitions |
 | R3.3.T1 | Projection Valuation Theorem | `PV1` | Theorem |
 | R3.3.C1 | PV Corollary | `PV1C` | Corollary |
-| R3.4.T1–T4 | Duality Theorems (regimes-as-fixpoints, μ/ν, induction/coinduction, PV) | Multiple | Theorems |
+| R3.4.T1–T4 | Duality Theorems (aspects-as-fixpoints, μ/ν, induction/coinduction, PV) | Multiple | Theorems |
 | R3.4.T5 | Fold–Unfold Correspondence | `Fold-Unfold` | Theorem |
 | R3.5.D1–D3 | Inversion Horizon / CPD / CIH | `Inv-Hor`, `CPD`, `CIH` | Definitions |
 | R3.5.T1–T2 | Inversion Theorems | `Inv-1`, `Inv-2` | Theorems |
@@ -149,12 +149,12 @@
 | R4.5.T1 | Composition Closure | `Comp-Closed` | Theorem |
 | R4.5.T2 | Category Laws | `Cat-Laws` | Theorem |
 | R4.5.T3 | Homomorphisms Preserve Structure | `Hom-Pres` | Theorem |
-| R4.2.D3 | Regime-Restricted Isomorphism | `R-Iso` | Definition |
+| R4.2.D3 | Aspect-Restricted Isomorphism | `A-Iso` | Definition |
 | R4.2.T2–T6 | Φ_ZC / Φ_CH / Φ_ZH, horizon & collapse preservation | Multiple | Theorems |
 | R4.2.D4 | Instantiation = Faithful Embedding | `Inst-Emb` | Definition |
-| R4.2.T7 | R-Iso = Saturated Faithful Embedding | `Iso-Sat` | Theorem |
-| R4.2.D5 | Persistent Regime-Restricted Isomorphism | `R-Iso∞` | Definition |
-| R4.2.T8 | Regime Duality of Restricted Isomorphisms | `Iso-Dual` | Theorem |
+| R4.2.T7 | A-Iso = Saturated Faithful Embedding | `Iso-Sat` | Theorem |
+| R4.2.D5 | Persistent Aspect-Restricted Isomorphism | `A-Iso∞` | Definition |
+| R4.2.T8 | Aspect Duality of Restricted Isomorphisms | `Iso-Dual` | Theorem |
 | R4.2–R4.2 | Formal Theory T_CRPT / Σ_CRPT | Multiple | Definitions |
 | R4.3.T1 | Model Correspondence | `Mod-Corr` | Theorem |
 | R4.3.T3 | Category Equivalence | `Cat-Eq` | Theorem |
@@ -176,10 +176,10 @@
 | R5.3.T1 | SC-Impossibility | `SC-Imp` | Theorem |
 | R5.4.D1–D3 | NWF Horizon Partition (Classes A*–F*) | Multiple | Definitions |
 | R5.4.T1–T3 | NWF Horizon Theorems | Multiple | Theorems |
-| R5.5.D1 | Regime-Type Determinacy | `RTD` | Definition |
-| R5.5.T1 | Regime Type is Substrate-Determined | `RTD-Det` | Theorem |
-| R5.5.T2–T4 | Regime-Type Decidability / Undecidability / Non-Internalisability | `RTD-Dec`, `RTD-Und`, `RTD-NI` | Theorems |
-| R5.5.T5 | Regime-Type Trichotomy | `RegType-Tri` | Theorem |
+| R5.5.D1 | Aspect-Type Determinacy | `ATD` | Definition |
+| R5.5.T1 | Aspect Type is Substrate-Determined | `ATD-Det` | Theorem |
+| R5.5.T2–T4 | Aspect-Type Decidability / Undecidability / Non-Internalisability | `ATD-Dec`, `ATD-Und`, `ATD-NI` | Theorems |
+| R5.5.T5 | Aspect-Type Trichotomy | `AspType-Tri` | Theorem |
 | R5.6.D1 | Degeneracy Condition | `Dege-Inv` | Definition |
 | R5.6.T1–T2 | Degeneracy Theorems | Multiple | Theorems |
 
@@ -235,7 +235,7 @@
 | R6.8.T2 | Lift*(M) satisfies PA-NWF | `Lift∞-NWF` | Theorem |
 | R6.9.T1 | Horizontal-Vertical Duality | `HV-Dual` | Theorem |
 | R6.9.T3 | Information Loss at Tower Horizon | `Info-Loss` | Theorem |
-| R6.9.T4 | σ-Paths are Not a Third Regime | `σ-Not3rd` | Theorem |
+| R6.9.T4 | σ-Paths are Not a Third Aspect | `σ-Not3rd` | Theorem |
 | R6.9.T2 | Tower Horizon Characterization | `Twr-Hor` | Theorem |
 | R6.9.D1–D2 | Tower Image / Discriminability | `Twr-Img`, `Twr-Disc` | Definitions |
 | R6.9.T6 | Discriminability Survival | `Disc-Surv` | Theorem |
@@ -246,7 +246,7 @@
 | R6.11.T1 | Axiom Completeness-Consistency | `Ax-CC` | Theorem |
 | R6.11.T2 | OR5 Coverage | `OR5-Cover` | Theorem |
 | R6.11.T3 | OR5 Functoriality | `OR5-Func` | Theorem |
-| R6.11.C1 | Regime Naturality | `Reg-Nat` | Corollary |
+| R6.11.C1 | Aspect Naturality | `Asp-Nat` | Corollary |
 | R6.8.D1 | NWF Abstraction Quotient Q_M^* | `NWF-Quot` | Definition |
 | R6.12.T1 | Tower Tail Self-Similarity | `Twr-Tail-Sim` | Theorem |
 | R6.12.D2 | CRPT-Fractal Projection System | `CRPT-Fractal` | Definition |
@@ -291,8 +291,8 @@
 ### Projection & Fibers
 [`ProjSys` (R0.1.D1)](CRPT_OMEGA_TOWER_R0.md#projection-system) · [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) · [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability) · [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) · [`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection) · [`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form) · [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) · [`Ab-Quot-28` (R6.5.D1)](CRPT_OMEGA_TOWER_R6.md#abstraction-quotient)
 
-### Regimes (↓_M, ∞_M)
-`Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements) · [`Regime-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-regime-dichotomy) · [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-regime-_m) · [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-regime-_m) · [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) · [`Reg-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#regime-exhaustiveness) · [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)
+### Aspects (↓_M, ∞_M)
+`Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements) · [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy) · [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m) · [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) · [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) · [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness) · [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)
 
 ### Canonical Forms & Depth
 [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form) · [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set) · [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf) · [`CFix-NM` (R1.11.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-normal-form-map--native-form) · [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness) · [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m) · [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) · [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)
@@ -304,10 +304,10 @@
 [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) · [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) · [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-model)
 
 ### Observer Architecture
-[`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) · [`Obs-Const` (R3.1.T1)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-is-fully-derived--constructible) · [`GW` (R3.2.D1)](CRPT_OMEGA_TOWER_R3.md#gateway) · [`Reg-Conn` (R3.2.T1)](CRPT_OMEGA_TOWER_R3.md#regime-connectedness--rt) · [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence) · [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure)
+[`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple) · [`Obs-Const` (R3.1.T1)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-is-fully-derived--constructible) · [`GW` (R3.2.D1)](CRPT_OMEGA_TOWER_R3.md#gateway) · [`Asp-Conn` (R3.2.T1)](CRPT_OMEGA_TOWER_R3.md#aspect-connectedness--rt) · [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence) · [`SP1` (R3.6.T1)](CRPT_OMEGA_TOWER_R3.md#sp-1-closure)
 
 ### Model Algebra & Homomorphisms
-[`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) · [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) · [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) · [`Mod_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-mod_crpt) · [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets) · [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) · [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) · [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) · [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism--saturated-faithful-embedding) · [`R-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-regime-restricted-isomorphism) · [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms)
+[`CRPT-Mod-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-model) · [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) · [`Mod-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-models-form-category-mod_crpt) · [`Mod_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-mod_crpt) · [`Mod-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#mod_crpt-is-a-category-with--quotient-hom-sets) · [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) · [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) · [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) · [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) · [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) · [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms)
 
 ### Categorical Structures (Adjunctions, Functors)
 [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) · [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) · [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation) · [`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model) · [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) · [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) · [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-mod_crpt) · [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--mod_crpt--mod_crpt) · [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) · [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat)
@@ -319,7 +319,7 @@
 [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) · [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) · [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) · [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-model-is-crpt-compatible) · [`Prop-σ-Lift` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σlift)
 
 ### Horizontal-Vertical Duality
-[`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality) · [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon) · [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) · [`Twr-Hor` (R6.9.T2)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-characterization)
+[`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality) · [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon) · [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) · [`Twr-Hor` (R6.9.T2)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-characterization)
 
 ### Fractal & Self-Similarity
 [`Twr-Tail-Sim` (R6.12.T1)](CRPT_OMEGA_TOWER_R6.md#r612t1--tower-tail-self-similarity) · [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) · [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality) · [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure)

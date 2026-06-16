@@ -23,7 +23,7 @@ Readers are encouraged to read this section before diving into R1–R3, where ma
 - →_σ ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate)): The **structural connectivity relation** — how elements relate within the CRPT universe, including non-reductive connections.
 
 **Why two relations exist:**  
-To keep projection (→_ρ) semantically distinct from observation/connectivity (→_σ). Under a single relation, bisimulation-equivariance plus confluence (PA-Conf) would force every non-fixpoint to have a unique successor, trivializing PA-NWF and collapsing the persistent regime. The structural relation →_σ also carries cross-regime connectivity — the Gateway structure (R3.2) — that the reduction strategy →_ρ alone cannot express. (PA-Reach itself is a projection property on ∞_M, not a connectivity axiom; see R1.3.)
+To keep projection (→_ρ) semantically distinct from observation/connectivity (→_σ). Under a single relation, bisimulation-equivariance plus confluence (PA-Conf) would force every non-fixpoint to have a unique successor, trivializing PA-NWF and collapsing the persistent aspect. The structural relation →_σ also carries cross-aspect connectivity — the Gateway structure (R3.2) — that the reduction strategy →_ρ alone cannot express. (PA-Reach itself is a projection property on ∞_M, not a connectivity axiom; see R1.3.)
 
 **Key invariant:** →_ρ ⊆ →_σ always (every reduction step is also a structural connection). Proved in R6.9.T1 (`Lift-Red-Struc`) for Lift(M), and required by R1.1.D1 for all models.
 
@@ -31,7 +31,7 @@ To keep projection (→_ρ) semantically distinct from observation/connectivity 
 - Algorithms and iterative computations use →_ρ (it's the strategy).
 - Invariant analysis and observability use →_σ (it's the connectivity).
 
-**Where this matters:** R1.1 (definition), R1 (regime theory), R3 (Observer), R6.9 (Lift).
+**Where this matters:** R1.1 (definition), R1 (aspect theory), R3 (Observer), R6.9 (Lift).
 
 ---
 
@@ -60,13 +60,13 @@ In a CRPT model M with universe {a, b, c} where ρ_M(a) = ρ_M(b) = c and ρ_M(c
 
 ---
 
-## R1.8. Regime Partition: ↓_M vs. ∞_M Are About Termination, Not Universe Size
+## R1.8. Aspect Partition: ↓_M vs. ∞_M Are About Termination, Not Universe Size
 
 **Pitfall:** Assuming ↓_M = "finite elements" and ∞_M = "infinite elements," or that |↓_M| and |∞_M| constrain |𝒰_M|.
 
 **What they are:**
-- [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-regime-_m): The **convergent regime** — elements of 𝒰_M that reach Fix(ρ_M) in finitely many ρ_M-steps.
-- [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-regime-_m): The **persistent regime** — elements that never reach Fix(ρ_M) under iteration of ρ_M.
+- [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m): The **convergent aspect** — elements of 𝒰_M that reach Fix(ρ_M) in finitely many ρ_M-steps.
+- [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m): The **persistent aspect** — elements that never reach Fix(ρ_M) under iteration of ρ_M.
 
 **Crucial distinction:**  
 The partition ↓_M ⊔ ∞_M = 𝒰_M is about *termination behavior under ρ_M*, not about the size or structure of 𝒰_M itself.
@@ -77,7 +77,7 @@ The partition ↓_M ⊔ ∞_M = 𝒰_M is about *termination behavior under ρ_M
 **For cardinality:** use |𝒰_M|.  
 **For termination:** use ↓_M and ∞_M.
 
-**Where this matters:** R1 (regime definition), R2–R6 (horizon and tower theory), Rω (∞_{CRPT} = ∅).
+**Where this matters:** R1 (aspect definition), R2–R6 (horizon and tower theory), Rω (∞_{CRPT} = ∅).
 
 ---
 
@@ -212,18 +212,18 @@ A general substrate need not satisfy any PA-* axiom. PA-WN ("all elements eventu
 **Pitfall:** Assuming that PA-WN + PA-Conf (weak normalisation + confluence) implies strong normalisation (SN), i.e., that all →_ρ-sequences terminate.
 
 **Reality:**  
-PA-WN says every element has *at least one* terminating reduction path. PA-Conf says all terminating paths reach the same endpoint. Together they define the convergent regime ↓_M, but they do **not** require that every reduction sequence terminates.
+PA-WN says every element has *at least one* terminating reduction path. PA-Conf says all terminating paths reach the same endpoint. Together they define the convergent aspect ↓_M, but they do **not** require that every reduction sequence terminates.
 
 **Example (schematic):**  
 Suppose f →_ρ g →_ρ f (a cycle) but also f →_ρ h where h is a normal form. Then f ∈ ↓_M (it has the terminating path f → h), but f also has the infinite path f → g → f → g → .... This is PA-WN + PA-Conf (since all terminating paths reach h) but NOT SN.
 
-**Regime interpretation:**  
+**Aspect interpretation:**  
 In such a model, f ∈ ↓_M (because CNF_M(f) = h exists), but the existence of the cycle is a structural feature captured by ∞_M and the horizon predicates — not a violation of the axioms.
 
 **Deterministic ρ_M:**  
 The projection operator ρ_M selects *one* successor deterministically (C1, C2). If ρ_M always selects the terminating path, then ρ_M-orbits always terminate even if other →_ρ-paths do not. CRPT's derivation height and CNF are defined via ρ_M, not via all possible →_ρ-paths.
 
-**Where this matters:** R1 (axiom system and regime), R3 (observer sees ρ_M-orbit, not all paths).
+**Where this matters:** R1 (axiom system and aspect), R3 (observer sees ρ_M-orbit, not all paths).
 
 ---
 

@@ -64,7 +64,7 @@ Key definitions:
 
 ---
 
-### R1.2–R1.5. Instantiation: R1 (CRPT Substrate & Regimes)
+### R1.2–R1.5. Instantiation: R1 (CRPT Substrate & Aspects)
 
 **Purpose:** Specify CRPT as a concrete instantiation of the R0 projection framework.
 
@@ -74,9 +74,9 @@ R1 defines what a **CRPT model** is:
 - A structural relation →_σ (cross-reference links)
 - A projection operator ρ_M (which elements are "immediately reducible")
 
-R1 then partitions the universe into **two regimes**:
-- **Convergent regime (↓_M):** Elements that eventually reach a fixpoint (canonical normal form)
-- **Persistent regime (∞_M):** Elements that reduce forever without reaching a fixpoint
+R1 then partitions the universe into **two aspects**:
+- **Convergent aspect (↓_M):** Elements that eventually reach a fixpoint (canonical normal form)
+- **Persistent aspect (∞_M):** Elements that reduce forever without reaching a fixpoint
 
 Think of it like computer programs: some halt (convergent), some loop forever (persistent).
 
@@ -224,7 +224,7 @@ You want to understand the computational interpretation: models, reduction, fixp
 Read: R0, R1–R3, R5, R6.
 
 - R0: projection (abstract observability)
-- R1: CRPT models and regimes (concrete systems)
+- R1: CRPT models and aspects (concrete systems)
 - R2–R3: horizons and observer safety (boundaries of what's observable)
 - R5: model algebra (composing systems)
 - R6: tower (iterated abstraction)

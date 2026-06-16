@@ -277,25 +277,25 @@ category Mod_CRPT. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D2 | `Iso` |  | **Imported** |
-**Synopsis:** An isomorphism of CRPT models is a homomorphism Φ : M₁ → M₂ that has a two-sided inverse Ψ which is itself a homomorphism. Isomorphic models are interchangeable for every CRPT purpose — each carries exactly the same projection, regime, and horizon structure.
+**Synopsis:** An isomorphism of CRPT models is a homomorphism Φ : M₁ → M₂ that has a two-sided inverse Ψ which is itself a homomorphism. Isomorphic models are interchangeable for every CRPT purpose — each carries exactly the same projection, aspect, and horizon structure.
 
 **Source:** Mac Lane [1998] §I.3 — categorical isomorphism.
 
 Φ : M₁ → M₂ is an *isomorphism* if ∃Ψ : M₂ → M₁
 with Ψ ∘ Φ = id_{M₁} and Φ ∘ Ψ = id_{M₂}.
 
-### Regime-Restricted Isomorphism
+### Aspect-Restricted Isomorphism
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.2.D3 | `R-Iso` |  | **Novel** |
-**Synopsis:** A regime-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. It compares models on their well-founded parts only, ignoring the persistent regime. It is the surjective (CRPT-saturated) special case of the faithful instantiation embedding [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) — see [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism--saturated-faithful-embedding) — and its persistent dual is [`R-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-regime-restricted-isomorphism) via [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms).
+| **Definition** | R4.2.D3 | `A-Iso` |  | **Novel** |
+**Synopsis:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. It compares models on their well-founded parts only, ignoring the persistent aspect. It is the surjective (CRPT-saturated) special case of the faithful instantiation embedding [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) — see [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) — and its persistent dual is [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) via [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms).
 
-**Source:** CRPT; regime restriction of [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) (coalgebra iso after Rutten [2000]).
+**Source:** CRPT; aspect restriction of [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) (coalgebra iso after Rutten [2000]).
 
-*Novelty Note.* **Basis (credited):** [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** A regime-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism). **New:** A aspect-restricted isomorphism is a bijection between the convergent strata ℬ_M of two models that preserves ρ_M, derivation height d_M, and the canonical form CNF_M up to isomorphism. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 Φ : ℬ_{M₁} → ℬ_{M₂} is a
-*regime-restricted isomorphism* if Φ restricted to ℬ_{M₁} is a bijection onto ℬ_{M₂}
+*aspect-restricted isomorphism* if Φ restricted to ℬ_{M₁} is a bijection onto ℬ_{M₂}
 preserving ρ_{M₁}/ρ_{M₂}, d_{M₁}/d_{M₂}, and CNF_{M₁}/CNF_{M₂} up to isomorphism.
 
 ### Φ_ZC — ZFC to Category Theory, Restricted
@@ -385,15 +385,15 @@ with no elements). CNF_HoTT = 𝟘. ✓
 
 *Proof.* Composition of isomorphisms. ∎
 
-### Regime-Restricted Isomorphisms Preserve Horizon Predicates
+### Aspect-Restricted Isomorphisms Preserve Horizon Predicates
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.2.T5 | `Iso-Hor` |  | **Novel** |
-**Synopsis:** Regime-restricted isomorphisms preserve the horizon predicates: for Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}, H_S, H_I, and the orbit signature sig_M are invariant under Φ. Isomorphic foundations therefore have identical horizon structure.
+**Synopsis:** Aspect-restricted isomorphisms preserve the horizon predicates: for Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}, H_S, H_I, and the orbit signature sig_M are invariant under Φ. Isomorphic foundations therefore have identical horizon structure.
 
 **Source:** CRPT; from [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted) + [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i).
 
-*Novelty Note.* **Basis (credited):** [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted) + [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i). **New:** Regime-restricted isomorphisms preserve the horizon predicates: for Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}, H_S, H_I, and the orbit signature sig_M are invariant under Φ. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted) + [`Φ_CH` (R4.2.T3)](CRPT_OMEGA_TOWER_R4.md#φ_ch--category-theory-to-hott-restricted) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i). **New:** Aspect-restricted isomorphisms preserve the horizon predicates: for Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}, H_S, H_I, and the orbit signature sig_M are invariant under Φ. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For Φ ∈ {Φ_ZC, Φ_CH, Φ_ZH}: H_S(x) = H_S(Φ(x)), H_I(x) = H_I(Φ(x)),
 sig_M(x) = sig_M(Φ(x)) (within the restricted models).
@@ -448,18 +448,18 @@ collapse case in CRPT. Therefore κ_M is generally many-to-one. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R4.2.D4 | `Inst-Emb` | CRPT ↪ D | **Reframed** |
-**Synopsis:** A CRPT instantiation is a *faithful embedding* of CRPT structure into a domain model D — not an isomorphism: an injective homomorphism that both preserves and *reflects* the CRPT-visible structure (ρ, ≃, the regime partition, and the regime invariants — d_M/CFix on ↓_M, and on ∞_M the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)) together with the AOI-hierarchy classifier, which is necessarily multi-level by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility)), while D may carry further structure invisible to ρ_D. The regime-restricted isomorphisms Φ_ZC/Φ_CH/Φ_ZH are the special case where such an embedding is additionally surjective ([`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism--saturated-faithful-embedding)).
+**Synopsis:** A CRPT instantiation is a *faithful embedding* of CRPT structure into a domain model D — not an isomorphism: an injective homomorphism that both preserves and *reflects* the CRPT-visible structure (ρ, ≃, the aspect partition, and the aspect invariants — d_M/CFix on ↓_M, and on ∞_M the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)) together with the AOI-hierarchy classifier, which is necessarily multi-level by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility)), while D may carry further structure invisible to ρ_D. The aspect-restricted isomorphisms Φ_ZC/Φ_CH/Φ_ZH are the special case where such an embedding is additionally surjective ([`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding)).
 
 **Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m); embedding order [`⪯` (R4.4.D2)](CRPT_OMEGA_TOWER_R4.md#expressiveness-).
 
-*Reframing Note.* **Source form:** faithful embedding of structures (Hodges [1997]). **CRPT form:** the same notion with regime-split clauses — the embedding respects ↓/∞ componentwise. **The delta:** exactly those clauses. **Justification:** mathematical — CRPT structures carry the regime partition as defining data; an embedding free to map persistent dynamics into convergent dynamics would not preserve the structure the theory is about.
+*Reframing Note.* **Source form:** faithful embedding of structures (Hodges [1997]). **CRPT form:** the same notion with aspect-split clauses — the embedding respects ↓/∞ componentwise. **The delta:** exactly those clauses. **Justification:** mathematical — CRPT structures carry the aspect partition as defining data; an embedding free to map persistent dynamics into convergent dynamics would not preserve the structure the theory is about.
 
 A homomorphism Φ : M → D ([`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂)) is a **faithful CRPT embedding**, written M ↪ D, if:
 ```
 (Emb)    Φ_U is injective;
 (Faith)  Φ reflects ≃ :  Φ(x) ≃_D Φ(y)  ⟹  x ≃_M y.
 ```
-Combined with Φ_E (preservation of ≃), (Faith) gives x ≃_M y ⟺ Φ(x) ≃_D Φ(y): the embedding neither merges nor splits CRPT-equivalence classes. Equivalently, Φ reflects the complete invariant of ≃ in each regime — but those invariants are of *different shape* in the two regimes: on ↓_M a **single** complete invariant, d_M/CFix ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)); on ∞_M, where [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves *no single* bisimulation-invariant can classify the regime, the **AOI hierarchy** ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) together with the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)). The convergent invariant is single; the persistent one is necessarily hierarchical (see [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)).
+Combined with Φ_E (preservation of ≃), (Faith) gives x ≃_M y ⟺ Φ(x) ≃_D Φ(y): the embedding neither merges nor splits CRPT-equivalence classes. Equivalently, Φ reflects the complete invariant of ≃ in each aspect — but those invariants are of *different shape* in the two aspects: on ↓_M a **single** complete invariant, d_M/CFix ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)); on ∞_M, where [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves *no single* bisimulation-invariant can classify the aspect, the **AOI hierarchy** ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) together with the total canonical representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)). The convergent invariant is single; the persistent one is necessarily hierarchical (see [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)).
 
 ### Why Embedding, Not Isomorphism
 
@@ -474,47 +474,47 @@ Combined with Φ_E (preservation of ≃), (Faith) gives x ≃_M y ⟺ Φ(x) ≃_
 
 A domain D realising CRPT generally carries structure that ρ_D cannot see: in **Cat** the morphism dimension (bisimulation is "cardinality-blind to morphisms" — any two categories with equal |Ob| are ρ-bisimilar), in **HoTT** the higher paths, in **ZFA** the membership graph/decoration. The CRPT-reduct quotients this invisible structure away. Hence the instantiation map is injective and structure-reflecting (faithful) but not surjective: D does not collapse onto its CRPT-image wherever the invisible structure is non-trivial. CRPT is the faithful *image*, not the whole of D.
 
-### Regime-Restricted Isomorphism = Saturated Faithful Embedding
+### Aspect-Restricted Isomorphism = Saturated Faithful Embedding
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.2.T7 | `Iso-Sat` | | **Novel** |
-**Synopsis:** A regime-restricted isomorphism ([`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism)) is exactly a faithful CRPT embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is also surjective on the stratum — an embedding into a *CRPT-saturated* fragment, where D's ρ-invisible structure is trivial. Φ_ZC/Φ_CH/Φ_ZH are isomorphisms precisely because the finite **discrete** fragment is saturated (discreteness kills morphisms); off it, the instantiation is a faithful embedding only.
+**Synopsis:** A aspect-restricted isomorphism ([`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism)) is exactly a faithful CRPT embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is also surjective on the stratum — an embedding into a *CRPT-saturated* fragment, where D's ρ-invisible structure is trivial. Φ_ZC/Φ_CH/Φ_ZH are isomorphisms precisely because the finite **discrete** fragment is saturated (discreteness kills morphisms); off it, the instantiation is a faithful embedding only.
 
-**Source:** CRPT; from [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted).
+**Source:** CRPT; from [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted).
 
-*Novelty Note.* **Basis (credited):** [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted). **New:** A regime-restricted isomorphism ([`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism)) is exactly a faithful CRPT embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is also surjective on the stratum — an embedding into a *CRPT-saturated* fragment, where D's ρ-invisible structure is trivial. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) + [`Φ_ZC` (R4.2.T2)](CRPT_OMEGA_TOWER_R4.md#φ_zc--zfc-to-category-theory-restricted). **New:** A aspect-restricted isomorphism ([`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism)) is exactly a faithful CRPT embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is also surjective on the stratum — an embedding into a *CRPT-saturated* fragment, where D's ρ-invisible structure is trivial. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-On a stratum (ℬ_M for the convergent regime), a map Φ is an `R-Iso` iff it is a faithful embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is surjective onto the stratum.
+On a stratum (ℬ_M for the convergent aspect), a map Φ is an `A-Iso` iff it is a faithful embedding ([`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding)) that is surjective onto the stratum.
 
 *Proof.*
-(⇒) An [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) is a bijection preserving ρ, d_M, CNF. Bijective ⟹ injective (Emb) and surjective; a bijection preserving ρ/d_M/CNF has a two-sided inverse, so it also reflects ≃ (Faith), because d_M and CNF are the complete ≃-invariants on ↓_M ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)). Hence an R-Iso is a surjective faithful embedding.
-(⇐) A surjective faithful embedding on the stratum is injective (Emb) + surjective = bijective, and preserves *and* reflects ρ, d_M, CNF (Faith), hence is an `R-Iso`.
+(⇒) An [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) is a bijection preserving ρ, d_M, CNF. Bijective ⟹ injective (Emb) and surjective; a bijection preserving ρ/d_M/CNF has a two-sided inverse, so it also reflects ≃ (Faith), because d_M and CNF are the complete ≃-invariants on ↓_M ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)). Hence an A-Iso is a surjective faithful embedding.
+(⇐) A surjective faithful embedding on the stratum is injective (Emb) + surjective = bijective, and preserves *and* reflects ρ, d_M, CNF (Faith), hence is an `A-Iso`.
 
-**Saturation.** Call D *CRPT-saturated* on a stratum when its ρ-invisible structure is trivial there — equivalently, every faithful embedding into the stratum is surjective. Φ_ZC : ZFC_finite ≅ Cat_discrete is an R-Iso because Cat_discrete is saturated: discreteness forces Hom(a,b) ∈ {∅, {id}}, so no two distinct objects of equal cardinality escape identification — the embedding is onto. On full **Cat** saturation fails (cardinality-blindness): distinct morphism-structures of equal |Ob| are ρ-bisimilar, so CRPT ↪ Cat is faithful but not surjective, and no R-Iso exists there — only an `Inst-Emb`. ∎
+**Saturation.** Call D *CRPT-saturated* on a stratum when its ρ-invisible structure is trivial there — equivalently, every faithful embedding into the stratum is surjective. Φ_ZC : ZFC_finite ≅ Cat_discrete is an A-Iso because Cat_discrete is saturated: discreteness forces Hom(a,b) ∈ {∅, {id}}, so no two distinct objects of equal cardinality escape identification — the embedding is onto. On full **Cat** saturation fails (cardinality-blindness): distinct morphism-structures of equal |Ob| are ρ-bisimilar, so CRPT ↪ Cat is faithful but not surjective, and no A-Iso exists there — only an `Inst-Emb`. ∎
 
-### Persistent Regime-Restricted Isomorphism
+### Persistent Aspect-Restricted Isomorphism
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R4.2.D5 | `R-Iso∞` | | **Novel** |
-**Synopsis:** The persistent dual of [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. Where R-Iso compares well-founded parts by the *single* invariant (d_M, CFix), R-Iso∞ compares persistent parts by the *necessarily hierarchical* (n_M, CPer, AOI) — the asymmetry forced by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility). On the SC-1 sub-class the AOI invariant reduces to CNF∞.
+| **Definition** | R4.2.D5 | `A-Iso∞` | | **Novel** |
+**Synopsis:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. Where A-Iso compares well-founded parts by the *single* invariant (d_M, CFix), A-Iso∞ compares persistent parts by the *necessarily hierarchical* (n_M, CPer, AOI) — the asymmetry forced by [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility). On the SC-1 sub-class the AOI invariant reduces to CNF∞.
 
-**Source:** CRPT; regime dual of [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism); from [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
+**Source:** CRPT; aspect dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism); from [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization).
 
-*Novelty Note.* **Basis (credited):** [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** The persistent dual of [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
+*Novelty Note.* **Basis (credited):** [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** The persistent dual of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism): a bijection between the persistent strata ∞_M of two models preserving ρ_M, the reachability depth n_M and canonical persistent representative CPer ([`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative)), and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)), up to bisimulation. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
-Φ : ∞_{M₁} → ∞_{M₂} is a **persistent regime-restricted isomorphism** if Φ is a bijection preserving ρ_{M₁}/ρ_{M₂}, the reachability depth n_M, the canonical persistent representative CPer, and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) up to ≃ ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)); on SC-1 elements this includes CNF∞ ([`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)). The faithful-embedding reading of `Inst-Emb`/`Iso-Sat` transfers verbatim, with the single invariant (d_M, CFix) replaced by the hierarchical (n_M, CPer, AOI) and "discrete" replaced by "skeletal-persistent" (orbit-type Type P, where the AOI hierarchy collapses to a single class).
+Φ : ∞_{M₁} → ∞_{M₂} is a **persistent aspect-restricted isomorphism** if Φ is a bijection preserving ρ_{M₁}/ρ_{M₂}, the reachability depth n_M, the canonical persistent representative CPer, and the AOI-hierarchy invariant ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)) up to ≃ ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)); on SC-1 elements this includes CNF∞ ([`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)). The faithful-embedding reading of `Inst-Emb`/`Iso-Sat` transfers verbatim, with the single invariant (d_M, CFix) replaced by the hierarchical (n_M, CPer, AOI) and "discrete" replaced by "skeletal-persistent" (orbit-type Type P, where the AOI hierarchy collapses to a single class).
 
-### Regime Duality of Restricted Isomorphisms
+### Aspect Duality of Restricted Isomorphisms
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.2.T8 | `Iso-Dual` | | **Novel** |
-**Synopsis:** R-Iso and R-Iso∞ are exchanged by the WF/NWF regime duality. The duality is **graded**: at the total-representative level it is a clean 1:1 correspondence (d_M ↔ n_M, CFix ↔ CPer, PA-WN ↔ PA-Reach); at the complete-classifier level it is *necessarily* asymmetric — a single invariant (CFix, `CNF=CR`) on ↓_M dualizes to a *hierarchy* (the AOI hierarchy) on ∞_M, because [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves no single persistent invariant exists. So the finite cross-foundation isomorphisms have genuine persistent duals; concrete instances (ZFA, persistent categories, coinductive types) follow once those persistent models are built.
+**Synopsis:** A-Iso and A-Iso∞ are exchanged by the WF/NWF aspect duality. The duality is **graded**: at the total-representative level it is a clean 1:1 correspondence (d_M ↔ n_M, CFix ↔ CPer, PA-WN ↔ PA-Reach); at the complete-classifier level it is *necessarily* asymmetric — a single invariant (CFix, `CNF=CR`) on ↓_M dualizes to a *hierarchy* (the AOI hierarchy) on ∞_M, because [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) proves no single persistent invariant exists. So the finite cross-foundation isomorphisms have genuine persistent duals; concrete instances (ZFA, persistent categories, coinductive types) follow once those persistent models are built.
 
-**Source:** CRPT; from [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) + [`R-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-regime-restricted-isomorphism) + the regime/mode duality (R1.4) + [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality).
+**Source:** CRPT; from [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) + the aspect/mode duality (R1.4) + [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality).
 
-*Novelty Note.* **Basis (credited):** [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) + [`R-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-regime-restricted-isomorphism) + [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality). **New:** R-Iso and R-Iso∞ are exchanged by the WF/NWF regime duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) + [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) + [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) + [`CPer` (R1.3.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-persistent-representative) + [`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility) + [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality). **New:** A-Iso and A-Iso∞ are exchanged by the WF/NWF aspect duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Let σ_dual be the regime-duality substitution exchanging, clause for clause,
+Let σ_dual be the aspect-duality substitution exchanging, clause for clause,
 ```
 ↓_M ↔ ∞_M,
 d_M (WF rank, total)               ↔ n_M (reachability depth, total; PA-Reach),
@@ -522,15 +522,15 @@ CFix (terminal fixpoint, total)    ↔ CPer (signature-stabilized representative
 CNF=CR (single complete invariant) ↔ AOI hierarchy (complete classifier, necessarily multi-level: SC-Imp),
 precondition PA-WN                 ↔ precondition PA-Reach (PA-WN_top for the topological sub-mode).
 ```
-Then σ_dual maps the definition of [`R-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism) onto that of [`R-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-regime-restricted-isomorphism), and [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism--saturated-faithful-embedding) onto its persistent analogue.
+Then σ_dual maps the definition of [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) onto that of [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism), and [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) onto its persistent analogue.
 
 *Proof.* Each defining clause corresponds under σ_dual, and each side is well-defined under its precondition:
-- *Bijection on the stratum* and *ρ-preservation* are self-dual: ρ_M acts on both regimes, and σ_dual merely exchanges the strata it is restricted to.
+- *Bijection on the stratum* and *ρ-preservation* are self-dual: ρ_M acts on both aspects, and σ_dual merely exchanges the strata it is restricted to.
 - *d_M ↔ n_M.* d_M is the total WF rank (steps to Fix, defined under PA-WN, [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm)); n_M is the total NWF rank (steps to signature-stabilization, defined under the universal PA-Reach, [`n-Reach` (R2.3.D10)](CRPT_OMEGA_TOWER_R2.md#reachability-depth-n_m)). Both total; dual under σ_dual.
 - *CFix ↔ CPer.* CFix is the terminal-fixpoint canonical representative (PA-WN + PA-Conf, total with `CNF-Ex`/`CNF-Uniq`/`CNF-Stab`); CPer = ρ_M^{n_M(x)}(x) is the signature-stabilized canonical representative (PA-Reach, total with `CPer-Ex`/`CPer-Uniq`/`CPer-Stab` (R2.3.T6–T8)). σ_dual exchanges them.
 - *single complete invariant ↔ hierarchical classifier.* On ↓_M, CFix is a **single** complete ≃-invariant ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)). On ∞_M this is **provably impossible** ([`SC-Imp` (R5.3.T1)](CRPT_OMEGA_TOWER_R5.md#single-class-impossibility)); the dual complete classifier is therefore the **AOI hierarchy** ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)). The duality is thus graded — 1:1 at the representative level, single↔hierarchy at the classifier level — and this asymmetry is *necessary*, not a defect ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality)).
 
-Hence Φ is an `R-Iso` iff σ_dual(Φ) is an `R-Iso∞`. The saturation characterisation transfers: on the skeletal-persistent fragment (orbit-type Type P, where the AOI hierarchy collapses to the single class CNF∞ = cardinality class) a persistent faithful embedding is surjective iff the persistent domain is CRPT-saturated — the verbatim dual of [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#regime-restricted-isomorphism--saturated-faithful-embedding). ∎
+Hence Φ is an `A-Iso` iff σ_dual(Φ) is an `A-Iso∞`. The saturation characterisation transfers: on the skeletal-persistent fragment (orbit-type Type P, where the AOI hierarchy collapses to the single class CNF∞ = cardinality class) a persistent faithful embedding is surjective iff the persistent domain is CRPT-saturated — the verbatim dual of [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding). ∎
 
 ### Scope and Deferred Instances
 
@@ -539,11 +539,11 @@ Hence Φ is an `R-Iso` iff σ_dual(Φ) is an `R-Iso∞`. The saturation characte
 | **Remark** | R4.2.R3 | `IsoDual-Scope` | | **Novel** |
 **Synopsis:** Scope of Iso-Dual and the deferred concrete persistent instances.
 
-**Source:** CRPT; from [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms).
+**Source:** CRPT; from [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms).
 
-*Novelty Note.* **Basis (credited):** [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#regime-duality-of-restricted-isomorphisms). **New:** Scope of Iso-Dual and the deferred concrete persistent instances. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms). **New:** Scope of Iso-Dual and the deferred concrete persistent instances. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-`Iso-Dual` establishes the *duality of the notions* and that each finite R-Iso has a persistent dual on the shift-convergent skeleton; it does **not** assert concrete persistent foundational isomorphisms. An instance Φ_ZC^∞ : ZFA ≅ Cat_{∞,sc} ≅ HoTT_{∞,sc} requires those domains as complete CRPT persistent models — separate work. (In the category instantiation the dual invariant is already pinned down: CNF∞ = cardinality class of Ob, orbit-type Type P — the exact NWF-dual of d_Cat = |Ob| with terminal 0_Cat.)
+`Iso-Dual` establishes the *duality of the notions* and that each finite A-Iso has a persistent dual on the shift-convergent skeleton; it does **not** assert concrete persistent foundational isomorphisms. An instance Φ_ZC^∞ : ZFA ≅ Cat_{∞,sc} ≅ HoTT_{∞,sc} requires those domains as complete CRPT persistent models — separate work. (In the category instantiation the dual invariant is already pinned down: CNF∞ = cardinality class of Ob, orbit-type Type P — the exact NWF-dual of d_Cat = |Ob| with terminal 0_Cat.)
 
 ---
 
@@ -869,7 +869,7 @@ in imported ARS form over the reduction relation:
 
 3
 
-The convergent regime is definable from ρ/Fix as:
+The convergent aspect is definable from ρ/Fix as:
 
 ```
 x ∈ ↓_M  :⟺  ∃n ∈ ℕ : Fix(ρ^n(x))
@@ -928,7 +928,7 @@ abbreviates ∀A B ⊆ U : (A ⊆ B) → (Φ(A) ⊆ Φ(B)).
 This is a second-order sentence (quantifies over functions on 𝒫(U) and subsets
 of U). In pure WF models (∞_M = ∅), PA-CoInd is not vacuous in general: it still
 constrains all monotone Φ. What is vacuous is only the specific Φ_∞ instance
-whose greatest fixpoint defines the non-terminating regime (then νΦ_∞ = ∅).
+whose greatest fixpoint defines the non-terminating aspect (then νΦ_∞ = ∅).
 
 **R4.3.2.7 PA-Prod (Productivity; R1.2 of anchor).**
 
@@ -969,9 +969,9 @@ Existence is asserted by PA-WN_top; uniqueness follows from (S-TopSep)
 (equivalently [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep)). When ∞_M = ∅, PA-WN_top is vacuously
 satisfied.
 
-**R4.3.2.9A Unified CFix Definition (Regime-Total).**
+**R4.3.2.9A Unified CFix Definition (Aspect-Total).**
 
-CFix is defined uniformly by regime:
+CFix is defined uniformly by aspect:
 
 ```
 CFix(x) := {
@@ -1004,7 +1004,7 @@ and outside PA-axiom namespace.
    (R3) the orbit is attracted to ω_≈(x)  [every neighbourhood absorbs a tail]
 ```
 
-where ∞_M = {x ∈ 𝒰 | ∀k ∈ ℕ : ρ_M^k(x) ∉ Fix(ρ_M)} is the persistent regime,
+where ∞_M = {x ∈ 𝒰 | ∀k ∈ ℕ : ρ_M^k(x) ∉ Fix(ρ_M)} is the persistent aspect,
 ρ_M is the projection operator, and ω_≈(x) is the ω-limit set of the ≈-class orbit
 ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization): classes visited cofinally, or classes of 𝒯-accumulation points).
 The axiom is the meaning itself — recursive projection reaches the canonical persistent
@@ -1649,7 +1649,7 @@ instantiation, composition, and model transformation.
 The **category of CRPT models** Mod_CRPT is defined as:
 
 **Objects:**  All CRPT models M = (𝒰_M, →_ρ, →_σ, ρ_M, ≃_M, axiom profile) satisfying 
-the PA-axiom system (PA-WN, PA-Conf, PA-Fix, etc., with regime-specific profiles).
+the PA-axiom system (PA-WN, PA-Conf, PA-Fix, etc., with aspect-specific profiles).
 
 **Morphisms:** A morphism Φ : M₁ → M₂ is a CRPT model homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂): a function Φ_𝒰 : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions —
 
@@ -1740,11 +1740,11 @@ category. ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.5.T3 | `Hom-Pres` | | **Novel** |
-**Synopsis:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, regimes, and canonical forms. Structure-preserving maps cannot manufacture new structure.
+**Synopsis:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. Structure-preserving maps cannot manufacture new structure.
 
 **Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂).
 
-*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, regimes, and canonical forms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#model-homomorphism-φ--m₁--m₂). **New:** CRPT model homomorphisms preserve structural properties: a homomorphism never increases abstraction depth (d_{M₂}(Φx) ≤ d_{M₁}(x)) and respects fixpoints, aspects, and canonical forms. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let Φ : M₁ → M₂ be a model homomorphism. Then:
 
@@ -1758,7 +1758,7 @@ d_{M₂}(Φ_𝒰(x)) ≤ d_{M₁}(x)
 **(iii)** Φ respects horizon membership: If x ∈ Class_i for some i ∈ {A, B, C, D, E, F}, 
 then Φ_𝒰(x) ∈ Class_i in M₂ (modulo the caveat that Class_F = ∅ always).
 
-**(iv)** Φ respects regime partition: x ∈ ↓_{M₁} ⟹ Φ_𝒰(x) ∈ ↓_{M₂}, and similarly for ∞_M.
+**(iv)** Φ respects aspect partition: x ∈ ↓_{M₁} ⟹ Φ_𝒰(x) ∈ ↓_{M₂}, and similarly for ∞_M.
 
 **Proof sketch:** (i)–(ii) follow from (Φ_ρ) by induction on derivation height. (iii) requires that
 the horizon predicates H_S, H_I, H_O are preserved by Φ; this holds because these

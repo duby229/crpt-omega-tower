@@ -35,8 +35,8 @@
 | CFix(ρ_M)(x) | Canonical fixpoint of x | R1.8.D4 | R1 | = CNF_M(x) in deterministic case |
 | NFC_M(f) | Normal-form fiber of f in M | R1.12.D1 | R1 | {x ∈ 𝒰_M \| CNF_M(x) = f} |
 | L_π(x) | Fiber of x under π (R0 context) | R0.1.D2 | R0 | {z \| π(z) = π(x)} |
-| ↓_M | Convergent regime | R1.9.D4 | R1 | Elements reaching Fix(ρ_M) |
-| ∞_M | Persistent (non-convergent) regime | R1.9.D5 | R1 | 𝒰_M \ ↓_M |
+| ↓_M | Convergent aspect | R1.9.D4 | R1 | Elements reaching Fix(ρ_M) |
+| ∞_M | Persistent (non-convergent) aspect | R1.9.D5 | R1 | 𝒰_M \ ↓_M |
 | d_M(x) | Derivation height of x | R1.10.D2 | R1 | Rank in ρ_M-poset; defined for x ∈ ↓_M |
 | H_S(x) | Structural horizon predicate | R2.1.D1 | R2 | Multiple ρ_M-preimages? |
 | H_I(x) | Invariant horizon predicate | R2.1.D2 | R2 | Uniform signatures on preimages? |
@@ -47,7 +47,7 @@
 | sig_M(x) | Orbit signature of x | R2.1.D5 | R2 | Classifies preimage uniformity |
 | HP_M(x) | Horizon predicate | R2.1.D6 | R2 | Combined horizon indicator |
 | 𝒪_M | observable triple (O_M, Gate_M, sig_M) | R3.1.D5 | R3 | Formal observability characterization |
-| GW(x) | Gateway predicate | R3.2.D1 | R3 | Regime connectivity |
+| GW(x) | Gateway predicate | R3.2.D1 | R3 | Aspect connectivity |
 | CPD(σ) | Canonical period | R3.5.D2 | R3 | For NWF elements |
 | ker(ρ_M, y) | Kernel congruence at y | R2.1.D3 | R2 | {x \| ρ_M(x) = y} |
 | Q_M | Abstraction quotient / query signature | R6.5.D1 | R6 | ↓_M / ≃_M = {NFC_M(f) \| f ∈ Fix(ρ_M)} |
@@ -64,7 +64,7 @@
 | Hom(M₁, M₂) | Set of homomorphisms M₁ → M₂ | R4.2.D3 | R4 | Satisfying Φ_R, Φ_E, Φ_ρ, Φ_LA |
 | μT_{ρ,M} | Reachability poset of M | R1.10.D2 | R1 | (↓_M, ≤_ρ) |
 | CNF∞_M | Persistent canonical form | R2.3.D6 | R2 | For ∞_M elements |
-| ω_≈(x) | ω-Limit set of x | R2.3.D7 | R2 | Limit points of ρ_M-orbit in persistent regime |
+| ω_≈(x) | ω-Limit set of x | R2.3.D7 | R2 | Limit points of ρ_M-orbit in persistent aspect |
 | OT(x) | Orbit type of x | R5.1.D1 | R5 | AP / EP / P |
 | SC-1...SC-4 | Scope conditions | R2.3.D2–D5 | R2 | Regularity conditions on persistent orbits |
 | m_CRPT(X) | Rank of construct X in self-application | Rω.3.D1 | Rω | Level index of X in R0–Rω |
@@ -159,7 +159,7 @@ canonicalization (WF-Canon) is a theorem (R1), not an axiom.
 | Profile | Required Axioms | Typical Use |
 |---------|----------------|-------------|
 | Pure-WF | PA-WN, PA-Conf, PA-Fix | Standard convergent models; Lift(M) is always Pure-WF |
-| Native Stratified | PA-WN (scoped ↓_M), PA-NWF, PA-WN_top, PA-Reach | Both regimes ↓_M and ∞_M present |
+| Native Stratified | PA-WN (scoped ↓_M), PA-NWF, PA-WN_top, PA-Reach | Both aspects ↓_M and ∞_M present |
 | Pure NWF | PA-NWF, PA-CoInd, PA-WN_top | Persistent-only models (↓_M = ∅) |
 | NWF-Prod | PA-NWF, PA-Prod | Productive persistent models |
 
@@ -168,7 +168,7 @@ canonicalization (WF-Canon) is a theorem (R1), not an axiom.
 - **PA-Conf:** All terminating paths from any element converge to the same fixpoint
 - **PA-Fix:** Fixed points are precisely normal forms: Fix(ρ_M) = NF(→_ρ)
 - **PA-NWF:** Some elements have infinite orbits: ∞_M ≠ ∅
-- **PA-CoInd:** Coinductive characterization of the persistent regime ∞_M
+- **PA-CoInd:** Coinductive characterization of the persistent aspect ∞_M
 - **PA-Prod:** Each non-fixpoint projection step is observable (productivity)
 - **PA-WN_top:** Persistent orbits converge topologically to a limit in 𝒯
 - **PA-Bisim:** Bisimilar elements are orbit-equivalent (≈ ⊆ ≃_M)

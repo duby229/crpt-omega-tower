@@ -180,11 +180,11 @@ iteration and excluded middle alone.*
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R0.2.D1 | `Conv`, `Pers` | Conv(π), Pers(π) | **Reframed** |
-**Synopsis:** Convergent elements are those whose projection orbit reaches a fixed point in finitely many steps. This is the pre-axiomatic definition of the convergent regime ↓_M: it depends only on the projection map and the definition of fixed point, requiring no axioms to state.
+**Synopsis:** Convergent elements are those whose projection orbit reaches a fixed point in finitely many steps. This is the pre-axiomatic definition of the convergent aspect ↓_M: it depends only on the projection map and the definition of fixed point, requiring no axioms to state.
 
-**Source:** Baader & Nipkow [1998] *Term Rewriting and All That*; Terese [2003] — weak normalisation, reframed as the convergent/persistent regime partition.
+**Source:** Baader & Nipkow [1998] *Term Rewriting and All That*; Terese [2003] — weak normalisation, reframed as the convergent/persistent aspect partition.
 
-*Reframing Note.* **Source form:** weak normalisation of abstract reduction systems (Baader & Nipkow; Terese) — a global property a system has or lacks. **CRPT form:** the orbit-fate dichotomy Conv(π)/Pers(π) — a pre-axiomatic, element-local classification. **The delta:** normalisation becomes per-element fate, and non-normalising elements become first-class citizens of a regime rather than failures of a property. **Justification:** mathematical — the two-regime substrate requires fate to be element-local so that both regimes coexist within one model.
+*Reframing Note.* **Source form:** weak normalisation of abstract reduction systems (Baader & Nipkow; Terese) — a global property a system has or lacks. **CRPT form:** the orbit-fate dichotomy Conv(π)/Pers(π) — a pre-axiomatic, element-local classification. **The delta:** normalisation becomes per-element fate, and non-normalising elements become first-class citizens of a aspect rather than failures of a property. **Justification:** mathematical — the two-aspect substrate requires fate to be element-local so that both aspects coexist within one model.
 
 ```
 Conv(π)  :=  { x ∈ 𝒰 | ∃n ∈ ℕ : π^n(x) ∈ Fix(π) }
@@ -193,19 +193,19 @@ Pers(π)  :=  𝒰 \ Conv(π)
 
 For x ∈ Conv(π), CNF_π(x) := π^{d_π(x)}(x) where d_π(x) := min{n ∈ ℕ | π^n(x)
 ∈ Fix(π)} is the *orbit depth* of x. For x ∈ Pers(π), CNF_π(x) is not defined
-by finite iteration; the persistent-regime canonical form (when it exists) is
+by finite iteration; the persistent-aspect canonical form (when it exists) is
 defined by R0.8.
 
-### Regimes Prior to Axioms
+### Aspects Prior to Axioms
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.2.R1 | `Reg-PreAx` | | **Novel** |
-**Synopsis:** The fate dichotomy is pre-axiomatic: Conv(π) ∪ Pers(π) = 𝒰 follows from the definitions and excluded middle alone; axioms populate the regimes, they never create the dichotomy.
+| **Remark** | R0.2.R1 | `Asp-PreAx` | | **Novel** |
+**Synopsis:** The fate dichotomy is pre-axiomatic: Conv(π) ∪ Pers(π) = 𝒰 follows from the definitions and excluded middle alone; axioms populate the aspects, they never create the dichotomy.
 
 **Source:** CRPT; from `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
 
-*Novelty Note.* **Basis (credited):** [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements). **New:** The fate dichotomy is pre-axiomatic: Conv(π) ∪ Pers(π) = 𝒰 follows from the definitions and excluded middle alone; axioms populate the regimes, they never create the dichotomy. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements). **New:** The fate dichotomy is pre-axiomatic: Conv(π) ∪ Pers(π) = 𝒰 follows from the definitions and excluded middle alone; axioms populate the aspects, they never create the dichotomy. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 The dichotomy Conv(π) ∪ Pers(π) = 𝒰 is a
 logical consequence of the definition of Conv(π) and excluded middle. No axiom
@@ -213,15 +213,15 @@ of any projection system is required. The PA-* axiom families of R1 are organize
 by this prior structure: their tripartite coverage (R0.2.T2) is forced by the
 dichotomy's existence.
 
-### Universal Regime Dichotomy
+### Universal Aspect Dichotomy
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.2.T1 | `Regime-Dich` | | **Novel** |
-**Synopsis:** The regime dichotomy theorem establishes that Conv(π) ∪ Pers(π) = 𝒰 is a logical truth following from the definition of iteration and excluded middle, not from any axiom. This means the regime partition is prior to and independent of the PA-* axiom system of R1.
+| **Theorem** | R0.2.T1 | `Aspect-Dich` | | **Novel** |
+**Synopsis:** The aspect dichotomy theorem establishes that Conv(π) ∪ Pers(π) = 𝒰 is a logical truth following from the definition of iteration and excluded middle, not from any axiom. This means the aspect partition is prior to and independent of the PA-* axiom system of R1.
 
 **Source:** CRPT; from `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
 
-*Novelty Note.* **Basis (credited):** [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements). **New:** The regime dichotomy theorem establishes that Conv(π) ∪ Pers(π) = 𝒰 is a logical truth following from the definition of iteration and excluded middle, not from any axiom. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements). **New:** The aspect dichotomy theorem establishes that Conv(π) ∪ Pers(π) = 𝒰 is a logical truth following from the definition of iteration and excluded middle, not from any axiom. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *For any projection system Π:*
 1. *Conv(π) ∪ Pers(π) = 𝒰  (exhaustive)*
@@ -235,26 +235,26 @@ dichotomy's existence.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.2.T2 | `Ax-Cov-U` | | **Novel** |
-**Synopsis:** Any complete theory of a projection system — one that proves all true statements about convergent elements, persistent elements, and their interaction — must include at least three families of axioms: one governing the convergent regime, one governing the persistent regime, and one governing the interface between them. This metatheorem motivates the three-family structure of the PA-* axioms in R1.
+**Synopsis:** Any complete theory of a projection system — one that proves all true statements about convergent elements, persistent elements, and their interaction — must include at least three families of axioms: one governing the convergent aspect, one governing the persistent aspect, and one governing the interface between them. This metatheorem motivates the three-family structure of the PA-* axioms in R1.
 
-**Source:** CRPT; from [`Regime-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-regime-dichotomy).
+**Source:** CRPT; from [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy).
 
-*Novelty Note.* **Basis (credited):** [`Regime-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-regime-dichotomy). **New:** Any complete theory of a projection system — one that proves all true statements about convergent elements, persistent elements, and their interaction — must include at least three families of axioms: one governing the convergent regime, one governing the persistent regime, and one governing the interface between them. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy). **New:** Any complete theory of a projection system — one that proves all true statements about convergent elements, persistent elements, and their interaction — must include at least three families of axioms: one governing the convergent aspect, one governing the persistent aspect, and one governing the interface between them. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *Any formal theory T(Π) that completely characterises a projection system Π must
 contain axioms of exactly three kinds:*
 
-*(i) Convergent-regime axioms: termination of π-orbits, uniqueness of the fixpoint
+*(i) Convergent-aspect axioms: termination of π-orbits, uniqueness of the fixpoint
 reached, existence of canonical representatives.*
 
-*(ii) Persistent-regime axioms: existence of infinite orbits, coinductive proof
+*(ii) Persistent-aspect axioms: existence of infinite orbits, coinductive proof
 principles, productivity of the orbit, behavioral equivalence via the structural relation.*
 
 *(iii) Interface axioms: structural reachability between Conv(π) and Pers(π) via the structural relation.*
 
 *No property of 𝒰 lies outside this tripartite coverage.*
 
-*Proof.* Any property P of Π concerns some x ∈ 𝒰. By [`Regime-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-regime-dichotomy):
+*Proof.* Any property P of Π concerns some x ∈ 𝒰. By [`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy):
 
 If x ∈ Conv(π): P concerns orbit-terminating behavior. The minimal axiomatic
 requirements are: (a) termination (the orbit halts in Fix(π)), (b) uniqueness of
@@ -267,20 +267,20 @@ existence of infinite orbits, (b) coinductive principle for reasoning over ∞_M
 equivalence of persistent elements via →_σ-bisimulation. These are type (ii).
 
 If P concerns the relationship between Conv(π) and Pers(π): π alone cannot cross
-between regimes (Conv(π) is π-closed by R0.2.L1 below). Cross-regime properties
+between aspects (Conv(π) is π-closed by R0.2.L1 below). Cross-aspect properties
 require the structural relation, so any complete treatment needs a reachability axiom over the structural relation.
 This is type (iii).
 
 The three categories are exhaustive because every property either concerns one
-regime (type (i) or (ii)) or concerns both (type (iii)). They are necessary:
+aspect (type (i) or (ii)) or concerns both (type (iii)). They are necessary:
 absent type-(i) axioms, termination cannot be proved; absent type-(ii), no
-coinductive reasoning; absent type-(iii), no cross-regime structure. ∎
+coinductive reasoning; absent type-(iii), no cross-aspect structure. ∎
 
 ### Conv(π) is π-Closed
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Lemma** | R0.2.L1 | `Conv-Closed` | | **Imported** |
-**Synopsis:** The convergent regime is closed under the projection operator: if x converges and x reduces to y, then y also converges (in one fewer step). This is a standard ARS result transplanted to the CRPT setting.
+**Synopsis:** The convergent aspect is closed under the projection operator: if x converges and x reduces to y, then y also converges (in one fewer step). This is a standard ARS result transplanted to the CRPT setting.
 
 **Source:** Baader & Nipkow [1998] *Term Rewriting and All That* — weakly normalising elements are closed under reduction.
 
@@ -289,11 +289,11 @@ coinductive reasoning; absent type-(iii), no cross-regime structure. ∎
 *Proof.* ∃n : π^n(x) ∈ Fix(π). If n = 0: x ∈ Fix(π), so π(x) = x ∈ Fix(π) ⊆ Conv(π).
 If n ≥ 1: π^{n−1}(π(x)) = π^n(x) ∈ Fix(π), so π(x) ∈ Conv(π). ∎
 
-### CRPT Regime Instance
+### CRPT Aspect Instance
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.2.T3 | `CRPT-Regimes` | | **Derived** |
-**Synopsis:** This instance theorem confirms that the PA-* axiom families in R1 — convergent-regime (PA-WN, PA-Conf, PA-Fix) and persistent-regime (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach) — together with the Gateway structure governing the regime interface, correspond exactly to the coverage classes required by the Tripartite Coverage metatheorem.
+| **Theorem** | R0.2.T3 | `CRPT-Aspects` | | **Derived** |
+**Synopsis:** This instance theorem confirms that the PA-* axiom families in R1 — convergent-aspect (PA-WN, PA-Conf, PA-Fix) and persistent-aspect (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach) — together with the Gateway structure governing the aspect interface, correspond exactly to the coverage classes required by the Tripartite Coverage metatheorem.
 
 **Source:** CRPT; from [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage); CRPT instance with ↓_M, ∞_M.
 
@@ -304,14 +304,14 @@ realization of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-cov
 
 - *PA-WN + PA-Conf + PA-Fix cover Conv(ρ_M) = ↓_M  [type (i)]*
 - *PA-NWF + PA-CoInd + PA-Prod cover Pers(ρ_M) = ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class  [type (ii)]*
-- *the universal axioms PA-Bisim + PA-Reach span both regimes; PA-Reach ensures recursive projection in Pers(ρ_M) reaches its asymptotic destination, bridging finite observability with infinite production  [type (iii), constraint on projection on substrate ∞_M]*
+- *the universal axioms PA-Bisim + PA-Reach span both aspects; PA-Reach ensures recursive projection in Pers(ρ_M) reaches its asymptotic destination, bridging finite observability with infinite production  [type (iii), constraint on projection on substrate ∞_M]*
 
-*[`Regime-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-regime-dichotomy) is the universal grounding for [`Reg-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#regime-exhaustiveness) and
+*[`Aspect-Dich` (R0.2.T1)](CRPT_OMEGA_TOWER_R0.md#universal-aspect-dichotomy) is the universal grounding for [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness) and
 [`Ax-Cov` (R1.9.T9)](CRPT_OMEGA_TOWER_R1.md#axiom-coverage) of the anchor.*
 
-*Cross-reference: regime definitions R1.9.D4–D2 (R1.9.1); axiom system R1.2.1–R1.2.4.*
+*Cross-reference: aspect definitions R1.9.D4–D2 (R1.9.1); axiom system R1.2.1–R1.2.4.*
 
-*Proof.* Instantiating π := ρ_M makes Conv(π) = ↓_M and Pers(π) = ∞_M definitionally ([`Conv` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements); [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-regime-_m), [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-regime-_m)). The coverage types of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage) are witnessed clause-by-clause: type (i) by PA-WN + PA-Conf + PA-Fix on ↓_M ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#regime-coexistence-and-mode-coverage)(iii)); type (ii) by PA-NWF + PA-CoInd + PA-Prod on ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class; type (iii) by the universal axioms — PA-Reach's destination guarantee makes the persistent regime finitely observable ([`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence)). ∎
+*Proof.* Instantiating π := ρ_M makes Conv(π) = ↓_M and Pers(π) = ∞_M definitionally ([`Conv` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements); [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m), [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m)). The coverage types of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage) are witnessed clause-by-clause: type (i) by PA-WN + PA-Conf + PA-Fix on ↓_M ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage)(iii)); type (ii) by PA-NWF + PA-CoInd + PA-Prod on ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class; type (iii) by the universal axioms — PA-Reach's destination guarantee makes the persistent aspect finitely observable ([`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence)). ∎
 
 ---
 
@@ -667,11 +667,11 @@ The orbit depth d_{π'}(a₁ · … · aₙ) = n − 1.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.5.T1 | `Inf-Dual-U` | | **Novel** |
-**Synopsis:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent regime) are dual in any projection system: each implies structural complexity in the other. This is the universal form of the CRPT tower's horizontal-vertical duality.
+**Synopsis:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. This is the universal form of the CRPT tower's horizontal-vertical duality.
 
 **Source:** CRPT; from [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system).
 
-*Novelty Note.* **Basis (credited):** [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system). **New:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent regime) are dual in any projection system: each implies structural complexity in the other. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system). **New:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *Let Π have a tower lift Lift(Π). Then:*
 

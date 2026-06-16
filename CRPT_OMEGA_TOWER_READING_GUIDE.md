@@ -28,13 +28,13 @@
 2. **R0** (60 min) – Universal projection framework
    - Start with summary
    - Read R0.1 (projection systems, fibers, observability)
-   - Work through R0.2 (regimes and depth characterization)
+   - Work through R0.2 (aspects and depth characterization)
    - Study all three theorems with proofs: R0.1.T1–T3
 3. **R1** (75 min) – CRPT substrate
    - R1.1–R1.3: Define CRPT model, reduction, projection
    - R1.T1: Complete PA-WN, PA-Conf, PA-Fix axioms
    - R1.8: Canonical normal form and convergence
-   - R1.9–R1.10: Regimes and derivation height
+   - R1.9–R1.10: Aspects and derivation height
 4. **R2–R3** (60 min) – Horizons and observer
    - R2.1–R2.3: Three horizon predicates and their properties
    - R2.T1–T3: Horizon theorems (ramification, kernel-locality, boundary)
@@ -83,7 +83,7 @@ After each level, ask:
 1. **PREFACE** (15 min) – Skim for context
 2. **R0** (30 min) – *skim*
    - Focus on: R0.1.D1–D3 (projection system, fiber, observable equivalence)
-   - Skim: R0.2 (regimes) and proofs
+   - Skim: R0.2 (aspects) and proofs
 3. **R4** (30 min) – *careful read*
    - R4.1.D1–D2: Formal definition of Mod_CRPT as a category
    - R4.2: Morphisms (homomorphisms) preserve structure
@@ -127,7 +127,7 @@ After each level, ask:
    - R1.2: Projection as "reachability" or "dependency"
 4. **R1** (35 min) – *careful read*
    - R1.8: Canonical normal form (algorithm-relevant)
-   - R1.9–R1.10: Regimes and derivation height
+   - R1.9–R1.10: Aspects and derivation height
    - R1.T1–T2: Partition theorems and depth properties
 5. **R2–R3** (45 min) – *careful read: this is the safety part*
    - R2.1–R2.3: Horizons as boundaries of computation
@@ -160,12 +160,12 @@ After each level, ask:
 ### Reading Sequence
 
 1. **PREFACE** (20 min) – Read fully, focus on analogies
-2. **R0** (25 min) – *focus on regimes and depth*
+2. **R0** (25 min) – *focus on aspects and depth*
    - R0.1: Observable equivalence (think: symmetry of observer)
-   - R0.2: Convergent vs. persistent regimes (think: stability/chaos)
+   - R0.2: Convergent vs. persistent aspects (think: stability/chaos)
 3. **R1** (45 min) – *focus on dynamics*
    - R1: Reduction relation (vector field)
-   - R1: Regimes (basins of attraction)
+   - R1: Aspects (basins of attraction)
    - Derivation height (Lyapunov-like function)
 4. **R2–R3** (30 min) – *focus on boundaries and structure*
    - R2: Horizons as critical surfaces
@@ -180,7 +180,7 @@ After each level, ask:
 ### Questions to Ask Yourself
 
 - **R0:** What is the analog of "observable equivalence" in my physical system?
-- **R1:** Which components of my system are in convergent regimes vs. persistent?
+- **R1:** Which components of my system are in convergent aspects vs. persistent?
 - **R2–R3:** Where are the "boundaries" in my system dynamics?
 - **R6:** Why is the tower infinite? Is there a renormalization-group interpretation?
 - **Rω:** Can I describe my physical theory as observing itself?
@@ -281,7 +281,7 @@ Read R1 (PA-* axioms), R3.T2 (partition property), and Rω.T5 (uniqueness of fix
 **Time allocation for collaborative reading:**
 
 - **Week 1:** R0, R1 (foundations)
-- **Week 2:** R1, R2, R3 (regimes and horizons)
+- **Week 2:** R1, R2, R3 (aspects and horizons)
 - **Week 3:** R4, R5, R6 (algebra and functoriality)
 - **Week 4:** R6, Rω (tower and meta-application)
 

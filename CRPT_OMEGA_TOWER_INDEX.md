@@ -7,11 +7,11 @@ This is the canonical multi-file specification for the CRPT ω-indexed tower. Ea
 - [# R0 — Universal Projection Framework](CRPT_OMEGA_TOWER_R0.md)
   *Substrate-independent statement of all major CRPT theorems for an arbitrary projection system Π. CRPT is instantiated as one example. All R0 Instance theorems carry corrected cross-references into R1–R6.*
 
-- [# R1 — CRPT Substrate, Axioms, Regimes, and Modes](CRPT_OMEGA_TOWER_R1.md)
+- [# R1 — CRPT Substrate, Axioms, Aspects, and Modes](CRPT_OMEGA_TOWER_R1.md)
   *The substrate definition (R1.1.D1), the nine PA-\* axioms (R1.2–R1.4), and the six axiom profiles (Pure-WF through NWF-Full). Includes WF-Canon (R1.7.T1) and Nat-CC (R1.4.T2).*
 
-- [# R1 — Projection, Regime, Depth, Canonical Form, and Fibers](CRPT_OMEGA_TOWER_R1.md)
-  *The projection operator ρ_M (R1.8.D1), the two-regime partition ↓_M / ∞_M (R1.9.D4–D2), derivation height d_M (R1.10.D2), the canonical form map CFix(ρ_M) (R1.11.D1), and NFC fibers (R1.12.D1). Includes Inf-Dual (R1.9.T7) and Reg-Exh (R1.9.T8).*
+- [# R1 — Projection, Aspect, Depth, Canonical Form, and Fibers](CRPT_OMEGA_TOWER_R1.md)
+  *The projection operator ρ_M (R1.8.D1), the two-aspect partition ↓_M / ∞_M (R1.9.D4–D2), derivation height d_M (R1.10.D2), the canonical form map CFix(ρ_M) (R1.11.D1), and NFC fibers (R1.12.D1). Includes Inf-Dual (R1.9.T7) and Asp-Exh (R1.9.T8).*
 
 - [# R2 — Horizon, Classification, and Persistent Canonical Invariants](CRPT_OMEGA_TOWER_R2.md)
   *Horizon predicates H_S, H_I, H_O (R2.1.D1–D4), orbit signature sig_M (R2.1.D5), H_I-WD kernel theorem (R2.1.T2), the six-class partition (R2.2.D2, R2.2.T1), the twelve-class native extension (R2.4), and CNF∞_M (R2.3.D6) with SC-1 through SC-4 (R2.3.D2–D5).*
@@ -22,8 +22,8 @@ This is the canonical multi-file specification for the CRPT ω-indexed tower. Ea
 - [# R4 — Model Algebra, Model Theory, Homomorphisms, and Model Order](CRPT_OMEGA_TOWER_R4.md)
   *Model Algebra (R3.8/R4.1), Homomorphisms and Mod_CRPT (R4.2), the CRPT formal theory T_CRPT / Σ_CRPT (R4.2–R4.2) including Mod-Corr (R4.3.T1), Cat-Eq (R4.3.T3), Scope Boundaries (R4.2), and FOL-Fin (R4.3.T4). Model Order (R4.3).*
 
-- [# R5 — Persistent Orbit Invariants, NWF Horizons, Regime-Type Determinacy, and Degeneracy](CRPT_OMEGA_TOWER_R5.md)
-  *Asymptotic orbit invariants (R5.1), orbit-type three-tier framework (R5.2), full AOI proofs including SC-Imp (R5.3), NWF horizon partition A*–F* (R5.4), regime-type determinacy (R5.5), and degeneracy (R5.6).*
+- [# R5 — Persistent Orbit Invariants, NWF Horizons, Aspect-Type Determinacy, and Degeneracy](CRPT_OMEGA_TOWER_R5.md)
+  *Asymptotic orbit invariants (R5.1), orbit-type three-tier framework (R5.2), full AOI proofs including SC-Imp (R5.3), NWF horizon partition A*–F* (R5.4), aspect-type determinacy (R5.5), and degeneracy (R5.6).*
 
 - [# R6 — Categorical Collapse, Functoriality, and Model-Theory Fibration](CRPT_OMEGA_TOWER_R6.md)
   *Abstraction as epimorphism / Galois insertion (R6.1), CRPT's own structure shown categorical by self-application (R6.2), and the CRPT functor (R6.3).*

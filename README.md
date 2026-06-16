@@ -1,7 +1,7 @@
 # CRPT ω-Tower
 
 A self-contained formal development of **CRPT** (Compositional Recursive Projection Theory):
-a projection-axiom framework over a two-regime substrate (convergent ↓_M and persistent
+a projection-axiom framework over a two-aspect substrate (convergent ↓_M and persistent
 ∞_M), with canonical-form theory, horizon classification, an observer architecture, model
 algebra, a categorical self-structure, the Lift/Tower construction, and a self-application
 level (Rω) in which the theory is applied to itself.
@@ -19,7 +19,7 @@ Lift-sibling criteria stated), labels are normalized to the fiber structure, eve
 cross-reference is a validated hyperlink, and a final correctness audit supplied all missing
 proofs, sources, and synopses. rc4 derived the observation labelling from PA-Prod, restated
 PA-Reach as its meaning with realization theorems, and resolved the two-mode question. rc3
-and rc2 established the labelled bisimilarity, regime-aware equivalences, rendering, and the
+and rc2 established the labelled bisimilarity, aspect-aware equivalences, rendering, and the
 model-neutral, legacy-free, engine-free presentation.
 
 ## Reading order

@@ -21,12 +21,12 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R1.1 | The Substrate | 15 | 5 | 1 | 0–2 |
 | R1.2 | The Axiom System | 10 | 3 | 1 | 0–1 |
 | R1.3 | Universal Axioms | 9 | 7 | 1 | 0–2 |
-| R1.4 | Regimes and Canonicalization Modes | 5 | 1 | 3 | 0–5 |
+| R1.4 | Aspects and Canonicalization Modes | 5 | 1 | 3 | 0–5 |
 | R1.5 | Model Axiom Profiles | 14 | 10 | 3 | 0–2 |
 | R1.6 | Axiom Minimality and Independence | 2 | 1 | 0 | 0–1 |
 | R1.7 | The Substrate Topology | 6 | 1 | 2 | 0–2 |
 | R1.8 | The Reduction Strategy ρ_M | 16 | 10 | 3 | 0–4 |
-| R1.9 | Regime Partition | 24 | 18 | 6 | 1–5 |
+| R1.9 | Aspect Partition | 24 | 18 | 6 | 1–5 |
 | R1.10 | Derivation Height d_M | 10 | 4 | 1 | 0–3 |
 | R1.11 | Canonical Normal Form Map | 15 | 7 | 8 | 1–4 |
 | R1.12 | Normal-Form Fibers and Church-Rosser Equivalence | 7 | 3 | 4 | 1–4 |
@@ -34,7 +34,7 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R2.2 | Six-Class Horizon Partition | 16 | 10 | 4 | 0–6 |
 | R2.3 | Canonical Orbit Invariant CNF∞_M | 23 | 11 | 12 | 2–6 |
 | R3.1 | The observable triple | 11 | 5 | 3 | 0–7 |
-| R3.2 | Regime Reachability: Gateway Structure | 3 | 2 | 1 | 2–3 |
+| R3.2 | Aspect Reachability: Gateway Structure | 3 | 2 | 1 | 2–3 |
 | R3.3 | Projection Valuation | 10 | 6 | 4 | 1–5 |
 | R3.4 | Duality Theorems | 10 | 4 | 6 | 1–5 |
 | R3.5 | Projection Depth and Inversion Horizon | 8 | 3 | 5 | 1–6 |
@@ -49,7 +49,7 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R5.2 | Orbit-Type Classification of ∞_M | 7 | 6 | 1 | 2–4 |
 | R5.3 | AOI Full Proofs | 42 | 40 | 2 | 2–6 |
 | R5.4 | NWF Horizon Partition | 5 | 2 | 3 | 1–5 |
-| R5.5 | Regime-Type Determinacy | 6 | 4 | 2 | 2–4 |
+| R5.5 | Aspect-Type Determinacy | 6 | 4 | 2 | 2–4 |
 | R5.6 | Model Classification and Degeneracy | 7 | 4 | 3 | 5–6 |
 | R6.1 | Abstraction as Epimorphism / Collapse | 19 | 14 | 4 | 0–6 |
 | R6.2 | CRPT's Own Structure is Categorical | 11 | 3 | 5 | 0–6 |

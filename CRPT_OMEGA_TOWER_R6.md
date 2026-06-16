@@ -316,11 +316,11 @@ The canonical quotient projection is:
 κ : 𝒰_M → 𝒰_{Collapse(M)},  κ(x) := [x]_{≃_M}
 ```
 
-*Regime structure of the quotient.* On ↓_M the quotient restricts to Q_M = ↓_M/≃_M; on ∞_M,
+*Aspect structure of the quotient.* On ↓_M the quotient restricts to Q_M = ↓_M/≃_M; on ∞_M,
 ≃_M identifies persistent elements sharing a topological limit ([`CFix-NM` (R1.11.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-normal-form-map--native-form)), so the
 persistent part requires the topological mode (PA-WN_top). The *finer, total* persistent
 abstraction is ≃∞ (the ω-limit set, [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)) realised by the persistent Galois
-insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ); the regime-aware *complete* observable abstraction is the
+insertion [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ); the aspect-aware *complete* observable abstraction is the
 semantic projection π_sem onto Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)). Collapse (via ≃_M) is
 the topological-mode realisation of that complete abstraction; in all cases the result is
 pure-WF ([`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model)).
@@ -375,7 +375,7 @@ is **pure-WF**. This is exactly the reflector property of [`Collapse-Def` (R6.1.
 Collapse is left adjoint to the inclusion Mod_{CRPT,WF} ↪ Mod_CRPT, hence valued in
 pure-WF models. The persistent content of M is *relocated*, not destroyed: it is recorded
 in the persistent abstraction Q∞_M ([`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m)) through the dual Galois insertion
-[`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ), and the complete observable abstraction of M is the regime-aware
+[`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ), and the complete observable abstraction of M is the aspect-aware
 semantic projection onto Sem(M) = Q_M ⊔ Q∞_M ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)).
 (v) **PA-Prod, PA-WN_top, PA-Reach** are vacuous (∞_{Collapse(M)} = ∅: their persistent
 antecedents are never met). **PA-CoInd** holds: with ∞_{Collapse(M)} = ∅ the greatest
@@ -402,7 +402,7 @@ Because Collapse(M) is discrete
 partition (R2.2) reduces to **Class E** (the fixpoints) alone. This is consistent with
 Collapse being the *maximal* abstraction — it retains the canonical observables and
 discards all orbit dynamics. The discarded orbit/horizon information of M is preserved
-elsewhere: in Sem(M) ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)) and, for the persistent regime, in the AOI
+elsewhere: in Sem(M) ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)) and, for the persistent aspect, in the AOI
 hierarchy ([`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi)).
 
 ### Quotient Projection is a Model Homomorphism
@@ -428,16 +428,16 @@ Hence κ is a morphism in Mod_CRPT_≃ — the canonical surjective collapse hom
 
 ### Persistent Galois Insertion
 
-The WF Galois insertion [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) abstracts the convergent regime onto its canonical
-forms, α_M : ↓_M → Fix(ρ_M). Collapse(M) showed that on the *convergent* regime this is the
-whole story (ρ_{Collapse} = id). The persistent regime carries its own dual abstraction,
+The WF Galois insertion [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) abstracts the convergent aspect onto its canonical
+forms, α_M : ↓_M → Fix(ρ_M). Collapse(M) showed that on the *convergent* aspect this is the
+whole story (ρ_{Collapse} = id). The persistent aspect carries its own dual abstraction,
 onto the persistent canonical classes.
 
 ### Persistent Galois Insertion α∞ ⊣ γ∞
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.1.D5 | `GI∞` | α∞_M ⊣ γ∞_M | **Novel** |
-**Synopsis:** The persistent dual of the Galois insertion [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair): α∞ abstracts each persistent element to its ω-limit class (its ≃∞-class in Q∞_M), and γ∞ selects a representative orbit. It is the ∞_M-regime abstraction; together with α_M on ↓_M it assembles into the regime-aware semantic projection π_sem onto Sem(M).
+**Synopsis:** The persistent dual of the Galois insertion [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair): α∞ abstracts each persistent element to its ω-limit class (its ≃∞-class in Q∞_M), and γ∞ selects a representative orbit. It is the ∞_M-aspect abstraction; together with α_M on ↓_M it assembles into the aspect-aware semantic projection π_sem onto Sem(M).
 
 **Source:** CRPT; persistent dual of [`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair); from [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence) + [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm).
 
@@ -454,7 +454,7 @@ representative per ≃∞-class.) The pair (α∞, γ∞) is a **persistent Galo
 between (∞_M, ≃∞-preorder) and (Q∞_M, =), the exact ∞_M-dual of α_M ⊣ γ_M onto Fix(ρ_M).
 
 *Full abstraction.* The convergent abstraction α_M ([`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair)) and the persistent
-abstraction α∞ together are the regime-aware semantic projection
+abstraction α∞ together are the aspect-aware semantic projection
 π_sem = α_M ⊔ α∞ : 𝒰_M → Q_M ⊔ Q∞_M = Sem(M) ([`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm)). Collapse(M) is the image of
 α_M; the persistent content abstracted away by Collapse is precisely the image of α∞.
 
@@ -760,25 +760,25 @@ statements about distinct functor pairs, both true.
 up-to-≃ unit/counit of [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) are equalities there, so the triangle
 identities are strict and the adjunctions are honest (not merely bicategorical). ∎
 
-### Regime Invariance of Categorical Structures
+### Aspect Invariance of Categorical Structures
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R6.2.R2 | `Reg-Inv` |  | **Novel** |
-**Synopsis:** The Lift ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. The adjunction is regime-invariant: whether models have persistent elements or not, the unit and counit of the adjunction are defined the same way and satisfy the triangle identities. The categorical machinery of R6.2 is regime-oblivious.
+| **Remark** | R6.2.R2 | `Asp-Inv` |  | **Novel** |
+**Synopsis:** The Lift ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. The adjunction is aspect-invariant: whether models have persistent elements or not, the unit and counit of the adjunction are defined the same way and satisfy the triangle identities. The categorical machinery of R6.2 is aspect-oblivious.
 
 **Source:** CRPT; from [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair).
 
 *Novelty Note.* **Basis (credited):** [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair). **New:** The Lift ⊣ Collapse adjunction holds in both the WF and NWF settings without modification. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-**Category-Theoretic Regime Invariance.**
-The functorial structures (adjoints, natural transformations, ω-categories) are regime-invariant in the native framework:
+**Category-Theoretic Aspect Invariance.**
+The functorial structures (adjoints, natural transformations, ω-categories) are aspect-invariant in the native framework:
 
-- **Lift functor:** Preserve regime partition. If M = ↓_M ∐ ∞_M, then Lift(M) = ↓_{Lift(M)} ∐ ∞_{Lift(M)} with canonical maps between regimes.
-- **Collapse functor:** Regime-*aware* abstraction (not regime-preserving). Collapse applies the ≃_M-quotient uniformly across ↓_M and ∞_M, abstracting convergent orbits to fixpoints (α_M) and persistent orbits to their ω-limit classes (α∞, [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ)); the result Collapse(M) is itself **pure-WF** ([`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model)). The persistent content is retained in Q∞_M / Sem(M), not in Collapse(M)'s dynamics.
+- **Lift functor:** Preserve aspect partition. If M = ↓_M ∐ ∞_M, then Lift(M) = ↓_{Lift(M)} ∐ ∞_{Lift(M)} with canonical maps between aspects.
+- **Collapse functor:** Aspect-*aware* abstraction (not aspect-preserving). Collapse applies the ≃_M-quotient uniformly across ↓_M and ∞_M, abstracting convergent orbits to fixpoints (α_M) and persistent orbits to their ω-limit classes (α∞, [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ)); the result Collapse(M) is itself **pure-WF** ([`Collapse-Model` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-model)). The persistent content is retained in Q∞_M / Sem(M), not in Collapse(M)'s dynamics.
 - **Adjoint pair:** The adjunction Lift ⊣ Collapse holds in the native setting whether elements are finitely convergent or topologically persistent.
-- **Natural transformations:** Unit η and counit ε are regime-agnostic; they commute with projection to/from ↓_M and ∞_M.
+- **Natural transformations:** Unit η and counit ε are aspect-agnostic; they commute with projection to/from ↓_M and ∞_M.
 
-This means the categorical machinery (§R6.1–30) operates identically regardless of whether models include a topological component or not. The tower (R6.4) is regime-oblivious: it automatically handles both classical and analytic models without modification.
+This means the categorical machinery (§R6.1–30) operates identically regardless of whether models include a topological component or not. The tower (R6.4) is aspect-oblivious: it automatically handles both classical and analytic models without modification.
 
 ---
 
@@ -1507,11 +1507,11 @@ what fractality requires.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R6.8.D1 | `NWF-Quot` | Q_M^* | **Novel** |
-**Synopsis:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent regime: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. Elements of Q_M^* are the 'persistent observables' — the canonical representatives of infinite orbit classes. Q_M^* is the generator set for the NWF-extended Lift Lift*(M).
+**Synopsis:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent aspect: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. Elements of Q_M^* are the 'persistent observables' — the canonical representatives of infinite orbit classes. Q_M^* is the generator set for the NWF-extended Lift Lift*(M).
 
 **Source:** CRPT; from [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 
-*Novelty Note.* **Basis (credited):** [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent regime: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
+*Novelty Note.* **Basis (credited):** [`Q∞` (R2.3.D8)](CRPT_OMEGA_TOWER_R2.md#persistent-orbit-quotient-q_m) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** The NWF abstraction quotient Q_M^* is the analogue of Q_M for the persistent aspect: Q_M^* = ∞_M / ≃∞_M is the set of persistent orbit equivalence classes. **Why it does not follow:** the basis supplies one side; the counterpart it names is built where that machinery is absent — the construction itself is the content.
 
 For a mixed model M (satisfying all
 9 PA-* axioms including PA-NWF), the *NWF abstraction quotient* is the
@@ -1570,17 +1570,17 @@ construction (Rutten 2000; Jacobs 2016 R2.2) guarantees this. ✓ ∎
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.8.T2 | `Lift∞-NWF` |  | **Novel** |
-**Synopsis:** Lift∞(M) satisfies PA-NWF: its persistent regime ∞_{Lift∞(M)} is non-empty. Every atom ι^*_M(σ) for σ ∈ Q_M^* with CPD(σ) ≥ 1 belongs to ∞_{Lift∞(M)} because its projection orbit is periodic and thus infinite. The NWF-extended lift is genuinely non-well-founded by construction.
+**Synopsis:** Lift∞(M) satisfies PA-NWF: its persistent aspect ∞_{Lift∞(M)} is non-empty. Every atom ι^*_M(σ) for σ ∈ Q_M^* with CPD(σ) ≥ 1 belongs to ∞_{Lift∞(M)} because its projection orbit is periodic and thus infinite. The NWF-extended lift is genuinely non-well-founded by construction.
 
 **Source:** CRPT; from [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence).
 
-*Novelty Note.* **Basis (credited):** [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** Lift∞(M) satisfies PA-NWF: its persistent regime ∞_{Lift∞(M)} is non-empty. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** Lift∞(M) satisfies PA-NWF: its persistent aspect ∞_{Lift∞(M)} is non-empty. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 For any mixed model M satisfying PA-WN + PA-Conf + PA-Fix + PA-NWF + PA-CoInd:
 ```
 ∞_{Lift^*(M)}  ≠  ∅
 ```
-That is, the NWF-extended lift Lift*(M) satisfies PA-NWF: its persistent regime is non-empty.
+That is, the NWF-extended lift Lift*(M) satisfies PA-NWF: its persistent aspect is non-empty.
 
 More precisely: for every σ ∈ Q_M^* (a SC-4 orbit class with CPD(σ) ≥ 1), the
 element ι^*_M(σ) ∈ 𝒰_{Lift^*(M)} belongs to ∞_{Lift^*(M)}.
@@ -1729,15 +1729,15 @@ some f), and ι_n collapses each fiber NFC_{Mₙ}(f) to a single atom ι_n(NFC_{
 so ι_n maps both x and y to the same element of 𝒰_{Mₙ₊₁}. The distinction x ≠ y
 is not expressible in 𝒰_{Mₙ₊₁}. ✓ ∎
 
-### σ-Paths within ↓_M Fibers Are Not a Third Regime
+### σ-Paths within ↓_M Fibers Are Not a Third Aspect
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.9.T4 | `σ-Not3rd` |  | **Novel** |
-**Synopsis:** The σ-paths-are-not-a-third-regime theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third regime of the CRPT model. They are part of the existing regime structure — specifically, they are elements in the same fiber (H_S = ⊤) but on different 'branches' of the fiber.
+**Synopsis:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT model. They are part of the existing aspect structure — specifically, they are elements in the same fiber (H_S = ⊤) but on different 'branches' of the fiber.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon).
 
-*Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The σ-paths-are-not-a-third-regime theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third regime of the CRPT model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon). **New:** The σ-paths-are-not-a-third-aspect theorem: elements connected by the structural relation →_σ but not by the reduction relation →_ρ are not a third aspect of the CRPT model. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let M be a CRPT model. Let x ∈ ↓_M with CFix(ρ_M)(x) = f, and
 suppose there exist infinite σ-paths within the normal-form fiber NFC_M(f): sequences
@@ -1747,7 +1747,7 @@ y₀ →_σ y₁ →_σ y₂ →_σ ...
 with all yᵢ ∈ the normal-form fiber NFC_M(f) ⊆ ↓_M. Then:
 
 **(i)** x remains in ↓_M: there is no reclassification into ∞_M. The existence of
-infinite σ-paths within the fiber does not change the abstraction regime of any
+infinite σ-paths within the fiber does not change the abstraction aspect of any
 element of the fiber.
 
 **(ii)** These σ-paths are H_I-visible: if the normal-form fiber NFC_M(f) contains elements y ≠ y' with
@@ -1792,23 +1792,23 @@ This relation is defined on terms of FMA(Q_M), not on images of σ-paths from M.
 The σ-paths yᵢ →_σ^M yᵢ₊₁ are within the normal-form fiber NFC_M(f), which maps to a single atom; no
 new morphism in →_σ^{Lift(M)} is induced. ✓ ∎
 
-### The Meaning of R6.9 Non-Third-Regime Theorem
+### The Meaning of R6.9 Non-Third-Aspect Theorem
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.9.R3 | `29.4-Meaning` |  | **Novel** |
-**Synopsis:** Interpretation of the σ-not-a-third-regime theorem: within-fiber →_σ-structure is not a third regime but is collapsed by the free lift and re-expressed as vertical infinity at the next tower level, linking to Infinity Duality.
+**Synopsis:** Interpretation of the σ-not-a-third-aspect theorem: within-fiber →_σ-structure is not a third aspect but is collapsed by the free lift and re-expressed as vertical infinity at the next tower level, linking to Infinity Duality.
 
-**Source:** CRPT; from [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
+**Source:** CRPT; from [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
 
-*Novelty Note.* **Basis (credited):** [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). **New:** Interpretation of the σ-not-a-third-regime theorem: within-fiber →_σ-structure is not a third regime but is collapsed by the free lift and re-expressed as vertical infinity at the next tower level, linking to Infinity Duality. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). **New:** Interpretation of the σ-not-a-third-aspect theorem: within-fiber →_σ-structure is not a third aspect but is collapsed by the free lift and re-expressed as vertical infinity at the next tower level, linking to Infinity Duality. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-[`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) establishes
+[`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) establishes
 rigorously what the Infinity-Duality analysis ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)) states conceptually: σ-paths within a μ-fiber are NOT
-a third regime, and they are NOT automatically carried forward by the free lift.
+a third aspect, and they are NOT automatically carried forward by the free lift.
 The free lift is an intentionally minimal construction — it preserves abstraction
 structure (NFC fibers) and forgets everything else.
 
-**Connection to Infinity Duality (R1.9):** This is not the end of the story. While [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime)
+**Connection to Infinity Duality (R1.9):** This is not the end of the story. While [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect)
 shows that horizontal σ-structure within the normal-form fiber NFC_M(f) is collapsed at the next tower level,
 [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) reveals what happens to that collapsed
 structure: it is TRANSFORMED into vertical infinity at the next level. The infinite σ-paths
@@ -1850,7 +1850,7 @@ abstract substrate data (𝒰_M, →_ρ, →_σ, ρ_M) alone.
 the retained σ-structure is collapsed at the NEXT tower level. Specifically:
 ρ_{Lift*(M)} applied iteratively to any enriched element eventually reaches
 Fix(ρ_{Lift*(M)}), and the lift of Lift*(M) collapses the enriched structure
-by the same mechanism ([`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) iii–iv applied at level n+1).
+by the same mechanism ([`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) iii–iv applied at level n+1).
 
 *Proof.*
 
@@ -1875,7 +1875,7 @@ has finite d_{Lift*(M)} and reaches Fix(ρ_{Lift*(M)}) = ι*(Q_M). Any enriched 
 in Lift*(M) is contained in elements at depth ≥ 1 that are not in Fix(ρ_{Lift*(M)}).
 When Lift(Lift*(M)) is constructed, these depth ≥ 1 elements contribute to NFC fibers
 of their fixpoints — and these NFC fibers are collapsed to single atoms at level n+2
-by [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-regime) iii–iv (applied at level n+1). The enriched structure persists for
+by [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) iii–iv (applied at level n+1). The enriched structure persists for
 exactly one additional level, then is collapsed. ✓ ∎
 
 ### Resolution of OR-5 Enriched Lift Question
@@ -2261,7 +2261,7 @@ which anchor invariants are trivial or non-trivial in each model.
 *Purpose.* Tower Sequence and Faithful Embedding. This section defines the tower Tower(M₀) = (Mₙ)_{n∈ℕ} and proves its key properties: the tower exists (R6.11.T1), the query signature is invariant across levels (NFC-TInv: Q_{Mₙ} ≅ Q_{M₀}), and each level embeds faithfully into the next.*
 
 
-The preceding sections (§R1.1–30) develop the native CRPT framework stratified into the convergent regime ↓_M and the persistent regime ∞_M. This section formalizes that the framework is mathematically coherent and preserves all existing theorems.
+The preceding sections (§R1.1–30) develop the native CRPT framework stratified into the convergent aspect ↓_M and the persistent aspect ∞_M. This section formalizes that the framework is mathematically coherent and preserves all existing theorems.
 
 ### Fundamental Consistency Theorem
 
@@ -2271,25 +2271,25 @@ The preceding sections (§R1.1–30) develop the native CRPT framework stratifie
 | **Theorem** | R6.11.T1 | `Ax-CC` |  | **Novel** |
 **Synopsis:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT model has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). The tower is axiomatically conservative over the base theory.
 
-**Source:** CRPT; from [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
+**Source:** CRPT; from [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
 
-*Novelty Note.* **Basis (credited):** [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification). **New:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT model has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification). **New:** The Axiom Completeness-Consistency theorem for the tower: the nine PA-* axioms are complete for the tower construction (every CRPT model has a well-defined tower) and consistent with it (the tower does not introduce any axiom violations). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let M = (𝒰, →_ρ, →_σ, 𝒯) be a substrate ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate)). Let the native axiom system comprise:
 - PA-WN (global finitary weak normalisation; scope-sensitive use on ↓_M)
 - PA-WN_top on ∞_M (topological weak normalisation, if ∞_M ≠ ∅)
 - PA-NWF on ∞_M (persistent divergence)
 - PA-Conf on all 𝒰 (confluence, topologically)
-- PA-CoInd, PA-Prod, PA-Bisim, PA-Reach (regime-universal, all of 𝒰)
+- PA-CoInd, PA-Prod, PA-Bisim, PA-Reach (aspect-universal, all of 𝒰)
 - PA-Fix (projection-level fixpoint stratification)
 - WF-Canon (theorem-level WF canonicalization)
-- [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)
+- [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)
 
 Then:
 
 **(i) Non-Contradiction:** The axiom system is consistent. No deduction from the axioms yields a contradiction.
 
-**(ii) Regime-Stratified Completeness:** Every element of 𝒰 has a well-defined canonical abstraction:
+**(ii) Aspect-Stratified Completeness:** Every element of 𝒰 has a well-defined canonical abstraction:
 ```
 ∀x ∈ 𝒰 : CFix(ρ_M)(x) is unique, ∈ (NF(→_ρ) ∪ Limits(𝒯))
 ```
@@ -2321,20 +2321,20 @@ where the union is disjoint and exhaustive.
 
 (i) *Non-contradiction:* [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness) exhibits a concrete model (𝒰 = ℕ ∪ (0,1]) satisfying all nine PA axioms simultaneously. A model exists, so the axiom system is consistent. ✓
 
-(ii) *Regime-stratified completeness:* By [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification), 𝒰 = ↓_M ∐ ∞_M. For x ∈ ↓_M, CFix(ρ_M)(x) exists by PA-WN + PA-Conf ([`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence), [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness)). For x ∈ ∞_M with PA-WN_top, CFix(ρ_M)(x) = lim_{n→∞} ρ_M^n(x) exists by PA-WN_top and is unique by [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. the explicit TopSep(𝒯) separation assumption required by PA-WN_top. Without PA-WN_top, CFix(ρ_M) is not defined on ∞_M, but the orbit trace OT(x) is unconditionally well-defined (R5.1). ✓
+(ii) *Aspect-stratified completeness:* By [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification), 𝒰 = ↓_M ∐ ∞_M. For x ∈ ↓_M, CFix(ρ_M)(x) exists by PA-WN + PA-Conf ([`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence), [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness)). For x ∈ ∞_M with PA-WN_top, CFix(ρ_M)(x) = lim_{n→∞} ρ_M^n(x) exists by PA-WN_top and is unique by [`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep), i.e. the explicit TopSep(𝒯) separation assumption required by PA-WN_top. Without PA-WN_top, CFix(ρ_M) is not defined on ∞_M, but the orbit trace OT(x) is unconditionally well-defined (R5.1). ✓
 
 (iii) *Classification completeness (tiered):* (iii-a) By [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification), classes A–F partition ↓_M. By [`OT-Part` (R5.2.T1)](CRPT_OMEGA_TOWER_R5.md#orbit-type-partition-of-_m--unconditional), orbit types P/EP/AP partition ∞_M unconditionally. Together they partition 𝒰. (iii-b) Under PA-WN_top, [`12-Part-EE` (R2.2.T3)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition-exhaustive--exclusive-on-𝒰) provides the full twelve-class partition. ✓
 
-(iv) *WF specialization:* Pure WF models satisfy ∞_M = ∅ by [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification). When ∞_M = ∅:
+(iv) *WF specialization:* Pure WF models satisfy ∞_M = ∅ by [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification). When ∞_M = ∅:
 - No element belongs to ∞_M, so PA-WN_top is vacuously true
-- Regime partition reduces to ↓_M = 𝒰, ∞_M = ∅
+- Aspect partition reduces to ↓_M = 𝒰, ∞_M = ∅
 - CFix(ρ_M) reduces to finitary form: CFix(ρ_M)(x) = ρ_M^{d_M(x)}(x) for all x
 - All class membership (Classes A–F) is determined by (Q1, Q2, Q3) on ↓_M alone
-- Regime-universal projection axioms (PA-Conf, PA-Fix, etc.) apply; and
+- Aspect-universal projection axioms (PA-Conf, PA-Fix, etc.) apply; and
  WF-Canon remains theorem-level over ↓_M with the same proof pattern when ∞_M = ∅
 - By [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness), all existing CRPT theorems continue to hold
 
-Thus the native system is a **conservative extension** of the pure-WF profile: it adds new regimes and classes for topological models, while preserving theorems of the pure-WF profile. ✓ ∎
+Thus the native system is a **conservative extension** of the pure-WF profile: it adds new aspects and classes for topological models, while preserving theorems of the pure-WF profile. ✓ ∎
 
 ### Model Instantiation Validation
 
@@ -2353,19 +2353,19 @@ The three analytic models from the OR-5 test-instantiation suite satisfy the hyb
 **(i) REAL_ANALYSIS model (real numbers ℝ with limit operations):**
 - Substrate: 𝒰 = ℝ, →_ρ = defined via supremum iterations, →_σ = supremum lattice
 - Topology: 𝒯 = standard Euclidean topology on ℝ
-- Regime partition: ↓_M = algebraic reals, ∞_M = transcendental/analytic completion
+- Aspect partition: ↓_M = algebraic reals, ∞_M = transcendental/analytic completion
 - Satisfies: PA-WN (global; scoped use on ↓_M), PA-WN_top on ∞_M with Bolzano-Weierstrass completeness, PA-Conf by chain rule, all other axioms ✓
 
 **(ii) METRIC_SPACES model (complete metric spaces X with limits):**
 - Substrate: 𝒰 = compact metric space, →_ρ = contraction mappings, →_σ = supremum-reachability
 - Topology: 𝒯 = metric topology
-- Regime partition: ↓_M = fixed-point iterates of contractions, ∞_M = limit accumulation sets
+- Aspect partition: ↓_M = fixed-point iterates of contractions, ∞_M = limit accumulation sets
 - Satisfies: PA-WN (global; Banach fixed-point behavior on ↓_M), PA-WN_top on ∞_M (metric completeness), PA-Conf by metric uniqueness, all other axioms ✓
 
 **(iii) FUNCTIONAL_ANALYSIS model (Banach spaces 𝔹 with operator spectra):**
 - Substrate: 𝒰 = linear operators, →_ρ = power iteration, →_σ = operator composition
 - Topology: 𝒯 = operator norm topology
-- Regime partition: ↓_M = operators with finite spectral radius, ∞_M = essential spectrum 
+- Aspect partition: ↓_M = operators with finite spectral radius, ∞_M = essential spectrum 
 - Satisfies: PA-WN (global; scoped behavior on ↓_M), PA-WN_top on ∞_M (spectral theorem), PA-Conf by spectral uniqueness, all other axioms ✓
 
 *Proof.* We verify the hybrid axiom family
@@ -2384,25 +2384,25 @@ PA-Reach, PA-WN_top(on ∞_M)} model-by-model.
 - PA-WN_top on ∞_M: persistent orbits converge in Euclidean topology by completeness of the construction and Bolzano-Weierstrass/monotone bounded convergence mechanisms used by the model.
 
 **(ii) METRIC_SPACES (compact metric model).**
-- PA-WN: contraction-driven convergent regime admits finite-step canonicalization on ↓_M-designated points.
+- PA-WN: contraction-driven convergent aspect admits finite-step canonicalization on ↓_M-designated points.
 - PA-Conf: deterministic contraction update gives unique joins.
 - PA-Fix: strategy fixed points are exactly metric normal forms (fixed points of the contraction stage map).
-- PA-NWF: the persistent accumulation regime is non-empty by hypothesis of the hybrid instantiation.
+- PA-NWF: the persistent accumulation aspect is non-empty by hypothesis of the hybrid instantiation.
 - PA-CoInd: coinductive closure is validated over complete lattice of subsets of X.
 - PA-Prod: every non-fixpoint update yields non-trivial metric information (non-silent successor).
 - PA-Bisim: behavioral equivalence under matched contraction trajectories implies ρ-equivalence.
-- PA-Reach: persistent orbits in the accumulation regime (∞_M) reach and stabilize a orbit signature that is invariant under further metric contraction; the recursive projection to this signature is the metric analog of the condensation point.
+- PA-Reach: persistent orbits in the accumulation aspect (∞_M) reach and stabilize a orbit signature that is invariant under further metric contraction; the recursive projection to this signature is the metric analog of the condensation point.
 - PA-WN_top on ∞_M: metric completeness gives limit existence for persistent ρ_M-orbits.
 
 **(iii) FUNCTIONAL_ANALYSIS (Banach/operator model).**
 - PA-WN: finite-radius operator stratum is canonically reduced in finitely many designated projection stages.
 - PA-Conf: operator update is deterministic, so confluence holds.
 - PA-Fix: ρ_M-fixpoints coincide with operator normal forms in the convergent stratum.
-- PA-NWF: essential-spectrum regime supplies non-terminating ρ_M-orbits.
+- PA-NWF: essential-spectrum aspect supplies non-terminating ρ_M-orbits.
 - PA-CoInd: greatest-fixed-point coinduction applies to persistent operator predicates.
 - PA-Prod: each non-fixpoint projection step yields observable spectral/projection data.
 - PA-Bisim: bisimilar operator evolutions identify under abstraction equivalence.
-- PA-Reach: the essential-spectrum persistent regime (∞_M) admits recursively-determined stable spectral invariants; projection to the canonical representative reaches a horizon-characterized boundary defined by stable spectral signature.
+- PA-Reach: the essential-spectrum persistent aspect (∞_M) admits recursively-determined stable spectral invariants; projection to the canonical representative reaches a horizon-characterized boundary defined by stable spectral signature.
 - PA-WN_top on ∞_M: completeness of Banach/operator-norm setting yields topological limit behavior for persistent sequences.
 
 Therefore each of the three OR-5 test models satisfies the hybrid axiom system, so `OR5-Cover` holds. ∎
@@ -2427,43 +2427,43 @@ F_hyb : Mod_CRPT_hybrid → Mod_CRPT
 ```
 
 The functor preserves:
-- Regime partition (↓_M ∐ ∞_M)
+- Aspect partition (↓_M ∐ ∞_M)
 - Twelve-class structure
 - All defining relations and axioms
 - WF specialization behavior (sends pure WF models to the pure-WF CRPT profile)
 
 *Proof.* The definitions of CFix(ρ_M) ([`Rec-Proj` (R1.8.D4)](CRPT_OMEGA_TOWER_R1.md#recursive-projection)-hybrid), the orbit signature ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)-hybrid), and class membership (R2.2–9.3) are natural with respect to model homomorphisms Φ : M₁ → M₂. Given Φ, the hybrid invariants transfer: CNF_{M₂}(Φ(x)) = Φ(CNF_{M₁}(x)), etc. By [`Twr-Func` (R6.3.T2)](CRPT_OMEGA_TOWER_R6.md#tower-functoriality) together with [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-mod_crpt--ωcat), the framework is functorial. ✓ ∎
 
-### Naturality of Regime Partition
+### Naturality of Aspect Partition
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Corollary** | R6.11.C1 | `Reg-Nat` |  | **Derived** |
-**Synopsis:** Regime Naturality corollary: the regime partition ↓_M ⊔ ∞_M is natural in M — for every CRPT homomorphism φ : M₁ → M₂, φ maps ↓_{M₁} into ↓_{M₂} and ∞_{M₁} into ∞_{M₂}. The regime assignment is a natural transformation from the identity functor to itself.
+| **Corollary** | R6.11.C1 | `Asp-Nat` |  | **Derived** |
+**Synopsis:** Aspect Naturality corollary: the aspect partition ↓_M ⊔ ∞_M is natural in M — for every CRPT homomorphism φ : M₁ → M₂, φ maps ↓_{M₁} into ↓_{M₂} and ∞_{M₁} into ∞_{M₂}. The aspect assignment is a natural transformation from the identity functor to itself.
 
 **Source:** CRPT; corollary of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt).
 
 *Derivation:* composed from [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt); no content beyond the composition.
 
-The regime partition functor (↓_M, ∞_M for each M) commutes with model homomorphisms:
+The aspect partition functor (↓_M, ∞_M for each M) commutes with model homomorphisms:
 ```
 Φ(↓_{M₁}) ⊆ ↓_{M₂} and Φ(∞_{M₁}) ⊆ ∞_{M₂}
 ```
 for any morphism Φ : M₁ → M₂ (or are isomorphic under PA-Conf). This ensures the hybrid framework respects structural homomorphisms.
 
-*Proof.* Convergent preservation: for x ∈ ↓_{M₁} with f := ρ_{M₁}^{d}(x) ∈ Fix(ρ_{M₁}), iterating Φ_ρ gives Φ(f) ≃_{M₂} ρ_{M₂}^{d}(Φ(x)), and Φ_ρ at f gives Φ(f) ≃_{M₂} ρ_{M₂}(Φ(f)) — the orbit of Φ(x) reaches the fixpoint class of Φ(f) ([`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable)), so Φ(x) ∈ ↓_{M₂}. Persistent preservation is the regime-partition clause of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt): the hybrid functor transports ↓ ⊔ ∞ componentwise, with the PA-Conf isomorphism noted covering the quotient case. ∎
+*Proof.* Convergent preservation: for x ∈ ↓_{M₁} with f := ρ_{M₁}^{d}(x) ∈ Fix(ρ_{M₁}), iterating Φ_ρ gives Φ(f) ≃_{M₂} ρ_{M₂}^{d}(Φ(x)), and Φ_ρ at f gives Φ(f) ≃_{M₂} ρ_{M₂}(Φ(f)) — the orbit of Φ(x) reaches the fixpoint class of Φ(f) ([`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable)), so Φ(x) ∈ ↓_{M₂}. Persistent preservation is the aspect-partition clause of [`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt): the hybrid functor transports ↓ ⊔ ∞ componentwise, with the PA-Conf isomorphism noted covering the quotient case. ∎
 
 ### Summary: Integrated Components
 
 The hybrid CRPT framework (Phases 1–7, across R1–R6) specifies:
 
-- **Axiomatization** (R1.2–R1.12, [`Reg-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-regime-stratification)): 9 PA axioms (8 regime-universal + 1 regime-conditional PA-WN_top) plus regime partition axiom with regime-sensitive interpretation.
-- **CNF maps on both regimes** (R1.11-hybrid): defined by finitary form on ↓_M and topological form on ∞_M.
-- **Equivalence classes** (R1.12, [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)-hybrid): ≃_M presented regime-agnostically over 𝒰.
-- **Dual-regime signatures** (R2.1-hybrid): finitary horizons on ↓_M and topological metrics on ∞_M.
-- **Twelve-class partition** (R2.2): 6 classes × 2 regimes (with PA-WN_top assumptions where required).
+- **Axiomatization** (R1.2–R1.12, [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)): 9 PA axioms (8 aspect-universal + 1 aspect-conditional PA-WN_top) plus aspect partition axiom with aspect-sensitive interpretation.
+- **CNF maps on both aspects** (R1.11-hybrid): defined by finitary form on ↓_M and topological form on ∞_M.
+- **Equivalence classes** (R1.12, [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)-hybrid): ≃_M presented aspect-agnostically over 𝒰.
+- **Dual-aspect signatures** (R2.1-hybrid): finitary horizons on ↓_M and topological metrics on ∞_M.
+- **Twelve-class partition** (R2.2): 6 classes × 2 aspects (with PA-WN_top assumptions where required).
 - **∞_M classification** (R5.1): three-tier orbit-type framework.
 - **H_I well-definedness** (R2.1, [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem)): kernel-based statement for arbitrary cardinality.
-- **Hybrid orbit invariants** (R2.3, Remark R2.3.R1): CFix(ρ_M) expressed across both regimes.
+- **Hybrid orbit invariants** (R2.3, Remark R2.3.R1): CFix(ρ_M) expressed across both aspects.
 - **Compatibility statement** ([`Twr-AThesis` (R6.9.T7)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-abstraction-thesis), clause (iv)): pure WF specialization preserves classical WF statements.
 - **Functorial structure** ([`OR5-Func` (R6.11.T3)](CRPT_OMEGA_TOWER_R6.md#hybrid-framework-is-functorial-on-mod_crpt)): naturality with respect to model homomorphisms and tower lifting.
 - **Abstraction as recursive projection** (R1.11, [`Abs=RP` (R1.11.T4)](CRPT_OMEGA_TOWER_R1.md#abstraction--recursive-projection)): CFix(ρ_M) characterized by iterated ρ_M-projection.
@@ -2738,7 +2738,7 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R6.13.C1 | `Lift-Pure-WF` | | **Derived** |
-**Synopsis:** Regardless of whether the base model M has a non-empty persistent regime (∞_M ≠ ∅), its lift Lift(M) is always pure well-founded: ∞_{Lift(M)} = ∅. The reason is that FMA(Q_M) contains only finite words, and ρ_{Lift(M)} strictly decreases word length at each step until reaching atoms (the query signature). There are no infinite FMA-words, so no persistent orbits arise. The NWF theory of the base is absorbed into the atom set Q_M.
+**Synopsis:** Regardless of whether the base model M has a non-empty persistent aspect (∞_M ≠ ∅), its lift Lift(M) is always pure well-founded: ∞_{Lift(M)} = ∅. The reason is that FMA(Q_M) contains only finite words, and ρ_{Lift(M)} strictly decreases word length at each step until reaching atoms (the query signature). There are no infinite FMA-words, so no persistent orbits arise. The NWF theory of the base is absorbed into the atom set Q_M.
 
 **Source:** CRPT; from [`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) + [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn).
 
@@ -2770,13 +2770,13 @@ Thus the ω-indexed tower is the linear presentation of the CRPT fractal.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R6.13.R1 | `Lift-NWFbase` | | **Novel** |
-**Synopsis:** Lift discards the persistent regime by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock.
+**Synopsis:** Lift discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock.
 
 **Source:** CRPT; from [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf).
 
-*Novelty Note.* **Basis (credited):** [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf). **New:** Lift discards the persistent regime by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-model-is-pure-wf). **New:** Lift discards the persistent aspect by construction: Q_M = ↓_M/≃_M uses only the convergent stratum, so a non-well-founded base contributes nothing to the atom stock. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-Even when M is non-well-founded (∞_M ≠ ∅), Lift(M) discards the persistent regime by construction: Q_M := ↓_M/≃_M uses only the convergent stratum. The NWF stratum is handled separately by the extended lift Lift*(M) (R6.8, R6.4.7), which does admit a persistent regime by design.
+Even when M is non-well-founded (∞_M ≠ ∅), Lift(M) discards the persistent aspect by construction: Q_M := ↓_M/≃_M uses only the convergent stratum. The NWF stratum is handled separately by the extended lift Lift*(M) (R6.8, R6.4.7), which does admit a persistent aspect by design.
 
 ---
 

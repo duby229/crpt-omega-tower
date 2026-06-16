@@ -53,7 +53,7 @@ with relations and topology:
 
 ≈_CRPT     :  the bisimilarity relation on →_ρ-orbits defined by the coinductive greatest
                fixed point of the bisimulation functional on (𝒰_CRPT, →_ρ_CRPT).
-               Remark: In the WF regime (∞_CRPT = ∅), every orbit is finite, so
+               Remark: In the WF aspect (∞_CRPT = ∅), every orbit is finite, so
                bisimilarity coincides with equality on fixpoints (R1.1.D1 has singleton fiber
                containing only itself since it depends on nothing).
 ```
@@ -105,7 +105,7 @@ satisfies all CRPT substrate axioms and conditions for a genuine CRPT model.*
 
 **(4) PA-* axioms (R1.2 and R1.9):**
 
-  *PA-WN (convergent regime):* Every orbit from X reaches Fix(ρ_CRPT) = {R1.1.D1} in finite steps.
+  *PA-WN (convergent aspect):* Every orbit from X reaches Fix(ρ_CRPT) = {R1.1.D1} in finite steps.
     - 𝒰_CRPT is finite. The dependency relation→_{ρ_CRPT} is well-founded (no cycles by
       level-number enforcement: Lk.* constructs depend only on Lj.* with j < k). ✓
     - Weak normalisation holds: all elements have terminating ρ_CRPT-orbits. ✓
@@ -122,11 +122,11 @@ satisfies all CRPT substrate axioms and conditions for a genuine CRPT model.*
   *PA-CoInd (coinduction):* Park's Lemma applies to ℘(𝒰_CRPT) with monotone operators. ✓
 
   *PA-Prod (productivity):* On finite 𝒰_CRPT, all non-fixpoint elements produce observable content
-    (empty in the WF regime; constraint is vacuous). ✓
+    (empty in the WF aspect; constraint is vacuous). ✓
 
   *PA-NWF:* ∞_{CRPT} = ∅ (no persistent elements). Every element reaches Fix(ρ_CRPT) finitely. ✓*
 
-**(5) Regime partition:** ↓_{CRPT} = 𝒰_CRPT (all elements convergent); ∞_{CRPT} = ∅ (no persistent). Self-Model is a **pure WF** model (`Pure-WF` profile, R1.2). ✓
+**(5) Aspect partition:** ↓_{CRPT} = 𝒰_CRPT (all elements convergent); ∞_{CRPT} = ∅ (no persistent). Self-Model is a **pure WF** model (`Pure-WF` profile, R1.2). ✓
 
 *Proof completion.* All claims are verified above. M_CRPT is a genuine CRPT model satisfying
 the substrate definition (R1.1.D1), all projection operator conditions (C1–C2), the topological
@@ -198,7 +198,7 @@ depth values). R1.1.D1 is Class E: the unique fixpoint with non-trivial fiber.*
   sig_{ρ_CRPT}-uniform, i.e., iff all elements X with ρ_CRPT(X) = R1.1.D1 share
   the same orbit signature sig_{ρ_CRPT}(X). The depth-1 elements have different
   orbit signatures: PA-WN (Class B, H_S = ⊤ at the level of its own fiber) differs
-  in sig from PA-NWF (Class B, NWF regime-enabling axiom) in H_S value since the
+  in sig from PA-NWF (Class B, NWF aspect-enabling axiom) in H_S value since the
   fibers of those axioms have different ramification structures. Therefore the
   kernel is not sig_{ρ_CRPT}-uniform: H_I(R1.1.D1) = ⊥. ✓
 
@@ -543,11 +543,11 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 | PA-CoInd | Co-Induction / Park's Lemma (Park 1981) | R1.2 |
 | PA-Prod | Productivity / Guardedness (Milner 1980) | §2.3 |
 | PA-Bisim | Bisimulation Congruence (Milner 1980, Park 1981) | §2.4 |
-| PA-Reach | Regime Reachability (novel) | R1.3 |
+| PA-Reach | Aspect Reachability (novel) | R1.3 |
 | ρ_M | Projection operator (ARS standard name: reduction strategy, Baader & Nipkow R1.2 Def. 2.1.19) | §3.1 |
 | Fix(ρ_M) | Fixpoint set | R1.8 |
-| ↓_M | Convergent regime = {x ∈ 𝒰_M \| ∃n : ρ_M^n(x) ∈ Fix(ρ_M)} = μT_conv | R1.9 |
-| ∞_M | Persistent regime = {x ∈ 𝒰_M \| ∀n : ρ_M^n(x) ∉ Fix(ρ_M)}; note ∞_M ⊆ Div(→_ρ) but inclusion may be strict | R1.9 |
+| ↓_M | Convergent aspect = {x ∈ 𝒰_M \| ∃n : ρ_M^n(x) ∈ Fix(ρ_M)} = μT_conv | R1.9 |
+| ∞_M | Persistent aspect = {x ∈ 𝒰_M \| ∀n : ρ_M^n(x) ∉ Fix(ρ_M)}; note ∞_M ⊆ Div(→_ρ) but inclusion may be strict | R1.9 |
 | d_M(x) | Derivation height / strategy length (CRPT local: abstraction depth) | R1.10 |
 | CFix(ρ_M)(x) | Canonical normal-form map | R1.11 |
 | NFC_M(f) | Normal-form fiber (CRPT notation: NFC_M(f)) | R1.12 |
@@ -572,7 +572,7 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 | π_M | Collapse map (= α_M = CFix(ρ_M) on ↓_M) | R6.1 |
 | PV | Path valuation = path semiring weight (Eilenberg 1974) | R3.1 |
 | H | Horizon classifier | R3.1 |
-| D | Regime discriminator (Persistence Observable) | R3.1 |
+| D | Aspect discriminator (Persistence Observable) | R3.1 |
 | 𝒪 = (PV, H, D) | observable triple / Orbit Characterisation Triple | R3.1 |
 | V = (V,+,·,0,1) | Value semiring | R3.3 |
 | w : →_ρ → V | Step weighting function | R3.3 |
@@ -593,7 +593,7 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 | 𝟙, 𝟘 | Identity and zero models | R3.8/R4.1 |
 | Φ : M₁ → M₂ | Model homomorphism | R4.2 |
 | Mod_CRPT | Category of CRPT models; [CK90 R1.8] | R4.2 |
-| Φ_ZC, Φ_CH, Φ_ZH | Regime-restricted isomorphisms ZFC↔Cat↔HoTT | R4.2 |
+| Φ_ZC, Φ_CH, Φ_ZH | Aspect-restricted isomorphisms ZFC↔Cat↔HoTT | R4.2 |
 | ⊑ | Model refinement order | R4.3 |
 | ⪯ | Model expressiveness preorder | R4.3 |
 | OT(x) | Orbit Trace = ([ ρ_M^n(x) ]_≈)_{n∈ℕ} | R5.1 |
@@ -602,7 +602,7 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 | H_S*(x), H_I*(x) | NWF co-horizon predicates | R5.2 |
 | sig_M*(x) | NWF orbit signature = (H_S*, CPD) | R5.2 |
 | Classes A*–F* | NWF six-class partition of ∞_M | R5.2 |
-| RTD | Regime-Type Determinacy | R5.5 |
+| ATD | Aspect-Type Determinacy | R5.5 |
 | Type_P, Type_{EP}, Type_{AP} | Orbit-type classification (Periodic / Eventually Periodic / Aperiodic) | R5.1 |
 | Tier 1, 2, 3 | Three-tier ∞_M analysis framework | R5.1 |
 | Discernible / Indiscernible | Structurally distinguishable (x ≉ y) / collapsed by bisimulation (x ≈ y) | R1.1, Remark R1.1.R4 |
@@ -709,7 +709,7 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 | **Theorem** | Rω.7.T1 | `CRPT-WF` | | **Novel** |
 **Synopsis:** When CRPT is applied to itself, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT} = ∅. Every construct in the tower (every definition, theorem, lemma) eventually depends on R1.1.D1 (the substrate definition) in finitely many dependency steps, and R1.1.D1 depends on nothing. The theory has no circular dependencies — it is acyclic and terminates.
 
-**Source:** CRPT; makes explicit the regime result asserted in [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-model) clause (5).
+**Source:** CRPT; makes explicit the aspect result asserted in [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-model) clause (5).
 
 *Novelty Note.* **Basis (credited):** [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-model). **New:** When CRPT is applied to itself, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT} = ∅. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
@@ -734,18 +734,18 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 
 (6) Since every element is in ↓_CRPT: ↓_CRPT = 𝒰_CRPT, so ∞_CRPT = 𝒰_CRPT \ ↓_CRPT = ∅. ✓  ∎
 
-### Regime-Partition Extraction
+### Aspect-Partition Extraction
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Rω.7.R3 | `RegPart-Extract` | | **Novel** |
-**Synopsis:** Formal extraction of the regime-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone.
+| **Remark** | Rω.7.R3 | `AspPart-Extract` | | **Novel** |
+**Synopsis:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone.
 
 **Source:** CRPT; from [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded).
 
-*Novelty Note.* **Basis (credited):** [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded). **New:** Formal extraction of the regime-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded). **New:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Regime partition: ↓_{CRPT} = 𝒰_CRPT … ∞_CRPT = ∅") with an explicit proof that uses only finiteness and acyclicity — neither requiring the full CRPT axiom apparatus nor circular self-reference.
+This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partition: ↓_{CRPT} = 𝒰_CRPT … ∞_CRPT = ∅") with an explicit proof that uses only finiteness and acyclicity — neither requiring the full CRPT axiom apparatus nor circular self-reference.
 
 ---
 
@@ -879,7 +879,7 @@ owns scope or is merged into its anchor's section.
 
 **(v) The ranks are the Lift.** The rank structure R0–R6, Rω **is** the tower of Spec-Sub:
 a fiber at one rank (a carrier with its derived theory) is horizontal structure that
-the next rank treats as an atom ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m), [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)). The documents **are** the ranks: eight of them (R0–R6, Rω), obtained by merging the two genuine cross-rank alignments — the projection substrate R1 (operator + axioms, co-defined through [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#regimes-and-canonicalization-modes)) and the abstraction-quotient-and-tower R6 (collapse + lift, co-defined through [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt)) — while the apparent observation-merge dissolved once remark-edges were excluded (it rested only on two object-remarks). The same phenomenon stated at several ranks (the horizontal-vertical duality at R0.6, R1.9.T7, R6.9; self-consistency at R0.10, Rω.5) is *several constructs* — ι-related, each owned by its rank's fiber.
+the next rank treats as an atom ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m), [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)). The documents **are** the ranks: eight of them (R0–R6, Rω), obtained by merging the two genuine cross-rank alignments — the projection substrate R1 (operator + axioms, co-defined through [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)) and the abstraction-quotient-and-tower R6 (collapse + lift, co-defined through [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--mod_crpt--mod_crpt)) — while the apparent observation-merge dissolved once remark-edges were excluded (it rested only on two object-remarks). The same phenomenon stated at several ranks (the horizontal-vertical duality at R0.6, R1.9.T7, R6.9; self-consistency at R0.10, Rω.5) is *several constructs* — ι-related, each owned by its rank's fiber.
 
 *Proof.* (i) is definitional given [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate); decidability holds because each
 Source line names its primary anchor. (ii) H_S(c) = ⊤ in Spec-Sub means ker(ρ_spec, c)
