@@ -1143,12 +1143,7 @@ The embedding CNF∞ ↪ OS is therefore faithful.
 ### Aperiodic Spectra — Concrete Examples
 
 ### Alternating Stream
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Example** | R5.3.3.Ex1 | `Ex-AltStr` | | **Novel** | ∅ |
-**Synopsis:** Alternating structure example: orbit x → y → x → y → ... gives OS_M = (1/2)δ_{[x]_≈} + (1/2)δ_{[y]_≈}. Equal asymptotic frequency for both classes. Distinguishable from constant orbits by AOI₁.
-
-**Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum).
+**Example.** Alternating structure: orbit x → y → x → y → ... gives OS_M = (1/2)δ_{[x]_≈} + (1/2)δ_{[y]_≈}. Equal asymptotic frequency for both classes; distinguishable from constant orbits by AOI₁ (illustrates the orbit spectrum [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum)).
 
 
 Let σ = (0, 1, 0, 1, 0, 1, ...) over α = {0, 1}. The orbit is:
@@ -1185,12 +1180,7 @@ to all eventually periodic orbits (including those with period p > 1 visiting
 multiple distinct classes).
 
 ### Champernowne Stream
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Example** | R5.3.3.Ex2 | `Ex-Champ` | | **Novel** | ∅ |
-**Synopsis:** Champernowne-type example: an orbit whose class-visit sequence encodes the Champernowne word. This SC-4 orbit has uniform spectrum but high AOI₁ complexity — aperiodic with Borel rank ω in the orbit complexity measure.
-
-**Source:** CRPT; from [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum); Champernowne normality (standard).
+**Example.** An orbit whose class-visit sequence encodes the Champernowne word. This SC-4 orbit has uniform spectrum but high AOI₁ complexity — aperiodic with Borel rank ω in the orbit complexity measure (illustrates the orbit spectrum [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum); Champernowne normality is standard).
 
 
 Let σ_C = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 0, 1, 1, 1, 2, ...) — the
@@ -1212,12 +1202,7 @@ The full orbit spectrum is well-defined (the Champernowne sequence is spectrum-d
 and captures the "equidistribution" property that CNF∞ cannot express.
 
 ### Non-Spectrum-Definite Orbit
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Example** | R5.3.3.Ex3 | `Ex-nonSD` | | **Novel** | ∅ |
-**Synopsis:** Non-shift-invariant orbit example: an orbit where frequency distributions change with the starting point of the count. Such orbits violate SC-4 and lie outside the orbit spectrum invariant's scope.
-
-**Source:** CRPT; from [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
+**Example.** A non-shift-invariant orbit whose frequency distributions change with the starting point of the count. Such orbits violate SC-4 and lie outside the orbit spectrum invariant's scope (cf. spectrum-definiteness [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit)).
 
 
 Not all orbits are spectrum-definite. Consider the stream over α = {0, 1}:

@@ -315,10 +315,12 @@ ones. This resolves the coinductive circularity in [`H_I` (R2.1.D2)](CRPT_OMEGA_
 ### Kernel Independence of H_I
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Observation** | R2.2.Obs1 | `H_I-KI` |  | **Novel** | ∅ |
+| **Remark** | R2.2.R1 | `H_I-KI` |  | **Derived** | ≅∘ |
 **Synopsis:** The orbit signature sig_M(x) captures the observable structure of x's position in the reduction graph: H_S tells whether x has siblings, d_M gives x's depth, and together they determine H_I. The key observation is that H_I is determined entirely by the orbit signatures of x's siblings, not by any property of their own orbits.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence).
+
+*Derivation:* composed from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence); no content beyond the composition.
 
 The H_I equations are
 **kernel-local**: for each y ∈ 𝒰_M, the H_I values of elements in K(y) := ker(ρ_M, y)
@@ -739,7 +741,7 @@ representative x of the class. This is well-defined by the theorem. ✓
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R2.2.R1 | `Disc-6Part` | | **Derived** | ≅∘ |
+| **Remark** | R2.2.R2 | `Disc-6Part` | | **Derived** | ≅∘ |
 **Synopsis:** Reading the six-class partition as the fundamental discernibility classification.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification).
@@ -902,7 +904,7 @@ with 6 atoms. ✓ ∎
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R2.2.R2 | `Logical-vs-Occupied` | | **Novel** | ∅ |
+| **Remark** | R2.2.R3 | `Logical-vs-Occupied` | | **Novel** | ∅ |
 **Synopsis:** Logical classes versus the classes actually occupied in a given instance.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).
@@ -977,7 +979,7 @@ Since ker(ρ_M, f) is not derivation height-uniform, H_I(f) = ⊥. This contradi
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R2.2.R3 | `Fstar-Distinct` | | **Derived** | ≅∘ |
+| **Remark** | R2.2.R4 | `Fstar-Distinct` | | **Derived** | ≅∘ |
 **Synopsis:** Why the NWF-aspect Class F* is distinct from the WF Class F.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
@@ -1004,7 +1006,7 @@ The six-class partition (R2.2–9.2) applies to the convergent aspect ↓_M. In 
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R2.2.R4 | `Part-RegStrat` | | **Novel** | ∅ |
+| **Remark** | R2.2.R5 | `Part-RegStrat` | | **Novel** | ∅ |
 **Synopsis:** The twelve-class partition is aspect-stratified, never aspect-mixed: each element belongs to exactly one aspect and to one class within that aspect's six-class table.
 
 **Source:** CRPT; from [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification).
@@ -1121,7 +1123,7 @@ the ramification of lim_{n→∞} ρ_M^n(x) and the tail-equivalence of the trac
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T3 | `12-Part-EE` |  | **Novel** | ∅ |
-**Synopsis:** The twelve-class partition theorem: the twelve classes exhaustively and disjointly partition 𝒰_M = ↓_M ⊔ ∞_M. Each element belongs to exactly one of the twelve classes. Class F (convergent) is provably empty ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)); Class F_∞ (persistent) is **not** claimed empty — the kernel d_M-uniformity collapse that empties F is specific to ↓_M ([`Fstar-Distinct` (R2.2.R3)](CRPT_OMEGA_TOWER_R2.md#nwf-class-f-is-distinct)), and F_∞ is a legitimate, inhabitable class: distinct orbits can converge to one limit with tail-equivalent observation traces.
+**Synopsis:** The twelve-class partition theorem: the twelve classes exhaustively and disjointly partition 𝒰_M = ↓_M ⊔ ∞_M. Each element belongs to exactly one of the twelve classes. Class F (convergent) is provably empty ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)); Class F_∞ (persistent) is **not** claimed empty — the kernel d_M-uniformity collapse that empties F is specific to ↓_M ([`Fstar-Distinct` (R2.2.R4)](CRPT_OMEGA_TOWER_R2.md#nwf-class-f-is-distinct)), and F_∞ is a legitimate, inhabitable class: distinct orbits can converge to one limit with tail-equivalent observation traces.
 
 **Source:** CRPT; from [`12-Part` (R2.2.D6)](CRPT_OMEGA_TOWER_R2.md#twelve-class-partition).
 
