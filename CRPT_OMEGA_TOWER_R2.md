@@ -1535,7 +1535,7 @@ Transitivity: ω_≈(x) = ω_≈(y) ∧ ω_≈(y) = ω_≈(z) ⟹ ω_≈(x) = ω
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.3.D8 | `Q∞` | Q∞_M | **Novel** |
-**Synopsis:** The persistent orbit quotient Q∞_M := ∞_M/≃∞ is the set of distinct ω-limit sets of persistent orbits — the ∞_M counterpart of the abstraction quotient Q_M. Its SC-4-restricted subquotient is the NWF quotient Q_M^* used to build Lift∞.
+**Synopsis:** The persistent orbit quotient Q∞_M := ∞_M/≃∞ is the set of distinct ω-limit sets of persistent orbits — the ∞_M counterpart of the abstraction quotient Q_M. Its SC-4-restricted subquotient is the NWF quotient Q_M^* used to build Reify∞.
 
 **Source:** CRPT; from [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence) + [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form).
 
@@ -1554,7 +1554,7 @@ Q_M^*  =  { [x]_{≃∞} | x ∈ ∞_M, x satisfies SC-4 }  ⊆  Q∞_M
 ```
 In instances where every ∞_M element satisfies SC-4 (e.g., all periodic domain instances),
 Q_M^* = Q∞_M. In general, Q∞_M is the proper universal quotient and Q_M^* is the
-constructively tractable approximation from which [`Lift∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-lift) is built.
+constructively tractable approximation from which [`Reify∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-reification) is built.
 
 ### Unified Semantic Domain Sem(M)
 | Type | Label | Tag | Notation | Status |

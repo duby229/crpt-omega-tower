@@ -232,7 +232,7 @@ characterises *LA-faithful morphisms*, a distinguished subclass.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.2.T1 | `Inst-Cat` | | **Novel** |
-**Synopsis:** The category Inst_CRPT has CRPT instances as objects and CRPT homomorphisms as morphisms. Its existence (identity morphisms exist, composition is associative and closed) validates the claim that CRPT is a category-theoretically coherent theory. The Lift operator (R6) and Collapse functor (R6) are endofunctors on Inst_CRPT, and their adjunction Lift ⊣ Collapse is a theorem within this category.
+**Synopsis:** The category Inst_CRPT has CRPT instances as objects and CRPT homomorphisms as morphisms. Its existence (identity morphisms exist, composition is associative and closed) validates the claim that CRPT is a category-theoretically coherent theory. The Reification operator (R6) and Collapse functor (R6) are endofunctors on Inst_CRPT, and their adjunction Reify ⊣ Collapse is a theorem within this category.
 
 **Source:** CRPT; from [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂).
 

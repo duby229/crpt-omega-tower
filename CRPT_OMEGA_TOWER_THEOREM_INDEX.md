@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc7 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 168 definitions · 256 theorems/lemmas/corollaries · 127 remarks · 9 projection axioms
+**Total:** 168 definitions · 256 theorems/lemmas/corollaries · 128 remarks · 9 projection axioms
 
 ---
 
@@ -17,7 +17,7 @@
 | R0.1.D2 | Fiber & Observable Equivalence | `Fiber` | Definition |
 | R0.1.D3 | π-Observability | `Obs_π` | Definition |
 | R0.1.T1 | Fiber Completeness | `Fiber-Compl` | Theorem |
-| R0.1.T2 | Lift Monotonicity | `Lift-Mono` | Theorem |
+| R0.1.T2 | Reification Monotonicity | `Reify-Mono` | Theorem |
 | R0.1.T3 | CRPT as Fiber Instance | `CRPT-Fiber` | Theorem |
 | R0.2.D1 | Convergent & Persistent Aspect | `Conv`, `Pers` | Definition |
 | R0.2.T1 | Aspect Dichotomy | `Aspect-Dich` | Theorem |
@@ -204,9 +204,9 @@
 | R6.2.T1 | Inst_CRPT is a Category (≃-quotient hom-sets) | `Inst-Cat-Q` | Theorem |
 | R6.2.D2–D2 | ω-Category Structure / Natural Transformations | `ω-Cat`, `η-Nat` | Definitions |
 | R6.2.T2 | η Composition | `η-Comp` | Theorem |
-| R6.2.T3 | Lift as Endofunctor | `Lift-Endo` | Theorem |
+| R6.2.T3 | Reification as Endofunctor | `Reify-Endo` | Theorem |
 | R6.2.D5 | Collapse Functor | `Coll-F` | Definition |
-| R6.2.T4 | Lift ⊣ Collapse Adjunction | `Lift⊣Coll` | Theorem |
+| R6.2.T4 | Reify ⊣ Collapse Adjunction | `Reify⊣Coll` | Theorem |
 | R6.3.T1 | CRPT Functor | `F-Func` | Theorem |
 
 | R6.4.D1 | Free Monoidal Algebra FMA | `FMA` | Definition |
@@ -215,24 +215,24 @@
 | R6.4.D2 | Canonical Projection on FMA | `FMA-Proj` | Definition |
 | R6.4.L3 | FMA-Proj satisfies C1 and C3 | `FMA-C1C3` | Lemma |
 | R6.5.D1 | Abstraction Quotient Q_M | `Ab-Quot-28` | Definition |
-| R6.5.D2 | Lift Operator | `Lift-Def` | Definition |
+| R6.5.D2 | Reification Operator | `Reify-Def` | Definition |
 | R6.5.D3 | Canonical Inclusion ι_M | `Can-Incl` | Definition |
 | R6.5.T1 | Fixpoints-to-Basics | `Fix-Bas` | Theorem |
-| R6.5.C1 | Lift Depth | `Lift-Depth` | Corollary |
-| R6.5.T2 | Horizon Inheritance under Lift | `Hor-Lift` | Theorem |
-| R6.6.T1 | Lift preserves PA-WN | `Lift-WN` | Theorem |
-| R6.6.T2 | Lift preserves PA-Conf | `Lift-Conf` | Theorem |
-| R6.6.T3 | Lift preserves WF-Canon | `Lift-WFCanon` | Theorem |
-| R6.6.T4 | Lift Compatibility with CRPT | `Lift-Compat` | Theorem |
+| R6.5.C1 | Reification Depth | `Reify-Depth` | Corollary |
+| R6.5.T2 | Horizon Inheritance under Reification | `Hor-Reify` | Theorem |
+| R6.6.T1 | Reify preserves PA-WN | `Reify-WN` | Theorem |
+| R6.6.T2 | Reify preserves PA-Conf | `Reify-Conf` | Theorem |
+| R6.6.T3 | Reify preserves WF-Canon | `Reify-WFCanon` | Theorem |
+| R6.6.T4 | Reification Compatibility with CRPT | `Reify-Compat` | Theorem |
 | R6.7.D1 | Tower Sequence Tower(M) | `Tower` | Definition |
 | R6.7.T1 | Tower Existence | `Twr-Ex` | Theorem |
 | R6.7.T2 | NFC Partition is Tower Invariant (Q_{M_n} ≅ Q_M) | `NFC-TInv` | Theorem |
 | R6.7.T4 | Tower Growth Resolution (trichotomy) | `Twr-Growth` | Theorem |
 | R6.7.T3 | Faithful Embedding of Tower Levels | `Faith-Emb` | Theorem |
 | R6.8.D1 | NWF Abstraction Quotient Q_M^* | `NWF-Quot` | Definition |
-| R6.8.D2 | NWF-Extended Lift Lift*(M) | `Lift∞` | Definition |
+| R6.8.D2 | NWF-Extended Reification Reify*(M) | `Reify∞` | Definition |
 | R6.8.T1 | NWF Periodicity | `NWF-Per` | Theorem |
-| R6.8.T2 | Lift*(M) satisfies PA-NWF | `Lift∞-NWF` | Theorem |
+| R6.8.T2 | Reify*(M) satisfies PA-NWF | `Reify∞-NWF` | Theorem |
 | R6.9.T1 | Horizontal-Vertical Duality | `HV-Dual` | Theorem |
 | R6.9.T3 | Information Loss at Tower Horizon | `Info-Loss` | Theorem |
 | R6.9.T4 | σ-Paths are Not a Third Aspect | `σ-Not3rd` | Theorem |
@@ -251,10 +251,10 @@
 | R6.12.T1 | Tower Tail Self-Similarity | `Twr-Tail-Sim` | Theorem |
 | R6.12.D2 | CRPT-Fractal Projection System | `CRPT-Fractal` | Definition |
 | R6.12.T2 | Every CRPT Tower is Fractal | `Twr-Fractal` | Theorem |
-| **R6.13.L1** | **Properties of →_σ^{Lift}** | **`Prop-σ-Lift`** | **Lemma** |
-| **R6.9.T1** | **→_ρ^{Lift} ⊆ →_σ^{Lift}** | **`Lift-Red-Struc`** | **Theorem** |
-| **R6.9.C1** | **Substrate Compatibility of Lift** | — | **Corollary** |
-| **R6.13.C1** | **Lift Creates Pure WF Instances** | **`Lift-Pure-WF`** | **Corollary** |
+| **R6.13.L1** | **Properties of →_σ^{Reify}** | **`Prop-σ-Reify`** | **Lemma** |
+| **R6.9.T1** | **→_ρ^{Reify} ⊆ →_σ^{Reify}** | **`Reify-Red-Struc`** | **Theorem** |
+| **R6.9.C1** | **Substrate Compatibility of Reify** | — | **Corollary** |
+| **R6.13.C1** | **Reify Creates Pure WF Instances** | **`Reify-Pure-WF`** | **Corollary** |
 | **R6.9.T3** | **Tower is Strictly Infinite** | **`Tower-Inf`** | **Theorem** |
 | **R6.13.R3** | **Q_M Cardinality** | **`Q_M-Card`** | **Remark** |
 
@@ -298,7 +298,7 @@
 [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form) · [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set) · [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf) · [`CFix-NM` (R1.11.D1)](CRPT_OMEGA_TOWER_R1.md#canonical-normal-form-map--native-form) · [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness) · [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m) · [`d-WD` (R1.10.T1)](CRPT_OMEGA_TOWER_R1.md#d_m-is-well-defined-on-μt_ρm) · [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient)
 
 ### Horizons (H_S, H_I, H_O)
-[`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) · [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) · [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) · [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form) · [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem) · [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem) · [`Hor-Abs` (R2.1.T3)](CRPT_OMEGA_TOWER_R2.md#horizons-as-abstraction-limits) · [`Hor-Lift` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-lift)
+[`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) · [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) · [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) · [`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form) · [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem) · [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem) · [`Hor-Abs` (R2.1.T3)](CRPT_OMEGA_TOWER_R2.md#horizons-as-abstraction-limits) · [`Hor-Reify` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-reification)
 
 ### Six-Class Partition
 [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) · [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) · [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)
@@ -310,13 +310,13 @@
 [`CRPT-Inst-18` (R4.1.D1)](CRPT_OMEGA_TOWER_R4.md#crpt-instance) · [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) · [`Inst-Cat` (R4.2.T1)](CRPT_OMEGA_TOWER_R4.md#crpt-instances-form-category-inst_crpt) · [`Inst_CRPT` (R6.2.D1)](CRPT_OMEGA_TOWER_R6.md#category-inst_crpt) · [`Inst-Cat-Q` (R6.2.T1)](CRPT_OMEGA_TOWER_R6.md#inst_crpt-is-a-category-with--quotient-hom-sets) · [`Iso` (R4.2.D2)](CRPT_OMEGA_TOWER_R4.md#isomorphism) · [`A-Iso` (R4.2.D3)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism) · [`Inst-Emb` (R4.2.D4)](CRPT_OMEGA_TOWER_R4.md#instantiation-as-faithful-embedding) · [`Iso-Sat` (R4.2.T7)](CRPT_OMEGA_TOWER_R4.md#aspect-restricted-isomorphism--saturated-faithful-embedding) · [`A-Iso∞` (R4.2.D5)](CRPT_OMEGA_TOWER_R4.md#persistent-aspect-restricted-isomorphism) · [`Iso-Dual` (R4.2.T8)](CRPT_OMEGA_TOWER_R4.md#aspect-duality-of-restricted-isomorphisms)
 
 ### Categorical Structures (Adjunctions, Functors)
-[`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) · [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) · [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation) · [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) · [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) · [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) · [`Lift-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#lift-is-an-endofunctor-on-inst_crpt) · [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt) · [`Lift⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#lift--collapse-is-an-adjoint-pair) · [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat)
+[`GI` (R6.1.D1)](CRPT_OMEGA_TOWER_R6.md#galois-insertion--recursive-projection-pair) · [`GC` (R6.1.T1)](CRPT_OMEGA_TOWER_R6.md#galois-connection--full-biconditional) · [`Abs-Coll` (R6.1.T3)](CRPT_OMEGA_TOWER_R6.md#abstraction-collapse-duality--functorial-representation) · [`Collapse-Instance` (R6.1.T4)](CRPT_OMEGA_TOWER_R6.md#collapse-is-a-crpt-instance) · [`GI∞` (R6.1.D5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-insertion-α--γ) · [`GC∞` (R6.1.T5)](CRPT_OMEGA_TOWER_R6.md#persistent-galois-connection) · [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) · [`Coll-F` (R6.2.D5)](CRPT_OMEGA_TOWER_R6.md#collapse-functor-collapse--inst_crpt--inst_crpt) · [`Reify⊣Coll` (R6.2.T4)](CRPT_OMEGA_TOWER_R6.md#reify--collapse-is-an-adjoint-pair) · [`F-Func` (R6.3.T1)](CRPT_OMEGA_TOWER_R6.md#f-is-a-functor-inst_crpt--ωcat)
 
-### Lift Operator & Tower Construction
-[`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) · [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) · [`Twr-Ex` (R6.7.T1)](CRPT_OMEGA_TOWER_R6.md#tower-existence) · [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) · [`Faith-Emb` (R6.7.T3)](CRPT_OMEGA_TOWER_R6.md#faithful-embedding) · [`Lift-Red-Struc` (R6.13.T1)](CRPT_OMEGA_TOWER_R6.md#r613t1--lift-red-struc-reduction-includes-in-structure-for-lift) · [`Lift-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--lift-pure-wf-lift-of-any-instance-is-pure-wf) · [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite) · [`Q_M-Card` (R6.13.R3)](CRPT_OMEGA_TOWER_R6.md#q_m-card-cardinality-of-the-query-signature)
+### Reification Operator & Tower Construction
+[`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) · [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) · [`Twr-Ex` (R6.7.T1)](CRPT_OMEGA_TOWER_R6.md#tower-existence) · [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) · [`Faith-Emb` (R6.7.T3)](CRPT_OMEGA_TOWER_R6.md#faithful-embedding) · [`Reify-Red-Struc` (R6.13.T1)](CRPT_OMEGA_TOWER_R6.md#r613t1--reify-red-struc-reduction-includes-in-structure-for-reification) · [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf) · [`Tower-Inf` (R6.13.T2)](CRPT_OMEGA_TOWER_R6.md#r613t2--tower-inf-the-crpt-tower-is-strictly-infinite) · [`Q_M-Card` (R6.13.R3)](CRPT_OMEGA_TOWER_R6.md#q_m-card-cardinality-of-the-query-signature)
 
-### Well-Foundedness of Lift
-[`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) · [`Lift-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-wn) · [`Lift-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#lift-preserves-pa-conf) · [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible) · [`Prop-σ-Lift` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σlift)
+### Well-Foundedness of Reification
+[`FMA-WF` (R6.4.L1)](CRPT_OMEGA_TOWER_R6.md#well-foundedness-of-fma) · [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) · [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf) · [`Reify-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#reification-of-a-crpt-instance-is-crpt-compatible) · [`Prop-σ-Reify` (R6.13.L1)](CRPT_OMEGA_TOWER_R6.md#properties-of-_σreify)
 
 ### Horizontal-Vertical Duality
 [`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality) · [`Info-Loss` (R6.9.T3)](CRPT_OMEGA_TOWER_R6.md#information-loss-at-the-tower-horizon) · [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect) · [`Twr-Hor` (R6.9.T2)](CRPT_OMEGA_TOWER_R6.md#tower-horizon-characterization)
@@ -334,9 +334,9 @@
 | Source | Items (approx.) | Examples |
 |--------|----------------|---------|
 | **Imported** (ARS, bisimulation, category theory, fiber theory) | ∼45 | `Bisim`, `≈-Eq`, `FMA`, `GI`, `η-Comp` |
-| **Reframed** (anchor concepts presented in new organizational layer) | ∼12 | `H_O`, `Ab-Quot-28`, `Quot-Proj`, `Lift∞` |
+| **Reframed** (anchor concepts presented in new organizational layer) | ∼12 | `H_O`, `Ab-Quot-28`, `Quot-Proj`, `Reify∞` |
 | **Novel CRPT** (original constructions) | ∼100+ | `H_S`, `H_I`, `ρ_M`, `6-Part`, `F=∅`, `HV-Dual`, `Self-FP` |
-| **Novel CRPT** (R6–Rω supplementary) | 10 | `Prop-σ-Lift`, `Lift-Red-Struc`, `Lift-Pure-WF`, `Tower-Inf`, `CRPT-Acyclic`, `CRPT-WF`, `Rω-FixedPt-Unique`, `Q_M-Card`, `Self-CRPT-Finite` |
+| **Novel CRPT** (R6–Rω supplementary) | 10 | `Prop-σ-Reify`, `Reify-Red-Struc`, `Reify-Pure-WF`, `Tower-Inf`, `CRPT-Acyclic`, `CRPT-WF`, `Rω-FixedPt-Unique`, `Q_M-Card`, `Self-CRPT-Finite` |
 
 ---
 

@@ -254,7 +254,7 @@ corresponding range of the rank order.
 
 ## Rω.4 — Tower of Towers
 
-*Purpose.* Tower of Towers. This section proves that applying the Lift construction to the self-substrate produces a tower whose levels are themselves towers — a tower of towers. This is the maximal self-referential structure CRPT generates before closing at the fixed point of Rω.5.*
+*Purpose.* Tower of Towers. This section proves that applying the Reification construction to the self-substrate produces a tower whose levels are themselves towers — a tower of towers. This is the maximal self-referential structure CRPT generates before closing at the fixed point of Rω.5.*
 
 
 ### Rω.4.T1 — Tower of Towers Structure
@@ -262,27 +262,27 @@ corresponding range of the rank order.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.4.T1 | `Tower-of-Towers` | | **Novel** |
-**Synopsis:** The Tower of Towers theorem: applying the Lift construction to the self-substrate 𝒰_CRPT produces a tower Lift(Self_CRPT), Lift²(Self_CRPT), ... whose levels are themselves isomorphic to towers of CRPT instances. The self-application produces the most complex object the CRPT tower construction can generate — a tower whose elements are themselves towers.
+**Synopsis:** The Tower of Towers theorem: applying the Reification construction to the self-substrate 𝒰_CRPT produces a tower Reify(Self_CRPT), Reify²(Self_CRPT), ... whose levels are themselves isomorphic to towers of CRPT instances. The self-application produces the most complex object the CRPT tower construction can generate — a tower whose elements are themselves towers.
 
 **Source:** CRPT; from [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity).
 
-*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity). **New:** The Tower of Towers theorem: applying the Lift construction to the self-substrate 𝒰_CRPT produces a tower Lift(Self_CRPT), Lift²(Self_CRPT), . **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m) + [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity). **New:** The Tower of Towers theorem: applying the Reification construction to the self-substrate 𝒰_CRPT produces a tower Reify(Self_CRPT), Reify²(Self_CRPT), . **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *The ω-tower Tower(M) (`Tower` R6.7.D1) applied to the self-substrate
 M := Self_CRPT (𝒰_CRPT with ρ_CRPT) produces a tower-of-towers structure:*
 ```
-Tower(Self_CRPT)  =  (Self_CRPT, Lift(Self_CRPT), Lift²(Self_CRPT), …)
+Tower(Self_CRPT)  =  (Self_CRPT, Reify(Self_CRPT), Reify²(Self_CRPT), …)
 ```
-*At each level n, the atoms of Lift^n(Self_CRPT) are the fiber-equivalence classes
-of Lift^{n−1}(Self_CRPT) — i.e., the equivalence classes of anchor constructs
+*At each level n, the atoms of Reify^n(Self_CRPT) are the fiber-equivalence classes
+of Reify^{n−1}(Self_CRPT) — i.e., the equivalence classes of anchor constructs
 under the n-fold iterated ρ_CRPT-quotient.*
 
-*The tower is well-founded in the upward direction (each lift is a legitimate CRPT
-instance by [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible)). The base level Self_CRPT is itself a
+*The tower is well-founded in the upward direction (each reification is a legitimate CRPT
+instance by [`Reify-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#reification-of-a-crpt-instance-is-crpt-compatible)). The base level Self_CRPT is itself a
 WF instance (∞_{Self_CRPT} = ∅) so all levels of Tower(Self_CRPT) are WF CRPT instances.*
 
-*Proof.* [`Lift-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#lift-of-a-crpt-instance-is-crpt-compatible) applies at each level. WF-ness propagates:
-if Mₙ is WF (∞_{Mₙ} = ∅) then Lift(Mₙ) has no persistent elements (all words in
+*Proof.* [`Reify-Compat` (R6.6.T4)](CRPT_OMEGA_TOWER_R6.md#reification-of-a-crpt-instance-is-crpt-compatible) applies at each level. WF-ness propagates:
+if Mₙ is WF (∞_{Mₙ} = ∅) then Reify(Mₙ) has no persistent elements (all words in
 FMA(Q_{Mₙ}) reach an atomic fixpoint q ∈ Q_{Mₙ} in |w|−1 steps). ∎
 
 ---
@@ -425,19 +425,19 @@ Frac(Self_CRPT)
 ```
 
 *Equivalently: the theory whose mathematical object is recursive projection under
-Lift is itself a recursive projection system whose generated tower is fractal by
+Reify is itself a recursive projection system whose generated tower is fractal by
 the same theorem.*
 
 *Proof.* By [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance), Self_CRPT ∈ Inst_CRPT. Therefore the hypotheses
 of [`Twr-Fractal` (R6.12.T2)](CRPT_OMEGA_TOWER_R6.md#r612t2--crpt-tower-fractality) hold with M := Self_CRPT. Applying R6.12.T2 gives:
 
-(F1) ∀n ∈ ℕ, Lift^n(Self_CRPT) ∈ Inst_CRPT.
+(F1) ∀n ∈ ℕ, Reify^n(Self_CRPT) ∈ Inst_CRPT.
 
-(F2) ∀k ∈ ℕ, Tower(Lift^k(Self_CRPT)) ≅ Tail_k(Tower(Self_CRPT)).
+(F2) ∀k ∈ ℕ, Tower(Reify^k(Self_CRPT)) ≅ Tail_k(Tower(Self_CRPT)).
 
-(F3) ∀n ∈ ℕ, Q_{Lift^n(Self_CRPT)} ≅ Q_{Self_CRPT}.
+(F3) ∀n ∈ ℕ, Q_{Reify^n(Self_CRPT)} ≅ Q_{Self_CRPT}.
 
-(F4) At every adjacent pair Lift^n(Self_CRPT) → Lift^{n+1}(Self_CRPT),
+(F4) At every adjacent pair Reify^n(Self_CRPT) → Reify^{n+1}(Self_CRPT),
 horizontal self-substrate fiber structure becomes vertical composition structure,
 and vertical dependency-orbit structure becomes horizontal structure at the next
 scale.
@@ -458,11 +458,11 @@ Self_CRPT. Hence Frac(Self_CRPT). ∎
 
 *The statement "the CRPT anchor is a fractal" is not an added metaphor or external
 geometric analogy. It is the theorem Frac(Self_CRPT), proved from the anchor's own
-projection, Lift, quotient-invariance, horizontal-vertical duality, and self-model
+projection, Reification, quotient-invariance, horizontal-vertical duality, and self-model
 theorems.*
 
 *Proof.* [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure) proves Frac(Self_CRPT). The predicate Frac
-is defined internally in [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) using only Tower, Lift, the query signature,
+is defined internally in [`CRPT-Fractal` (R6.12.D2)](CRPT_OMEGA_TOWER_R6.md#r612d2--crpt-fractal-projection-system) using only Tower, Reification, the query signature,
 and HV-Dual, all of which are anchor constructs. Therefore the fractal claim is
 internal to CRPT. ∎
 
@@ -479,14 +479,14 @@ internal to CRPT. ∎
 
 *The fractal theorem introduces no element Rω ∈ 𝒰_{Self_CRPT} and no state
 M_ω inside Tower(Self_CRPT). The ω-indexing is an external indexing of all finite
-Lift iterates.*
+Reification iterates.*
 
 *Proof.* By [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m), Tower(M) is the sequence (M₀, M₁, M₂, …) indexed
-by n ∈ ℕ with M_{n+1} := Lift(M_n). No clause of R6.5.D1 defines an object M_ω.
+by n ∈ ℕ with M_{n+1} := Reify(M_n). No clause of R6.5.D1 defines an object M_ω.
 By [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity), 𝒰_CRPT contains labelled constructs of the finite anchor
 levels R1–R6 (plus Rω) used as the self-substrate; it does not contain a tower-limit state.
 [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure) applies `Twr-Fractal` only to finite iterates
-Lift^n(Self_CRPT). Therefore the fractal theorem is an external ω-indexed
+Reify^n(Self_CRPT). Therefore the fractal theorem is an external ω-indexed
 statement about all finite scales, not the introduction of an internal ω-state. ∎
 
 ### Final Framing
@@ -505,7 +505,7 @@ The proved framing is:
 ```
 CRPT is a fractal of projection systems.
 The ω-tower is its linear spine.
-Lift is the scale operator.
+Reify is the scale operator.
 Fibers at one scale become atoms at the next.
 Quotients are invariant across scales.
 Horizontal and vertical structure exchange roles at every adjacent scale.
@@ -561,11 +561,11 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 | CNF∞_M(x) | Canonical Orbit Invariant = ω-limit class | R2.3 |
 | Q_M | Abstraction quotient ↓_M/≃_M | R6.5, R6.5 |
 | FMA(A) | Free monoidal algebra over set A | R6.4 |
-| Lift(M) | Free lift of instance M | R6.5 |
-| ι_M | Canonical inclusion Q_M ↪ 𝒰_{Lift(M)} | R6.5 |
+| Reify(M) | Free Reification of instance M | R6.5 |
+| ι_M | Canonical inclusion Q_M ↪ 𝒰_{Reify(M)} | R6.5 |
 | Tower(M₀) | Tower generated by M₀ | R6.7 |
 | Q_M^* | NWF abstraction quotient | R6.8 |
-| Lift^*(M) | NWF-extended free lift | R6.8 |
+| Reify^*(M) | NWF-extended free reification | R6.8 |
 | 𝒞^Tower_{M₀} | Tower ω-category | R6.10 |
 | α_M | Galois abstraction function (= CFix(ρ_M)) | R6.1 |
 | γ_M | Galois concretisation (identity on Fix) | R6.1 |
@@ -848,11 +848,11 @@ construct has a canonical form — the primitive its theory ultimately rests on.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.8.T1 | `Self-Sect` | Sec(c) | **Novel** |
-**Synopsis:** The tower's sections are the fibers of the specification substrate, and the sectioning discipline is the horizon theory applied to Spec-Sub: a sound section is the kernel of a carrier with populated, differentiated fiber; sibling sections over one carrier are legal exactly when separated by stated membership criteria; reprise sections are Class-F configurations, provably empty; and a boundary through a kernel is forbidden by kernel congruence. The level structure R0–Rω is the Lift of Spec-Sub.
+**Synopsis:** The tower's sections are the fibers of the specification substrate, and the sectioning discipline is the horizon theory applied to Spec-Sub: a sound section is the kernel of a carrier with populated, differentiated fiber; sibling sections over one carrier are legal exactly when separated by stated membership criteria; reprise sections are Class-F configurations, provably empty; and a boundary through a kernel is forbidden by kernel congruence. The level structure R0–Rω is the reification of Spec-Sub.
 
-**Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
+**Source:** CRPT; from [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
-*Novelty Note.* **Basis (credited):** [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The tower's sections are the fibers of the specification substrate, and the sectioning discipline is the horizon theory applied to Spec-Sub: a sound section is the kernel of a carrier with populated, differentiated fiber; sibling sections over one carrier are legal exactly when separated by stated membership criteria; reprise sections are Class-F configurations, provably empty; and a boundary through a kernel is forbidden by kernel congruence. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate) + [`Ker-Cong` (R2.1.D3)](CRPT_OMEGA_TOWER_R2.md#invariant-invisibility-kernel-congruence) + [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** The tower's sections are the fibers of the specification substrate, and the sectioning discipline is the horizon theory applied to Spec-Sub: a sound section is the kernel of a carrier with populated, differentiated fiber; sibling sections over one carrier are legal exactly when separated by stated membership criteria; reprise sections are Class-F configurations, provably empty; and a boundary through a kernel is forbidden by kernel congruence. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 In Spec-Sub:
 
@@ -869,7 +869,7 @@ anchor's section.
 **(iii) Sibling sections.** Where several sections draw on one carrier (H_O-adjacency in
 Spec-Sub), the division is legal iff the siblings are separated by stated membership
 criteria — the H_I-decision made explicit in the section headers. (The axiom sections
-over the projection operator, and the Lift sections R6.5/R6.9/R6.13, are of this kind.)
+over the projection operator, and the Reification sections R6.5/R6.9/R6.13, are of this kind.)
 
 **(iv) No reprise sections.** A section whose carrier and content lie in another
 section's fiber while adding no observationally new construct realizes the class
@@ -877,9 +877,9 @@ section's fiber while adding no observationally new construct realizes the class
 CRPT instance ([`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance)). Reprise sections therefore may not exist: every section
 owns scope or is merged into its anchor's section.
 
-**(v) The ranks are the Lift.** The rank structure R0–R6, Rω **is** the tower of Spec-Sub:
+**(v) The ranks are the Reification.** The rank structure R0–R6, Rω **is** the tower of Spec-Sub:
 a fiber at one rank (a carrier with its derived theory) is horizontal structure that
-the next rank treats as an atom ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m), [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)). The documents **are** the ranks: eight of them (R0–R6, Rω), obtained by merging the two genuine cross-rank alignments — the projection substrate R1 (operator + axioms, co-defined through [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)) and the abstraction-quotient-and-tower R6 (collapse + lift, co-defined through [`Lift-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-lift-functor-lift--inst_crpt--inst_crpt)) — while the apparent observation-merge dissolved once remark-edges were excluded (it rested only on two object-remarks). The same phenomenon stated at several ranks (the horizontal-vertical duality at R0.6, R1.9.T7, R6.9; self-consistency at R0.10, Rω.5) is *several constructs* — ι-related, each owned by its rank's fiber.
+the next rank treats as an atom ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m), [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)). The documents **are** the ranks: eight of them (R0–R6, Rω), obtained by merging the two genuine cross-rank alignments — the projection substrate R1 (operator + axioms, co-defined through [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)) and the abstraction-quotient-and-tower R6 (collapse + reification, co-defined through [`Reify-F` (R6.2.D4)](CRPT_OMEGA_TOWER_R6.md#free-reification-functor-reify--inst_crpt--inst_crpt)) — while the apparent observation-merge dissolved once remark-edges were excluded (it rested only on two object-remarks). The same phenomenon stated at several ranks (the horizontal-vertical duality at R0.6, R1.9.T7, R6.9; self-consistency at R0.10, Rω.5) is *several constructs* — ι-related, each owned by its rank's fiber.
 
 *Proof.* (i) is definitional given [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate); decidability holds because each
 Source line names its primary anchor. (ii) H_S(c) = ⊤ in Spec-Sub means ker(ρ_spec, c)
@@ -888,7 +888,7 @@ content, so the boundary partitions nothing. (iii) is [`H_I` (R2.1.D2)](CRPT_OME
 siblings sharing a carrier are distinguishable iff their signatures differ — for sections,
 iff a stated criterion separates their membership; absent a criterion the boundary is
 unobservable, hence not a boundary. (iv) Spec-Sub is deterministic (ρ_spec is a function),
-so [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) applies verbatim. (v) is the Lift construction applied to Spec-Sub:
+so [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance) applies verbatim. (v) is the Reification construction applied to Spec-Sub:
 collapsing each fiber to an atom and re-presenting yields the next level — the tower's
 own architecture. ∎
 
@@ -919,17 +919,17 @@ not of the framework — deeper derivations create greater depth.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.8.T2 | `Rank-vs-Depth` | | **Novel** |
-**Synopsis:** The specification carries two canonical stratifications and they do not coincide: the **rank** structure R0–Rω (the eight document strata — unions of section-fibers, the Lift axis) and the **depth** stratification (derivation height in Spec-Sub — the fine axis). Neither refines the other: every rank spans many depths and every positive depth meets many ranks, and rank position is not monotone along anchor chains. The two are the spec-instance's instance of the theory's own two axes — tower level versus d_M — and their interaction is Inf-Dual applied to the specification itself: a rank's internal depth-span is horizontal data that the rank structure treats as a single atom. ("Level" is reserved for the Lift-tower iterates M_n and the AOI hierarchy, distinct from both.)
+**Synopsis:** The specification carries two canonical stratifications and they do not coincide: the **rank** structure R0–Rω (the eight document strata — unions of section-fibers, the Reification axis) and the **depth** stratification (derivation height in Spec-Sub — the fine axis). Neither refines the other: every rank spans many depths and every positive depth meets many ranks, and rank position is not monotone along anchor chains. The two are the spec-instance's instance of the theory's own two axes — tower level versus d_M — and their interaction is Inf-Dual applied to the specification itself: a rank's internal depth-span is horizontal data that the rank structure treats as a single atom. ("Level" is reserved for the Reification-tower iterates M_n and the AOI hierarchy, distinct from both.)
 
 **Source:** CRPT; from [`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
 
-*Novelty Note.* **Basis (credited):** [`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). **New:** The specification carries two canonical stratifications and they do not coincide: the rank stratification (derivation height in Spec-Sub — the depth axis) and the level structure R0–R6, Rω (unions of section-fibers — the Lift axis). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification) + [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). **New:** The specification carries two canonical stratifications and they do not coincide: the rank stratification (derivation height in Spec-Sub — the depth axis) and the level structure R0–R6, Rω (unions of section-fibers — the Reification axis). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 In Spec-Sub:
 
 **(i) Two stratifications.** The rank function r stratifies 𝒰_spec by derivation height
 ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)); the level structure R0–R6, Rω stratifies it as unions of
-section-fibers — the Lift reading of [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)(v).
+section-fibers — the Reification reading of [`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)(v).
 
 **(ii) They do not coincide, in either direction.** Every level contains constructs of
 many ranks (a level's carriers sit low; its derived theory climbs several ranks above
@@ -942,7 +942,7 @@ construction.
 **(iii) The relationship is Inf-Dual, self-applied.** A section's content above its
 carrier — its internal rank-span — is *horizontal* structure within the section-fiber.
 The level structure collapses each fiber to an atom and orders the atoms by subject
-([`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)(v)): exactly the Lift move, in which one level's horizontal
+([`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)(v)): exactly the Reification move, in which one level's horizontal
 (within-fiber, rank-spanning) structure becomes a single point of the next
 presentation stratum ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality)). Rank measures distance from the imports;
 level measures position in the tower of collapses. They are the specification's own

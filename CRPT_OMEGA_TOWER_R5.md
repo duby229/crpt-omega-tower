@@ -2109,7 +2109,7 @@ into the three-level AOI theory.
 
 ## R5.4 — NWF Horizon Partition
 
-*Purpose.* NWF Horizon Predicates and Six-Class Partition for ∞_M. This section lifts the three horizon predicates H_S, H_I, H_O from the convergent aspect ↓_M to the persistent aspect ∞_M, obtaining H_S*, H_I*, H_O*. The lifted predicates use only **asymptotic invariants** — bisimilarity ≈ ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)), persistent orbit equivalence ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), and the canonical period CPD ([`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)) — in place of CNF_M; they are therefore total on all of ∞_M under SC-4 and do **not** invoke PA-WN_top or any topological-limit fiber. Where PA-WN_top holds, ≃∞ coincides with the topological-limit fiber ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)), recovering the topological reading on that sub-class. The resulting NWF six-class partition A*–F* mirrors the convergent-aspect partition, with Class F* again provably empty.*
+*Purpose.* NWF Horizon Predicates and Six-Class Partition for ∞_M. This section reifies the three horizon predicates H_S, H_I, H_O from the convergent aspect ↓_M to the persistent aspect ∞_M, obtaining H_S*, H_I*, H_O*. The reified predicates use only **asymptotic invariants** — bisimilarity ≈ ([`Bisim` (R1.1.D6)](CRPT_OMEGA_TOWER_R1.md#bisimulation)), persistent orbit equivalence ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)), and the canonical period CPD ([`CPD` (R3.5.D1)](CRPT_OMEGA_TOWER_R3.md#co-projection-depth-cpd)) — in place of CNF_M; they are therefore total on all of ∞_M under SC-4 and do **not** invoke PA-WN_top or any topological-limit fiber. Where PA-WN_top holds, ≃∞ coincides with the topological-limit fiber ([`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)), recovering the topological reading on that sub-class. The resulting NWF six-class partition A*–F* mirrors the convergent-aspect partition, with Class F* again provably empty.*
 
 
 The six-class partition of R2.2 covers μT_{ρ,M}. The following covers νT_{ρ,M}.
@@ -2119,9 +2119,9 @@ All proofs in this section are self-contained.
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D1 | `H_S*` | H_S*(x) | **Novel** |
-**Synopsis:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. This is the persistent-aspect lifting of H_S, replacing the NFC fiber with the asymptotic (ω-limit) fiber — total on all of ∞_M, with no appeal to PA-WN_top.
+**Synopsis:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. This is the persistent-aspect reification of H_S, replacing the NFC fiber with the asymptotic (ω-limit) fiber — total on all of ∞_M, with no appeal to PA-WN_top.
 
-**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-aspect lifting via [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence).
+**Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s); persistent-aspect reification via [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence).
 
 *Novelty Note.* **Basis (credited):** [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence). **New:** The NWF Structural Horizon H_S*(x) for persistent elements detects an asymptotic co-sibling: H_S*(x) = ⊤ when x has a non-bisimilar element y whose one-step image shares x's persistent orbit class ≃∞. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
@@ -2134,7 +2134,7 @@ H_S*(x) :⟺ ∃y ∈ ∞_M : y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D2 | `H_I*` | H_I*(x) | **Novel** |
-**Synopsis:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. This is the persistent-aspect lifting of H_I, stated with asymptotic invariants only.
+**Synopsis:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. This is the persistent-aspect reification of H_I, stated with asymptotic invariants only.
 
 **Source:** CRPT; from [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon).
 

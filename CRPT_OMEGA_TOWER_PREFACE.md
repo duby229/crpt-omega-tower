@@ -10,7 +10,7 @@ This document is the official **Preface** to the CRPT ω-Tower Specification (CR
 
 **CRPT** is an acronym for the **Compositional Recursive Projection Theory**—a unified mathematical framework for understanding how *systems* exhibit internal structure through *projection* and *observation*.
 
-The central insight: Any computational or logical system can be decomposed into layers, each layer a "level" of the tower, where each level is a **CRPT instance** and each level is built from the previous by a **Lift operator** that introduces new complexity.
+The central insight: Any computational or logical system can be decomposed into layers, each layer a "level" of the tower, where each level is a **CRPT instance** and each level is built from the previous by a **Reification operator** that introduces new complexity.
 
 ### Core Intuition
 
@@ -25,9 +25,9 @@ CRPT answers: Two states are observationally equivalent (≃_M) if no finite red
 
 ### The Tower Insight
 
-But here's the key: Once you have the notion of observable equivalence, you can **abstract it**. Instead of asking "what can we observe in M?", ask "what are all the possible observables in M?" Those observables form a new universe the query signature, which is itself a **instance** (the abstract instance). This new instance is Lift(M).
+But here's the key: Once you have the notion of observable equivalence, you can **abstract it**. Instead of asking "what can we observe in M?", ask "what are all the possible observables in M?" Those observables form a new universe the query signature, which is itself a **instance** (the abstract instance). This new instance is Reify(M).
 
-Repeat: Lift(Lift(M)) is another instance, introducing yet more layers. The sequence M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ... is the **ω-tower**.
+Repeat: Reify(Reify(M)) is another instance, introducing yet more layers. The sequence M_0, M_1 = Reify(M_0), M_2 = Reify(M_1), ... is the **ω-tower**.
 
 **Key property:** The tower is **infinite**, but its structure is **uniform**. Each level follows the same rules. This is why ω (omega) appears in the name—the tower has an infinite sequence.
 
@@ -136,32 +136,32 @@ R6 defines the **Collapse operator**—given an instance M, create a new (smalle
 
 **Key theorem:** Collapse is functorial, meaning it respects instance homomorphisms (if Φ: M₁ → M₂ is a homomorphism, then Collapse(M₁) → Collapse(M₂) is too).
 
-Moreover, Collapse has a **left adjoint** – and that adjoint is (roughly) the **Lift operator** defined in R6.
+Moreover, Collapse has a **left adjoint** – and that adjoint is (roughly) the **Reification operator** defined in R6.
 
 **Authority:** This is a self-application — the categorical structure is *derived from* CRPT's own recursive-projection machinery, not imported. Mac Lane [1998] supplies only the standard names for the structures CRPT produces.
 
 ---
 
-### R1.11. Tower Construction: R6 (The Lift Operator & M_n)
+### R1.11. Tower Construction: R6 (The Reification Operator & M_n)
 
 **Purpose:** Formalizes the key operation that generates the tower.
 
-R6 defines **Lift(M)**, the operator that takes an instance M and produces a "lifted" version with more structure:
+R6 defines **Reify(M)**, the operator that takes an instance M and produces a "reified" version with more structure:
 
 1. Extract the set the query signature of all observable queries (abstract the instance)
 2. Build FMA(Q_M), the free monoidal algebra over the query signature (free structure with no constraint except monoidal laws)
-3. Relax the constraints to get Lift(M): a new CRPT instance where all queries become first-class elements, accessible as part of the next level
+3. Relax the constraints to get Reify(M): a new CRPT instance where all queries become first-class elements, accessible as part of the next level
 
-The **tower sequence** is: M_0, M_1 = Lift(M_0), M_2 = Lift(M_1), ...
+The **tower sequence** is: M_0, M_1 = Reify(M_0), M_2 = Reify(M_1), ...
 
 **Key theorems:**
 - Tower is **infinite in height**
 - Query signature is **invariant** (Q_M_n = Q_M_0 for all n)
-- Lift is a **determined operation** (Lift-Mech: the mechanics are specified precisely)
+- Reify is a **determined operation** (Reification-Mech: the mechanics are specified precisely)
 
 **Also in R6:** The **horizontal-vertical duality**, which says that the tower structure (vertical: levels stacking) is dual to the instance algebra structure (horizontal: homomorphisms between instances at the same level).
 
-**Authority:** Lift construction is novel to CRPT, grounded in free algebra constructions (Def 1.1 in Mac Lane [1998] §XI.1).
+**Authority:** Reification construction is novel to CRPT, grounded in free algebra constructions (Def 1.1 in Mac Lane [1998] §XI.1).
 
 ---
 
@@ -180,7 +180,7 @@ The projection operator ρ_CRPT extracts immediate dependencies: the direct prer
 **Key insights:**
 - CRPT is **acyclic** (no circular dependencies in proofs)
 - CRPT is **pure well-founded** (no infinite proof chains)
-- Rω is the **fixed point** of Lift: Lift(Rω) ≅ Rω (self-application is self-contained)
+- Rω is the **fixed point** of Reify: Reify(Rω) ≅ Rω (self-application is self-contained)
 
 **Interpretation:** This is the deepest claim CRPT makes. It's saying that the formal theory can observe itself as an instance. This is analogous to Gödel's self-reference in logic, but for the tower architecture rather than for truth/provability.
 

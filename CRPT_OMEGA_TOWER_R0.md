@@ -131,11 +131,11 @@ then I(z) is determined by [z]_{≃_π}, so z ≃_π x ⟹ I(z) = I(x). ∎
 (d) Follows from (c): any I witnessing unobservability at x fails to be constant on
 L_π(x), so the witness must be in L_π(x). ∎
 
-### Lift Monotonicity
+### Reification Monotonicity
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.1.T2 | `Lift-Mono` | | **Imported** |
-**Synopsis:** When one projection system refines another (its fibers are finer), the preimage map is monotone: coarser observability means larger fibers means more preimages. This is the order-theoretic foundation for the tower construction, where each lift level has a finer fiber structure than the level below.
+| **Theorem** | R0.1.T2 | `Reify-Mono` | | **Imported** |
+**Synopsis:** When one projection system refines another (its fibers are finer), the preimage map is monotone: coarser observability means larger fibers means more preimages. This is the order-theoretic foundation for the tower construction, where each reification level has a finer fiber structure than the level below.
 
 **Source:** Birkhoff [1940] *Lattice Theory* — monotonicity of preimage under equivalence refinement.
 
@@ -632,7 +632,7 @@ idempotence condition).*
 
 ---
 
-## R0.5 — Universal Inf-Dual: Lift and Tower Meta-Theorem
+## R0.5 — Universal Inf-Dual: Reification and Tower Meta-Theorem
 
 *The projection map π and its associated fiber structure interact with the
 tower construction through a precise duality: horizontal infinity (non-trivial
@@ -641,17 +641,17 @@ dual manifestations of the same underlying structure, exchanging roles at
 consecutive tower levels. This section states and proves the universal version
 of this duality.*
 
-### Tower Lift of a Projection System
+### Tower Reification of a Projection System
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.5.D1 | `TowerLift` | Lift(Π) | **Novel** |
-**Synopsis:** The Universal Tower Lift construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. This is the universal template for the CRPT Lift operator defined concretely in R6.
+| **Definition** | R0.5.D1 | `TowerReify` | Reify(Π) | **Novel** |
+**Synopsis:** The Universal Tower Reification construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. This is the universal template for the CRPT Reification operator defined concretely in R6.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence); free-monoid left-strip construction.
 
-*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence). **New:** The Universal Tower Lift construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence). **New:** The Universal Tower Reification construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-Given Π = (𝒰, π, →_σ), the *tower lift* Lift(Π) = (𝒰', π', →_{σ'}) is:
+Given Π = (𝒰, π, →_σ), the *tower reification* Reify(Π) = (𝒰', π', →_{σ'}) is:
 ```
 𝒰'       :=  { a₁ · a₂ · … · aₙ | n ≥ 1, aᵢ ∈ 𝒰/≃_π }   [finite non-empty
                                                                words over fiber
@@ -669,22 +669,22 @@ The orbit depth d_{π'}(a₁ · … · aₙ) = n − 1.
 | **Theorem** | R0.5.T1 | `Inf-Dual-U` | | **Novel** |
 **Synopsis:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. This is the universal form of the CRPT tower's horizontal-vertical duality.
 
-**Source:** CRPT; from [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system).
+**Source:** CRPT; from [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system).
 
-*Novelty Note.* **Basis (credited):** [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system). **New:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system). **New:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Let Π have a tower lift Lift(Π). Then:*
+*Let Π have a tower reification Reify(Π). Then:*
 
 *(a) Horizontal → Vertical: If x ∈ 𝒰 has |L_π(π(x))| = ∞ (infinite horizontal
-branching in the fiber), then in Lift(Π), formal compositions over x's fiber
-class have unbounded π'-depth — vertical infinity in Lift(Π).*
+branching in the fiber), then in Reify(Π), formal compositions over x's fiber
+class have unbounded π'-depth — vertical infinity in Reify(Π).*
 
 *(b) Vertical → Horizontal: If y ∈ Pers(π) (orbit-non-terminating in Π —
-vertical infinity), then in Lift(Π), the image of y's orbit encodes as a
+vertical infinity), then in Reify(Π), the image of y's orbit encodes as a
 sequence of fiber-representative atoms that are horizontally related by →_{σ'}
-— horizontal structure in Lift(Π).*
+— horizontal structure in Reify(Π).*
 
-*(c) The exchange is an involution up to tower isomorphism: Lift(Lift(Π))
+*(c) The exchange is an involution up to tower isomorphism: Reify(Reify(Π))
 recovers the horizontal structure of Π at one level up.*
 
 *Proof.*
@@ -693,29 +693,29 @@ An n-fold composition of distinct atoms has π'-depth n − 1. Infinite fiber
 implies unbounded depth.
 
 (b) y ∈ Pers(π): the orbit (y, π(y), π²(y), …) is an infinite sequence. In
-Lift(Π), encode this as the infinite sequence of atoms (ι(y), ι(π(y)), …) where
+Reify(Π), encode this as the infinite sequence of atoms (ι(y), ι(π(y)), …) where
 ι : 𝒰 → 𝒰/≃_π maps each element to its fiber class. Consecutive atoms are
 related by →_{σ'} (by definition of →_{σ'} as the →_σ-induced relation on
 consecutive fiber representatives). This gives an infinite →_{σ'}-chain —
 horizontal structure.
 
-(c) By [`Lift-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#lift-quotient-invariant) below, the quotient 𝒰/≃_π is preserved under
-tower lift. Double application recovers the original quotient structure. ∎
+(c) By [`Reify-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#reification-quotient-invariant) below, the quotient 𝒰/≃_π is preserved under
+tower reification. Double application recovers the original quotient structure. ∎
 
-### Lift Quotient Invariant
+### Reification Quotient Invariant
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T2 | `Lift-Quot-Inv` | | **Novel** |
-**Synopsis:** The query signature — the abstraction quotient consisting of fiber-equivalence classes — is invariant under the Tower Lift: the fiber structure of the lifted system is isomorphic to the fiber structure of the original. This universal theorem is the foundation for the NFC Tower Invariance theorem proved concretely in R6.7.
+| **Theorem** | R0.5.T2 | `Reify-Quot-Inv` | | **Novel** |
+**Synopsis:** The query signature — the abstraction quotient consisting of fiber-equivalence classes — is invariant under the Tower Reification: the fiber structure of the reified system is isomorphic to the fiber structure of the original. This universal theorem is the foundation for the NFC Tower Invariance theorem proved concretely in R6.7.
 
-**Source:** CRPT; from [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system).
+**Source:** CRPT; from [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system).
 
-*Novelty Note.* **Basis (credited):** [`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system). **New:** The query signature — the abstraction quotient consisting of fiber-equivalence classes — is invariant under the Tower Lift: the fiber structure of the lifted system is isomorphic to the fiber structure of the original. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system). **New:** The query signature — the abstraction quotient consisting of fiber-equivalence classes — is invariant under the Tower Reification: the fiber structure of the reified system is isomorphic to the fiber structure of the original. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*𝒰/≃_π ≅ 𝒰'/≃_{π'}: the abstraction quotient is invariant under tower lift.
+*𝒰/≃_π ≅ 𝒰'/≃_{π'}: the abstraction quotient is invariant under tower reification.
 The isomorphism is canonical: ι([x]_{≃_π}) ↦ [ι([x]_{≃_π})]_{≃_{π'}}.*
 
-*Proof.* Fiber representatives of Π become atoms of Lift(Π). The quotient map
+*Proof.* Fiber representatives of Π become atoms of Reify(Π). The quotient map
 sends each atom to its ≃_{π'}-class. Since distinct atoms in 𝒰' correspond to
 distinct ≃_π-classes in 𝒰, the map is a bijection. It preserves the projection
 structure by construction of π'. ∎
@@ -726,15 +726,15 @@ structure by construction of π'. ∎
 | **Theorem** | R0.5.T3 | `CRPT-InfDual` | | **Novel** |
 **Synopsis:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality.
 
-**Source:** CRPT; from [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
+**Source:** CRPT; from [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
-*Novelty Note.* **Basis (credited):** [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*The CRPT Lift construction (`Lift-Def` R6.5.D2) with free monoid algebra
-FMA(Q_M), projection ρ_{Lift(M)}, and embedding ι_M is the canonical realization of
-[`TowerLift` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-lift-of-a-projection-system) for the CRPT substrate. [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) is the
+*The CRPT Reification construction (`Reify-Def` R6.5.D2) with free monoid algebra
+FMA(Q_M), projection ρ_{Reify(M)}, and embedding ι_M is the canonical realization of
+[`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system) for the CRPT substrate. [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) is the
 CRPT instance of [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual). [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) is the
-CRPT instance of [`Lift-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#lift-quotient-invariant).*
+CRPT instance of [`Reify-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#reification-quotient-invariant).*
 
 ---
 

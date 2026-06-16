@@ -821,7 +821,7 @@ complete-classifier level ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnw
 
 ## R3.5 — Projection Depth and Inversion Horizon
 
-*Purpose.* Inversion Horizon and Canonical Period. This section introduces the inversion horizon (the boundary at which a projection orbit 'turns around'), the canonical period CPD for periodic persistent orbits, and the canonical inversion horizon CIH. These notions prepare the ground for the NWF-extended Lift* of R6.8.*
+*Purpose.* Inversion Horizon and Canonical Period. This section introduces the inversion horizon (the boundary at which a projection orbit 'turns around'), the canonical period CPD for periodic persistent orbits, and the canonical inversion horizon CIH. These notions prepare the ground for the NWF-extended Reify* of R6.8.*
 
 
 ### PD-3: Depth Monotonicity

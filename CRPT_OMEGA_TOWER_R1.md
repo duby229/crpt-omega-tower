@@ -292,7 +292,7 @@ forward and backward →_ρ-steps. This makes ≈ the canonical boundary between
 is **discernible** (x ≉ y: some reduction path distinguishes them) and what is
 **indiscernible** (x ≈ y: no reduction path distinguishes them) within a substrate.
 Every subsequent CRPT construct — horizons, the six-class partition, the observer
-triple, the lift — can be understood as characterizing the architecture of
+triple, the reification — can be understood as characterizing the architecture of
 discernibility induced by ≈ and ρ_M.
 
 ### The Minimal Interpretation of CRPT
@@ -709,9 +709,9 @@ PA-Reach is fundamentally about what the recursive projection operator ρ_M can 
 1. **Observer Extraction Principle:** PA-Reach enables the observable triple (R3.1) to extract finite observables because recursive projection reaches the asymptotic destination — the finite canonical descriptor of infinite objects, presented by its recurrent cycle or limit.
 2. **Aspect Connectivity (derived, not primitive):** The fact that convergent elements can reach persistent aspects follows as a consequence of the aspect partition definition (R1.9) combined with PA-Reach: the persistent aspect is defined as ∞_M = {x | ∞_M - orbit}, and PA-Reach guarantees this aspect has well-characterized recursive projection structure.
 3. **Gateway (*derived consequence*):** The Gateway definition (R3.2.D1) is compatible with PA-Reach: elements with →_σ-paths to ∞_M are precisely those whose fusion operator finds a persistent element (which PA-Reach ensures exists and is recursively characterized).
-4. **Tower Construction:** PA-Reach enters critical proofs in R6 — the Lift/Tower construction (R6.5–R6.7) and horizon inheritance ([`Hor-Lift` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-lift)). The tower's ability to collapse horizon-characterized fibers into atoms depends on PA-Reach: it guarantees that the horizons being collapsed are recursively determined, not ad-hoc equivalences.
+4. **Tower Construction:** PA-Reach enters critical proofs in R6 — the Reification/Tower construction (R6.5–R6.7) and horizon inheritance ([`Hor-Reify` (R6.5.T2)](CRPT_OMEGA_TOWER_R6.md#horizon-inheritance-under-reification)). The tower's ability to collapse horizon-characterized fibers into atoms depends on PA-Reach: it guarantees that the horizons being collapsed are recursively determined, not ad-hoc equivalences.
 
-*Theorems using PA-Reach:* `Asp-Conn` (R3.2.T1 — aspect connectedness as projection property), `Hor-Lift` (R6.5.T2 — horizon inheritance under Lift, proved using PA-Reach on ρ_M), `Inf-Dual` (R1.9.T7 — infinity duality as a consequence of projection reachability).
+*Theorems using PA-Reach:* `Asp-Conn` (R3.2.T1 — aspect connectedness as projection property), `Hor-Reify` (R6.5.T2 — horizon inheritance under Reification, proved using PA-Reach on ρ_M), `Inf-Dual` (R1.9.T7 — infinity duality as a consequence of projection reachability).
 
 ### PA-Reach Closes the Reachability Gap: Observer Extraction Principle
 | Type | Label | Tag | Notation | Status |
@@ -2686,7 +2686,7 @@ Elements can be:
 
 **Why σ-infinity stays within a single aspect:** An element x ∈ the normal-form fiber NFC_M(f) can have infinite →_σ-successors, but ALL those successors have the same ρ-fate: they all reach f under iteration of ρ_M. The σ-branching stays internal to the fiber; it does not cause escape to a different abstraction level.
 
-**Tower perspective:** By the Information Loss Theorem (R6.5), when Lift(M) is constructed, the entire fiber the normal-form fiber NFC_M(f) — including all its σ-internal structure — is collapsed to a single atom ι_M(the normal-form fiber NFC_M(f)) at the next tower level. The horizontal infinity of σ-structure is invisible to the vertical tower; it is not reflected in the aspect classification at higher levels.
+**Tower perspective:** By the Information Loss Theorem (R6.5), when Reify(M) is constructed, the entire fiber the normal-form fiber NFC_M(f) — including all its σ-internal structure — is collapsed to a single atom ι_M(the normal-form fiber NFC_M(f)) at the next tower level. The horizontal infinity of σ-structure is invisible to the vertical tower; it is not reflected in the aspect classification at higher levels.
 
 **Why both dimensions matter:** The two-aspect partition (↓_M ∐ ∞_M) captures the essential classification for the ABSTRACT TOWER (vertical dimension). The σ-structure (horizontal dimension) enriches the CONCRETE FIBER within each abstraction level. Together, they give the complete picture: vertical termination (aspects) × horizontal structure (fibers). Neither is a "third aspect"—they are orthogonal dimensions of the instance's structure.
 
@@ -2702,46 +2702,46 @@ Elements can be:
 | **Theorem** | R1.9.T7 | `Inf-Dual` | | **Novel** |
 **Synopsis:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. An instance with no persistent elements necessarily has trivial fiber structure.
 
-**Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
+**Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
-*Novelty Note.* **Basis (credited):** [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m). **New:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *Three homes of the duality.* This is the **instance-level statement**; its universal
 template is R0.6, and its tower-level theory is R6.9 — three distinct constructs in
 three strata, ι-related across levels, each owned by its stratum's section.
 
-Let M satisfy PA-WN + PA-Conf, and let Lift(M) be its free lift ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m)). Then:
+Let M satisfy PA-WN + PA-Conf, and let Reify(M) be its free reification ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)). Then:
 
-**(i) Horizontal infinity in M maps to vertical infinity in Lift(M):**
+**(i) Horizontal infinity in M maps to vertical infinity in Reify(M):**
 If x ∈ ↓_M ∩ (⋃_{f ∈ Fix(ρ_M)} G(f)) where G(f) = {y ∈ the normal-form fiber NFC_M(f) | ∃ a σ-path from y visiting infinitely many distinct ≃_M-classes} (elements whose fiber opens onto an infinite atom supply), then the depths of the compositions are unbounded:
 ```
-sup{ d_{Lift(M)}(t) | t is a composition encoding x's σ-successors } = ∞
+sup{ d_{Reify(M)}(t) | t is a composition encoding x's σ-successors } = ∞
 ```
-That is: if x has infinite horizontal structure at level M, the lifting process creates terms in Lift(M) with arbitrarily large abstraction depth.
+That is: if x has infinite horizontal structure at level M, the reification process creates terms in Reify(M) with arbitrarily large abstraction depth.
 
 **(ii) Vertical infinity in M remains vertical infinity in the limit tower:**
 If x ∈ ∞_M, then x remains in the persistent aspect at every tower level: ∞_M ⊆ ∞_{Mₙ} for all n ≥ 1 — no tower level converts a persistent element into a convergent one.
 
 **(iii) Depth reset at abstraction: The complete horizontal structure collapses:**
-For any f ∈ Fix(ρ_M), when the fiber the normal-form fiber NFC_M(f) is lifted as an atomic element to Lift(M):
+For any f ∈ Fix(ρ_M), when the fiber the normal-form fiber NFC_M(f) is reified as an atomic element to Reify(M):
 ```
-d_{Lift(M)}(ι_M(NFC_M(f))) = 0
+d_{Reify(M)}(ι_M(NFC_M(f))) = 0
 ```
 regardless of whether elements within f had infinite σ-structure. The entire horizontal infinity of the normal-form fiber NFC_M(f) is invisible to the vertical tower at level n+1.
 
 **(iv) The duality stated as transformation:**
 - **At level Mₙ:** Elements in ↓_{Mₙ} with infinite σ-structure within a fiber f are classified as Class C (horizon points)
-- **At level Mₙ₊₁:** The fiber f becomes an atom ι_Mₙ(f) with depth 0, but σ-composition with other atoms creates new elements with depth 1, 2, ... in Lift(Mₙ)
+- **At level Mₙ₊₁:** The fiber f becomes an atom ι_Mₙ(f) with depth 0, but σ-composition with other atoms creates new elements with depth 1, 2, ... in Reify(Mₙ)
 - **The mapping:** Horizontal σ-structure of fiber f in Mₙ ↦ Horizontal σ-structure among fiber-atoms {ι_Mₙ(f) · ι_Mₙ(f')} in Mₙ₊₁
 - **Net effect:** The σ-infinity of ONE fiber at level Mₙ becomes the (potentially infinite) depth of multi-fiber compositions at level Mₙ₊₁
 
-*Proof.* (Parts (i) and (iv) reference the Lift construction of R6.4; see [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m) for the free monoidal algebra FMA(Q_M) and the last-atom-strip reduction ρ_{Lift(M)} (strip the rightmost atom each step).)
+*Proof.* (Parts (i) and (iv) reference the Reification construction of R6.4; see [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) for the free monoidal algebra FMA(Q_M) and the last-atom-strip reduction ρ_{Reify(M)} (strip the rightmost atom each step).)
 
-(i) Let y ∈ G(f): a σ-path from y visits infinitely many distinct ≃_M-classes [a₁], [a₂], … (the hypothesis). By construction of Lift(M) ([`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m)), each visited class maps to an atom ι_M([aᵢ]) ∈ FMA(Q_M), and distinct classes yield distinct atoms — so the σ-path supplies an infinite atom stock. For any n ∈ ℕ form the n-fold composition t_n := ι_M([a₁]) · ι_M([a₂]) · ... · ι_M([aₙ]) ∈ FMA(Q_M) from the first n classes visited. The reduction ρ_{Lift(M)} removes the last atom at each step: ρ_{Lift(M)}(t_n) = ι_M([a₁]) · ... · ι_M([a_{n−1}]), so d_{Lift(M)}(t_n) = n − 1. As n → ∞, d_{Lift(M)}(t_n) → ∞: the supremum of the depths is ∞. ✓
+(i) Let y ∈ G(f): a σ-path from y visits infinitely many distinct ≃_M-classes [a₁], [a₂], … (the hypothesis). By construction of Reify(M) ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)), each visited class maps to an atom ι_M([aᵢ]) ∈ FMA(Q_M), and distinct classes yield distinct atoms — so the σ-path supplies an infinite atom stock. For any n ∈ ℕ form the n-fold composition t_n := ι_M([a₁]) · ι_M([a₂]) · ... · ι_M([aₙ]) ∈ FMA(Q_M) from the first n classes visited. The reduction ρ_{Reify(M)} removes the last atom at each step: ρ_{Reify(M)}(t_n) = ι_M([a₁]) · ... · ι_M([a_{n−1}]), so d_{Reify(M)}(t_n) = n − 1. As n → ∞, d_{Reify(M)}(t_n) → ∞: the supremum of the depths is ∞. ✓
 
 (ii) By [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant): Q_{Mₙ₊₁} = Q_{Mₙ} (abstraction quotient invariant), so the fixpoint stock is tower-invariant. An element reaching no fixpoint at level Mₙ reaches none at level Mₙ₊₁; hence x ∈ ∞_M lies in ∞_{Mₙ} at every level — the persistent aspect persists up the tower. ✓
 
-(iii) By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics): Every fixpoint of Mₙ maps to depth 0 in Lift(Mₙ). This holds independent of internal structure. ✓
+(iii) By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics): Every fixpoint of Mₙ maps to depth 0 in Reify(Mₙ). This holds independent of internal structure. ✓
 
 (iv) Combining (i)–(iii): At level Mₙ, a fiber f with infinite σ-structure has elements that compose into terms of unbounded depth at level Mₙ₊₁ (by (i)). Yet each fiber — including its infinite σ-structure — collapses to a single depth-0 atom at level Mₙ₊₁ (by (iii)). The infinite σ-structure at level Mₙ is thus not lost but re-encoded: the composition of atoms from distinct fibers at Mₙ₊₁ recreates a new horizontal σ-dimension among those atoms, and the depth of their compositions constitutes the new vertical structure. By (ii), any element that was vertically infinite at Mₙ remains so at Mₙ₊₁. Therefore horizontal infinity at one level becomes vertical infinity at the next, completing the duality. ✓ ∎
 
@@ -2761,20 +2761,20 @@ regardless of whether elements within f had infinite σ-structure. The entire ho
 This explains why:
 - **Aspects capture vertical infinity:** The ↓_M/∞_M partition asks whether x eventually reaches fixpoint under ρ-iteration (termination question at one level).
 - **Horizon structure captures the transition:** The H_S/H_I classification identifies which elements are non-injective or ambiguous under the collapse — precisely those whose fiber has complex σ-structure.
-- **The tower mediates:** Lifting transforms one manifestation of infinity into another.
+- **The tower mediates:** Reification transforms one manifestation of infinity into another.
 
 ### Inf-Dual Dependency Note
 
 | Type | Label | Tag | Notation | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R1.9.R8 | `InfDual-DepNote` | | **Derived** |
-**Synopsis:** Dependency note: Inf-Dual's proof consumes the R6 Lift apparatus (Lift-Def, Fix-Bas, NFC-TInv); the dependency is forward but acyclic, so the anchor structure stays well-founded.
+**Synopsis:** Dependency note: Inf-Dual's proof consumes the R6 Reification apparatus (Reify-Def, Fix-Bas, NFC-TInv); the dependency is forward but acyclic, so the anchor structure stays well-founded.
 
-**Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m).
+**Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
-*Derivation:* composed from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m); no content beyond the composition.
+*Derivation:* composed from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m); no content beyond the composition.
 
-[`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) uses [`Lift-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-lift-of-m),
+[`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) uses [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m),
 [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics), and [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant). This dependency is non-circular:
 R6.4 does not depend on [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). The placement in R1.9 is expository,
 while proof dependencies remain fully internal to this anchor.

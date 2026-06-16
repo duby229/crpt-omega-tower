@@ -4,7 +4,7 @@
 **Generated from:** the Source lines of the document set; regenerate whenever constructs are added or moved.  
 **Constructs:** 558 · **Primitives (depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
 
-The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · R1 projection substrate (merged: operator+axioms) · R2 horizon/classification · R3 observer · R4 instance algebra · R5 persistent invariants · R6 abstraction-quotient & tower (merged: collapse+lift) · Rω self-application. Remarks are excluded from the rank-bearing anchor graph ([`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate)); *depth* is the finer derivation-height measure ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)).
+The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · R1 projection substrate (merged: operator+axioms) · R2 horizon/classification · R3 observer · R4 instance algebra · R5 persistent invariants · R6 abstraction-quotient & tower (merged: collapse+reification) · Rω self-application. Remarks are excluded from the rank-bearing anchor graph ([`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate)); *depth* is the finer derivation-height measure ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)).
 
 | Section | Title | Size | Internal | Roots | Depth span |
 |---|---|---:|---:|---:|---|
@@ -12,7 +12,7 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R0.2 | Universal Orbit Fate Classification | 6 | 4 | 0 | 0–3 |
 | R0.3 | Universal Horizon Predicates | 7 | 6 | 1 | 1–3 |
 | R0.4 | Universal Boolean Stratification | 4 | 3 | 1 | 2–4 |
-| R0.5 | Universal Inf-Dual: Lift and Tower Meta-Theorem | 4 | 3 | 1 | 1–3 |
+| R0.5 | Universal Inf-Dual: Reification and Tower Meta-Theorem | 4 | 3 | 1 | 1–3 |
 | R0.6 | Universal Horizontal-Vertical Duality | 3 | 2 | 1 | 1–2 |
 | R0.7 | Universal SOL Necessity | 3 | 1 | 0 | 0–1 |
 | R0.8 | Universal Stability Classification | 3 | 2 | 1 | 1–3 |
@@ -55,15 +55,15 @@ The eight **ranks** are the documents (R0–R6, Rω): R0 universal framework · 
 | R6.2 | CRPT's Own Structure is Categorical | 11 | 3 | 5 | 0–6 |
 | R6.3 | The CRPT Functor and Tower Structure | 8 | 6 | 2 | 2–5 |
 | R6.4 | Free Monoidal Algebra and Canonical Projection | 5 | 1 | 0 | 0–1 |
-| R6.5 | The Lift Operator | 9 | 7 | 2 | 1–4 |
-| R6.6 | PA-* Preservation under Lift | 5 | 3 | 2 | 1–2 |
+| R6.5 | The Reification Operator | 9 | 7 | 2 | 1–4 |
+| R6.6 | PA-* Preservation under Reification | 5 | 3 | 2 | 1–2 |
 | R6.7 | Tower Sequence and Faithful Embedding | 6 | 3 | 2 | 0–4 |
-| R6.8 | NWF-Extended Lift* | 4 | 2 | 2 | 2–6 |
+| R6.8 | NWF-Extended Reify* | 4 | 2 | 2 | 2–6 |
 | R6.9 | Horizontal-Vertical Duality | 15 | 7 | 8 | 1–5 |
 | R6.10 | The Tower as a Strict ω-Category | 6 | 2 | 1 | 0–3 |
 | R6.11 | Native Framework Validation and WF Specialization | 5 | 2 | 3 | 1–5 |
 | R6.12 | Fractal Structure of the CRPT Tower | 5 | 3 | 1 | 0–6 |
-| R6.13 | The Reduction Structure of Lift(M) | 7 | 2 | 5 | 1–5 |
+| R6.13 | The Reduction Structure of Reify(M) | 7 | 2 | 5 | 1–5 |
 | Rω.1 | CRPT as Its Own Projection System | 2 | 1 | 1 | 1–2 |
 | Rω.2 | Self-Horizon Classification | 1 | 0 | 1 | 2–2 |
 | Rω.3 | Rank Ordering m_CRPT | 1 | 0 | 1 | 2–2 |

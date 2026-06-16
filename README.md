@@ -3,7 +3,7 @@
 A self-contained formal development of **CRPT** (Compositional Recursive Projection Theory):
 a projection-axiom framework over a two-aspect substrate (convergent ↓_M and persistent
 ∞_M), with canonical-form theory, horizon classification, an observer architecture, instance
-algebra, a categorical self-structure, the Lift/Tower construction, and a self-application
+algebra, a categorical self-structure, the Reification/Tower construction, and a self-application
 level (Rω) in which the theory is applied to itself.
 
 ## Status
@@ -15,7 +15,7 @@ Self-Sectioning theory (Rω.8) reads the spec as a pure-WF CRPT instance whose s
 fibers of the Source-anchor projection, with boundary soundness decided by the theory's own
 horizon predicates and reprise sections emptied by `F=∅`; the section set is re-drawn
 accordingly (new topology-interface section R1.7; R3.8 retired; R4.5's category laws proved;
-Lift-sibling criteria stated), labels are normalized to the fiber structure, every
+Reification-sibling criteria stated), labels are normalized to the fiber structure, every
 cross-reference is a validated hyperlink, and a final correctness audit supplied all missing
 proofs, sources, and synopses. rc4 derived the observation labelling from PA-Prod, restated
 PA-Reach as its meaning with realization theorems, and resolved the two-mode question. rc3

@@ -47,10 +47,10 @@
    - R5.1–R5.2: Quotients, free constructions
 6. **R6** (30 min) – Collapse and functoriality
    - R6.1–R6.2: Collapse operator definition and properties
-   - R6.T1–T3: Collapse is functor, has adjoint (sketch of Lift connection)
-7. **R6** (45 min) – Tower and Lift
+   - R6.T1–T3: Collapse is functor, has adjoint (sketch of Reification connection)
+7. **R6** (45 min) – Tower and Reification
    - R6.4: Free monoidal algebra (FMA) and tower definition
-   - R6.5: Lift operator mechanics
+   - R6.5: Reification operator mechanics
    - R6.T1–T3: Tower properties (infinite height, invariant queries, mechanics)
    - R6.6: Horizontal-vertical duality
 8. **Rω** (30 min) – Meta-application
@@ -66,7 +66,7 @@ After each level, ask:
 - **R1:** What are the PA-* axioms and why are they independent?
 - **R2–R3:** Why do horizons matter? What is the geometric interpretation of the six-class partition?
 - **R4–R5:** How does instance homomorphism preserve structure?
-- **R6:** Why is Collapse functorial? What does the adjoint (Lift) do?
+- **R6:** Why is Collapse functorial? What does the adjoint (Reification) do?
 - **R6:** Why is the tower infinite? What makes queries invariant?
 - **Rω:** Is CRPT internally consistent? What is the fixed-point interpretation?
 
@@ -90,20 +90,20 @@ After each level, ask:
    - R4.T1–T3: Categorical properties
 4. **R6** (20 min) – *careful read*
    - R6.1: Collapse operator definition
-   - R6.T1–T3: Functoriality and adjoint to Lift
-   - This is where R6's Lift emerges as the left adjoint
+   - R6.T1–T3: Functoriality and adjoint to Reification
+   - This is where R6's Reification emerges as the left adjoint
 5. **R6** (20 min) – *skim tower def, focus on mechanics*
    - R6.4.D1: Free monoidal algebra (reference to Mac Lane)
-   - R6.4.D3: Tower definition M_n = Lift^n(M_0)
-   - R6.5.D1: Lift operator as adjoint to Collapse (connecting to R6)
+   - R6.4.D3: Tower definition M_n = Reify^n(M_0)
+   - R6.5.D1: Reification operator as adjoint to Collapse (connecting to R6)
    - R6.6: Horizontal-vertical duality (universal property)
 6. **Rω.1** (5 min) – Meta-commentary
-   - Rω.1.T1: CRPT as its own instance (fixed point of Lift)
+   - Rω.1.T1: CRPT as its own instance (fixed point of Reification)
 
 ### Questions to Ask Yourself
 
 - **R4:** How does Inst_CRPT relate to familiar categories (Set, Top, Grp)?
-- **R6:** What is the geometric or logical meaning of the Collapse-Lift adjunction?
+- **R6:** What is the geometric or logical meaning of the Collapse-Reification adjunction?
 - **R6:** How do infinite towers arise from free constructions?
 - **Rω:** Is the fixed-point Rω unique? How does this compare to other self-referential constructions?
 
@@ -137,9 +137,9 @@ After each level, ask:
 6. **R5** (20 min) – *skim*
    - Quotients and compositions (how do we combine instances?)
 7. **R6** (30 min) – *careful read: the tower construction*
-   - R6.4.D1–D3: Free monoidal algebra and Lift operator
+   - R6.4.D1–D3: Free monoidal algebra and Reification operator
    - R6.4.T1–T3: Tower properties (infinite, queries invariant, deterministic mechanics)
-   - R6.5: Lift operator (the key construction)
+   - R6.5: Reification operator (the key construction)
 8. **COMMON_PITFALLS** (10 min) – Key misconceptions
 
 ### Questions to Ask Yourself
@@ -265,8 +265,8 @@ Read R1 (PA-* axioms), R3.T2 (partition property), and Rω.T5 (uniqueness of fix
 
 ## Interaction Between Paths
 
-**If you finish Path B and want to understand Lift operationally:**
-- Return to R6.5 and R6.T1 (the computational definition of Lift)
+**If you finish Path B and want to understand Reification operationally:**
+- Return to R6.5 and R6.T1 (the computational definition of Reification)
 
 **If you finish Path C and want CRPT's categorical structure:**
 - Return to R4 (Inst_CRPT) and R6 (CRPT's own structure shown categorical)

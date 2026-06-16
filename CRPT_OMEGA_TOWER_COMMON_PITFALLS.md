@@ -25,13 +25,13 @@ Readers are encouraged to read this section before diving into R1–R3, where ma
 **Why two relations exist:**  
 To keep projection (→_ρ) semantically distinct from observation/connectivity (→_σ). Under a single relation, bisimulation-equivariance plus confluence (PA-Conf) would force every non-fixpoint to have a unique successor, trivializing PA-NWF and collapsing the persistent aspect. The structural relation →_σ also carries cross-aspect connectivity — the Gateway structure (R3.2) — that the reduction strategy →_ρ alone cannot express. (PA-Reach itself is a projection property on ∞_M, not a connectivity axiom; see R1.3.)
 
-**Key invariant:** →_ρ ⊆ →_σ always (every reduction step is also a structural connection). Proved in R6.9.T1 (`Lift-Red-Struc`) for Lift(M), and required by R1.1.D1 for all instances.
+**Key invariant:** →_ρ ⊆ →_σ always (every reduction step is also a structural connection). Proved in R6.9.T1 (`Reify-Red-Struc`) for Reify(M), and required by R1.1.D1 for all instances.
 
 **Correct usage:**
 - Algorithms and iterative computations use →_ρ (it's the strategy).
 - Invariant analysis and observability use →_σ (it's the connectivity).
 
-**Where this matters:** R1.1 (definition), R1 (aspect theory), R3 (Observer), R6.9 (Lift).
+**Where this matters:** R1.1 (definition), R1 (aspect theory), R3 (Observer), R6.9 (Reification).
 
 ---
 
@@ -118,7 +118,7 @@ Of the 2³ = 8 boolean combinations of (H_S, H_I, H_O), only 5 non-empty classes
 - Always check H_S first; proceed to H_I only if H_S = ⊤.
 - Never write "Let H_S, H_I, H_O be three independent boolean inputs."
 
-**Where this matters:** R2 (horizon definitions), R3 (six-class partition), R6.9 (horizon inheritance under Lift).
+**Where this matters:** R2 (horizon definitions), R3 (six-class partition), R6.9 (horizon inheritance under Reification).
 
 ---
 
@@ -143,26 +143,26 @@ The observable triple reveals the **inherent observability architecture** of M a
 
 ---
 
-## R1.12. Lift(M) Creates a New Instance; It Does Not Step Within One
+## R1.12. Reify(M) Creates a New Instance; It Does Not Step Within One
 
-**Pitfall:** Treating Lift(M) as "taking one step" in M, as ρ_M does, or as a quotient that collapses M.
+**Pitfall:** Treating Reify(M) as "taking one step" in M, as ρ_M does, or as a quotient that collapses M.
 
-**What Lift does** (R6.4.2):  
-`Lift(M) := (FMA(Q_M), →_ρ^{Lift}, →_σ^{Lift}, ρ_{Lift(M)})`  
-Lift **constructs a brand-new CRPT instance** whose universe is the free monoidal algebra FMA(Q_M) — an entirely different mathematical object from 𝒰_M.
+**What Reification does** (R6.4.2):  
+`Reify(M) := (FMA(Q_M), →_ρ^{Reify}, →_σ^{Reify}, ρ_{Reify(M)})`  
+Reification **constructs a brand-new CRPT instance** whose universe is the free monoidal algebra FMA(Q_M) — an entirely different mathematical object from 𝒰_M.
 
-**What Lift does NOT do:**
-- Lift(M) is NOT ρ_M applied to M (not a single step in M's evolution).
-- Lift(M) is NOT Collapse(M) or a quotient — it is the *opposite* operation: it expands by building formal compositions of observables.
-- Lift(M) is NOT a sub-instance of M.
+**What Reification does NOT do:**
+- Reify(M) is NOT ρ_M applied to M (not a single step in M's evolution).
+- Reify(M) is NOT Collapse(M) or a quotient — it is the *opposite* operation: it expands by building formal compositions of observables.
+- Reify(M) is NOT a sub-instance of M.
 
 **The tower context:**  
-Think of Lift as an *ascent* operator: it builds a new level above M. The tower M₀, Lift(M₀), Lift²(M₀), ... is a sequence of distinct instances, each containing the previous level's observables as its atoms.
+Think of Reification as an *ascent* operator: it builds a new level above M. The tower M₀, Reify(M₀), Reify²(M₀), ... is a sequence of distinct instances, each containing the previous level's observables as its atoms.
 
 **The adjunction:**  
-Lift ⊣ Collapse (proved in R6.2.4, `Lift-Endo` R6.2, and `Coll-Adj` R6.2). Lift and Collapse are adjoint: Collapse is the "inverse" direction (quotient), and the two together form a Galois connection between M and its abstraction.
+Reify ⊣ Collapse (proved in R6.2.4, `Reify-Endo` R6.2, and `Coll-Adj` R6.2). Reification and Collapse are adjoint: Collapse is the "inverse" direction (quotient), and the two together form a Galois connection between M and its abstraction.
 
-**Where this matters:** R6 (tower construction), R6.9 (`Lift-Pure-WF`, `Tower-Inf`), Rω (self-application).
+**Where this matters:** R6 (tower construction), R6.9 (`Reify-Pure-WF`, `Tower-Inf`), Rω (self-application).
 
 ---
 
@@ -227,21 +227,21 @@ The projection operator ρ_M selects *one* successor deterministically (C1, C2).
 
 ---
 
-## R3.1. The Lift Operator Preserves Q_M Exactly — It Does Not Grow the Query Signature
+## R3.1. The Reification Operator Preserves Q_M Exactly — It Does Not Grow the Query Signature
 
-**Pitfall:** Assuming that Lift(M) "adds new observables" in the sense of expanding the query signature, or conversely that Lift(M) restricts observability.
+**Pitfall:** Assuming that Reify(M) "adds new observables" in the sense of expanding the query signature, or conversely that Reify(M) restricts observability.
 
 **What is invariant** (`NFC-TInv`, R6.7.T2):  
 ```
-Q_{Lift(M)}  ≅  Q_M   (as sets)
+Q_{Reify(M)}  ≅  Q_M   (as sets)
 ```
-The query signature is exactly preserved by Lift. The atoms of FMA(Q_M) are precisely the query signature — Lift does not add new atomic observables.
+The query signature is exactly preserved by Reification. The atoms of FMA(Q_M) are precisely the query signature — Reification does not add new atomic observables.
 
 **What does grow:**  
-The *universe* 𝒰_{Lift(M)} = FMA(Q_M) grows: it contains all finite formal compositions of the query signature elements, not just the query signature itself. So Lift(M) has strictly more elements (when |the query signature| ≥ 2), but the *generator set* stays the same.
+The *universe* 𝒰_{Reify(M)} = FMA(Q_M) grows: it contains all finite formal compositions of the query signature elements, not just the query signature itself. So Reify(M) has strictly more elements (when |the query signature| ≥ 2), but the *generator set* stays the same.
 
 **Intuition:**  
-Lift(M) can ask all the same queries as M (same the query signature), but it does so about more complex *combinations* of observables. The observational vocabulary is fixed; only the syntactic complexity of what is observed grows.
+Reify(M) can ask all the same queries as M (same the query signature), but it does so about more complex *combinations* of observables. The observational vocabulary is fixed; only the syntactic complexity of what is observed grows.
 
 **Where this matters:** R6.4.5 (`NFC-TInv`), R6.9 (`Tower-Inf` proof), Rω (Self_CRPT self-similarity).
 
@@ -258,7 +258,7 @@ Rω applies CRPT's machinery — the HOA, horizon predicates, six-class partitio
 Applying CRPT to itself yields a finite, pure-WF instance (∞_{CRPT} = ∅, `CRPT-WF` Rω.7.T1). The self-application *terminates* — it does not require a "meta-CRPT" to classify the result. The output of the self-application (the level structure and class assignments) is exactly the level structure already present, confirming the fixed-point property (`Self-FP`, Rω.5.T1).
 
 **The fixed point closes the loop without infinite regress:**  
-Lift(Self_CRPT) ≅ Self_CRPT (proved in Rω.5.T1). The tower of Self_CRPT is self-similar from the first level — no new structure is added by further lifting.
+Reify(Self_CRPT) ≅ Self_CRPT (proved in Rω.5.T1). The tower of Self_CRPT is self-similar from the first level — no new structure is added by further reification.
 
 **Where this matters:** Rω (all sections), especially Rω.5 and Rω.7.
 

@@ -58,7 +58,7 @@ Rω          ← R0–R6 (all prior levels)
 See each file for the full details of that rank.
 
 - [# R6 — Tower Construction, Horizontal-Vertical Duality, and Fractality](CRPT_OMEGA_TOWER_R6.md)
-  *The Free Monoidal Algebra FMA(Q_M) (R6.4), the Lift operator (R6.5), Fixpoints-to-Basics (R6.5), horizon inheritance (R6.5), PA-* preservation (R6.6), the Tower sequence (R6.7), faithful embedding (R6.7), NWF-extended Lift* (R6.8), Horizontal-Vertical Duality (R6.9), discriminability (R6.9), tower ω-category (R6.10), axiom consistency (R6.11), tail self-similarity and CRPT-Fractal theorem (R6.8). **CRPT additions:** R6.9 supplementary lemmas (`Prop-σ-Lift`, `Lift-Red-Struc`, `Lift-Pure-WF`, `Tower-Inf`, `Q_M-Card`).*
+  *The Free Monoidal Algebra FMA(Q_M) (R6.4), the Reification operator (R6.5), Fixpoints-to-Basics (R6.5), horizon inheritance (R6.5), PA-* preservation (R6.6), the Tower sequence (R6.7), faithful embedding (R6.7), NWF-extended Reify* (R6.8), Horizontal-Vertical Duality (R6.9), discriminability (R6.9), tower ω-category (R6.10), axiom consistency (R6.11), tail self-similarity and CRPT-Fractal theorem (R6.8). **CRPT additions:** R6.9 supplementary lemmas (`Prop-σ-Reify`, `Reify-Red-Struc`, `Reify-Pure-WF`, `Tower-Inf`, `Q_M-Card`).*
 
 - [# Rω — Meta-CRPT: CRPT Applied to Itself](CRPT_OMEGA_TOWER_Rω.md)
   *Self-substrate 𝒰_CRPT (Rω.1), self-horizon classification (Rω.2), rank function m_CRPT (Rω.3), tower of towers (Rω.4), self-consistency fixed point (Rω.5), anchor fractality (Rω.6). **CRPT additions:** Rω.7 supplementary lemmas (`CRPT-Acyclic`, `Self-CRPT-Finite`, `CRPT-WF`, `Rω-FixedPt-Unique`).*

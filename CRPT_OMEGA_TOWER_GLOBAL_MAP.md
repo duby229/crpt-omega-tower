@@ -26,7 +26,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | **R2–R3** | Horizon predicates (H_S, H_I, H_O) + observer architecture (six-class partition) | R1 |
 | **R4–R5** | Instance algebra and homomorphism theory | R1–R3 |
 | **R6** | Categorical collapse operator and functoriality | R4–R5 |
-| **R6** | Tower construction (Lift operator) and horizontal-vertical duality | R1–R6 |
+| **R6** | Tower construction (Reification operator) and horizontal-vertical duality | R1–R6 |
 | **Rω** | Meta-application: CRPT applied to itself as an instance | R0–R6 |
 
 ---
@@ -114,15 +114,15 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Collapse(M) | Quotient by observable equivalence | R6 | R6–Rω |
 | κ_M | Collapse map to fixpoints | R6 | R6–Rω |
 
-### Tower & Lift
+### Tower & Reification
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| Lift(M) | Free lift to FMA level | R6 | R6–Rω |
+| Reify(M) | Free reification to FMA level | R6 | R6–Rω |
 | FMA(Q_M) | Free monoidal algebra on Q_M | R6 | R6–Rω |
 | Q_M | Abstraction quotient (queries) | R6 | R6–Rω |
-| M_n | Tower level n = Lift^n(M_0) | R6 | R6–Rω |
-| ρ_Lift | Projection operator on Lift(M) | R6 | R6–Rω |
+| M_n | Tower level n = Reify^n(M_0) | R6 | R6–Rω |
+| ρ_Lift | Projection operator on Reify(M) | R6 | R6–Rω |
 
 ### Meta-Level (Rω)
 
@@ -140,7 +140,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Projection & Observability (R0)
 
 - **R0.1.T1 [Fiber-Compl]:** Fiber completeness—fiber is complete cert of observability boundary
-- **R0.1.T2 [Lift-Mono]:** Lift monotonicity—finer projections yield smaller lifts
+- **R0.1.T2 [Reify-Mono]:** Reification monotonicity—finer projections yield smaller reifies
 - **R0.1.T3 [Univ-Ind]:** H_S, H_I, H_O as universal indicators (R0 framework applies everywhere)
 
 ### CRPT Substrate & Aspects (R1)
@@ -171,15 +171,15 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Collapse & Functoriality (R6)
 
 - **R6.1.T4 [Collapse-Instance]:** Collapse(M) remains a CRPT instance
-- **R6.2.T4 [Lift⊣Coll]:** Collapse has left adjoint (Lift)
+- **R6.2.T4 [Reify⊣Coll]:** Collapse has left adjoint (Reification)
 - **R6.3.T1 [F-Func]:** F is a functor Inst_CRPT → ωCat (the tower functor)
 
-### Tower & Lift (R6)
+### Tower & Reification (R6)
 
-- **R6.4.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Lift(M_n)}
+- **R6.4.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Reify(M_n)}
 - **R6.4.T2 [Query-Stabil]:** Q_{M_n} = Q_{M_0} (query signature invariant)
 - **R6.4.T3 [Tower-Inf]:** Tower is infinite in height
-- **R6.5.T1 [Lift-Mech]:** Lift operator mechanics and properties
+- **R6.5.T1 [Reification-Mech]:** Reification operator mechanics and properties
 - **R6.6.T1 [HV-Duality]:** Horizontal-vertical duality (width vs. depth in tower)
 
 ### Meta-Application (Rω)
@@ -187,7 +187,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 - **Rω.1.T1 [Self-Model]:** Self_CRPT is a CRPT instance
 - **Rω.2.T1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
 - **Rω.3.T1 [CRPT-WF]:** Self_CRPT is pure well-founded (∞_CRPT = ∅)
-- **Rω.4.T1 [Rω-FixedPt]:** Rω is fixed point of Lift operator
+- **Rω.4.T1 [Rω-FixedPt]:** Rω is fixed point of Reification operator
 - **Rω.5.T1 [Rω-Unique]:** Rω is unique fixed point (self-application is unambiguous)
 
 ---
@@ -240,15 +240,15 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 | Collapse operator | Collapse(M) | R6.1.D4 |
 | Collapse quotient map | κ_M | R6.1.D4 |
 
-### Tower & Lift (R6)
+### Tower & Reification (R6)
 
 | Definition | Notation | First Use |
 |-----------|----------|-----------|
 | Free monoidal algebra | FMA(A) | R6.4.D1 |
 | Abstraction quotient | Q_M | R6.4.D2 |
-| Lift operator | Lift(M) | R6.5.D1 |
+| Reification operator | Reify(M) | R6.5.D1 |
 | Tower sequence | M_n, T(M_0) | R6.4.D3 |
-| Tower level | M_n = Lift^n(M_0) | R6.4.D3 |
+| Tower level | M_n = Reify^n(M_0) | R6.4.D3 |
 
 ### Meta-Application (Rω)
 
