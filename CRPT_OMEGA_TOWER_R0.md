@@ -53,8 +53,12 @@ The *observable equivalence* is:
 ```
 x ≃_π y  :⟺  CNF_π(x) = CNF_π(y)   (equivalently: L_π(x) = L_π(y))
 ```
-≃_π is an equivalence relation (reflexive, symmetric, transitive: immediate from
-equality of CNF_π values). The equivalence class [x]_{≃_π} = L_π(x).
+≃_π is the kernel of the partial map CNF_π, hence symmetric and transitive on all
+of 𝒰, and reflexive **exactly on Conv(π)**: x ≃_π x holds iff CNF_π(x) is defined
+(x ∈ Conv(π), R0.2). It is therefore a **partial equivalence relation (PER)** on 𝒰
+and a genuine equivalence relation on Conv(π); on Pers(π), CNF_π(x) is undefined, so
+x ≃_π x does not hold and L_π(x) = ∅. For x ∈ Conv(π) the equivalence class
+[x]_{≃_π} = L_π(x) (and x ∈ L_π(x)).
 
 ### Fiber as Information Complement
 
@@ -99,7 +103,9 @@ globally π-observable  :⟺  π-observable at every x ∈ 𝒰
 
 *Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability). **New:** The Fiber Completeness theorem establishes the exact equivalence between three things: x and y being in the same fiber, the invariant f failing to be π-observable at x, and the projection factoring through the quotient 𝒰/≃_π. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*For any projection system Π = (𝒰, π, →_σ) and any x ∈ 𝒰:*
+*For any projection system Π = (𝒰, π, →_σ) and any convergent x ∈ Conv(π) (where
+CNF_π(x) is defined, so x ∈ L_π(x) and |L_π(x)| ≥ 1; for persistent x ∈ Pers(π),
+L_π(x) = ∅ and (a)/(b) do not apply):*
 
 *(a) Trivial-fiber observability:* |L_π(x)| = 1 iff every invariant is
 π-observable at x.
