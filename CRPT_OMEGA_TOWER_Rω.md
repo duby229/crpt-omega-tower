@@ -753,9 +753,9 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 *Novelty Note.* **Basis (credited):** [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance). **New:** Under the dependency projection ρ_CRPT, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT}^ρ = ∅. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
-*When CRPT is instantiated on itself:*
+*When CRPT is instantiated on itself (dependency reading):*
 ```
-∞_{CRPT}  =  ∅
+∞_{CRPT}^ρ  =  ∅
 ```
 *Every anchor construct converges to Fix(ρ_CRPT) = {R1.1.D1} in finitely many ρ_CRPT-steps.*
 
@@ -778,11 +778,11 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | Rω.7.R3 | `AspPart-Extract` | | **Novel** | ∅ |
-**Synopsis:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone.
+**Synopsis:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent **under the dependency projection ρ_CRPT**, proved from finiteness and acyclicity alone.
 
 **Source:** CRPT; from [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded).
 
-*Novelty Note.* **Basis (credited):** [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded). **New:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded). **New:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent **under the dependency projection ρ_CRPT**, proved from finiteness and acyclicity alone. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partition (dependency reading): ↓_{CRPT}^ρ = 𝒰_CRPT … ∞_CRPT^ρ = ∅") with an explicit proof that uses only finiteness and acyclicity — neither requiring the full CRPT axiom apparatus nor circular self-reference.
 
@@ -1174,13 +1174,13 @@ By [`Fiber-Unif` (Rω.8.T3)](CRPT_OMEGA_TOWER_Rω.md#fibers-instances-and-status
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.9.T2 | `Imp-Reify` | | **Derived** | ≅∘ |
-**Synopsis:** Reification carries the import structure **naturally, not invariantly**. The self-instance is pure well-founded ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)), so Reify applies to it. By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics), Fix(ρ_{Reify(M)}) = ι_M(Q_M): every fixpoint maps to a one-atom word. Since 𝒜_ext ⊆ Fix(ρ_spec⁺), the import primitives map under reification to atoms — for each external axiom a, Reify(a) ≃ ι(a). Inheritance is therefore preserved **up to the canonical inclusion ι**, not held fixed; the imported invariants become the atoms of the reified tower.
+**Synopsis:** Reification carries the import structure **naturally, not invariantly**. The self-instance, in its dependency reading, is pure well-founded ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)), so Reify applies to it. By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics), Fix(ρ_{Reify(M)}) = ι_M(Q_M): every fixpoint maps to a one-atom word. Since 𝒜_ext ⊆ Fix(ρ_spec⁺), the import primitives map under reification to atoms — for each external axiom a, Reify(a) ≃ ι(a). Inheritance is therefore preserved **up to the canonical inclusion ι**, not held fixed; the imported invariants become the atoms of the reified tower.
 
 **Source:** CRPT; from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) + [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) + [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf) + [`Imp-Sub` (Rω.9.D1)](CRPT_OMEGA_TOWER_Rω.md#the-import-substrate).
 
 *Derivation:* composed from [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) restricted to 𝒜_ext ⊆ Fix(ρ_spec⁺), with functoriality from [`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt) and well-foundedness preservation from [`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf); no content beyond the composition.
 
-*Proof.* The self-instance is pure-WF ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)) and Imp-Sub adjoins only fixpoints below the leaves, so 𝒰_spec⁺ is pure-WF and Reify applies, preserving that structure ([`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf)). By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) the fixpoints of the reified operator are exactly ι(Q_{spec⁺}), the one-atom words; restricting to 𝒜_ext ⊆ Fix(ρ_spec⁺) gives Reify(a) ≃ ι(a) for each a. Functoriality ([`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt)) makes the square commute: reifying the spec and then reading imports equals reading imports and then including via ι. Strict invariance fails because ι is not the identity — the substrate genuinely changes. ∎
+*Proof.* The self-instance's dependency reading is pure-WF ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)) and Imp-Sub adjoins only fixpoints below the leaves, so 𝒰_spec⁺ is pure-WF and Reify applies, preserving that structure ([`Reify-Pure-WF` (R6.13.C1)](CRPT_OMEGA_TOWER_R6.md#r613c1--reify-pure-wf-reification-of-any-instance-is-pure-wf)). By [`Fix-Bas` (R6.5.T1)](CRPT_OMEGA_TOWER_R6.md#fixpoints-to-basics) the fixpoints of the reified operator are exactly ι(Q_{spec⁺}), the one-atom words; restricting to 𝒜_ext ⊆ Fix(ρ_spec⁺) gives Reify(a) ≃ ι(a) for each a. Functoriality ([`Reify-Endo` (R6.2.T3)](CRPT_OMEGA_TOWER_R6.md#reify-is-an-endofunctor-on-inst_crpt)) makes the square commute: reifying the spec and then reading imports equals reading imports and then including via ι. Strict invariance fails because ι is not the identity — the substrate genuinely changes. ∎
 
 *Consequence.* This is the earned form of the founding intuition that laws are invariants reified from an unobservable substrate: the imported axioms are the fixpoints — the invariants surviving projection ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)) — and reification installs them as the atoms, the irreducible individuals, of the next level of the tower ([`Reify-Earned` (R6.5.R3)](CRPT_OMEGA_TOWER_R6.md#the-name-reification-is-earned)). The correspondence is stated up to ι and proved, not asserted.
 

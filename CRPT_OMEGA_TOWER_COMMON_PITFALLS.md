@@ -77,7 +77,7 @@ The partition ↓_M ⊔ ∞_M = 𝒰_M is about *termination behavior under ρ_M
 **For cardinality:** use |𝒰_M|.  
 **For termination:** use ↓_M and ∞_M.
 
-**Where this matters:** R1 (aspect definition), R2–R6 (horizon and tower theory), Rω (∞_{CRPT} = ∅).
+**Where this matters:** R1 (aspect definition), R2–R6 (horizon and tower theory), Rω (∞_{CRPT}^ρ = ∅, dependency reading).
 
 ---
 
@@ -255,7 +255,7 @@ Reify(M) can ask all the same queries as M (same the query signature), but it do
 Rω applies CRPT's machinery — the HOA, horizon predicates, six-class partition — to the collection of anchor constructs 𝒰_CRPT as *objects*, using the dependency relation as →_{ρ_CRPT}. This is **not** circular: 𝒰_CRPT is a well-defined finite set of labeled constructs, and the dependency relation is an acyclic DAG (`CRPT-Acyclic`, Rω.7.L1).
 
 **Why there is no regress:**  
-Applying CRPT to itself yields a finite, pure-WF instance (∞_{CRPT} = ∅, `CRPT-WF` Rω.7.T1). The self-application *terminates* — it does not require a "meta-CRPT" to classify the result. The output of the self-application (the level structure and class assignments) is exactly the level structure already present, confirming the fixed-point property (`Self-FP`, Rω.5.T1).
+Applying CRPT to itself yields a finite instance whose dependency reading is pure-WF (∞_{CRPT}^ρ = ∅, `CRPT-WF` Rω.7.T1); its structural reading →_σ_CRPT is the non-well-founded dual (∞_{CRPT}^σ ≠ ∅, `Self-Mixed` Rω.1.T2). The self-application *terminates* — it does not require a "meta-CRPT" to classify the result. The output of the self-application (the level structure and class assignments) is exactly the level structure already present, confirming the fixed-point property (`Self-FP`, Rω.5.T1).
 
 **The fixed point closes the loop without infinite regress:**  
 Reify(Self_CRPT) ≅ Self_CRPT (proved in Rω.5.T1). The tower of Self_CRPT is self-similar from the first level — no new structure is added by further reification.

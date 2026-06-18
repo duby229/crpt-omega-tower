@@ -148,7 +148,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 - **R1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-Fix)
 - **R1.9.T1 [Aspect-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into aspects)
 - **R1.9.T2 [Aspect-Prop]:** Aspect properties (disjointness, exhaustiveness)
-- **R1.10.T1 [Depth-Dec]:** Derivation height decreases under ρ_M iteration
+- **R1.10.T2 [Depth-Dec]:** Derivation height decreases under ρ_M iteration
 
 ### Horizons & Observability (R2)
 
@@ -165,7 +165,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Instance Algebra (R4)
 
 - **R4.2.T1 [Inst-Cat]:** Inst_CRPT forms a category (objects=instances, morphisms=homomorphisms)
-- **R4.2.T1 [Iso-Hor]:** Aspect-restricted isomorphisms preserve horizons
+- **R4.2.T5 [Iso-Hor]:** Aspect-restricted isomorphisms preserve horizons
 - **R4.4.T1 [Hom-Compose]:** Homomorphism composition is associative
 
 ### Collapse & Functoriality (R6)
@@ -178,17 +178,19 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 - **R6.4.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Reify(M_n)}
 - **R6.4.T2 [Query-Stabil]:** Q_{M_n} = Q_{M_0} (query signature invariant)
-- **R6.4.T3 [Tower-Inf]:** Tower is infinite in height
+- **R6.13.T2 [Tower-Inf]:** Tower is infinite in height
 - **R6.5.T1 [Reification-Mech]:** Reification operator mechanics and properties
 - **R6.6.T1 [HV-Duality]:** Horizontal-vertical duality (width vs. depth in tower)
 
 ### Meta-Application (Rω)
 
 - **Rω.1.T1 [Self-Model]:** Self_CRPT is a CRPT instance
-- **Rω.2.T1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
-- **Rω.3.T1 [CRPT-WF]:** Self_CRPT is pure well-founded (∞_CRPT = ∅)
-- **Rω.4.T1 [Rω-FixedPt]:** Rω is fixed point of Reification operator
-- **Rω.5.T1 [Rω-Unique]:** Rω is unique fixed point (self-application is unambiguous)
+- **Rω.1.D2 / T2 [Self-Inf / Self-Mixed]:** the self-model is **Mixed** (the WF–NWF dual) — pure-WF on the dependency reading ρ_CRPT, non-well-founded (∞_CRPT^σ ≠ ∅) on the structural reading →_σ_CRPT
+- **Rω.7.L1 [CRPT-Acyclic]:** →_ρ_CRPT is acyclic (no circular dependencies)
+- **Rω.7.T1 [CRPT-WF]:** the dependency reading is pure well-founded (∞_CRPT^ρ = ∅)
+- **Rω.4.T1 [Tower-of-Towers]:** the meta-tower (Reification ascent) structure
+- **Rω.5.T1 [Self-FP]:** Rω is the self-consistency fixed point of self-application
+- **Rω.7.T2 [Rω-FixedPt-Unique]:** R1.1.D1 is the unique projective fixed point
 
 ---
 

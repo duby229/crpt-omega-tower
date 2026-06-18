@@ -275,7 +275,7 @@
 | Rω.6.C2 | No Internal ω-State Introduced | `No-Internal-ω-State` | Corollary |
 | **Rω.7.L1** | **→_{ρ_CRPT} is Acyclic** | **`CRPT-Acyclic`** | **Lemma** |
 | **Rω.7.R2** | **Self_CRPT Universe is Finite** | **`Self-CRPT-Finite`** | **Remark** |
-| **Rω.7.T1** | **∞_{CRPT} = ∅** | **`CRPT-WF`** | **Theorem** |
+| **Rω.7.T1** | **∞_{CRPT}^ρ = ∅ (dependency reading)** | **`CRPT-WF`** | **Theorem** |
 | **Rω.7.T2** | **R1.1.D1 is the Unique Projective Fixed Point** | **`Rω-FixedPt-Unique`** | **Theorem** |
 | **Rω.8.D1** | **The Specification Substrate** | **`Spec-Sub`** | **Definition** |
 | **Rω.8.T1** | **Sections are Fibers** | **`Self-Sect`** | **Theorem** |
