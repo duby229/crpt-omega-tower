@@ -3,7 +3,7 @@
 **Status:** v1.0.0-rc8 (release candidate)  
 **Date:** 2026-06-12  
 **Coverage:** All ranks R0–R6, Rω  
-**Total:** 171 definitions · 259 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms
+**Total:** 172 definitions · 261 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms
 
 ---
 
@@ -263,6 +263,9 @@
 |-------|-----------|-----|------|
 | Rω.1.D1 | Self-Substrate 𝒰_CRPT | `U_CRPT` | Definition |
 | Rω.1.T1 | Self-Substrate is CRPT Instance | `Self-Model` | Theorem |
+| **Rω.1.D2** | **The Structural (Persistent) Self-Aspect** | **`Self-Inf`** | **Definition** |
+| **Rω.1.T2** | **The Faithful Self-Model is Mixed** | **`Self-Mixed`** | **Theorem** |
+| **Rω.1.T3** | **Inf-Dual at the Self Level** | **`Self-InfDual`** | **Theorem** |
 | Rω.2.T1 | Self-Horizon Classification | `Self-Horiz` | Theorem |
 | Rω.3.D1 | Rank Function m_CRPT | `m_CRPT` | Definition |
 | Rω.4.T1 | Tower of Towers Structure | `Tower-of-Towers` | Theorem |

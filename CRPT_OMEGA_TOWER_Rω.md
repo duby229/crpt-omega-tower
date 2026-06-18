@@ -53,9 +53,10 @@ with relations and topology:
 
 ≈_CRPT     :  the bisimilarity relation on →_ρ-orbits defined by the coinductive greatest
                fixed point of the bisimulation functional on (𝒰_CRPT, →_ρ_CRPT).
-               Remark: In the WF aspect (∞_CRPT = ∅), every orbit is finite, so
-               bisimilarity coincides with equality on fixpoints (R1.1.D1 has singleton fiber
-               containing only itself since it depends on nothing).
+               Remark: In the dependency (WF) aspect (∞_CRPT^ρ = ∅), every →_ρ-orbit is
+               finite, so bisimilarity coincides with equality on fixpoints (R1.1.D1 has singleton
+               fiber containing only itself since it depends on nothing); on the structural
+               relation →_σ_CRPT it is non-trivial — the persistent self-aspect ∞_CRPT^σ (Rω.1.D2).
 ```
 
 ### Rω.1.T1 — Self-Substrate is a CRPT Instance
@@ -126,11 +127,49 @@ satisfies all CRPT substrate axioms and conditions for a genuine CRPT instance.*
 
   *PA-NWF:* ∞_{CRPT} = ∅ (no persistent elements). Every element reaches Fix(ρ_CRPT) finitely. ✓*
 
-**(5) Aspect partition:** ↓_{CRPT} = 𝒰_CRPT (all elements convergent); ∞_{CRPT} = ∅ (no persistent). Self-Model is a **pure WF** instance (`Pure-WF` profile, R1.2). ✓
+**(5) Aspect partition (dependency reading):** ↓_{CRPT}^ρ = 𝒰_CRPT (all elements convergent under ρ_CRPT); ∞_{CRPT}^ρ = ∅ (no persistent). Under the dependency projection the Self-Model is a **pure WF** instance (`Pure-WF` profile, R1.2); the dual structural reading →_σ_CRPT makes the full self-model **Mixed** ([`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed)). ✓
 
 *Proof completion.* All claims are verified above. M_CRPT is a genuine CRPT instance satisfying
 the substrate definition (R1.1.D1), all projection operator conditions (C1–C2), the topological
-requirements (TopSep on 𝒯_CRPT), and all axioms in the pure WF profile. ∎
+requirements (TopSep on 𝒯_CRPT), and all axioms in the pure WF profile **of the dependency reading**. The aspect verdict of clause (5) is the dependency aspect ∞_CRPT^ρ = ∅; the dual structural aspect is established next, giving the full Mixed profile ([`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed)). ∎
+
+### Rω.1.D2 — The Structural (Persistent) Self-Aspect
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Rω.1.D2 | `Self-Inf` | ∞_CRPT^σ | **Novel** | ∅ |
+**Synopsis:** The self-substrate carries a second projection dual to the dependency projection ρ_CRPT: the **structural relation →_σ_CRPT** (cross-reference, [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity)). Unlike →_ρ_CRPT, the structural relation is **non-well-founded** — forward references and mutual citations form cycles. Its persistent aspect ∞_CRPT^σ := νT_pers(𝒰_CRPT, →_σ_CRPT) — the constructs admitting an infinite σ-walk — is therefore **non-empty**, with its recurrent heart the σ-strongly-connected core (the non-wandering set, the asymptotic destinations in the sense of `CPer`). The convergent aspect ↓_CRPT^σ is the σ-well-founded complement (every citation-chain terminates — chiefly the R0 universal layer and the σ-sinks).
+
+**Source:** CRPT; from [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints).
+
+*Novelty Note.* **Basis (credited):** [`U_CRPT` (Rω.1.D1)](CRPT_OMEGA_TOWER_Rω.md#rω1d1--self-substrate-𝒰_crpt-with-topology-and-bisimilarity) (which already carries →_σ_CRPT and ≈_CRPT = νB) + [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification) + the ν-characterization [`Asp-FP` (R3.4.T1)](CRPT_OMEGA_TOWER_R3.md#aspects-as-leastgreatest-fixpoints). **New:** reading the self-substrate's structural relation as a projection and identifying its non-empty persistent aspect ∞_CRPT^σ (the σ-recurrent core). **Why it does not follow:** U_CRPT defines →_σ_CRPT but the existing self-model studies only ρ_CRPT; that the structural reading is non-well-founded, and what its persistent aspect is, is established here — completing the finer organization that [`SelfCons-NotGen` (Rω.5.R1)](CRPT_OMEGA_TOWER_Rω.md#self-consistency-not-generativity) deferred as living "beyond ρ_CRPT."
+
+That →_σ_CRPT is non-well-founded is a fact of the document, computed by the census exactly as the sectioning is ([`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline)): the σ-recurrent core is the union of the non-trivial strongly-connected components of the citation graph, and ∞_CRPT^σ is the set of constructs that σ-reach it. The recurrent core is the **CPer destination set**; the transient constructs that flow into it form its basin (the dynamical recurrence picture of [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt), crediting Birkhoff recurrence). **Honest scope:** no directional gateway claim (`Asp-Conn`) is asserted for the self-model — any σ-construct citing into ∞_CRPT^σ is itself in ∞_CRPT^σ, so ↓_CRPT^σ and ∞_CRPT^σ do not meet by ↓→∞ edges; only the recurrent/transient structure within ∞_CRPT^σ is claimed.
+
+### Rω.1.T2 — The Faithful Self-Model is Mixed
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.1.T2 | `Self-Mixed` | | **Novel** | ∅ |
+**Synopsis:** The faithful self-model is a genuine **Mixed-profile** CRPT instance, exhibiting both aspects — not a degenerate pure-WF one. Its two aspects are the two **HV-dual readings of one self-projection** ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)): the dependency projection ρ_CRPT is the **vertical / observable / WF** axis (↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ — [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded), scoped to this reading), and the structural relation →_σ_CRPT is the **horizontal / structural / NWF** axis (∞_CRPT^σ ≠ ∅ — [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). The two canonicalization modes match ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)): the dependency aspect canonicalizes by **recurrence** (finitary termination at R1.1.D1), the structural aspect by **convergence** (the coinductive ≈_CRPT = νB reading).
+
+**Source:** CRPT; from [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect) + [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) + [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt).
+
+*Novelty Note.* **Basis (credited):** [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect) + [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) + [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt). **New:** the self-model is Mixed, its two aspects being the HV-dual ρ/σ readings of one self-projection; the pure-WF verdict is scoped to the dependency face. **Why it does not follow:** CRPT-WF establishes only the dependency face and Self-Inf only the structural face; combining them into a both-aspect model, and identifying the two as the HV-dual axes, is the contribution.
+
+*Proof.* ρ_CRPT is acyclic ([`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)) and 𝒰_CRPT finite, so every ρ-orbit reaches Fix(ρ_CRPT) = {R1.1.D1}: ↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)). The structural relation →_σ_CRPT contains cycles, so ∞_CRPT^σ = νT_pers(→_σ_CRPT) ≠ ∅ ([`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). By [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality), →_ρ is the vertical/observable axis and →_σ the horizontal/structural axis of one substrate; both are relations on the single 𝒰_CRPT. Hence M_CRPT realizes both aspects — pure-WF under ρ, NWF under σ — and is Mixed. The earlier "pure WF" verdict (Rω.1.T1 (5), CRPT-WF) is precisely the ρ-reading: preserved and scoped, not retracted. ∎
+
+*Consequence.* This settles, natively and in the affirmative, whether CRPT's self-model is a genuine model of CRPT-the-theory: it is — a Mixed instance recognizing **both** of its own faces, the convergent self-reduction and its non-well-founded structural dual.
+
+### Rω.1.T3 — Inf-Dual at the Self Level
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Rω.1.T3 | `Self-InfDual` | | **Derived** | ≅∘ |
+**Synopsis:** The self-model's two aspects are the two ends of the tower's own WF–NWF duality. By [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality), horizontal infinity at level n is vertical infinity at level n+1: the structural (σ-horizontal) NWF aspect of the self-model is carried, under one reification step, to the vertical NWF of the meta-tower ([`Tower-of-Towers` (Rω.4.T1)](CRPT_OMEGA_TOWER_Rω.md#rω4t1--tower-of-towers-structure), [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point)). Thus the dependency-WF face and the structural-NWF face are unified by the reification ascent, and the self-model instantiates [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality) at π := ρ_CRPT with its σ-dual.
+
+**Source:** CRPT; from [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Imp-Reify` (Rω.9.T2)](CRPT_OMEGA_TOWER_Rω.md#import-reify-naturality).
+
+*Derivation:* composed from [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed) + [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) + [`Imp-Reify` (Rω.9.T2)](CRPT_OMEGA_TOWER_Rω.md#import-reify-naturality) + [`Tower-of-Towers` (Rω.4.T1)](CRPT_OMEGA_TOWER_Rω.md#rω4t1--tower-of-towers-structure); no content beyond the composition.
+
+*Proof.* By [`Imp-Reify` (Rω.9.T2)](CRPT_OMEGA_TOWER_Rω.md#import-reify-naturality), reification carries the structural fixpoints (the σ-recurrent primitives) to the atoms of the reified self-instance — horizontal structure at level n becomes vertical (ρ-fixpoint) structure at level n+1. This is exactly the identity of [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality). The meta-tower ([`Tower-of-Towers` (Rω.4.T1)](CRPT_OMEGA_TOWER_Rω.md#rω4t1--tower-of-towers-structure)) is the iterated reification ascent, so the σ-NWF aspect ∞_CRPT^σ of the self-model is realized as the vertical NWF of the next tower level. Hence the two faces of [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed) are the two ends of [`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-canonical-form-duality) at the self level. ∎
 
 ---
 
@@ -707,7 +746,7 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.7.T1 | `CRPT-WF` | | **Novel** | ∅ |
-**Synopsis:** When CRPT is applied to itself, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT} = ∅. Every construct in the tower (every definition, theorem, lemma) eventually depends on R1.1.D1 (the substrate definition) in finitely many dependency steps, and R1.1.D1 depends on nothing. The theory has no circular dependencies — it is acyclic and terminates.
+**Synopsis:** Under the **dependency projection ρ_CRPT**, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT}^ρ = ∅. Every construct in the tower (every definition, theorem, lemma) eventually depends on R1.1.D1 (the substrate definition) in finitely many dependency steps, and R1.1.D1 depends on nothing. The theory has no circular *dependencies* — it is acyclic and terminates. (This is the WF face of the self-model; the dual **structural** face, ∞_CRPT^σ ≠ ∅ on the cross-reference relation →_σ_CRPT, makes the full self-model Mixed — [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed).)
 
 **Source:** CRPT; makes explicit the aspect result asserted in [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) clause (5).
 

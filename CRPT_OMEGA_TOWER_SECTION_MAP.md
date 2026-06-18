@@ -2,24 +2,22 @@
 
 **Companion of:** [`Sect-Census` (Rω.8.R1)](CRPT_OMEGA_TOWER_Rω.md#the-census-discipline) — the computable fiber structure of [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate).  
 **Generated from:** the Source lines of the document set; regenerate whenever constructs are added or moved.  
-**Constructs:** 569 · **Primitives (Spec-Depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
+**Constructs:** 572 · **Primitives (Spec-Depth 0):** 79 · **Ranks:** 8 (R0–R6, Rω) · **Anchor relation:** well-founded (pure-WF)
 
 ## Legend
 
-Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind⟩⟨n⟩`. The **primary Source anchor** — the first construct cited on a construct's `**Source:**` line — is the projection edge ρ_spec of [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate); sections are its fibers ([`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)).
+Each construct has a stable label `R⟨rank⟩.⟨section⟩.⟨kind⟩⟨n⟩`. The **primary Source anchor** — the first construct cited on a `**Source:**` line — is the projection edge ρ_spec of [`Spec-Sub` (Rω.8.D1)](CRPT_OMEGA_TOWER_Rω.md#the-specification-substrate); sections are its fibers ([`Self-Sect` (Rω.8.T1)](CRPT_OMEGA_TOWER_Rω.md#sections-are-fibers)).
 
-- **Size** — constructs in the section.
-- **D · T · R · Ax** — Definitions · Theorems (incl. Lemmas, Corollaries) · Remarks · Axioms; Size = D + T + R + Ax.
-- **Depth** — span of **Spec-Depth** ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)): derivation height over the primary anchor; primitives have depth 0.
-- **Prov.** — the dominant provenance tier of the section under the sameness schema ([`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema)): ≅ Imported · ↪ Specialized · ≈ Reframed · ≅∘ Derived · ∅ Novel ([`Fiber-Unif` (Rω.8.T3)](CRPT_OMEGA_TOWER_Rω.md#fibers-instances-and-statuses-are-one-construction): statuses are fibers too).
+- **Size** — constructs in the section. **D · T · R · Ax** — Definitions · Theorems (incl. Lemmas, Corollaries) · Remarks · Axioms; Size = D + T + R + Ax.
+- **Depth** — span of **Spec-Depth** ([`Spec-Depth` (Rω.8.D2)](CRPT_OMEGA_TOWER_Rω.md#the-derivation-depth-of-the-specification)) over the primary anchor; primitives have depth 0.
+- **Prov.** — dominant provenance tier ([`Sameness` (Rω.8.D4)](CRPT_OMEGA_TOWER_Rω.md#the-sameness-schema)): ≅ Imported · ↪ Specialized · ≈ Reframed · ≅∘ Derived · ∅ Novel.
 
 ## Global composition
 
-**By type:** 171 definitions · 259 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms  
-**By provenance (status → sameness):** 53 Imported ≅ · 39 Specialized ↪ · 14 Reframed ≈ · 71 Derived ≅∘ · 392 Novel ∅
+**By type:** 172 definitions · 261 theorems/lemmas/corollaries · 130 remarks · 9 projection axioms  
+**By provenance:** 53 Imported ≅ · 39 Specialized ↪ · 14 Reframed ≈ · 72 Derived ≅∘ · 394 Novel ∅
 
 ## Rank summary
-
 | Rank | Theme | Sections | Constructs | Depth span |
 |---|---|---:|---:|---|
 | R0 | Universal framework | 10 | 42 | 0–4 |
@@ -29,10 +27,9 @@ Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind
 | R4 | Instance algebra & model theory | 5 | 66 | 0–4 |
 | R5 | Persistent invariants | 6 | 74 | 1–6 |
 | R6 | Abstraction-quotient & tower (collapse + reification) | 13 | 106 | 0–6 |
-| Rω | Self-application | 9 | 32 | 1–5 |
+| Rω | Self-application | 9 | 35 | 1–5 |
 
 ## Section census
-
 | Section | Title | Size | D | T | R | Ax | Depth | Prov. |
 |---|---|---:|---:|---:|---:|---:|---|:--:|
 | R0.1 | Projection Systems and Fibers | 7 | 3 | 3 | 1 |  | 0–1 | ∅ |
@@ -91,7 +88,7 @@ Each construct is an item with a stable label `R⟨rank⟩.⟨section⟩.⟨kind
 | R6.11 | Native Framework Validation and WF Specialization | 5 | 0 | 4 | 1 |  | 1–5 | ∅ |
 | R6.12 | Fractal Structure of the CRPT Tower | 5 | 2 | 2 | 1 |  | 0–6 | ∅ |
 | R6.13 | The Reduction Structure of Reify(M) | 7 | 0 | 4 | 3 |  | 1–5 | ∅ |
-| Rω.1 | CRPT as Its Own Projection System | 2 | 1 | 1 | 0 |  | 1–2 | ∅ |
+| Rω.1 | CRPT as Its Own Projection System | 5 | 2 | 3 | 0 |  | 1–4 | ∅ |
 | Rω.2 | Self-Horizon Classification | 1 | 0 | 1 | 0 |  | 2–2 | ∅ |
 | Rω.3 | Rank Ordering m_CRPT | 1 | 1 | 0 | 0 |  | 2–2 | ∅ |
 | Rω.4 | Tower of Towers | 1 | 0 | 1 | 0 |  | 3–3 | ∅ |
