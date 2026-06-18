@@ -123,9 +123,9 @@ satisfies all CRPT substrate axioms and conditions for a genuine CRPT instance.*
   *PA-CoInd (coinduction):* Park's Lemma applies to ℘(𝒰_CRPT) with monotone operators. ✓
 
   *PA-Prod (productivity):* On finite 𝒰_CRPT, all non-fixpoint elements produce observable content
-    (empty in the WF aspect; constraint is vacuous). ✓
+    (vacuous on the dependency aspect ∞_CRPT^ρ = ∅; non-vacuous on the structural dual ∞_CRPT^σ ≠ ∅, governed coinductively — Self-Mixed, Rω.1.T2). ✓
 
-  *PA-NWF:* ∞_{CRPT} = ∅ (no persistent elements). Every element reaches Fix(ρ_CRPT) finitely. ✓*
+  *PA-NWF:* On the dependency reading ∞_{CRPT}^ρ = ∅ (every element reaches Fix(ρ_CRPT) finitely); on the structural relation →_σ_CRPT, ∞_{CRPT}^σ ≠ ∅, so PA-NWF holds **non-vacuously** — the self-model is Mixed, not pure-WF (Self-Mixed, Rω.1.T2). ✓*
 
 **(5) Aspect partition (dependency reading):** ↓_{CRPT}^ρ = 𝒰_CRPT (all elements convergent under ρ_CRPT); ∞_{CRPT}^ρ = ∅ (no persistent). Under the dependency projection the Self-Model is a **pure WF** instance (`Pure-WF` profile, R1.2); the dual structural reading →_σ_CRPT makes the full self-model **Mixed** ([`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed)). ✓
 
@@ -149,15 +149,15 @@ That →_σ_CRPT is non-well-founded is a fact of the document, computed by the 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | Rω.1.T2 | `Self-Mixed` | | **Novel** | ∅ |
-**Synopsis:** The faithful self-model is a genuine **Mixed-profile** CRPT instance, exhibiting both aspects — not a degenerate pure-WF one. Its two aspects are the two **HV-dual readings of one self-projection** ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)): the dependency projection ρ_CRPT is the **vertical / observable / WF** axis (↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ — [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded), scoped to this reading), and the structural relation →_σ_CRPT is the **horizontal / structural / NWF** axis (∞_CRPT^σ ≠ ∅ — [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). The two canonicalization modes match ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)): the dependency aspect canonicalizes by **recurrence** (finitary termination at R1.1.D1), the structural aspect by **convergence** (the coinductive ≈_CRPT = νB reading).
+**Synopsis:** The faithful self-model is a genuine **Mixed-profile** CRPT instance, exhibiting its **dual aspects** — not a degenerate pure-WF one. The two aspects are the two **HV-dual readings of one self-projection** ([`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt)): the dependency projection ρ_CRPT is the **vertical / observable / WF** axis (↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ — [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded), scoped to this reading), and the structural relation →_σ_CRPT is the **horizontal / structural / NWF** axis (∞_CRPT^σ ≠ ∅ — [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). The two canonicalization modes match ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)): the dependency aspect canonicalizes by **recurrence** (finitary termination at R1.1.D1), the structural aspect by **convergence** (the coinductive ≈_CRPT = νB reading).
 
 **Source:** CRPT; from [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect) + [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) + [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt).
 
-*Novelty Note.* **Basis (credited):** [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect) + [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) + [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt). **New:** the self-model is Mixed, its two aspects being the HV-dual ρ/σ readings of one self-projection; the pure-WF verdict is scoped to the dependency face. **Why it does not follow:** CRPT-WF establishes only the dependency face and Self-Inf only the structural face; combining them into a both-aspect model, and identifying the two as the HV-dual axes, is the contribution.
+*Novelty Note.* **Basis (credited):** [`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect) + [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded) + [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Min-Interp` (R1.1.R5)](CRPT_OMEGA_TOWER_R1.md#the-minimal-interpretation-of-crpt). **New:** the self-model is Mixed, its two aspects being the HV-dual ρ/σ readings of one self-projection; the pure-WF verdict is scoped to the dependency face. **Why it does not follow:** CRPT-WF establishes only the dependency face and Self-Inf only the structural face; combining them into the **dual-aspect** self-model, and identifying the two as the HV-dual axes, is the contribution.
 
-*Proof.* ρ_CRPT is acyclic ([`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)) and 𝒰_CRPT finite, so every ρ-orbit reaches Fix(ρ_CRPT) = {R1.1.D1}: ↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)). The structural relation →_σ_CRPT contains cycles, so ∞_CRPT^σ = νT_pers(→_σ_CRPT) ≠ ∅ ([`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). By [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality), →_ρ is the vertical/observable axis and →_σ the horizontal/structural axis of one substrate; both are relations on the single 𝒰_CRPT. Hence M_CRPT realizes both aspects — pure-WF under ρ, NWF under σ — and is Mixed. The earlier "pure WF" verdict (Rω.1.T1 (5), CRPT-WF) is precisely the ρ-reading: preserved and scoped, not retracted. ∎
+*Proof.* ρ_CRPT is acyclic ([`CRPT-Acyclic` (Rω.7.L1)](CRPT_OMEGA_TOWER_Rω.md#rω7l1--crpt-acyclic-the-self-reduction-is-acyclic)) and 𝒰_CRPT finite, so every ρ-orbit reaches Fix(ρ_CRPT) = {R1.1.D1}: ↓_CRPT^ρ = 𝒰_CRPT, ∞_CRPT^ρ = ∅ ([`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded)). The structural relation →_σ_CRPT contains cycles, so ∞_CRPT^σ = νT_pers(→_σ_CRPT) ≠ ∅ ([`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect)). By [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality), →_ρ is the vertical/observable axis and →_σ the horizontal/structural axis of one substrate; the two are relations on the single 𝒰_CRPT. Hence M_CRPT realizes the **WF–NWF duality** — pure-WF under ρ, NWF under σ — and is Mixed. The earlier "pure WF" verdict (Rω.1.T1 (5), CRPT-WF) is precisely the ρ-reading: preserved and scoped, not retracted. ∎
 
-*Consequence.* This settles, natively and in the affirmative, whether CRPT's self-model is a genuine model of CRPT-the-theory: it is — a Mixed instance recognizing **both** of its own faces, the convergent self-reduction and its non-well-founded structural dual.
+*Consequence.* This settles, natively and in the affirmative, whether CRPT's self-model is a genuine model of CRPT-the-theory: it is — a Mixed instance realizing **its own WF–NWF duality**: the convergent self-reduction and its non-well-founded structural dual.
 
 ### Rω.1.T3 — Inf-Dual at the Self Level
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -405,13 +405,13 @@ of R1.1.D1 is the correct output. The fixed point is unique and stable. ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | Rω.5.R1 | `SelfCons-NotGen` | | **Novel** | ∅ |
-**Synopsis:** Rω is a self-consistency certificate, not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1, so the self-application reveals no structure finer than the rank strata. Any finer internal organization lives in the co-dependency (in-degree / ramification) direction, orthogonal to ρ_CRPT.
+**Synopsis:** Rω is a self-consistency certificate, not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1, so the **dependency** self-application reveals no structure finer than the rank strata. The finer organization lives in the **structural** direction →_σ_CRPT, made explicit as the persistent dual aspect in [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed).
 
 **Source:** CRPT; from [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) + [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point) + [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor).
 
 *Novelty Note.* **Basis (credited):** [`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) + [`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point) + [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor). **New:** Rω is a self-consistency certificate, not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1, so the self-application reveals no structure finer than the rank strata. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-[`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) certifies that the tower is its own fixed point under self-application — a **self-consistency** result. It is not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1 ([`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point)), so the self-application reveals no internal structure finer than the rank strata, and the resulting classification is flat (one Class E sink, all else Class B, [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor)). Any finer internal organization of the theory would live in the *co-dependency* (in-degree / ramification) direction, which is orthogonal to the forward projection ρ_CRPT and outside the scope of this self-application.
+[`Self-FP` (Rω.5.T1)](CRPT_OMEGA_TOWER_Rω.md#rω5t1--self-consistency-fixed-point) certifies that the tower is its own fixed point under self-application — a **self-consistency** result. It is not a generative decomposition: the forward dependency projection ρ_CRPT collapses every construct to the single root R1.1.D1 ([`Rω-FixedPt-Unique` (Rω.7.T2)](CRPT_OMEGA_TOWER_Rω.md#rω7t2--rω-fixedpt-unique-r11d1-is-the-unique-projective-fixed-point)), so the **dependency** self-application reveals no internal structure finer than the rank strata, and the resulting ρ-classification is flat (one Class E sink, all else Class B, [`Self-Horiz` (Rω.2.T1)](CRPT_OMEGA_TOWER_Rω.md#rω2t1--self-horizon-classification-of-the-anchor)). The finer internal organization lives in the **structural** direction →_σ_CRPT — orthogonal to ρ_CRPT and, in earlier revisions, deferred; it is now made explicit as the non-well-founded dual aspect ([`Self-Inf` (Rω.1.D2)](CRPT_OMEGA_TOWER_Rω.md#rω1d2--the-structural-persistent-self-aspect), [`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed)).
 
 ### The Anchor Is Self-Consistent
 
@@ -510,7 +510,7 @@ internal to CRPT. ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | Rω.6.C2 | `No-Internal-ω-State` | | **Derived** | ≅∘ |
-**Synopsis:** No internal ω-state is introduced by the self-application: 𝒰_CRPT is a finite set, every dependency chain terminates at R1.1.D1 in finitely many steps, and Rω.7.T1 confirms ∞_{CRPT} = ∅. The 'ω' in 'ω-tower' is a tower-level index, not a persistent orbit.
+**Synopsis:** No internal tower-limit ω-state is introduced by the self-application: 𝒰_CRPT is finite, every dependency chain terminates at R1.1.D1 in finitely many steps (∞_{CRPT}^ρ = ∅), and the Reification tower is indexed externally over ℕ. The 'ω' in 'ω-tower' is a tower-level index, not a tower-limit object M_ω. This concerns the absence of a limit *state* and is independent of the structural persistent aspect ∞_{CRPT}^σ ≠ ∅ ([`Self-Mixed` (Rω.1.T2)](CRPT_OMEGA_TOWER_Rω.md#rω1t2--the-faithful-self-model-is-mixed)), which consists of persistent orbits, not a limit object.
 
 **Source:** CRPT; from [`Anchor-Fractal` (Rω.6.T1)](CRPT_OMEGA_TOWER_Rω.md#anchor-fractal-closure) + [`Tower` (R6.7.D1)](CRPT_OMEGA_TOWER_R6.md#crpt-tower-generated-by-m).
 
@@ -652,7 +652,7 @@ CRPT towers; Rω proves that the anchor is one of those towers under self-applic
 
 ## Rω.7 — Supplementary Lemmas
 
-*Purpose.* Acyclicity, Finiteness, and Well-Foundedness of the Self-Substrate. This section provides the formal proofs that the dependency relation →_{ρ_CRPT} is acyclic (DAG structure), the self-substrate is finite (|𝒰_CRPT| < ω), and ∞_CRPT = ∅. It also proves the uniqueness of Fix(ρ_CRPT) = {R1.1.D1}.*
+*Purpose.* Acyclicity, Finiteness, and Well-Foundedness of the Self-Substrate. This section provides the formal proofs that the dependency relation →_{ρ_CRPT} is acyclic (DAG structure), the self-substrate is finite (|𝒰_CRPT| < ω), and ∞_CRPT^ρ = ∅ (the dependency reading). It also proves the uniqueness of Fix(ρ_CRPT) = {R1.1.D1}.*
 
 ---
 
@@ -714,7 +714,7 @@ Combined with finiteness of 𝒰_CRPT (see Rω.7.R2 below), acyclicity implies t
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | Rω.7.R2 | `Self-CRPT-Finite` | | **Novel** | ∅ |
-**Synopsis:** The self-substrate universe 𝒰_CRPT is finite: it consists of all labeled constructs in R1–R6 and Rω, and each level Lk contains finitely many labeled items (definitions, theorems, lemmas, corollaries, remarks). The union over finitely many levels of finite sets is finite. This finiteness, combined with acyclicity, gives ∞_{CRPT} = ∅ without requiring any sophisticated argument.
+**Synopsis:** The self-substrate universe 𝒰_CRPT is finite: it consists of all labeled constructs in R1–R6 and Rω, and each level Lk contains finitely many labeled items (definitions, theorems, lemmas, corollaries, remarks). The union over finitely many levels of finite sets is finite. This finiteness, combined with acyclicity, gives ∞_{CRPT}^ρ = ∅ (the dependency reading) without requiring any sophisticated argument.
 
 
 
@@ -729,7 +729,7 @@ This is immediate: each level Lk contains finitely many definitions, theorems, l
 
 **Consequences:**
 
-**(a) Bisimulation triviality:** In a finite pure-WF instance, bisimilarity coincides with equality on fixpoints. Since ∞_{CRPT} = ∅ (proved in Rω.1.T1 clause 5), every orbit is finite and bisimilarity is determined entirely by the fixpoint reached. Therefore:
+**(a) Bisimulation triviality (dependency reading):** In a finite instance whose ρ-reading is pure-WF, bisimilarity along →_ρ coincides with equality on fixpoints. Since ∞_{CRPT}^ρ = ∅ (Rω.1.T1 clause 5, dependency reading), every →_ρ-orbit is finite and bisimilarity along →_ρ is determined entirely by the fixpoint reached. Therefore:
 ```
 X ≈_CRPT Y  ⟺  CFix(ρ_CRPT)(X) = CFix(ρ_CRPT)(Y)
 ```
@@ -750,7 +750,7 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 
 **Source:** CRPT; makes explicit the aspect result asserted in [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance) clause (5).
 
-*Novelty Note.* **Basis (credited):** [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance). **New:** When CRPT is applied to itself, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT} = ∅. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Self-Model` (Rω.1.T1)](CRPT_OMEGA_TOWER_Rω.md#rω1t1--self-substrate-is-a-crpt-instance). **New:** Under the dependency projection ρ_CRPT, the self-substrate 𝒰_CRPT is pure well-founded: ∞_{CRPT}^ρ = ∅. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
 *When CRPT is instantiated on itself:*
@@ -784,7 +784,7 @@ Two anchor constructs are bisimilar iff they reduce to the same primitive depend
 
 *Novelty Note.* **Basis (credited):** [`CRPT-WF` (Rω.7.T1)](CRPT_OMEGA_TOWER_Rω.md#rω7t1--crpt-wf-the-self-application-is-pure-well-founded). **New:** Formal extraction of the aspect-partition claim of Rω.1.T1(5): the self-substrate is purely convergent, proved from finiteness and acyclicity alone. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partition: ↓_{CRPT} = 𝒰_CRPT … ∞_CRPT = ∅") with an explicit proof that uses only finiteness and acyclicity — neither requiring the full CRPT axiom apparatus nor circular self-reference.
+This theorem is a formal extraction of the claim in Rω.1.T1(5) ("Aspect partition (dependency reading): ↓_{CRPT}^ρ = 𝒰_CRPT … ∞_CRPT^ρ = ∅") with an explicit proof that uses only finiteness and acyclicity — neither requiring the full CRPT axiom apparatus nor circular self-reference.
 
 ---
 
