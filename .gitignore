@@ -12,3 +12,15 @@ CLAUDE.local.md
 
 # Build / archive artifacts (the .md files are the source of truth)
 *.tar.gz
+
+# Proof-assistant build artifacts (proofs/ sources are the source of truth)
+*.olean
+.lake/
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+.*.aux
+*.agdai
+_build/
