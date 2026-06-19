@@ -27,7 +27,7 @@
 | R0.3.D1 | Universal Horizon Predicates | `H_S^π`, `H_I^π`, `H_O^π` | Definition |
 | R0.3.T1 | Horizon Universality | `Horiz-Ind` | Theorem |
 | R0.3.T2 | H_I Well-Definedness (Universal) | `H_I-WD-U` | Theorem |
-| R0.3.T3 | H-Orbit Non-Invariance | `H-Orbit-NonInv` | Theorem |
+| R0.3.T3 | H_S Orbit-Invariant; H_I Not | `H-Orbit-NonInv` | Theorem |
 
 ### R1 — The Projection Substrate
 

@@ -355,6 +355,11 @@ non-trivial. Such elements are the observable indices of unobservable content.
 
 **Horizon-I (Invisible Ramification):**
 
+The *(one-step) kernel* of x — its kernel-congruence class, the elements sharing
+x's immediate π-image:
+```
+ker_π(x)  :=  { z ∈ 𝒰 | π(z) = π(x) }
+```
 Let the *structural signature* of x be:
 ```
 sig_π(x)  :=  (H_S^π(x),  d_π(x))
@@ -362,11 +367,20 @@ sig_π(x)  :=  (H_S^π(x),  d_π(x))
 where d_π(x) := min{n ∈ ℕ | π^n(x) ∈ Fix(π)} for x ∈ Conv(π).
 
 ```
-H_I^π(x)  :⟺  H_S^π(x)  ∧  ∀z ∈ L_π(x) : sig_π(z) = sig_π(x)
+H_I^π(x)  :⟺  H_S^π(x)  ∧  ∀z ∈ ker_π(x) : sig_π(z) = sig_π(x)
 ```
-H_I^π(x) = ⊤ iff x lies in a non-trivial fiber AND all elements of that fiber
-are signature-indistinguishable from x. The ramification is observationally
-invisible.
+H_I^π(x) = ⊤ iff x lies in a non-trivial fiber AND all of its kernel-siblings
+(the elements with the same π-image) are signature-indistinguishable from x — the
+ramification is observationally invisible.
+
+The locus is the **kernel ker_π(x), not the full canonical fiber L_π(x)**: this
+is the correct, non-degenerate definition, and the one the CRPT instance H_I
+(R2.1.D2) realizes via the kernel congruence ker(ρ_M, ρ_M(x)). Over the full
+L_π(x) the canonical form CNF_π(x) always sits at depth 0 while a non-fixpoint x
+sits at depth d_π(x) ≥ 1, so sig_π is never uniform on L_π(x) and H_I^π would be
+vacuously ⊥ for every x; the kernel restores non-triviality because the
+kernel-siblings of a non-fixpoint share its depth (d_π(z) = d_π(π(x)) + 1), so
+sig_π can be uniform across ker_π(x).
 
 ### Boundary Layer vs. H_O^π
 
@@ -403,12 +417,12 @@ positions in 𝒰 and must not be conflated.
 *(b) H_O^π(x) = ⊤ iff x is a canonical representative standing at the threshold of
 a non-trivial fiber — the observable face of hidden structural content.*
 
-*(c) H_I^π(x) = ⊤ iff all elements of L_π(x) are signature-indistinguishable from x.
-The fiber is non-trivial but the ramification is invisible to sig_π.*
+*(c) H_I^π(x) = ⊤ iff all kernel-siblings ker_π(x) are signature-indistinguishable
+from x. The canonical fiber is non-trivial but the ramification is invisible to sig_π.*
 
-*(d) H_S^π(x) = ⊤ ∧ H_I^π(x) = ⊥ iff the fiber of x is non-trivial with
-distinguishable members — the projection collapses them but they differ in
-their observable derived properties (depth or signature).*
+*(d) H_S^π(x) = ⊤ ∧ H_I^π(x) = ⊥ iff the canonical fiber L_π(x) is non-trivial while
+the kernel ker_π(x) has signature-distinguishable members — the projection collapses
+them but they differ in their observable derived properties (depth or signature).*
 
 *Proof.* (a) is [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness) by definition of H_S^π.
 (b) follows directly from H_O^π(x) := x ∈ Fix(π) ∧ H_S^π(x).
@@ -424,8 +438,8 @@ their observable derived properties (depth or signature).*
 
 *Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** H_I^π is well-defined — its value does not depend on which representative of a fiber one picks to compare signatures. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*For any fiber K = L_π(π(x)) with |K| ≥ 2, the definition of H_I^π over K
-has a unique consistent solution:*
+*For any kernel K = ker_π(x) = {z ∈ 𝒰 | π(z) = π(x)} with |K| ≥ 2, the definition
+of H_I^π over K has a unique consistent solution:*
 
 *Case 1 (d_π-uniform fiber): If ∀z₁, z₂ ∈ K : d_π(z₁) = d_π(z₂), then
 H_I^π(z) = ⊤ for all z ∈ K.*
@@ -445,36 +459,42 @@ Case 2: Fix z₁, z₂ ∈ K with d_π(z₁) ≠ d_π(z₂). Then sig_π(z₁) �
 (take w = z₁ or w = z₂ whichever differs from z). Thus H_I^π(z) = ⊥ for all
 z ∈ K. Uniqueness: the ⊥ assignment is the only one satisfying the condition. ∎
 
-### Orbit Non-Invariance of H_S^π and H_I^π
+### Orbit Invariance of H_S^π; Non-Invariance of H_I^π
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.3.T3 | `H-Orbit-NonInv` | | **Novel** | ∅ |
-**Synopsis:** The orbit non-invariance theorem establishes that H_S^π and H_I^π are generally not preserved under projection steps — an element's horizon class can change as its orbit progresses. Only H_O^π is orbit-invariant in one direction (it becomes ⊥ after one step). This shows that horizon predicates classify positions in the graph, not properties of individual elements.
+**Synopsis:** Horizon predicates that depend only on the canonical fiber are orbit-invariant; those that depend on the depth-signature are not. H_S^π is orbit-INVARIANT — the canonical fiber L_π is constant along an orbit (because CNF_π is), so H_S^π(x) = H_S^π(π(x)). H_I^π is generally NOT orbit-invariant — it is evaluated over the one-step kernel ker_π, which changes along the orbit, and its reference signature carries d_π, which drops by 1 under π. And d_π is strictly orbit-monotone. So an implementation re-evaluates H_I^π (and decrements d_π) along the orbit, but H_S^π is stable.
 
-**Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
+**Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
 
-*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** The orbit non-invariance theorem establishes that H_S^π and H_I^π are generally not preserved under projection steps — an element's horizon class can change as its orbit progresses. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** H_S^π is orbit-invariant (the canonical fiber is constant along orbits) while H_I^π is not (its kernel and depth-signature reference shift under π), and d_π is strictly orbit-monotone. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*In any projection system Π:*
+*In any projection system Π, for x ∈ Conv(π):*
 
-*(a) H_S^π is not orbit-invariant: H_S^π(x) = ⊤ does not imply H_S^π(π(x)) = ⊤,
-and H_S^π(x) = ⊥ does not imply H_S^π(π(x)) = ⊥.*
+*(a) H_S^π is orbit-invariant: H_S^π(x) = H_S^π(π(x)). Indeed L_π(π(x)) = L_π(x),
+because CNF_π(π(x)) = CNF_π(x).*
 
-*(b) d_π is strictly orbit-monotone: d_π(π(x)) = d_π(x) − 1 for all x ∈ Conv(π) \ Fix(π).*
+*(b) H_I^π is not orbit-invariant: H_I^π(x) = ⊤ does not imply H_I^π(π(x)) = ⊤.*
 
-*(c) Any implementation of the HOA must re-evaluate H_S^π and H_I^π at each orbit step;
-only d_π is stable along the orbit in the sense of (b).*
+*(c) d_π is strictly orbit-monotone: d_π(π(x)) = d_π(x) − 1 for all x ∈ Conv(π) \ Fix(π).*
+
+*(d) Any implementation of the HOA must re-evaluate H_I^π at each orbit step and
+decrement d_π by (c); H_S^π and the canonical fiber L_π are stable along the orbit.*
 
 *Proof.*
-(a) A Class B element x (H_S^π(x) = ⊤, H_I^π(x) = ⊥) may project to a Class D element
-π(x) (π(x) ∈ Fix(π), H_S^π(π(x)) = ⊥) if the canonical form has a singleton fiber.
-This gives H_S^π(x) = ⊤ but H_S^π(π(x)) = ⊥. For the converse: a Class A element x
-(singleton fiber) may project to a Class E element (non-trivial fiber fixpoint) if the
-canonical form sits in a non-trivial fiber. Counterexamples in both directions exist in
-any non-degenerate projection system.
+(a) For x ∈ Conv(π), the orbit of π(x) is the tail of the orbit of x, so both reach the
+same fixpoint: CNF_π(π(x)) = CNF_π(x). Hence L_π(π(x)) = {z | CNF_π(z) = CNF_π(π(x))}
+= {z | CNF_π(z) = CNF_π(x)} = L_π(x), so |L_π(π(x))| = |L_π(x)| and H_S^π(π(x)) = H_S^π(x).
+(In particular the configuration "x with H_S^π(x) = ⊤ projecting to π(x) ∈ Fix(π) with
+H_S^π(π(x)) = ⊥" cannot occur: x ∈ L_π(π(x)) and x ≠ π(x), so that fiber is non-trivial.)
 
-(b) d_π(π(x)) = min{n | π^n(π(x)) ∈ Fix(π)} = min{n | π^{n+1}(x) ∈ Fix(π)}
-= min{m − 1 | π^m(x) ∈ Fix(π)} = d_π(x) − 1 for x ∉ Fix(π). ∎
+(b) Counterexample. Let 𝒰 = {a, b, c, f} with π : a ↦ c, b ↦ c, c ↦ f, f ↦ f
+(Fix(π) = {f}). Then ker_π(a) = {a, b} is d_π-uniform (both depth 2) and H_S^π-uniform,
+so H_I^π(a) = ⊤; but ker_π(π(a)) = ker_π(c) = {c, f} is d_π-non-uniform (depths 1 and 0),
+so H_I^π(c) = ⊥. Hence H_I^π(a) = ⊤ while H_I^π(π(a)) = ⊥.
+
+(c) d_π(π(x)) = min{n | π^n(π(x)) ∈ Fix(π)} = min{n | π^{n+1}(x) ∈ Fix(π)}
+= min{m | π^m(x) ∈ Fix(π)} − 1 = d_π(x) − 1 for x ∉ Fix(π). ∎
 
 ### H_I as SOL Activity Indicator
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -493,11 +513,11 @@ is globally ⊥, then all fiber structure is expressible in first-order logic
 of any x with H_I^π(x) = ⊤ is the exact condition under which T(Π) cannot be
 reduced to FOL.*
 
-*Proof.* When H_I^π(x) = ⊤, the fiber L_π(x) contains observationally
+*Proof.* When H_I^π(x) = ⊤, the kernel ker_π(x) contains observationally
 indistinguishable elements whose separation requires quantification over the
 bisimilarity relation on the structural relation — a SOL predicate (`SOL-Nec-U` R0.7.T1). When
-H_I^π is globally ⊥, all fibers are d_π-non-uniform (Case 2 of `H_I-WD-U`
-R0.3.T2), so any two elements in any fiber are distinguished by their depth,
+H_I^π is globally ⊥, all kernels are d_π-non-uniform (Case 2 of `H_I-WD-U`
+R0.3.T2), so any two elements in any kernel are distinguished by their depth,
 a FO-definable property. The theory T(Π) can express all fiber structure in
 terms of d_π comparisons — no bisimilarity quantification is needed. ∎
 
