@@ -1,415 +1,379 @@
 # CRPT ω-Tower — Instance: Simply-Typed λ-Calculus (λ→ / STLC)
 
-**Instance tag:** `STLC` · **Category:** type_theoretic · **File:** `instances/type_theoretic/CRPT_INST_STLC.md`
+**Instance tag:** `λτ` · **Category:** type_theoretic · **Profiled against** [`CRPT_MODEL_PROFILE.md`](../CRPT_MODEL_PROFILE.md).
 
-This document realizes the simply-typed λ-calculus as a CRPT instance — a **full ω-tower** in
-rank/label order, CRPT genuinely applied. Labels mirror the universal coordinate: `STLC.r.s.kn`
-instantiates `Rr.s.kn`; every `Source` cites the universal construct, hyperlinked into
-`../../CRPT_OMEGA_TOWER_R*.md`. "Model" is used only at R4. Classical references: Tait [1967]
-(strong normalisation), Barendregt [1992] (typed λ-calculi), Newman [1942], Brown & Palsberg
-[2016] (self-interpretation of total languages).
+A **model specification** for the CRPT ω-Tower: the simply-typed λ-calculus described in CRPT's
+language, in the abstract format of the tower itself and engine-neutral. **§λτ.0–λτ.1 are the defining
+data** (the implementable core a model supplies); **§λτ.2–λτ.10 are the derived structure** (the
+universal CRPT machinery applied), reported as the faithful embedding of λ→. The single claim about λ→
+is the proved **faithful embedding** (§λτ.10), not a foundation. Genesis = the recursive-projection
+chain: projection → fibers → horizons → classifications → abstractions → objects → higher substrate.
 
-> **Headline structure (CRPT applied).** λ→ is **strongly normalising** (Tait): *every* term has a
-> β-normal form and *every* reduction path terminates. Consequently λ→ is a **pure-WF** instance —
-> the persistent aspect is empty (∞ = ∅) — and the PA-FixNF fork that untyped λ exhibits
-> **collapses**: there are no non-NF self-loops (no Ω is typable), so `Fix(ρ) = NF` holds
-> unconditionally and **PA-FixNF is declared, Global**. λ→ is the clean convergent counterpoint to
-> untyped λ ([`CRPT_INST_LAMBDA`](../computational/CRPT_INST_LAMBDA.md)): same convergent six-class
-> (E/B/C), but with the entire persistent half of the tower vacuous, and — by lack of polymorphism
-> — no internal self-application (R ω is external).
-
----
-
-## STLC.0 — Projection-System Layer
-
-### STLC.0.1.D1 — λ→ Projection System
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.0.1.D1 | `STLC-ProjSys` | (𝒰_T, π_T) | **Specialized** | ↪ |
-**Synopsis:** The carrier is the set of well-typed simply-typed λ-terms modulo α-equivalence; the projection is leftmost-outermost β. Because every term normalises, the projection-system layer is already total-convergent: every orbit is finite.
-
-**Source:** Specialized from [`ProjSys` (R0.1.D1)](../../CRPT_OMEGA_TOWER_R0.md); carrier 𝒰_T := Λ_→/≡_α, map π_T := ρ_T ([STLC.1.8.D1](#stlc18d1--leftmost-outermost-projection-operator-ρ_t)).
-
-```
-Types     A, B ::= o (base, ≥1 constant per base sort) | A → B
-Terms     M, N ::= xᴬ | (λxᴬ.M) | (M N)         (well-typed; Curry/Church à la Church)
-𝒰_T := { M | ⊢ M : A for some A } / ≡_α
-π_T := ρ_T   (leftmost-outermost one-step β)
-```
-
-### STLC.0.1.D2 — Fiber and Observable Equivalence (Total)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.0.1.D2 | `STLC-Fiber` | ≃_T, L_T(M) | **Specialized** | ↪ |
-**Synopsis:** Two terms are observably equivalent iff they share a β-normal form. Because λ→ is strongly normalising, the canonical map is total, so ≃_T is a genuine (total) equivalence relation — not merely a partial one — on the whole carrier.
-
-**Source:** Specialized from [`Fiber` (R0.1.D2)](../../CRPT_OMEGA_TOWER_R0.md); totality is the SN strengthening of the universal PER.
-
-```
-M ≃_T N := CNF_T(M) =_α CNF_T(N)        (total: every term has a β-NF, STLC.1.2.T1)
-L_T(M)  := { N | N ≃_T M }
-```
-Reflexivity is unconditional here (every term is in Conv_T), so the partiality that scopes ≃_π to
-Conv(π) universally is, for λ→, vacuous — `Conv_T = 𝒰_T`.
-
-### STLC.0.2.D1 — Aspects: Pure-WF
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.0.2.D1 | `STLC-Asp` | Conv_T, Pers_T | **Specialized** | ↪ |
-**Synopsis:** Every λ→ term reaches a fixpoint, so the convergent aspect is everything and the persistent aspect is empty. λ→ is a pure-WF instance — the foundational case where CRPT's persistent machinery is present but unoccupied.
-
-**Source:** Specialized from [`Asp-Strat` (R1.9.D3)](../../CRPT_OMEGA_TOWER_R1.md); pure-WF reduction of the aspect partition ([`AspOps-PureNative` (R1.9.R2)](../../CRPT_OMEGA_TOWER_R1.md)).
-
-```
-Conv_T = 𝒰_T        (every term normalises — STLC.1.2.T1)
-Pers_T = ∅          (no term has an infinite ρ_T-orbit — strong normalisation)
-```
+> **What λ→ is, in CRPT terms (derived below).** Strong normalisation (Tait) makes λ→ a **Pure-WF**
+> instance: every term converges, the persistent aspect is **empty**, and — sharply unlike untyped λ —
+> the **PA-FixNF fork collapses** (Ω = (λx.xx)(λx.xx) is *untypable*, so there are no non-NF
+> self-loops and `Fix = NF` holds outright). Two further consequences a type theorist will check: the
+> convergence datum `d_λτ` is **total and decidable** (vs undecidable for untyped λ), and λ→ has **no
+> internal self-interpreter** (it is not Turing-complete — its representable functions are the extended
+> polynomials), so its Rω self-application is *external*. λ→ is the clean convergent counterpoint to
+> [untyped λ](../computational/CRPT_INST_LAMBDA.md). References: Tait [1967], Newman [1942],
+> Statman [1979], Schwichtenberg [1976], Barendregt–Dekkers–Statman [2013], Girard–Lafont–Taylor [1989].
 
 ---
 
-## STLC.1 — Substrate, Axioms, Operator, Canonical Form
+## λτ.0 — Defining Data (the model's own input)
 
-### STLC.1.1.D1 — The λ→ Substrate
+*Purpose.* The data an implementation supplies to realize λ→ as a CRPT instance: the universe of
+well-typed terms, the one-step projection, the (total, decidable) convergence datum, the structural
+relation, the topology, and the local axioms.
+
+### λ→ Universe
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.1.1.D1 | `STLC-Sub` | (𝒰_T, →_β, →_σ, 𝒯_disc) | **Specialized** | ↪ |
-**Synopsis:** The λ→ substrate is the typed-term universe with β-reduction as the projection axis, the subterm/applicative-context closure as the structural axis, and — since there are no persistent orbits — the discrete topology, which trivially supplies all (degenerate) limits.
+| **Definition** | λτ.0.D1 | `λτ-U` | 𝒰_λτ | **Specialized** | ↪ |
+**Synopsis:** The universe is the set of well-typed simply-typed λ-terms modulo α-equivalence — terms over simple types built from base sorts by →, retaining only those with a typing derivation.
 
-**Source:** Specialized from [`Sub` (R1.1.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** Barendregt–Dekkers–Statman [2013] §1; specialized from the universe `𝒰` of `Sub` (R1.1.D1).
+
+*Specialization Note.* **Basis:** the universe slot of `Sub` (R1.1.D1). **Instantiation:** `𝒰 ↦ { M | ⊢ M:A for some A }/≡_α`. **Faithful:** these are exactly the well-typed terms; subject reduction (λτ.0.D2) keeps →_β within 𝒰_λτ.
 
 ```
-𝒰_T := Λ_→/≡_α
-M →_β N   :⟺  N contracts one β-redex of M (typing preserved — subject reduction)
-M →_σ N   :⟺  M →_β N  ∨  N a one-step structural (subterm/context) neighbour of M    (→_β ⊆ →_σ)
-𝒯_disc    := discrete topology (Pers_T = ∅, so PA-WN_top is vacuous; TopSep trivial)
-```
-Subject reduction (typing is preserved by →_β) makes →_β well-defined on 𝒰_T.
-
-### STLC.1.8.D1 — Leftmost-Outermost Projection Operator ρ_T
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.1.8.D1 | `STLC-ρ` | ρ_T | **Specialized** | ↪ |
-**Synopsis:** ρ_T contracts the leftmost-outermost β-redex, fixing normal forms. Under strong normalisation, every strategy normalises, so the choice of LO is for definiteness, not necessity; iterating ρ_T reaches the unique β-normal form in finitely many steps.
-
-**Source:** Specialized from [`ρ_M` (R1.8.D1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-ρ_T(M) := contract LO redex of M   (if any) ;   ρ_T(M) := M   if M ∈ NF(→_β)
-```
-**C1–C3.** C1: a non-NF term steps (M →_β ρ_T(M)); an NF is fixed. **No self-loop case arises** —
-no typed term satisfies M →_β M (that would require an infinite reduction, contradicting SN), so
-unlike untyped λ the first disjunct of C1 never fixes a non-NF term. C2: ρ_T preserves βη-/Böhm
-equivalence (a head step). C3: fixes NF. Single-valued (LO redex unique). ✓
-
-### STLC.1.8.D3 — Fixpoints of ρ_T = Normal Forms
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.8.D3 | `STLC-Fix` | Fix(ρ_T) | **Specialized** | ↪ |
-**Synopsis:** In λ→ the fixpoints of the projection operator are exactly the β-normal forms — the reverse inclusion needs no self-loop hypothesis because strong normalisation forbids non-NF self-loops outright. This is the clean case where the universal Fix=NF holds with PA-FixNF satisfied automatically.
-
-**Source:** Specialized from [`Fix` (R1.8.D3)](../../CRPT_OMEGA_TOWER_R1.md) + [`Fix=NF` (R1.8.T2)](../../CRPT_OMEGA_TOWER_R1.md); profiled meaning [`Fix-Profiled` (R1.8.R7)](../../CRPT_OMEGA_TOWER_R1.md).
-
-Fix(ρ_T) = NF(→_β).
-
-*Proof.* (⊇) [`NF⊆Fix` (R1.8.T1)](../../CRPT_OMEGA_TOWER_R1.md). (⊆) If ρ_T(M) = M and M ∉ NF, then
-M →_β M is a genuine step, generating the infinite reduction M →_β M →_β ⋯, contradicting strong
-normalisation (STLC.1.2.T1). Hence M ∈ NF. ∎ (This *proves* PA-FixNF for λ→ — STLC.1.2.T5 — rather
-than assuming it; the untyped fork collapses.)
-
-### STLC.1.2.D1 — λ→ Axiom Profile (Pure-WF, PA-FixNF Global)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.1.2.D1 | `STLC-Profile` | Profile(λ→) | **Specialized** | ↪ |
-**Synopsis:** λ→ satisfies the convergent axioms globally and PA-FixNF globally; the persistent axioms (PA-NWF, PA-Reach) are scoped-vacuous since ∞ = ∅; PA-WN_top is vacuous; PA-Bisim and PA-Prod hold; PA-CoInd is theorem/LA exactly as universally.
-
-**Source:** Specialized from [`Ax-Profile` (R1.5.D3)](../../CRPT_OMEGA_TOWER_R1.md), scopes via [`Ax-Scope` (R1.5.D1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-Profile(λ→) = ( PA-Profile_T , LA_T )
-  PA-WN     Global          — strong normalisation (Tait): every term normalises    (STLC.1.2.T1)
-  PA-Conf   Global          — confluence (Newman: SN + local confluence)            (STLC.1.2.T2)
-  PA-FixNF  Global          — Fix(ρ_T) = NF, no self-loops (proved)                  (STLC.1.2.T5 / 1.8.D3)
-  PA-NWF    Scoped-vacuous  — Pers_T = ∅ (no persistent witness; λ→ is pure-WF)      (STLC.1.2.R1)
-  PA-Prod   Global          — every non-NF term emits head content
-  PA-Bisim  Global          — βη/Böhm equivalence is a congruence
-  PA-Reach  Scoped-vacuous  — ∞ = ∅, universal over ∞ is empty
-  PA-WN_top Vacuous         — ∞ = ∅, discrete 𝒯
-  PA-CoInd  theorem(SOL)/LA  — over 𝒫(Λ_→); νF = ∅ here (vacuous)
-LA_T = { LA-β , IC_λ→ }     (β-rule; α-equivalence as identity)
-```
-λ→ is **Mixed-profile's degenerate WF corner**: the seven-core minus the persistent leg, plus
-PA-FixNF. By [`AspOps-PureNative` (R1.9.R2)](../../CRPT_OMEGA_TOWER_R1.md) the aspect operators reduce
-to ↓_T = 𝒰_T, ∞_T = ∅.
-
-### STLC.1.2.T1 — PA-WN: Strong Normalisation (Tait)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.2.T1 | `STLC-SN` | | **Imported** | ≅ |
-**Synopsis:** Every simply-typed term is strongly normalising: all reduction paths terminate. In particular every term has a β-normal form and the convergent aspect is total — the strongest possible form of PA-WN.
-
-**Source:** Specialized from [PA-WN (R1.2.Ax1)](../../CRPT_OMEGA_TOWER_R1.md); imported from Tait [1967] (reducibility/computability candidates).
-
-Every M ∈ 𝒰_T is SN; hence d_T(M) = (length of LO orbit to NF) ∈ ℕ is total.
-
-*Proof.* Tait's reducibility method: define reducibility sets Red_A by induction on the type A
-(Red_o = SN terms of type o; Red_{A→B} = { M | ∀N ∈ Red_A. M N ∈ Red_B }); show every reducible
-term is SN, reducibility is closed under the term formers (the key lemma: M[x:=N] reducible ⟹
-(λx.M)N reducible), and every well-typed term is reducible (by induction on typing). Hence every
-typed term is SN. PA-WN holds Global (in fact strongly: *all* paths terminate, not just one). ∎
-
-### STLC.1.2.T2 — PA-Conf: Confluence (Newman)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.2.T2 | `STLC-Conf` | | **Imported** | ≅ |
-**Synopsis:** β-reduction on typed terms is confluent; with strong normalisation this follows from local confluence by Newman's Lemma, and yields unique normal forms.
-
-**Source:** Specialized from [PA-Conf (R1.2.Ax2)](../../CRPT_OMEGA_TOWER_R1.md); Newman [1942] + local confluence of β (or restrict Church–Rosser to typed terms).
-
-*Proof.* β is locally confluent (the critical pairs of β-contraction close — standard, e.g.
-overlapping redexes commute via the substitution lemma). By STLC.1.2.T1 the system is SN. Newman's
-Lemma (local confluence + SN ⟹ confluence) gives confluence; unique normal forms follow. ∎
-
-### STLC.1.2.T5 — PA-FixNF Holds (Fork Collapses)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.2.T5 | `STLC-FixNF` | | **Specialized** | ↪ |
-**Synopsis:** Unlike untyped λ, λ→ has no non-NF self-loops, so PA-FixNF is not a profile choice but a theorem: every projection-fixpoint is a normal form. The Ω-style self-reproducers are simply not typable.
-
-**Source:** Specialized from [PA-FixNF (R1.2.Ax3)](../../CRPT_OMEGA_TOWER_R1.md); via STLC.1.2.T1.
-
-PA-FixNF holds Global; Fix(ρ_T) = NF(→_β) (STLC.1.8.D3).
-
-*Proof.* By STLC.1.8.D3, using SN to forbid non-NF self-loops. The untyped witness Ω = (λx.xx)(λx.xx)
-is **untypable** (xx requires x : A and x : A→B simultaneously, impossible in λ→), so the fork's
-Λ_raw branch has no λ→ realization: λ→ sits unambiguously on the PA-FixNF side. ∎
-
-### STLC.1.2.R1 — Persistent Axioms Are Scoped-Vacuous
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | STLC.1.2.R1 | `STLC-NWF-Vac` | | **Derived** | ≅∘ |
-**Synopsis:** Because λ→ has no persistent terms, PA-NWF, PA-Reach, PA-WN_top, and the coinductive content are satisfied vacuously (scoped to ∞ = ∅). This is the foundational pure-WF profile, not an inconsistency — the persistent machinery is present and simply unoccupied.
-
-**Source:** Derived from [PA-NWF (R1.2.Ax4)](../../CRPT_OMEGA_TOWER_R1.md) + STLC.0.2.D1 (∞_T = ∅).
-
-PA-NWF asserts ∞ ≠ ∅; λ→ does not satisfy it (it is pure-WF), so PA-NWF is **absent / scoped-vacuous**
-in Profile(λ→) — exactly the WF-only counterinstance pattern for PA-NWF independence
-([R1.6](../../CRPT_OMEGA_TOWER_R1.md)). The other ∞-indexed axioms quantify over the empty ∞_T and
-hold vacuously. No persistent rank content (R2.3, R5) is occupied.
-
-### STLC.1.5.D2 — Instance-Local Axioms LA_T
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.1.5.D2 | `STLC-LA` | LA_T | **Specialized** | ↪ |
-**Synopsis:** As for untyped λ, the local data are the β-rule and α-identity; additionally the typing relation ⊢ is a structural constraint carving 𝒰_T out of raw terms, recorded as an instance-local well-formedness condition.
-
-**Source:** Specialized from [`LA_M` (R1.5.D2)](../../CRPT_OMEGA_TOWER_R1.md); IC analogue [`IC_M-LA_M` (R1.5.R4)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-LA-β    : (λxᴬ.P) Q →_β P[x := Q]
-IC_λ→   : M ≡_α N ⟹ M = N
-LA-Typ  : membership in 𝒰_T is well-typedness ⊢ M : A (closed under subject reduction)
+types  A,B ::= o (base) | A→B            terms  M,N ::= xᴬ | (λxᴬ.M) | (M N)   (Church-style)
+𝒰_λτ := { M | ⊢ M : A for some A } / ≡_α
 ```
 
-### STLC.1.5.D3 — CRPT-Instance Certificate
+### The One-Step Projection π_λτ
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.5.D3 | `STLC-Inst` | | **Specialized** | ↪ |
-**Synopsis:** λ→ is a CRPT instance: non-trivial, with a consistent witnessed pure-WF profile.
+| **Definition** | λτ.0.D2 | `λτ-π` | π_λτ, →_β, NF | **Specialized** | ↪ |
+**Synopsis:** The projection is one leftmost-outermost β-step, fixing normal forms. Under strong normalisation every reduction strategy terminates, so the choice of LO is for definiteness, not necessity; subject reduction keeps the step inside 𝒰_λτ.
 
-**Source:** Specialized from [`CRPT-Inst` (R1.5.D4)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** Barendregt–Dekkers–Statman [2013] §1 (subject reduction); specialized from `ρ_M` (R1.8.D1) / the universal `π` of `ProjSys` (R0.1.D1).
 
-*Proof.* (1) Non-trivial: λxᴬ.x ∈ 𝒰_T. (2) Consistent: STLC.1.2.T1/T2/T5 + vacuous persistent
-axioms (STLC.1.2.R1) are jointly satisfiable. (3) Witness: any β-NF (e.g. λxᴬ.x) witnesses the WF
-aspect; no persistent witness is needed (pure-WF). ∎
+```
+β-redex (λxᴬ.P)Q ;  contractum P[x:=Q]    NF(→_β) := { M | no β-redex }
+π_λτ(M) := contractum at the LO redex (M∉NF) ;  := M (M∈NF)     (subject reduction: ⊢π_λτ(M):A)
+```
+**C1–C3.** C1: non-NF terms step; NF fixed; **no self-loop case arises** — `π_λτ(M)=M` requires NF
+(strong normalisation forbids `M→_β M`), so unlike untyped λ the first disjunct never fixes a non-NF
+term. C2: π_λτ preserves βη-equivalence (a β-reduct). C3: fixes NF. Single-valued.
 
-### STLC.1.11.T1 — CNF_T: Total Canonical Form
+### The Convergence Datum d_λτ (total and decidable)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.1.11.T1 | `STLC-CNF` | CNF_T | **Specialized** | ↪ |
-**Synopsis:** Every λ→ term has a unique β-normal form, computed by iterating ρ_T; the canonical-form map is total on the whole universe, the cleanest instance of the universal CNF.
+| **Theorem** | λτ.0.D3 | `λτ-d` | d_λτ, Fix(π_λτ) | **Specialized** | ↪ |
+**Synopsis:** Because λ→ is strongly normalising, the convergence datum is total — every term reaches its normal form — and decidable (iterate π_λτ; termination is guaranteed). This is the sharp contrast with untyped λ, whose convergence datum is partial and undecidable.
 
-**Source:** Specialized from [`CFix-NM` (R1.11.D1)](../../CRPT_OMEGA_TOWER_R1.md) + [`CNF-Uniq` (R1.11.T2)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from the orbit-termination datum of `ProjSys` (R0.1.D1) and `d_M` (R1.10.D2); strong normalisation Tait [1967].
 
-CNF_T(M) := ρ_T^{d_T(M)}(M) ∈ NF(→_β), total on 𝒰_T (existence STLC.1.2.T1, uniqueness STLC.1.2.T2).
+```
+Fix(π_λτ) := { M | π_λτ(M)=M } = NF(→_β)        (= NF, no non-NF self-loops — λτ.1.T3)
+d_λτ(M)   := min{ n | π_λτ^n(M) ∈ Fix } ∈ ℕ      (TOTAL on 𝒰_λτ; decidable)
+```
+*Proof (totality + decidability).* By Tait's reducibility method every well-typed term is strongly
+normalising (λτ.1.T2a); so the π_λτ-orbit reaches NF in finitely many steps for **every** `M`, making
+`d_λτ` total; and since one step is computable and termination is guaranteed, `d_λτ` is computable —
+the model's convergence datum is a total recursive function (the engine computes it by iteration). ∎
+
+### Structural Relation and Topology
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | λτ.0.D4 | `λτ-σT` | →_σ, 𝒯_disc | **Specialized** | ↪ |
+**Synopsis:** The structural relation is the compatible subterm/context closure (containing β); the topology is discrete — there are no persistent orbits to take limits of (PA-WN_top is vacuous).
+
+**Source:** specialized from the `→_σ`, `𝒯` slots of `Sub` (R1.1.D1).
+
+```
+M →_σ N := M →_β N ∨ N a subterm/context neighbour of M      (→_β ⊆ →_σ)
+𝒯_disc  := discrete topology     (Pers_λτ = ∅, λτ.2.T1 ⟹ PA-WN_top vacuous)
+```
+
+### Local Axioms
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | λτ.0.D5 | `λτ-LA` | LA_λτ, IC_λτ | **Specialized** | ↪ |
+**Synopsis:** The instance-local data: the β-rule, α-equivalence as identity, the well-typedness condition carving 𝒰_λτ out of raw terms, the optional η-rule, and the observable equivalence (βη / contextual, which on λ→ is decidable).
+
+**Source:** specialized from `LA_M` (R1.5.D2), identity condition `IC_M-LA_M` (R1.5.R4).
+
+```
+β : (λxᴬ.P)Q →_β P[x:=Q]    IC_λτ : ≡_α    LA-Typ : membership = well-typedness ⊢ M:A (closed under →_β)
+optional η ; native ≈_λτ = ≃_λτ = βη-equality (= contextual equivalence on λ→, decidable)
+```
+
+> **Implementable core (summary of §λτ.0).** A model realizes λ→ by supplying `(𝒰_λτ, π_λτ, d_λτ, →_σ,
+> 𝒯_disc, LA_λτ)`. Unlike untyped λ, `d_λτ` is **total and decidable**, so λ→ sits squarely in the
+> engine's finite/decidable scope (the universe is infinite but every term's behaviour is decidable).
 
 ---
 
-## STLC.2 — Horizons and the Six-Class Partition
+## λτ.1 — Axiom Profile (what the defining data satisfies)
 
-### STLC.2.1.T1 — H_S: Universal Ramification via the Identity Sibling
+*Purpose.* The nine PA-* verified — λ→'s profile is **Pure-WF**.
+
+### λ→ Axiom Profile
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.2.1.T1 | `STLC-HS` | | **Specialized** | ↪ |
-**Synopsis:** Every λ→ term has a structural horizon: the always-typable identity gives a distinct sibling with the same projection image, so H_S = ⊤ throughout. No type-inhabitation hypothesis is needed because the identity λxᴬ.x inhabits A→A for every A.
+| **Theorem** | λτ.1.T1 | `λτ-Profile` | Profile(λ→) | **Specialized** | ↪ |
+**Synopsis:** λ→ satisfies the convergent axioms and PA-FixNF globally; the persistent axioms are scoped-vacuous (∞ = ∅). It is the canonical Pure-WF instance.
 
-**Source:** Specialized from [`H_S` (R2.1.D1)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** specialized from `Ax-Profile` (R1.5.D3), scopes `Ax-Scope` (R1.5.D1), `CRPT-Inst` (R1.5.D4); profile types [DEFINITIONS_INDEX Part IV](../../CRPT_OMEGA_TOWER_DEFINITIONS_INDEX.md).
 
-For every M ∈ 𝒰_T (say ρ_T(M) : A), H_S(M) = ⊤.
+| axiom | scope | λ→ theorem | proof |
+|:---|:---|:---|:---|
+| PA-WN | Global | strong normalisation (every term, every path) | λτ.1.T2a |
+| PA-Conf | Global | confluence (Newman: local confluence + SN) | λτ.1.T2b |
+| PA-FixNF | Global | Fix = NF (no self-loops; Ω untypable) — **fork collapses** | λτ.1.T3 |
+| PA-NWF | Scoped-vacuous | ∞_λτ = ∅ (pure-WF) | λτ.1.T2c |
+| PA-CoInd | Scoped-vacuous | νF = ∅ | λτ.1.T2c |
+| PA-Prod | Global | every non-NF term emits head content | — |
+| PA-Bisim | Global | βη-equality is a congruence | — |
+| PA-Reach | Scoped-vacuous | ∞ = ∅ | λτ.1.T2c |
+| PA-WN_top | Vacuous | ∞ = ∅, discrete 𝒯 | λτ.0.D4 |
 
-*Proof.* Let y = ρ_T(M) : A, pick fresh z, and form T = (λz^{A→A}. y)(λx^A.x). T is well-typed (type
-A), distinct from M, and its LO redex is the outer application, contracting to y[z := id] = y. So
-ρ_T(T) = y = ρ_T(M), hence |ρ_T⁻¹(ρ_T(M))| ≥ 2 and H_S(M) = ⊤. The identity λx^A.x is typable for
-every A, so the construction is uniform — no base-type constant required. ∎
+**Profile type = Pure-WF.** Lattice position (R4.4): λ→ refines into untyped λ by type-erasure
+(λτ.10.T2), and is itself refined by polymorphic/total systems. **CRPT-Inst:** `𝒰_λτ≠∅`; profile
+consistent + witnessed (`λxᴬ.x ∈ NF`). ∎
 
-### STLC.2.1.T2 — H_I via Kernel d-Uniformity
+### Strong Normalisation, Confluence, Pure-WF
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.2.1.T2 | `STLC-HI` | | **Specialized** | ↪ |
-**Synopsis:** As in untyped λ, the invariant horizon is decided by kernel derivation-height uniformity, giving H_I = ⊤ exactly at depth ≥ 2; β-NFs and depth-1 terms have H_I = ⊥ because the kernel of their (normal) image contains the depth-0 normal form.
+| **Theorem** | λτ.1.T2a | `λτ-SN` | | **Imported** | ≅ |
+**Synopsis:** Every simply-typed term is strongly normalising (Tait); confluence then follows from local confluence by Newman's Lemma; and the persistent aspect is empty.
 
-**Source:** Specialized from [`H_I` (R2.1.D2)](../../CRPT_OMEGA_TOWER_R2.md) (kernel locus), decided by [`H_I-Dec` (R2.1.C1)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** PA-WN (R1.2.Ax1), PA-Conf (R1.2.Ax2), PA-NWF (R1.2.Ax4); Tait [1967], Newman [1942].
 
-For M ∈ 𝒰_T: H_I(M) = ⊤ ⟺ d_T(M) ≥ 2.
+*Proof.* **SN (λτ.1.T2a):** Tait's reducibility — define `Red_A` by induction on `A` (`Red_o` = SN
+terms of type `o`; `Red_{A→B} = {M | ∀N∈Red_A. MN∈Red_B}`), show every reducible term is SN, reducibility
+is closed under the term formers (key: `M[x:=N]∈Red ⟹ (λx.M)N∈Red`), and every typed term is reducible
+(induction on typing). Hence every term is SN — *all* paths terminate. **PA-Conf (λτ.1.T2b):** β is
+locally confluent (its critical pairs close); SN + local confluence ⟹ confluence (Newman). **Pure-WF
+(λτ.1.T2c):** SN ⟹ every term reaches NF, so `↓_λτ = 𝒰_λτ` and `∞_λτ = ∅`; the persistent axioms
+quantify over the empty ∞ and hold scoped-vacuously. ∎
 
-*Proof.* Identical kernel argument to the untyped case ([`Λ.2.1.T2`](../computational/CRPT_INST_LAMBDA.md)),
-valid because (i) H_S = ⊤ throughout (STLC.2.1.T1), (ii) the identity-sibling lies in the kernel,
-and (iii) SN makes d_T total. If ρ_T(M) ∈ NF (i.e. d_T(M) ≤ 1) the kernel contains the depth-0
-normal form alongside depth-1 predecessors — not uniform, H_I = ⊥; if d_T(M) = k ≥ 2 the image is
-non-normal and all predecessors have height k — uniform, H_I = ⊤. ∎
-
-### STLC.2.2.T1 — Six-Class Partition (E/B/C; A,D,F empty)
+### PA-FixNF Holds — the Fork Collapses
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.2.2.T1 | `STLC-6Part` | | **Specialized** | ↪ |
-**Synopsis:** λ→ occupies exactly classes E (β-NFs), B (depth-1), C (depth-≥2); A, D, F are empty. The classification is identical to untyped λ's convergent aspect — but here it is the *entire* tower, since there is no persistent aspect.
+| **Theorem** | λτ.1.T3 | `λτ-FixNF` | Fix(π_λτ)=NF | **Specialized** | ↪ |
+**Synopsis:** Unlike untyped λ, λ→ has no non-NF self-loops, so PA-FixNF is not a profile choice but a theorem: Fix(π_λτ)=NF. The Ω-style self-reproducers are simply not typable, so the untyped fork has no λ→ realization.
 
-**Source:** Specialized from [`6-Part` (R2.2.T1)](../../CRPT_OMEGA_TOWER_R2.md); F empty by [`F=∅` (R2.2.T2)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** PA-FixNF (R1.2.Ax3); via λτ.1.T2a.
 
-| Term | d_T | Q1 (Fix) | H_S | H_I | Class |
+*Proof.* If `π_λτ(M)=M` with `M∉NF`, then `M→_β M`, an infinite reduction — contradicting SN
+(λτ.1.T2a). So `Fix=NF`. The untyped witness `Ω=(λx.xx)(λx.xx)` is **untypable** (`xx` needs `x:A` and
+`x:A→B` simultaneously), so the Λ_raw branch has no λ→ realization: λ→ sits unambiguously on the
+PA-FixNF side, no fork. ∎
+
+### Aspect Partition
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.1.T4 | `λτ-Asp` | ↓_λτ, ∞_λτ | **Specialized** | ↪ |
+`↓_λτ = 𝒰_λτ` (all terms normalise, λτ.1.T2a); `∞_λτ = ∅`. λ→ is **Pure-WF**. **Source:** `Asp-Strat`
+(R1.9.D3); reduction `AspOps-PureNative` (R1.9.R2). ∎
+
+---
+
+## λτ.2 — Aspect × Mode (derived)
+
+### Aspects and Modes
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.2.T1 | `λτ-AspMode` | | **Specialized** | ↪ |
+**Synopsis:** The convergent aspect is everything; the persistent aspect is empty. The only mode is recurrence (LO termination at the β-NF); convergence degenerates (the NF is its own limit). There is no aspect/mode variation — the defining feature of a pure-WF instance.
+
+**Source:** `Asp-Strat` (R1.9.D3), `Mode` (R1.4.D1).
+
+`↓_λτ = 𝒰_λτ`, `∞_λτ = ∅` (λτ.1.T4); mode = recurrence everywhere, d_λτ total (λτ.0.D3). ∎
+
+---
+
+## λτ.3 — Fibers (derived)
+
+### Convergent Fibers; the βη-NF Classes
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.3.T1 | `λτ-Fiber` | ≃_λτ, NFC | **Specialized** | ↪ |
+**Synopsis:** The fibers are the βη-normal-form classes — and on λ→ observable (contextual) equivalence is decidable and coincides with βη-equality, so the fiber structure is the decidable term model.
+
+**Source:** specialized from `Fiber` (R0.1.D2) (total here — SN), `CNF=CR` (R1.12.T2); decidability of βη on λ→ (Statman [1979]).
+
+`M ≃_λτ N :⟺ CNF_λτ(M) =_βη CNF_λτ(N)`, a total equivalence (SN + CR). βη-equality on λ→ is **decidable**
+(Statman): the fibers are a decidable partition. The persistent fibers are empty (∞=∅). ∎
+
+---
+
+## λτ.4 — Horizons (derived)
+
+### H_S, H_I, H_O (convergent only)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.4.T1 | `λτ-Horiz` | H_S, H_I, H_O | **Specialized** | ↪ |
+**Synopsis:** H_S = ⊤ everywhere via the always-typable identity sibling; H_I = ⊤ exactly at LO-depth ≥ 2 (kernel d-uniformity); H_O marks depth 1. (Strategy-relative, like untyped λ.) Co-horizons are empty (∞ = ∅).
+
+**Source:** `H_S` (R2.1.D1), `H_I` (R2.1.D2), `H_O` (R2.1.D4); `H_I-Dec` (R2.1.C1).
+
+*Proof.* **H_S(M)=⊤:** with `y=π_λτ(M):A`, the sibling `T=(λz^{A→A}.y)(λx^A.x)` is well-typed (the
+identity `λx^A.x` inhabits `A→A` for **every** `A`, so no base-type constant is needed), `π_λτ(T)=y`,
+`T≠M`. **H_I via H_I-Dec:** `d≤1` ⟹ kernel mixes depth 0 (the NF) and 1 ⟹ H_I=⊥; `d=k≥2` ⟹ uniform
+depth `k` ⟹ H_I=⊤. **H_O:** `d=1`. (The depth grading is strategy-relative — cf. untyped λ, Λ.4.R1.) ∎
+
+---
+
+## λτ.5 — Classifications (derived)
+
+### Six-Class Occupancy (E/B/C; NWF empty)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.5.T1 | `λτ-6Class` | | **Specialized** | ↪ |
+**Synopsis:** λ→ occupies WF classes E (β-NF), B (depth 1), C (depth ≥ 2); A, D, F empty. All NWF classes are empty (∞ = ∅). Class E contains *only* β-normal forms — no self-reproducers (Ω untypable).
+
+**Source:** `6-Part` (R2.2.T1), `F=∅` (R2.2.T2); NWF six-class R5 (empty here).
+
+| term | d_λτ | Fix | H_S | H_I | class |
 |:---|:---:|:---:|:---:|:---:|:---:|
-| β-normal form | 0 | ⊤ | ⊤ | ⊥ | **E** |
-| depth-1 | 1 | ⊥ | ⊤ | ⊥ | **B** |
-| depth-≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
+| β-NF | 0 | ⊤ | ⊤ | ⊥ | **E** |
+| depth 1 | 1 | ⊥ | ⊤ | ⊥ | **B** |
+| depth ≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
 
-*Proof.* H_S = ⊤ everywhere (STLC.2.1.T1) empties A, D. H_I by STLC.2.1.T2. β-NFs are fixpoints
-(Q1=⊤, H_I=⊥ ⇒ **E**); depth-1 (Q1=⊥, H_I=⊥ ⇒ **B**); depth-≥2 (Q1=⊥, H_I=⊤ ⇒ **C**). F empty by
-F=∅. **No self-reproducers** (STLC.1.2.T5), so — unlike untyped λ_raw — class E contains *only*
-β-normal forms. The NWF six-class (R5) is entirely empty (Pers_T = ∅). ∎
+H_S=⊤ empties A,D; F=∅; H_I by λτ.4.T1. The entire NWF six-class is empty (pure-WF). ∎
 
 ---
 
-## STLC.3 — Observer
+## λτ.6 — Abstractions (derived)
 
-### STLC.3.1.D1 — The λ→ Observable Triple
+### Canonical Form (total, decidable); SC/orbit types empty
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.3.1.D1 | `STLC-Obs` | (PV_T, HC_T, AD_T) | **Specialized** | ↪ |
-**Synopsis:** The λ→ observer reads a term through a discounted normalisation-length point value, its six-class horizon, and — uniformly, since every term converges — its β-normal form. There is no aspect split: the aspect-dependent observer degenerates to the convergent reading everywhere.
+| **Theorem** | λτ.6.T1 | `λτ-Abs` | CNF_λτ | **Specialized** | ↪ |
+**Synopsis:** The canonical form is the unique β-normal form, total on all of λ→ (SN) and decidable (Statman). There is no persistent abstraction: CNF∞, the scope conditions, and the orbit types are all empty (∞ = ∅) — recorded, not omitted.
 
-**Source:** Specialized from [`PV-Obs` (R3.1.D2)](../../CRPT_OMEGA_TOWER_R3.md), [`HC-Obs` (R3.1.D3)](../../CRPT_OMEGA_TOWER_R3.md), [`AD-Obs` (R3.1.D4)](../../CRPT_OMEGA_TOWER_R3.md).
+**Source:** `CFix-NM` (R1.11.D1) + `CNF-Uniq` (R1.11.T2); persistent layer R2.3/R5 (empty here).
+
+`CNF_λτ(M) := π_λτ^{d_λτ(M)}(M)`, total (SN) and unique (CR), the βη-normal form. **Persistent layer:**
+`CNF∞_λτ`, `SC-1..4`, and the AP/EP/P orbit types are defined over `∞_λτ=∅`, hence empty — the pure-WF
+signature. ∎
+
+---
+
+## λτ.7 — Observer & Analysis Layer (derived)
+
+### Observer Triple
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | λτ.7.D1 | `λτ-Obs` | (PV_λτ, HC_λτ, AD_λτ) | **Specialized** | ↪ |
+**Synopsis:** The observer reads a term by a discounted (decidable) reduction-length value, its six-class, and uniformly its β-normal form; discernibility is decidable βη-equality. The AOI hierarchy is empty (∞ = ∅).
+
+**Source:** `PV/HC/AD-Obs` (R3.1.D2–4), `Disc-Obs` (R3.1.R3); AOI R5.1 (empty here).
 
 ```
-PV_{T,c}(M) := c^{d_T(M)}     HC_T(M) := class ∈ {E,B,C}     AD_T(M) := CNF_T(M)
+PV_{λτ,c}(M):=c^{d_λτ(M)}   HC_λτ(M):=class∈{E,B,C}   AD_λτ(M):=β-NF
+discernibility: decidable βη-equality (Statman)        AOI: empty (∞=∅)
 ```
-Discernibility ([`Disc-Obs` (R3.1.R3)](../../CRPT_OMEGA_TOWER_R3.md)) on λ→ is exactly ≃_T (same β-NF):
-the observer is **complete for βη/observational equivalence on normal forms**.
+The observer is **complete and decidable** for βη-equivalence — λ→'s special virtue over untyped λ. ∎
 
 ---
 
-## STLC.4 — Instance Algebra and Model Correspondence
+## λτ.8 — Objects (derived)
 
-### STLC.4.2.T1 — λ→ as a Faithful Embedding
+### Term Model
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.4.2.T1 | `STLC-Emb` | | **Specialized** | ↪ |
-**Synopsis:** λ→ instantiates the universal framework as a faithful embedding, and embeds into untyped λ: the type-erasure map ε: λ→ → Λ is an injective-on-classes CRPT homomorphism onto the strongly-normalising, PA-FixNF-respecting sub-instance of untyped λ.
+| **Definition** | λτ.8.D1 | `λτ-Obj` | Q_λτ, Sem(λ→) | **Specialized** | ↪ |
+**Synopsis:** The βη-NF classes become the objects — λ→'s term model. The standard denotational models are the full type hierarchy / Henkin models / cartesian closed categories; there is no persistent object layer (∞ = ∅).
 
-**Source:** Specialized from [`Inst-Emb` (R4.2.D4)](../../CRPT_OMEGA_TOWER_R4.md) + [`Hom` (R4.2.D1)](../../CRPT_OMEGA_TOWER_R4.md); λ→ sits in [`CRPT-Inst-18` (R4.1.D1)](../../CRPT_OMEGA_TOWER_R4.md).
+**Source:** `Ab-Quot-28` (R6.5.D1), `Sem` (R2.3.D9); models Barendregt–Dekkers–Statman §3 (the full type frame, Henkin models).
 
-Type-erasure ε preserves →_β, ρ, Fix, ≃, and the aspect partition; its image is the SN fragment of
-Λ_lab (every λ→ term erases to an SN untyped term). Thus λ→ ↪ untyped λ as a sub-instance, and λ→
-↪ universal framework as a faithful embedding (Sameness ↪).
-
-### STLC.4.3.T1 — Model Correspondence: λ→ ⊧ T_CRPT
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.4.3.T1 | `STLC-Model` | | **Specialized** | ↪ |
-**Synopsis:** λ→ is a model of the CRPT theory under its pure-WF profile; here, and only here, λ→ is called a model of CRPT. It is the canonical pure-WF model — every convergent-side axiom satisfied, the persistent side vacuous.
-
-**Source:** Specialized from [`Mod-Corr` (R4.3.T1)](../../CRPT_OMEGA_TOWER_R4.md) over [`Σ_CRPT` (R4.3.D10)](../../CRPT_OMEGA_TOWER_R4.md).
-
-*Proof.* By STLC.1.5.D3, λ→ is a CRPT instance with a consistent witnessed profile; by Mod-Corr the
-CRPT instances are exactly the scope-aware models of T_CRPT. The Σ_CRPT-structure on 𝒰_T satisfies
-the convergent axioms globally and the persistent ones vacuously (STLC.1.2.R1). Hence λ→ ⊧ T_CRPT,
-as a pure-WF model. ∎
+`Q_λτ := 𝒰_λτ/≃_λτ` (the βη-NF classes); `Sem(λ→) = Q_λτ` (`Q∞ = ∅`). The objects are interpreted in any
+cartesian closed category (the categorical semantics of λ→); the full type hierarchy over a base set is
+the canonical set-theoretic model. ∎
 
 ---
 
-## STLC.5 — Persistent Invariants (Empty)
+## λτ.9 — Higher Substrate (derived)
 
-### STLC.5.1.R1 — The Persistent Rank Is Unoccupied
+### Reify(λ→) and the Pure-WF Reflector Base
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | STLC.5.1.R1 | `STLC-NoPers` | | **Derived** | ≅∘ |
-**Synopsis:** λ→ has no persistent elements, so the entire R5 layer — AOI, NWF six-class, CPD, orbit types — is empty for λ→. This is recorded, not omitted: the rank is present and provably vacuous.
+| **Theorem** | λτ.9.T1 | `λτ-Reify` | Reify(λ→), Collapse(λ→) | **Specialized** | ↪ |
+**Synopsis:** Reifying λ→ builds the free monoidal algebra over its βη-NF classes; Collapse(λ→) is the discrete instance of those classes. Since λ→ is already pure-WF, it sits at the reflector base of the tower — the ascent adds no persistent infinity.
 
-**Source:** Derived from STLC.0.2.D1 (Pers_T = ∅) + the R5 persistent classification (R5).
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
 
-For λ→: AOI_T, CNF∞_T, CPD_T, and the NWF classes A*–F* are all defined over Pers_T = ∅, hence
-empty. The three-tier persistent hierarchy ([R5](../../CRPT_OMEGA_TOWER_R5.md)) has no instances. This
-is the defining feature of a pure-WF model: the persistent machinery exists but classifies nothing.
+`Reify(λ→) = FMA(Q_λτ)` (length-reducing projection, pure-WF). `Collapse(λ→)` is discrete on `Q_λτ`; the
+unit `η_{λ→}` is an iso onto the βη-NF classes — λ→ is already at the pure-WF base. Unlike untyped λ, the
+tower adds no σ-horizontal infinity to lift (Inf-Dual is trivial here). ∎
 
 ---
 
-## STLC.6 — Reify Tower
+## λτ.10 — Closure (derived)
 
-### STLC.6.5.D2 — Reify(λ→)
+### λ→ ⊧ T_CRPT
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | STLC.6.5.D2 | `STLC-Reify` | Reify(λ→) | **Specialized** | ↪ |
-**Synopsis:** Reifying λ→ builds the free monoidal algebra over its β-normal-form classes; since λ→ is already pure-WF, Collapse(λ→) is the discrete instance of β-NF classes and λ→ is a fixpoint of the Reify ⊣ Collapse cycle up to ≃ — it sits at the WF base of the tower.
+| **Theorem** | λτ.10.T1 | `λτ-Model` | | **Specialized** | ↪ |
+By λτ.1.T1, λ→ is a CRPT instance with a consistent witnessed Pure-WF profile; by Mod-Corr the instances
+are exactly the scope-aware models of `T_CRPT`. Hence **λ→ ⊧ T_CRPT**, the canonical pure-WF model.
+**Source:** `Mod-Corr` (R4.3.T1) over `Σ_CRPT` (R4.3.D10). ∎
 
-**Source:** Specialized from [`Reify-Def` (R6.5.D2)](../../CRPT_OMEGA_TOWER_R6.md) + [`FMA` (R6.4.D1)](../../CRPT_OMEGA_TOWER_R6.md); adjunction [`Reify⊣Coll` (R6.2.T4)](../../CRPT_OMEGA_TOWER_R6.md).
+### λ→ as a Faithful Embedding
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.10.T2 | `λτ-Faithful` | Φ_λτ | **Novel** | ∅ |
+**Synopsis:** The CRPT embedding of λ→ is faithful: Φ_λτ (identity on the carrier) is injective, structure-preserving, and structure-reflecting — the CRPT-derived constructs coincide with their classical λ→ counterparts, and the induced equivalences reflect exactly λ→'s native ones. CRPT founds nothing about λ→; it embeds it faithfully.
 
-Reify(λ→) = FMA over Q_T = 𝒰_T/≃_T. Collapse(λ→) is discrete on Q_T (every class a normal form);
-since λ→ is pure-WF, η_{λ→}: λ→ → Collapse(Reify(λ→)) is an iso onto the β-NF classes — λ→ is
-**already at the pure-WF reflector base** ([`Collapse` R6.1](../../CRPT_OMEGA_TOWER_R6.md)).
+**Source:** `Inst-Emb` (R4.2.D4), `Iso-Sat` (R4.2.T7), Sameness `Fiber-Unif` (Rω.8.T3); the λ→ facts λτ.1–λτ.6.
+
+*Novelty Note.* **Basis (credited):** `Inst-Emb` (R4.2.D4) + the derived structure λτ.1–λτ.6. **New:** the faithful-embedding theorem for λ→. **Why it does not follow:** `Inst-Emb` defines faithful embedding abstractly; that *this* embedding is faithful (and where iso) is proved from λ→'s theorems.
+
+*Proof.* Φ_λτ is identity on `𝒰_λτ` (a bijection onto well-typed terms mod α) — **injective**.
+**Structure-preserving (dictionary):** π-orbit = LO-β; `Fix`=NF (λτ.1.T3); `CNF`=βη-NF; `≃`=`≈`=βη-equality;
+`↓`=𝒰_λτ, `∞`=∅; fibers = βη-NF classes — each a definitional identity or cited theorem, and λ→⊧T_CRPT
+(λτ.10.T1), so Φ_λτ is a homomorphism. **Structure-reflecting (faithfulness):** distinct βη-NFs ⟹
+distinct fibers (decidable βη, Statman); there is no persistent structure to lose. Hence Φ_λτ is a
+**faithful embedding** (Sameness ↪); since `↓_λτ=𝒰_λτ`, it is in fact an **isomorphism** onto the
+convergent (= whole) structure (`Iso-Sat` R4.2.T7) — λ→ is faithfully embedded *and saturated*. The
+embedding family is the `(strategy × {β, βη})` variants (no persistent theories; aspect is
+strategy-invariant since SN, only depth grading varies). ∎
+
+### Instance Algebra and Self-Application (Obstructed)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | λτ.10.T3 | `λτ-Self` | | **Specialized** | ↪ |
+**Synopsis:** λ→ embeds into untyped λ by type-erasure (a sub-instance: the SN, PA-FixNF-respecting fragment), and CL/BCK/BCI fragments are sub-instances. But λ→ has **no internal self-interpreter** — it is not Turing-complete (its representable first-order functions are the extended polynomials), so its Rω self-application is *external*, not internal. This is a genuine structural verdict, contrasting untyped λ's self-encoding.
+
+**Source:** algebra R4.1/R4.2; `Inst-Emb` (R4.2.D4); self-application `Self-Model` (Rω.1.T1); expressivity Statman [1979], Schwichtenberg [1976], Barendregt–Dekkers–Statman §1–2.
+
+**Type-erasure:** `ε: λ→ → Λ` is an injective-on-classes CRPT homomorphism onto the SN fragment of
+untyped λ (every λ→ term erases to an SN untyped term) — so λ→ is a sub-instance of [untyped λ](../computational/CRPT_INST_LAMBDA.md).
+**Self-application obstructed:** a uniform self-interpreter needs a single type for all codes and an eval
+returning each term at its own type — i.e. `∀A. Code_A → A` — which simple types lack; concretely λ→'s
+representable functions are too weak (extended polynomials). So no internal `E` exists; the Rω self-tower
+is external (λ→ is studied within a richer metatheory). *Contrast:* untyped λ self-applies (Λ.10.T3);
+more expressive total systems (System Fω) regain self-interpretation — λ→ is below that threshold. ∎
 
 ---
 
-## STLC.ω — Self-Application (Obstructed)
+## λτ — Model-Profile Coverage (audit map)
 
-### STLC.ω.1.T1 — λ→ Has No Internal Self-Application
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | STLC.ω.1.T1 | `STLC-NoSelf` | | **Specialized** | ↪ |
-**Synopsis:** Simply-typed λ→ cannot encode its own term syntax and reduction as λ→-terms: it lacks the polymorphism to type a uniform self-interpreter. So — in sharp contrast to untyped λ, which is a self-instance — λ→'s Rω self-application is external (carried out in a metatheory), not internal. This is a complete structural verdict, not a deferral.
+| § | dimension | D/d | λ→ realization |
+|:---|:---|:---:|:---|
+| 0 | substrate, π, d_λτ, →_σ, 𝒯, LA | **D** | well-typed terms; π_λτ=LO-β; **d_λτ total & decidable**; 𝒯_disc; ≈=≃=βη |
+| 1 | axiom profile | **D** | **Pure-WF**; 9 PA-\* proved; **PA-FixNF holds (fork collapses, Ω untypable)** |
+| 2 | aspect × mode | d | ↓ = all, ∞ = ∅; recurrence only |
+| 3 | fibers | d | βη-NF classes; **decidable** term model |
+| 4 | horizons | d | H_S=⊤; H_I=⊤⟺d≥2; co-horizons empty |
+| 5 | classifications | d | WF E/B/C; **all NWF empty** |
+| 6 | abstractions + SC + types | d | CNF=βη-NF (total, decidable); SC/orbit types empty |
+| 7 | observer + AOI | d | (PV,HC,AD), decidable; AOI empty |
+| 8 | objects | d | term model / CCC / Henkin models; Q∞ empty |
+| 9 | higher substrate | d | Reify(λ→)=FMA(Q); pure-WF reflector base |
+| 10 | closure | d | λ→ ⊧ T_CRPT; **faithful embedding Φ_λτ (iso/saturated)**; type-erasure sub-instance; **self-application obstructed** |
 
-**Source:** Specialized from the self-application layer [`Self-Model` (Rω.1.T1)](../../CRPT_OMEGA_TOWER_Rω.md); expressivity contrast Brown & Palsberg [2016].
-
-λ→ admits **no** internal self-interpreter E : 𝒰_T with E ⌜M⌝ ↠_β M uniformly in M.
-
-*Proof.* A uniform self-interpreter would require a single type for the codes ⌜M⌝ of all terms and
-a typed eval returning each term at its own type — i.e. a type ∀A. Code_A → A. Simple types have no
-quantifier; the code type and the result type cannot vary uniformly within λ→. Concretely, the
-representable functions of λ→ are exactly the *extended polynomials* (Schwichtenberg), far too weak
-to contain an evaluator for all of λ→. Hence no internal E exists. *Contrast:* untyped λ self-applies
-(`Λ.ω.1.T1`), and more expressive total systems (System Fω) regain self-interpretation
-(Brown–Palsberg [2016]); λ→ is below that threshold. The Rω self-tower for λ→ is therefore external:
-λ→ is studied as a CRPT instance from within a richer metatheory, with no internal Λ→-image. ∎
-
----
-
-## STLC — Rank Coverage
-
-Every universal rank is instantiated or provably vacuous; nothing is omitted.
-
-| Rank | Instantiated | Vacuous / Inherited |
-|:---|:---|:---|
-| **R0** | STLC.0.1.D1 ProjSys · STLC.0.1.D2 Fiber (total) · STLC.0.2.D1 aspects (pure-WF) | horizon locus = R2 (kernel); HV-duality (→_β/→_σ); SOL: SOL-1 →_β\* used, **SOL-2 Div / SOL-6 greatest-bisim degenerate** (∞=∅); Finite-Collapse N/A (λ→ infinite) |
-| **R1** | STLC.1.1.D1 Sub · STLC.1.8.D1/D3 ρ_T/Fix · STLC.1.2.D1 profile · STLC.1.2.T1/T2/T5 + R1 · STLC.1.5.D2/D3 · STLC.1.11.T1 CNF | d_T inline (R1.10); aspect operators degenerate (R1.9.R2); minimality basis inherited (R1.6) |
-| **R2** | STLC.2.1.T1 H_S · STLC.2.1.T2 H_I · STLC.2.2.T1 six-class (E/B/C) | persistent CNF∞ (R2.3) **empty** (Pers=∅) |
-| **R3** | STLC.3.1.D1 observer triple | CPD (R3.5) empty; coinduction duality degenerate |
-| **R4** | STLC.4.2.T1 Inst-Emb (+ erasure into λ) · STLC.4.3.T1 Mod-Corr (pure-WF model) | instance algebra / category membership inherited |
-| **R5** | STLC.5.1.R1 (rank provably empty) | AOI / NWF classes / tiers all empty (R5) |
-| **R6** | STLC.6.5.D2 Reify/Collapse (WF base) | FMA + adjunction inherited |
-| **Rω** | STLC.ω.1.T1 self-application **obstructed** (proved) | — (rank fully resolved: λ→ is not a self-instance) |
-
-## STLC — Summary
-
-**Profile:** pure-WF; convergent axioms + **PA-FixNF Global** (proved, not chosen); persistent
-axioms scoped-vacuous. **Aspects:** Conv_T = 𝒰_T, Pers_T = ∅. **Occupied classes:** E, B, C (A, D, F
-and all NWF classes empty). **Canonical form:** CNF_T total (unique β-NF). **Self-application:** none
-internal (no polymorphism). **Contrast with untyped λ:** the PA-FixNF fork collapses (Ω untypable),
-the persistent half of the tower vanishes, and self-application is lost — the price and reward of
-strong normalisation, read directly off the CRPT tower.
+**Summary.** The defining data `(𝒰_λτ, π_λτ=LO-β, d_λτ total+decidable, →_σ, 𝒯_disc, LA_λτ)` makes λ→ a
+**Pure-WF** CRPT instance; the universal machinery yields its faithful structure — the convergent
+six-class E/B/C with the entire persistent half **provably empty**, the decidable βη-NF fibers and term
+model, the FMA reflector base. The load-bearing result is the **faithful embedding** Φ_λτ (λτ.10.T2),
+here a *saturated isomorphism* onto the (whole) convergent structure. The two sharp contrasts with
+untyped λ: the **PA-FixNF fork collapses** (Ω untypable ⟹ Fix=NF, no choice), and λ→ is **decidable but
+not self-interpreting** (Rω external). CRPT makes no foundational claim about λ→ — only this faithful
+embedding.
