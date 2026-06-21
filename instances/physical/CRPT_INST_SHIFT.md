@@ -1,505 +1,401 @@
-# CRPT ω-Tower — Instance: The Full Shift (Σ, σ)
+# CRPT ω-Tower — Instance: The Full One-Sided Shift (Σ, σ)
 
-**Instance tag:** `Σ` · **Category:** physical (discrete dynamical system / symbolic dynamics) · **File:** `instances/physical/CRPT_INST_SHIFT.md`
+**Instance tag:** `Σ` · **Category:** physical (symbolic dynamics) · **Profiled against** [`CRPT_MODEL_PROFILE.md`](../CRPT_MODEL_PROFILE.md).
 
-This document realizes the one-sided full shift — the symbolic model of deterministic chaos — as a
-CRPT instance, a **full ω-tower** in rank/label order, CRPT genuinely applied. Labels mirror the
-universal coordinate (`Σ.r.s.kn` ↔ `Rr.s.kn`); every `Source` cites the universal construct
-(hyperlinked into `../../CRPT_OMEGA_TOWER_R*.md`). "Model" only at R4. References: Lind & Marcus
-[1995] *Symbolic Dynamics and Coding*; Kitchens [1998]; Walters [1982] (ergodic theory).
+A **model specification** for the CRPT ω-Tower: the full one-sided shift — the canonical symbolic
+dynamical system — described in CRPT's language, abstract and engine-neutral. **§Σ.0–Σ.1 are the
+defining data**; **§Σ.2–Σ.10 are the derived structure**. The single claim is a proved **faithful
+embedding** (§Σ.10), not a foundation. Genesis = the recursive-projection chain.
 
-> **Headline structure (CRPT applied).** The carrier is `A^ω` (one-sided streams over a finite
-> alphabet, |A| = k ≥ 2); the projection is the **shift** `σ(a₀a₁a₂…) = a₁a₂…`. CRPT reads:
-> `Fix(σ)` = the **constant streams** `ā = a^ω` (the only points with `σ(s)=s`), and `NF = ∅` (σ
-> always steps). So `Fix(σ) ⊋ NF`: the constant streams are **non-NF self-loops** — the shift's
-> *self-reproducers*, exactly the Ω-phenomenon, but here with **no labelling escape** (σ is a fixed
-> map on a fixed space). Hence the shift **naturally does not satisfy PA-FixNF**: it is the instance
-> where the period-1 self-loop is unavoidable. Aspect-wise the shift is **persistent-dominant**:
-> `Conv_Σ` is the thin (countable) set of eventually-constant streams, while `Pers_Σ` is the
-> uncountable bulk. This is the instance that exercises the persistent ranks (R2.3, R5) in full —
-> and its occupied NWF class is **C\*** (eventually-periodic, period ≥ 2), with **F\* empty**, the
-> mirror image of untyped λ (where Ω was F\*).
+> **What the shift is, in CRPT terms (derived below).** Carrier `A^ω` (one-sided sequences,
+> |A| = k ≥ 2); projection the shift `σ` (drop the head). `Fix(σ)` = the **constant sequences** (the
+> only points with `σ(s)=s`), and `NF = ∅` (σ always steps) — so `Fix ⊋ NF`: the constants are
+> **non-NF self-loops**, and since σ is a *fixed* map there is **no labelling escape**, so the shift
+> **intrinsically lacks PA-FixNF** (the third PA-FixNF modality, contrasting untyped λ's *choice* and
+> λ→'s *forced-true*). Aspect-wise it is **Mixed, persistent-dominant**: `Conv` is the thin (countable)
+> eventually-constant set, `Pers` the uncountable bulk. The persistent dynamics is the orbit revealing
+> the sequence coordinate-by-coordinate; `SC-4 ⟺ eventually periodic`, and the occupied NWF class is
+> **C\*** (F\* empty) — the *mirror* of λ. References: Lind–Marcus [1995], Kitchens [1998],
+> Walters [1982].
 
 ---
 
-## Σ.0 — Projection-System Layer
+## Σ.0 — Defining Data (the model's own input)
 
-### Σ.0.1.D1 — The Shift Projection System
+*Purpose.* The data an implementation supplies: the sequence space, the shift, the (partial)
+convergence datum, the structural relation, the topology, the local axioms.
+
+### Shift Universe
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.0.1.D1 | `Σ-ProjSys` | (𝒰_Σ, σ) | **Specialized** | ↪ |
-**Synopsis:** The carrier is the space of one-sided infinite sequences over a finite alphabet and the projection is the shift map, which deletes the first symbol. Every orbit is infinite unless it reaches a constant; the system is the canonical totally-deterministic projection system.
+| **Definition** | Σ.0.D1 | `Σ-U` | 𝒰_Σ | **Specialized** | ↪ |
+**Synopsis:** The universe is the set of one-sided infinite sequences over a finite alphabet.
 
-**Source:** Specialized from [`ProjSys` (R0.1.D1)](../../CRPT_OMEGA_TOWER_R0.md); carrier 𝒰_Σ := A^ω, map σ.
+**Source:** Lind–Marcus [1995] §1; specialized from the universe `𝒰` of `Sub` (R1.1.D1).
+
+*Specialization Note.* **Basis:** the universe slot of `Sub` (R1.1.D1). **Instantiation:** `𝒰 ↦ A^ω`, `|A| = k ≥ 2`. **Faithful:** this is exactly the full one-sided shift space.
 
 ```
-A finite alphabet, |A| = k ≥ 2 ;   𝒰_Σ := A^ω = { (a_n)_{n∈ℕ} : a_n ∈ A }
-σ(a₀a₁a₂…) := a₁a₂…              (the shift = the projection operator ρ_Σ, Σ.1.8.D1)
+A finite, |A| = k ≥ 2 ;   𝒰_Σ := A^ω = { (a_n)_{n∈ℕ} : a_n ∈ A }
 ```
-σ is total, continuous, surjective, and **k-to-1** (each stream has exactly k preimages `c·s`,
-c ∈ A) — the source of the shift's ramification (Σ.2.1.T1).
 
-### Σ.0.1.D2 — Fiber and Observable Equivalence (Tail Behaviour)
+### The One-Step Projection π_Σ = σ
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.0.1.D2 | `Σ-Fiber` | ≃_Σ, ≈_Σ | **Specialized** | ↪ |
-**Synopsis:** On the convergent (eventually-constant) part, two streams are observably equivalent iff they share their eventual constant; on the persistent bulk, the operative equivalence is tail-equality of the coordinate-observation trace. The shift is separated by the first-coordinate observation, so bisimilarity is equality.
+| **Definition** | Σ.0.D2 | `Σ-π` | π_Σ = σ, NF | **Specialized** | ↪ |
+**Synopsis:** The projection is the shift: drop the first symbol. It is total, continuous, surjective, and exactly k-to-1; it has no normal forms (every sequence steps) and its fixpoints are the constant sequences.
 
-**Source:** Specialized from [`Fiber` (R0.1.D2)](../../CRPT_OMEGA_TOWER_R0.md) (PER scoped to Conv) + the observation trace [`Tail-Eq` (R5.3.D2)](../../CRPT_OMEGA_TOWER_R5.md).
+**Source:** Lind–Marcus [1995] §1.2; specialized from `ρ_M` (R1.8.D1) / `π` of `ProjSys` (R0.1.D1).
 
 ```
-π₀(s) := a₀                                          (coordinate observation)
-s ≈_Σ t  :⟺  ∀n. π₀(σ^n s) = π₀(σ^n t)  ⟺  s = t    (the shift is observable / separated)
-s ≃_Σ t  :⟺  s, t ∈ Conv_Σ ∧ CNF_Σ(s) = CNF_Σ(t)    (same eventual constant)
-s ~tail t :⟺  ∃m. a_{m+i} = b_{m+i} ∀i               (eventual equality of traces — R5.3.D2)
+σ(a₀a₁a₂…) := a₁a₂…           obs(s) := a₀  (the emitted symbol)
+NF(→_σ-shift) := ∅            (σ total — every sequence has a successor)
 ```
-Because ≈_Σ = equality, the persistent canonical datum is carried by the *tail-equivalence* of the
-trace, ~tail (Σ.2.3.T1), not by bisimulation collapse.
+**C1–C3.** C1: every `s` steps (`s →_σ-shift σ(s)`); a constant `a^ω` steps to itself via a *genuine*
+self-edge (so C1 holds via the first disjunct, never the NF disjunct — there are no NFs). C2: σ
+preserves `≈_Σ` (= equality, Σ.3.T2), trivially. C3: σ fixes the constants. Single-valued.
 
-### Σ.0.2.D1 — Aspects: Persistent-Dominant
+### The Convergence Datum d_Σ (partial)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.0.2.D1 | `Σ-Asp` | Conv_Σ, Pers_Σ | **Specialized** | ↪ |
-**Synopsis:** A stream is convergent iff it is eventually constant (its shift-orbit reaches a constant fixpoint); otherwise it is persistent. The convergent part is countable, the persistent part uncountable — the shift is overwhelmingly persistent.
+| **Definition** | Σ.0.D3 | `Σ-d` | d_Σ, Fix(σ) | **Specialized** | ↪ |
+**Synopsis:** The convergence datum is the least number of shifts to reach a constant; it is defined exactly on the eventually-constant sequences. The fixpoints are the constants — non-normal-form self-loops.
 
-**Source:** Specialized from [`Asp-Strat` (R1.9.D3)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from the orbit-termination datum of `ProjSys` (R0.1.D1), `d_M` (R1.10.D2).
 
 ```
-Conv_Σ = { s | ∃n. σ^n(s) = ā for some a } = { w a^ω : w ∈ A*, a ∈ A }     (eventually constant)
-Pers_Σ = 𝒰_Σ ∖ Conv_Σ                                                       (not eventually constant)
+Fix(σ) := { s | σ(s)=s } = { a^ω : a ∈ A }   (k constants; ⊋ NF = ∅)
+d_Σ(s) := min{ n | σ^n(s) ∈ Fix(σ) }          (defined iff s eventually constant; partial)
 ```
-*Proof.* σ^n(s) ∈ Fix(σ) = {constants} (Σ.1.8.D3) iff the tail a_n a_{n+1}… is constant, i.e. s is
-eventually constant; the complement never reaches a fixpoint. Conv_Σ is countable (finite prefix ×
-finite alphabet); Pers_Σ is uncountable (e.g. all non-eventually-constant sequences). ∎
+*Note.* `Fix(σ) ⊋ NF = ∅`: the constants are non-NF fixpoints, so **PA-FixNF fails intrinsically**
+(Σ.1.T3). `d_Σ` is partial (defined on the eventually-constant sequences) and, on prescribed
+computable sequences, eventual-constancy is undecidable in general; the model supplies `d_Σ` as the
+characterization (computable on finite/periodic data).
+
+### Structural Relation and Topology
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Σ.0.D4 | `Σ-σT` | →_str, 𝒯_C | **Specialized** | ↪ |
+**Synopsis:** The structural relation is the shift together with the preimage (cylinder) adjacency; the topology is the Cantor (product) topology — compact, metrizable, Hausdorff — so every orbit has limit points.
+
+**Source:** Lind–Marcus [1995] §6 (the shift topology); specialized from the `→_σ`, `𝒯` slots of `Sub` (R1.1.D1).
+
+```
+s →_str t := σ(s)=t ∨ t = c·s (c∈A)            (shift + preimages; the shift edge ⊆ →_str)
+𝒯_C := product topology, d(s,t)=2^{−min{n:s_n≠t_n}}   (compact, Hausdorff / TopSep)
+```
+
+### Local Axioms
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Σ.0.D5 | `Σ-LA` | LA_Σ, IC_Σ | **Specialized** | ↪ |
+**Synopsis:** The instance-local data: the shift rule and sequence equality as the identity condition; the native bisimilarity is equality (the shift is separated by the coordinate observation).
+
+**Source:** specialized from `LA_M` (R1.5.D2), `IC_M-LA_M` (R1.5.R4).
+
+```
+shift : s ↦ σ(s)        IC_Σ : s = t ⟺ ∀n. a_n=b_n        native ≈_Σ = equality (separated, Σ.3.T2)
+```
+
+> **Implementable core (summary of §Σ.0).** A model realizes Σ by `(𝒰_Σ=A^ω, σ, d_Σ, →_str, 𝒯_C, obs,
+> LA_Σ)`. On finite/periodic data these are exact computations; the topological tier (full d_Σ,
+> Cantor limits) is the infinite extension.
 
 ---
 
-## Σ.1 — Substrate, Axioms, Operator, Canonical Form
+## Σ.1 — Axiom Profile (what the defining data satisfies)
 
-### Σ.1.1.D1 — The Shift Substrate
+### Shift Axiom Profile
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.1.1.D1 | `Σ-Sub` | (𝒰_Σ, →_σ-shift, →_str, 𝒯_C) | **Specialized** | ↪ |
-**Synopsis:** The shift substrate is the Cantor space of streams with the shift as reduction axis, cylinder adjacency as structural axis, and the (compact, metrizable) product topology — which makes every orbit's asymptotics available as genuine topological limits.
+| **Theorem** | Σ.1.T1 | `Σ-Profile` | Profile(Σ) | **Specialized** | ↪ |
+**Synopsis:** The shift is a Mixed, persistent-dominant instance: convergent axioms on the thin eventually-constant aspect, persistent axioms on the bulk, PA-FixNF intrinsically absent.
 
-**Source:** Specialized from [`Sub` (R1.1.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** `Ax-Profile` (R1.5.D3), scopes `Ax-Scope` (R1.5.D1), `CRPT-Inst` (R1.5.D4).
 
-```
-→_ρ : s →_ρ σ(s)                              (the deterministic shift step)
-→_str : s →_str t  if  s →_ρ t  ∨  t = c·s  (c∈A, the preimage/cylinder neighbours)   (→_ρ ⊆ →_str)
-𝒯_C : product (Cantor) topology, basic opens = cylinders [w] = { s : s starts with w }
-```
-𝒯_C is compact metrizable (metric d(s,t) = 2^{−min{n : a_n≠b_n}}), hence Hausdorff (TopSep), so
-limits are unique (Σ.1.7.T1). →_str ⊇ →_ρ as required; it is strictly larger (preimage edges
-c·s →_str s are not shift steps).
+| axiom | scope | the fact it names | proof |
+|:---|:---|:---|:---|
+| PA-WN | Scoped(↓_Σ) | eventually-constant sequences reach a constant | Σ.1.T2 |
+| PA-Conf | Global | σ deterministic ⇒ trivially confluent | Σ.1.T2 |
+| PA-NWF | Global | Pers_Σ uncountable ≠ ∅ | Σ.1.T2 |
+| PA-Prod | Global | each shift emits a symbol | — |
+| PA-Bisim | Global | ≈_Σ = equality is a congruence (separated) | Σ.3.T2 |
+| PA-Reach | Global | the orbit trace converges in 𝒯_C; tail class stabilises (SC-4) | Σ.6.T2 |
+| PA-WN_top | Global | 𝒯_C compact Hausdorff ⇒ unique orbit limits | Σ.0.D4 |
+| PA-FixNF | **ABSENT** | constants are non-NF self-loops; no labelling escape | Σ.1.T3 |
+| PA-CoInd | SOL-thm / LA | νF = ∞_Σ (Knaster–Tarski on 𝒫(A^ω)) | Σ.1.T2 |
 
-### Σ.1.8.D1 — The Shift as Projection Operator
+**Profile type = Native-Stratified (Mixed), persistent-dominant.** **CRPT-Inst:** `|A^ω|=2^{ℵ₀}`;
+witnessed (`a^ω∈↓_Σ`, any normal sequence `∈∞_Σ`). ∎
+
+### Convergent/Persistent/Determinism Theorems
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.1.8.D1 | `Σ-ρ` | ρ_Σ = σ | **Specialized** | ↪ |
-**Synopsis:** The projection operator is the shift itself: a single deterministic step deletes one symbol. It is total and single-valued, so C1–C3 hold; the only fixpoints are the constants, and these are genuine self-loops.
+| **Theorem** | Σ.1.T2 | `Σ-WN-NWF` | | **Specialized** | ↪ |
+**Synopsis:** Eventually-constant sequences reach a constant (PA-WN, scoped); σ is deterministic so confluence is trivial; the bulk of A^ω is non-eventually-constant, so the persistent aspect is uncountable; PA-CoInd characterizes it as νF.
 
-**Source:** Specialized from [`ρ_M` (R1.8.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** PA-WN (R1.2.Ax1), PA-Conf (R1.2.Ax2), PA-NWF (R1.2.Ax4), PA-CoInd (R1.2.Ax5).
 
-ρ_Σ := σ. **C1:** every s steps (s →_ρ σ(s)); when σ(s) = s the step is a genuine self-edge (s
-constant), so the first disjunct of C1 holds — **never** the NF disjunct (no stream is →_ρ-terminal).
-**C2:** σ preserves ≈_Σ (= equality), trivially. **C3:** σ fixes its fixpoints (constants). Total,
-single-valued. ✓
+*Proof.* **PA-WN:** for `s = w·a^ω` with `|w|=ℓ` minimal, `σ^ℓ(s)=a^ω∈Fix`, so `d_Σ(s)=ℓ`. **PA-Conf:**
+`→_σ-shift` is the graph of the function σ — each `s` has the unique successor `σ(s)`, so confluence is
+immediate. **PA-NWF:** any non-eventually-constant sequence (e.g. a Champernowne sequence, or any
+normal number's digits) is in `∞_Σ`; these are uncountable. **PA-CoInd:** `F(S)={s|σ(s)∈S}∖Fix` is
+monotone on `(𝒫(A^ω),⊆)`, `νF=∞_Σ`. ∎
 
-### Σ.1.8.D3 — Fixpoints of σ Are the Constant Streams
+### PA-FixNF Is Intrinsically Absent
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.8.D3 | `Σ-Fix` | Fix(σ) | **Specialized** | ↪ |
-**Synopsis:** The shift fixpoints are exactly the constant streams; there are no normal forms (every stream steps). So Fix(σ) strictly contains NF (= ∅): the constants are non-NF self-loops, and PA-FixNF fails — with no device to remove the self-loops.
+| **Theorem** | Σ.1.T3 | `Σ-NoFixNF` | | **Novel** | ∅ |
+**Synopsis:** The shift cannot satisfy PA-FixNF: its period-1 points (constants) are genuine self-loops of a fixed continuous map, with no representational device to make the projection strictly progress. This is the canonical "PA-FixNF absent" instance, contrasting untyped λ (where the fork is a choice) and λ→ (forced true). Consequence: the period-1 points are convergent, so the persistent aspect has no period-1 — F\* is empty.
 
-**Source:** Specialized from [`Fix` (R1.8.D3)](../../CRPT_OMEGA_TOWER_R1.md); the profiled meaning [`Fix-Profiled` (R1.8.R7)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** `Fix-Profiled` (R1.8.R7) + PA-FixNF (R1.2.Ax3) + Σ.0.D3.
 
-Fix(σ) = { a^ω : a ∈ A } (k constants);  NF(→_ρ) = ∅;  hence Fix(σ) ⊋ NF.
+*Novelty Note.* **Basis (credited):** `Fix-Profiled` (R1.8.R7); the constant sequences as σ-fixpoints. **New:** the shift as the unconditional `PA-FixNF ∉ Profile` realization (no labelling escape). **Why it does not follow:** `Fix-Profiled` admits self-loops abstractly; that the shift *must* host them, and the F\*-emptiness consequence, is the contribution.
 
-*Proof.* σ(s) = s ⟺ a_{n+1} = a_n for all n ⟺ s constant. No s is →_ρ-terminal (σ total), so NF = ∅.
-Thus the k constants are non-NF fixpoints (self-loops): PA-FixNF is **absent** (Σ.1.2.R1). Unlike
-untyped λ — where labelling can remove Ω's self-loop — σ is a fixed map, so there is **no
-PA-FixNF-satisfying reading**; the shift is intrinsically a `PA-FixNF ∉ Profile` instance, with the
-constants as convergent period-1 self-fixpoints (Σ.0.2.D1: ā ∈ Conv_Σ, d_Σ(ā) = 0). ∎
+The constants `a^ω` satisfy `σ(a^ω)=a^ω` with `a^ω ∉ NF (=∅)`, so `ρ(x)=x ∧ ¬NF(x)`: PA-FixNF fails,
+and no relabelling can repair it (σ is a fixed self-map of A^ω). The period-1 points are *convergent*
+(∈ Conv_Σ, d=0), so Pers_Σ has **no** period-1 point — F\* is empty (Σ.5.T1). ∎
 
-### Σ.1.2.D1 — Shift Axiom Profile (Mixed, PA-FixNF Absent)
+### Aspect Partition (Persistent-Dominant)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.1.2.D1 | `Σ-Profile` | Profile(Σ) | **Specialized** | ↪ |
-**Synopsis:** The shift satisfies the convergent axioms on its thin eventually-constant aspect and the persistent axioms strongly on the bulk; PA-FixNF is absent (intrinsic self-loops). It is a Mixed instance dominated by its persistent aspect.
-
-**Source:** Specialized from [`Ax-Profile` (R1.5.D3)](../../CRPT_OMEGA_TOWER_R1.md), scopes via [`Ax-Scope` (R1.5.D1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-Profile(Σ) = ( PA-Profile_Σ , LA_Σ )
-  PA-WN     Scoped(↓_Σ)   — eventually-constant streams reach a constant in d_Σ steps  (Σ.1.2.T1)
-  PA-Conf   Global        — σ deterministic ⇒ trivially confluent                       (Σ.1.2.T2)
-  PA-NWF    Global        — Pers_Σ uncountable ≠ ∅                                       (Σ.1.2.T3)
-  PA-Prod   Global        — π₀ emits a symbol at every step                              (Σ.1.2.T4)
-  PA-Bisim  Global        — ≈_Σ = equality is a congruence (shift is observable)
-  PA-Reach  Global        — trace tail stabilises in the Cantor topology                 (Σ.1.3.T1)
-  PA-WN_top Global        — Cantor compactness gives orbit limits                        (Σ.1.7.T1)
-  PA-FixNF  ABSENT        — constants are non-NF self-loops; no labelling escape         (Σ.1.8.D3)
-  PA-CoInd  theorem(SOL)/LA — Knaster–Tarski on 𝒫(A^ω); νF = Pers_Σ
-LA_Σ = { LA-shift , IC_= }   (the shift rule; equality of sequences as identity)
-```
-
-### Σ.1.2.T1 — PA-WN on the Convergent Aspect
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.2.T1 | `Σ-WN` | | **Specialized** | ↪ |
-**Synopsis:** Every eventually-constant stream reaches its constant fixpoint in finitely many shifts; the derivation height is the length of its non-constant prefix.
-
-**Source:** Specialized from [PA-WN (R1.2.Ax1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-For s = w a^ω ∈ Conv_Σ with w of minimal length ℓ (last symbol ≠ a), d_Σ(s) = ℓ and σ^ℓ(s) = a^ω.
-
-*Proof.* σ^n(s) = (drop first n symbols) = a^ω iff n ≥ ℓ; the least such n is ℓ = d_Σ(s). PA-WN
-holds, scoped to ↓_Σ = Conv_Σ. ∎
-
-### Σ.1.2.T2 — PA-Conf: Determinism ⇒ Confluence
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.2.T2 | `Σ-Conf` | | **Specialized** | ↪ |
-**Synopsis:** Since the shift is a deterministic single-valued map, there is never any branching to reconcile: confluence is immediate.
-
-**Source:** Specialized from [PA-Conf (R1.2.Ax2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-*Proof.* →_ρ is the graph of the function σ, so each s has the unique successor σ(s); any two
-reduction sequences from s coincide stepwise. Confluence is trivial. ∎
-
-### Σ.1.2.T3 — PA-NWF: The Persistent Bulk
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.2.T3 | `Σ-NWF` | | **Specialized** | ↪ |
-**Synopsis:** The persistent aspect is non-empty — in fact uncountable — so the shift strongly satisfies PA-NWF and is the persistent-dominant counterpart to the WF instances.
-
-**Source:** Specialized from [PA-NWF (R1.2.Ax4)](../../CRPT_OMEGA_TOWER_R1.md).
-
-*Proof.* Any non-eventually-constant stream (e.g. the Champernowne sequence 0 1 00 01 10 11 000…,
-or any normal number's digits) lies in Pers_Σ (Σ.0.2.D1); these are uncountable. ∎
-
-### Σ.1.2.T4 — PA-Prod: Coordinate Productivity
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.2.T4 | `Σ-Prod` | | **Specialized** | ↪ |
-**Synopsis:** Each shift step exposes one symbol via the coordinate observation, so every non-fixpoint emits non-zero observable content and PA-Prod holds.
-
-**Source:** Specialized from [PA-Prod (R1.2.Ax6)](../../CRPT_OMEGA_TOWER_R1.md); Observable = π₀.
-
-For s ∉ Fix(σ): Observable(σ(s)) = π₀(σ(s)) = a₁ ∈ A ≠ 0 (OC-1), with non-zero step weight (OC-2).
-Even on the constants the trace is the emitted symbol, so the productivity is global. ∎
-
-### Σ.1.2.R1 — PA-FixNF Is Intrinsically Absent
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Σ.1.2.R1 | `Σ-NoFixNF` | | **Derived** | ≅∘ |
-**Synopsis:** The shift cannot satisfy PA-FixNF: its period-1 points (constants) are genuine self-loops of a fixed map, with no representational device to make the projection strictly progress. This is the natural "PA-FixNF absent" instance, contrasting untyped λ (where the fork is a choice) and λ→ (where PA-FixNF is forced).
-
-**Source:** Derived from [PA-FixNF (R1.2.Ax3)](../../CRPT_OMEGA_TOWER_R1.md) + Σ.1.8.D3; cf. [`Fix-Profiled` (R1.8.R7)](../../CRPT_OMEGA_TOWER_R1.md).
-
-The constants a^ω satisfy σ(a^ω) = a^ω with a^ω ∉ NF (= ∅), so `ρ(x)=x ∧ ¬NF(x)` holds: PA-FixNF
-fails, and no relabelling can repair it because σ is a fixed continuous self-map of A^ω. The shift
-is therefore the canonical instance realizing the **`PA-FixNF ∉ Profile`** branch unconditionally.
-Consequence: the period-1 points are *convergent* fixpoints (∈ Conv_Σ), so the persistent aspect
-has **no period-1 points** (Σ.5.4.T1) — F\* is empty.
-
-### Σ.1.3.T1 — PA-Reach: Trace Tail Stabilisation
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.3.T1 | `Σ-Reach` | | **Specialized** | ↪ |
-**Synopsis:** Every persistent stream has an asymptotically representable destination: its orbit's coordinate trace is the stream itself, whose tail-equivalence class is the persistent canonical datum, and whose orbit closure is reached in the Cantor topology.
-
-**Source:** Specialized from [PA-Reach (R1.3.Ax2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-For s ∈ Pers_Σ the observation trace (π₀(σ^n s))_n = (a_n)_n = s; its ~tail class
-(Σ.0.1.D2) is the stabilised destination, and the ω-limit set ω(s) = ⋂_N cl{σ^n s : n ≥ N} (the
-orbit closure) exists by Cantor compactness (Σ.1.7.T1). ∎
-
-### Σ.1.5.D2 — Instance-Local Axioms LA_Σ
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.1.5.D2 | `Σ-LA` | LA_Σ | **Specialized** | ↪ |
-**Synopsis:** The instance-local data are the shift rule (defining →_ρ) and equality of sequences as the identity condition.
-
-**Source:** Specialized from [`LA_M` (R1.5.D2)](../../CRPT_OMEGA_TOWER_R1.md); IC analogue [`IC_M-LA_M` (R1.5.R4)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-LA-shift : s →_ρ σ(s) = (a_{n+1})_n           IC_= : s = t ⟺ ∀n. a_n = b_n
-```
-
-### Σ.1.5.D3 — CRPT-Instance Certificate
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.5.D3 | `Σ-Inst` | | **Specialized** | ↪ |
-**Synopsis:** The shift is a CRPT instance: non-trivial, with a consistent witnessed Mixed profile (PA-FixNF absent).
-
-**Source:** Specialized from [`CRPT-Inst` (R1.5.D4)](../../CRPT_OMEGA_TOWER_R1.md).
-
-*Proof.* (1) Non-trivial: |A^ω| = 2^{ℵ₀}. (2) Consistent: Σ.1.2.T1–T4 + Σ.1.3.T1 + Σ.1.7.T1 jointly
-hold; PA-FixNF is omitted (Σ.1.2.R1). (3) Witnesses: a^ω witnesses the convergent aspect (and the
-self-loop), any normal sequence witnesses the persistent aspect. ∎
-
-### Σ.1.7.T1 — PA-WN_top: Cantor Limits
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.7.T1 | `Σ-WNtop` | | **Specialized** | ↪ |
-**Synopsis:** The Cantor topology is compact and Hausdorff, so every persistent orbit has limit points and the ω-limit set is a non-empty closed σ-invariant set — the topological destination required by PA-WN_top.
-
-**Source:** Specialized from [PA-WN_top (R1.7.Ax1)](../../CRPT_OMEGA_TOWER_R1.md); [`TopSep-Uniq` (R1.7.T1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-A^ω is compact metrizable, so {σ^n s} has convergent subnets; ω(s) ≠ ∅ is closed and σ-invariant.
-TopSep (Hausdorff) gives uniqueness of any convergent orbit's limit. ∎
-
-### Σ.1.11.T1 — CNF_Σ on the Convergent Aspect
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.1.11.T1 | `Σ-CNF` | CNF_Σ | **Specialized** | ↪ |
-**Synopsis:** The canonical form of an eventually-constant stream is its eventual constant; this is the only WF canonical content, since the bulk is persistent.
-
-**Source:** Specialized from [`CFix-NM` (R1.11.D1)](../../CRPT_OMEGA_TOWER_R1.md) + [`CNF-Uniq` (R1.11.T2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-For s = w a^ω ∈ Conv_Σ: CNF_Σ(s) = σ^{d_Σ(s)}(s) = a^ω ∈ Fix(σ). Unique by determinism (Σ.1.2.T2).
-Note CNF_Σ lands on a self-loop constant (not a normal form, since NF = ∅) — PA-FixNF being absent.
+| **Theorem** | Σ.1.T4 | `Σ-Asp` | ↓_Σ, ∞_Σ | **Specialized** | ↪ |
+`Conv_Σ = {s | s eventually constant}` (countable); `Pers_Σ = A^ω ∖ Conv_Σ` (uncountable). The shift is
+Mixed, persistent-dominant. **Source:** `Asp-Strat` (R1.9.D3). *Proof.* `σ^n(s)∈Fix(σ)` ⟺ the tail from
+`n` is constant ⟺ `s` eventually constant; the complement is the bulk. ∎
 
 ---
 
-## Σ.2 — Horizons and Classification
+## Σ.2 — Aspect × Mode (derived)
 
-### Σ.2.1.T1 — H_S: Universal Ramification (k-to-1)
+### Aspects and Modes
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.2.1.T1 | `Σ-HS` | | **Specialized** | ↪ |
-**Synopsis:** Every stream has k shift-preimages, so every point has k−1 ≥ 1 distinct siblings: H_S = ⊤ everywhere. The shift is uniformly ramified — its branch locus is the whole space.
+| **Theorem** | Σ.2.T1 | `Σ-AspMode` | | **Specialized** | ↪ |
+**Synopsis:** Convergent = eventually-constant (countable); persistent = the uncountable bulk. On ↓ the mode is recurrence (reach a constant); on ∞ it is convergence always (the orbit limit in 𝒯_C) and recurrence where the sequence is eventually periodic. Mode is orthogonal to aspect.
 
-**Source:** Specialized from [`H_S` (R2.1.D1)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** `Asp-Strat` (R1.9.D3), `Mode` (R1.4.D1), `Mode-Comp` (R1.4.T1).
 
-For all s, σ⁻¹(σ(s)) = { c·σ(s) : c ∈ A } has k ≥ 2 elements, so H_S(s) = ⊤. ∎
+- **↓_Σ:** recurrence (reach a constant fixpoint). - **∞_Σ:** convergence everywhere (Cantor limit,
+  Σ.6.T2); recurrence on eventually-periodic sequences (SC-4); composite otherwise. ∎
 
-### Σ.2.1.T2 — H_I via Kernel d-Uniformity (Convergent Aspect)
+---
+
+## Σ.3 — Fibers (derived)
+
+### Convergent Fibers; Bisimilarity = Equality (separated)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.2.1.T2 | `Σ-HI` | | **Specialized** | ↪ |
-**Synopsis:** On the convergent aspect the invariant horizon follows the same kernel-uniformity law as λ: H_I = ⊤ exactly at derivation depth ≥ 2; constants (depth 0) and depth-1 eventually-constants have H_I = ⊥ because the kernel of a constant image contains the depth-0 constant alongside depth-1 preimages.
+| **Theorem** | Σ.3.T1 | `Σ-Fiber` | ≃_Σ, persistent germ | **Specialized** | ↪ |
+**Synopsis:** On ↓_Σ the fibers are the eventual-constant classes (countably many, one per symbol-plus-prefix). On ∞_Σ the persistent canonical datum is the germ-at-infinity (the tail-equivalence class of the orbit). Because the coordinate observation separates points, the substrate bisimilarity ≈_Σ is *equality* (Σ.3.T2).
 
-**Source:** Specialized from [`H_I` (R2.1.D2)](../../CRPT_OMEGA_TOWER_R2.md) (kernel locus), decided by [`H_I-Dec` (R2.1.C1)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** `Fiber` (R0.1.D2) (PER, reflexive on Conv); `Tail-Eq` (R5.3.D2).
 
-For s ∈ Conv_Σ: H_I(s) = ⊤ ⟺ d_Σ(s) ≥ 2.
+`s ≃_Σ t :⟺ s,t∈Conv_Σ ∧ same eventual constant`. The persistent fiber datum is `[s]_{~tail}` (germ at
+infinity), the tail-equivalence class of the orbit trace. ∎
 
-*Proof.* H_S = ⊤ (Σ.2.1.T1). If d_Σ(s) ≤ 1 then σ(s) is a constant ā ∈ Fix; the kernel σ⁻¹(ā) ∋ ā
-(d = 0, since σ(ā)=ā) and ∋ c·ā with c ≠ a (d = 1) — non-uniform ⇒ H_I = ⊥. If d_Σ(s) = m ≥ 2 then
-σ(s) is eventually-constant but non-constant (d = m−1 ≥ 1), so σ(s) ∉ Fix, σ(s) ∉ σ⁻¹(σ(s)); every
-preimage c·σ(s) has d = m — uniform ⇒ H_I = ⊤. ∎
-
-### Σ.2.2.T1 — Convergent Six-Class (E/B/C)
+### PA-Bisim: the Shift Is Observable (≈ = equality)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.2.2.T1 | `Σ-6Part` | | **Specialized** | ↪ |
-**Synopsis:** The convergent (eventually-constant) aspect occupies E (constants, period-1 self-loops), B (depth-1), C (depth-≥2); A, D, F empty. The constants sit in E exactly as untyped λ's Ω does under the raw reading — convergent fixpoints with distinguishable predecessors.
+| **Theorem** | Σ.3.T2 | `Σ-Bisim` | ≈_Σ | **Specialized** | ↪ |
+**Synopsis:** Two sequences are bisimilar iff equal — the coordinate observation `obs(σ^n s)=s_n` separates every pair — so the shift is the maximally-discernible persistent instance, and PA-Bisim (≈ ⊆ ≃) holds trivially.
 
-**Source:** Specialized from [`6-Part` (R2.2.T1)](../../CRPT_OMEGA_TOWER_R2.md); F empty by [`F=∅` (R2.2.T2)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** PA-Bisim (R1.3.Ax1).
 
-| Conv stream | d_Σ | Q1 (Fix) | H_S | H_I | Class |
+`s ≈_Σ t :⟺ ∀n. obs(σ^n s)=obs(σ^n t) ⟺ ∀n. s_n=t_n ⟺ s=t`. So `≈_Σ` = equality, a congruence,
+preserved by σ (C2); `≈_Σ ⊆ ≃_Σ` trivially — PA-Bisim holds. The persistent canonical CNF∞ is therefore
+carried by tail-equivalence of the trace (Σ.6), not by a ≈-collapse. ∎
+
+---
+
+## Σ.4 — Horizons (derived)
+
+### H_S (uniform k-to-1), H_I, co-horizons
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Σ.4.T1 | `Σ-Horiz` | H_S,H_I,H_O; H_S*,H_I*,H_O* | **Specialized** | ↪ |
+**Synopsis:** Every sequence has exactly k preimages, so H_S = ⊤ uniformly — the shift's branch locus is the whole space. On ↓ the invariant horizon follows kernel d-uniformity (H_I=⊤ ⟺ d ≥ 2); on ∞ the co-horizons track the eventual period (CPD).
+
+**Source:** `H_S` (R2.1.D1), `H_I` (R2.1.D2), `H_O` (R2.1.D4); `H_I-Dec` (R2.1.C1).
+
+*Proof.* `σ⁻¹(σ(s)) = {c·σ(s):c∈A}` has k ≥ 2 elements ⟹ **H_S(s)=⊤** for all `s`. On ↓_Σ: `d≤1` ⟹ image
+a constant whose kernel mixes depth 0 (the constant) and 1 ⟹ H_I=⊥; `d=k≥2` ⟹ uniform depth ⟹ H_I=⊤;
+`H_O`: `d=1`. Co-horizons: `H_O*(s)=⊤ ⟺ CPD(s)=1` — empty on ∞_Σ (Σ.5.T1). ∎
+
+---
+
+## Σ.5 — Classifications (derived)
+
+### Twelve-Class Occupancy: WF E/B/C; NWF C\* only (F\* empty) — the mirror of λ
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Σ.5.T1 | `Σ-12Class` | | **Specialized** | ↪ |
+**Synopsis:** WF: E (constants, the period-1 self-loops), B (depth 1), C (depth ≥ 2); A, D, F empty. NWF: eventually-periodic (period ≥ 2) ⟹ **C\***; **F\*/D\*/E\* empty** (no period-1 in Pers — period-1 is convergent, Σ.1.T3); A\*/B\* empty (uniform k-to-1 ramification, co-siblings share CPD); aperiodic ⟹ Tier-1 only. This is the exact mirror of untyped λ (whose self-reproducer was F\*).
+
+**Source:** `6-Part` (R2.2.T1), `F=∅` (R2.2.T2); NWF six-class R5.
+
+| Conv stream | d_Σ | Fix | H_S | H_I | class |
 |:---|:---:|:---:|:---:|:---:|:---:|
 | constant a^ω (self-loop) | 0 | ⊤ | ⊤ | ⊥ | **E** |
-| depth-1 (e.g. c a^ω, c≠a) | 1 | ⊥ | ⊤ | ⊥ | **B** |
-| depth-≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
+| depth 1 | 1 | ⊥ | ⊤ | ⊥ | **B** |
+| depth ≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
 
-*Proof.* H_S = ⊤ (Σ.2.1.T1) ⇒ A, D empty; H_I by Σ.2.1.T2; constants are fixpoints (Q1=⊤,H_I=⊥ ⇒ E);
-F empty (F=∅). The persistent bulk is classified by the NWF scheme (Σ.5). ∎
-
-### Σ.2.3.T1 — Persistent Canonical Form CNF∞_Σ
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.2.3.T1 | `Σ-CNF∞` | CNF∞_Σ | **Specialized** | ↪ |
-**Synopsis:** A persistent stream's canonical datum is the tail-equivalence class of its coordinate trace — equivalently, its eventual itinerary. It exists as a periodic class exactly for eventually-periodic streams (SC-4), with the eventual period as co-projection depth.
-
-**Source:** Specialized from [`CNF∞-Def` (R2.3.D6)](../../CRPT_OMEGA_TOWER_R2.md); SC conditions [`SC-1..SC-4` (R2.3.D2–D5)](../../CRPT_OMEGA_TOWER_R2.md).
-
-For s ∈ Pers_Σ: CNF∞_Σ(s) := [s]_{~tail}. SC-4(s) ⟺ s is **eventually periodic** (the orbit visits
-finitely many ~tail-relevant classes). Then CPD_Σ(s) = the eventual period p ≥ 2 (Σ.3.5.D1) — p = 1
-is excluded from Pers_Σ since eventual period 1 means eventually constant, i.e. Conv_Σ. Aperiodic
-streams (e.g. Champernowne, Sturmian) are non-SC-4. ∎
+*Proof.* H_S=⊤ (Σ.4.T1) empties A,D; F=∅; H_I as tabulated; constants are fixpoints ⟹ E. **NWF:**
+period-1 ⟹ Conv (not Pers), so D\*/E\*/F\* (the CPD-1 classes) are empty; period-p (p≥2) ⟹ C\*; uniform
+ramification empties A\*/B\*; aperiodic ⟹ Tier-1. ∎
 
 ---
 
-## Σ.3 — Observer
+## Σ.6 — Abstractions (derived)
 
-### Σ.3.1.D1 — The Shift Observable Triple
+### Canonical Forms; SC ⟺ Eventual Periodicity; Orbit Types
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.3.1.D1 | `Σ-Obs` | (PV_Σ, HC_Σ, AD_Σ) | **Specialized** | ↪ |
-**Synopsis:** The shift observer reads a stream through a discounted convergence value (on the eventually-constant part), its class (six-class on Conv, NWF class on Pers), and its aspect canonical datum (eventual constant, or tail-itinerary). On the persistent bulk, the observer is exactly the stream's itinerary.
+| **Theorem** | Σ.6.T1 | `Σ-Abs` | CNF_Σ, CNF∞_Σ | **Specialized** | ↪ |
+**Synopsis:** The convergent abstraction is the eventual constant; the persistent abstraction is the germ-at-infinity (the tail-equivalence class of the orbit), the 𝒯_C-limit datum.
 
-**Source:** Specialized from [`PV-Obs` (R3.1.D2)](../../CRPT_OMEGA_TOWER_R3.md), [`HC-Obs` (R3.1.D3)](../../CRPT_OMEGA_TOWER_R3.md), [`AD-Obs` (R3.1.D4)](../../CRPT_OMEGA_TOWER_R3.md).
+**Source:** `CFix-NM` (R1.11.D1), `CNF-Uniq` (R1.11.T2); `CNF∞-Def` (R2.3.D6); `n-Reach` (R2.3.D10).
 
 ```
-PV_{Σ,c}(s) := c^{d_Σ(s)} on Conv_Σ        HC_Σ(s) := class (E/B/C on Conv; C*/aperiodic on Pers)
-AD_Σ(s) := CNF_Σ(s)=a^ω (Conv) / CNF∞_Σ(s)=[s]_~tail (Pers)
+CNF_Σ(s)  := σ^{d_Σ(s)}(s) = the eventual constant  (s∈Conv_Σ)
+CNF∞_Σ(s) := [s]_{~tail} (the germ at infinity)      (s∈Pers_Σ; the ω-limit datum, PA-WN_top)
 ```
-Since ≈_Σ = equality (Σ.0.1.D2), the observer is **fully faithful on Pers_Σ**: distinct streams are
-observationally distinct — the shift is the maximally-discernible persistent instance.
 
-### Σ.3.5.D1 — Co-Projection Depth = Eventual Period
+### Böhm-Style Approximation (PA-Reach), Scope Conditions, Orbit Types
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.3.5.D1 | `Σ-CPD` | CPD_Σ | **Specialized** | ↪ |
-**Synopsis:** The co-projection depth of an eventually-periodic stream is its eventual period; for the shift this is ≥ 2 on the persistent aspect (period 1 is convergent).
+| **Theorem** | Σ.6.T2 | `Σ-SC` | SC-1..4; EP/AP | **Specialized** | ↪ |
+**Synopsis:** The orbit reveals the sequence coordinate-by-coordinate; its tail class is the canonical datum (PA-Reach). SC-4 holds for s iff s is eventually periodic (finite orbit ω-limit). The persistent orbit types are EP (eventually periodic, period ≥ 2) and AP (aperiodic); there is no Type P in ∞ (period-1 is convergent).
 
-**Source:** Specialized from [`CPD` (R3.5.D2)](../../CRPT_OMEGA_TOWER_R3.md).
+**Source:** PA-Reach (R1.3.Ax2); `SC-1..4` (R2.3.D2–D5); orbit types `OTC` (R5.2.D1).
 
-For s ∈ Pers_Σ eventually periodic: CPD_Σ(s) = min{ p ≥ 1 : σ^{N+p}(s) ~tail σ^N(s) } = eventual
-period ≥ 2.
+*Proof / classification.* `OT(s) = (obs(σ^n s))_n = (s_n)_n = s`; the ω-limit set `ω(s)=⋂_N cl{σ^n s:n≥N}`
+exists (Cantor compactness, Σ.0.D4). **SC-4(s) ⟺ s eventually periodic** (finite ω-limit ⟺ ultimately
+periodic). **Orbit types:** **EP** (eventually periodic, period ≥ 2, CPD = period ⟹ C\*); **AP**
+(aperiodic, non-SC-4 ⟹ Tier-1). No Type P in ∞ (period-1 = eventually constant = Conv). ∎
 
 ---
 
-## Σ.4 — Instance Algebra and Model Correspondence
+## Σ.7 — Observer & Analysis Layer (derived)
 
-### Σ.4.2.T1 — The Shift as a Faithful Embedding
+### Observer Triple; AOI = Symbolic Dynamics
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.4.2.T1 | `Σ-Emb` | | **Specialized** | ↪ |
-**Synopsis:** The shift instantiates the universal framework as a faithful embedding; moreover it is universal among symbolic systems — every subshift embeds into it as a sub-instance (closed σ-invariant subset).
+| **Definition** | Σ.7.D1 | `Σ-Obs` | (PV_Σ,HC_Σ,AD_Σ); OT,OS,OC | **Specialized** | ↪ |
+**Synopsis:** The observer reads a sequence by a discounted convergence value (on the eventually-constant part), its class, and its aspect datum (eventual constant / germ at infinity). Since ≈_Σ = equality, the observer is fully faithful on Pers_Σ. The AOI hierarchy is literally the symbolic dynamics of the sequence — trace = the sequence, spectrum = symbol frequencies, complexity = the subshift's structural complexity.
 
-**Source:** Specialized from [`Inst-Emb` (R4.2.D4)](../../CRPT_OMEGA_TOWER_R4.md); [`CRPT-Inst-18` (R4.1.D1)](../../CRPT_OMEGA_TOWER_R4.md).
-
-The universal vocabulary maps ρ ↦ σ, Fix ↦ constants, ≈ ↦ equality, aspects ↦ Conv_Σ/Pers_Σ
-injectively and structure-preservingly (Sameness ↪). Every subshift X ⊆ A^ω (closed, σ-invariant)
-is a CRPT sub-instance (σ|_X), so the shift is a universal object for symbolic-dynamics instances.
-
-### Σ.4.3.T1 — Model Correspondence: Σ ⊧ T_CRPT
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.4.3.T1 | `Σ-Model` | | **Specialized** | ↪ |
-**Synopsis:** The shift is a model of the CRPT theory under its Mixed, PA-FixNF-absent profile; here and only here it is called a model of CRPT. It is the canonical persistent-dominant model.
-
-**Source:** Specialized from [`Mod-Corr` (R4.3.T1)](../../CRPT_OMEGA_TOWER_R4.md) over [`Σ_CRPT` (R4.3.D10)](../../CRPT_OMEGA_TOWER_R4.md).
-
-*Proof.* By Σ.1.5.D3 the shift is a CRPT instance with consistent witnessed profile; by Mod-Corr the
-instances are exactly the scope-aware models of T_CRPT. The Σ_CRPT-structure on A^ω satisfies each
-profile axiom (Σ.1.2.T1–T4, Σ.1.3.T1, Σ.1.7.T1), with PA-FixNF relativized out (Σ.1.2.R1). Hence
-Σ ⊧ T_CRPT. ∎
-
----
-
-## Σ.5 — Persistent Invariants (The Core)
-
-### Σ.5.1.D1 — The Shift AOI: Orbit Closure / Itinerary
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.5.1.D1 | `Σ-AOI` | AOI_Σ | **Specialized** | ↪ |
-**Synopsis:** The asymptotic orbit invariant of a persistent stream is its ω-limit set (orbit closure) together with its tail-itinerary class — the complete persistent observable. For the shift this is the maximal AOI: it determines the stream up to a finite prefix.
-
-**Source:** Specialized from [`AOI-Unif` (R5.3.D10)](../../CRPT_OMEGA_TOWER_R5.md).
+**Source:** `PV/HC/AD-Obs` (R3.1.D2–4), `Disc-Obs` (R3.1.R3); `CPD` (R3.5.D2); AOI `OT/OS/OC` (R5.1.D1–3), `AOI-Mast` (R5.1.T4).
 
 ```
-AOI_Σ(s) := ( ω(s) = ⋂_N cl{ σ^n s : n ≥ N } ,  [s]_{~tail} )       for s ∈ Pers_Σ
+PV_{Σ,c}(s):=c^{d_Σ(s)} (↓)   HC_Σ(s):=class   AD_Σ(s):= eventual constant (↓) / [s]_~tail (∞)
+OT(s)=s   OS(s)=asymptotic symbol/word frequencies (SC-4)   OC(s)=Borel rank of {s} = its complexity
 ```
-AOI_Σ refines to the eventual itinerary; since ≈_Σ = equality, two persistent streams have the same
-AOI iff they are tail-equal — the shift's persistent invariant is maximally fine.
-
-### Σ.5.4.T1 — NWF Six-Class of the Shift: C\* Only (F\* Empty)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.5.4.T1 | `Σ-NWF6` | | **Specialized** | ↪ |
-**Synopsis:** On the persistent aspect, eventually-periodic streams (period ≥ 2) occupy NWF class C\*; the period-1 co-fixpoint classes D\*/E\*/F\* are empty because every period-1 point is convergent (a constant self-loop), and A\*/B\* are empty because the shift is uniformly co-ramified. Aperiodic streams carry only the Tier-1 orbit type. This is the exact mirror of untyped λ, whose persistent self-reproducer was F\* (CPD 1).
-
-**Source:** Specialized from the NWF six-class (R5; co-fixpoint H_O\* at CPD = 1, [R5 NWF table](../../CRPT_OMEGA_TOWER_R5.md)).
-
-| Pers stream | CPD | H_O\* | H_S\* | H_I\* | NWF class |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| eventually periodic, period p ≥ 2 | p | ⊥ | ⊤ | ⊤ | **C\*** |
-| aperiodic (non-SC-4) | — | — | — | — | Tier-1 only |
-
-*Proof.* **D\*/E\*/F\* empty:** these require CPD = 1 (period-1 co-fixpoint, H_O\* = ⊤); but a Pers
-stream with eventual period 1 is eventually constant, hence in Conv_Σ, contradiction. So Pers_Σ has
-no CPD-1 points. **A\*/B\* empty:** every stream is k-to-1 co-ramified, so H_S\* = ⊤ (each tail class
-has multiple period-realizing preimages), and the co-siblings share CPD (same eventual period), so
-H_I\* = ⊤ — eliminating the H_S\*=⊥ (A\*) and H_I\*=⊥ (B\*) classes. **C\*:** eventually-periodic
-period-p (p ≥ 2) streams have CPD = p ≥ 2 (H_O\* = ⊥), H_S\* = H_I\* = ⊤ ⇒ C\*. **Aperiodic:** SC-4
-fails (Σ.5.3.T1), so only the unconditional Tier-1 orbit type (and AOI_Σ, available by PA-WN_top)
-classifies them. ∎
-
-### Σ.5.3.T1 — Aperiodic Streams and the Three Tiers
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.5.3.T1 | `Σ-Tiers` | | **Specialized** | ↪ |
-**Synopsis:** The shift exhibits all three persistent tiers: the unconditional orbit type for every stream; the NWF class C\* and CPD for eventually-periodic streams (SC-4); and the full topological AOI for every stream (Cantor compactness gives PA-WN_top). No persistent stream is left unclassified.
-
-**Source:** Specialized from the tiered classification (R5; [`AOI1`–`AOI-Mast` (R5.1.T1–T4)](../../CRPT_OMEGA_TOWER_R5.md)) + Σ.1.7.T1.
-
-| Tier | Requires | Σ invariant | Scope in Pers_Σ |
-|:---:|:---|:---|:---|
-| 1 | PA-NWF + PA-Bisim | orbit type (EP / AP), itinerary | **all** persistent streams |
-| 2 | SC-4 | NWF class C\*, CPD = eventual period | eventually-periodic streams |
-| 3 | PA-WN_top | ω-limit set ω(s), AOI_Σ | **all** (Cantor compact, Σ.1.7.T1) |
-
-*Proof.* Tier 1: PA-NWF (Σ.1.2.T3) + PA-Bisim give the orbit type — eventually-periodic (EP) vs
-aperiodic (AP) — for every s. Tier 2: SC-4 holds iff eventually periodic, yielding C\* and CPD
-(Σ.5.4.T1). Tier 3: A^ω compact ⇒ ω(s) ≠ ∅ exists for all s (Σ.1.7.T1), so AOI_Σ is total on Pers_Σ;
-aperiodic streams (Champernowne, Sturmian) are fully captured at Tier 3 though they fail SC-4. ∎
+The shift is the canonical home of CRPT's AOI layer: the orbit trace *is* the sequence; OS is the
+shift-invariant measure data; OC is the descriptive complexity of the (non-regular) sequence. ∎
 
 ---
 
-## Σ.6 — Reify Tower
+## Σ.8 — Objects (derived)
 
-### Σ.6.5.D2 — Reify(Σ) and the Higher Block Shifts
+### Germ-at-Infinity Objects
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Σ.6.5.D2 | `Σ-Reify` | Reify(Σ) | **Specialized** | ↪ |
-**Synopsis:** Reifying the shift builds the free monoidal algebra over its canonical observables (symbols), whose canonical projection is word-length reduction — naturally realized by the higher block presentations of the shift. Collapse(Σ) is the discrete instance on the symbol set, the maximal abstraction.
+| **Definition** | Σ.8.D1 | `Σ-Obj` | Q_Σ, Q∞_Σ, Sem(Σ) | **Specialized** | ↪ |
+**Synopsis:** The eventual-constant classes become the convergent objects; the germ-at-infinity (tail-equivalence) classes become the persistent objects — the "boundary at infinity" of the shift. Together they are the shift's semantic domain.
 
-**Source:** Specialized from [`Reify-Def` (R6.5.D2)](../../CRPT_OMEGA_TOWER_R6.md) + [`FMA` (R6.4.D1)](../../CRPT_OMEGA_TOWER_R6.md); adjunction [`Reify⊣Coll` (R6.2.T4)](../../CRPT_OMEGA_TOWER_R6.md).
+**Source:** `Ab-Quot-28` (R6.5.D1), `Q∞` (R2.3.D8), `Sem` (R2.3.D9).
 
-Reify(Σ) = FMA over the observable set Q_Σ = A (the symbols/blocks). The length-reducing projection
-mirrors the block-recoding that sends A^ω to (A^N)^ω (the N-block shift) — the standard tower of
-higher block presentations. Collapse(Σ) is discrete on A (each symbol a normal form): the maximal
-abstraction discarding all dynamics, with the persistent content relocated to the AOI hierarchy
-(Σ.5). The persistent dynamics make Reify(Σ) genuinely Mixed, unlike the pure-WF Reify(λ→).
+```
+Q_Σ  := Conv_Σ/≃_Σ  (eventual-constant classes)     Q∞_Σ := A^ω/~tail  (germs at infinity)
+Sem(Σ) := Q_Σ ⊔ Q∞_Σ
+```
 
 ---
 
-## Σ.ω — Self-Application (Self-Similarity)
+## Σ.9 — Higher Substrate (derived)
 
-### Σ.ω.1.T1 — The Shift Is Self-Similar
+### Reify(Σ) and the Higher Block Shifts
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.ω.1.T1 | `Σ-Self` | | **Specialized** | ↪ |
-**Synopsis:** The full shift contains conjugate copies of itself: each cylinder is mapped by the shift onto the whole space, and the higher block shifts are conjugate to it. So the shift genuinely applies to itself via self-similarity — the Rω self-application is realized as topological self-conjugacy, with no open construction remaining.
+| **Theorem** | Σ.9.T1 | `Σ-Reify` | Reify(Σ), Collapse(Σ) | **Specialized** | ↪ |
+**Synopsis:** Reifying the shift builds the free monoidal algebra over its symbols, whose length-reducing projection is realized by the **higher block presentations** of the shift (recoding A^ω to (A^N)^ω); the chain recurses, and the persistent dynamics make Reify(Σ) genuinely Mixed.
 
-**Source:** Specialized from [`Self-Model` (Rω.1.T1)](../../CRPT_OMEGA_TOWER_Rω.md); self-conjugacy Lind & Marcus [1995] §1.4.
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Tower-of-Towers` (Rω.4.T1), `Inf-Dual` (R1.9.T7).
 
-The map h_a : A^ω → [a], h_a(s) = a·s is a homeomorphism onto the cylinder [a] with σ ∘ h_a = id,
-and the N-block recoding β_N : A^ω → (A^N)^ω is a conjugacy (β_N ∘ σ = σ_{block} ∘ β_N). Both carry
-the entire Σ-tower onto an internal copy: the shift is a **self-instance** via these self-conjugacies
-(Sameness ↪, [`Inst-Emb` R4.2.D4](../../CRPT_OMEGA_TOWER_R4.md)). Unlike λ's syntactic self-encoding,
-the shift's self-application is *geometric* (self-similar), and unlike λ→ it is **not** obstructed —
-self-similarity is intrinsic to the shift. The internal copy inherits the Mixed, persistent-dominant
-profile.
+`Reify(Σ) = FMA(A)` (words over the alphabet), the N-block recoding `A^ω → (A^N)^ω` realizing the
+length-reduction; `Collapse(Σ)` discrete on the symbols. By Inf-Dual the shift's σ-horizontal infinity
+(the unbounded tail structure) becomes the next level's vertical infinity. Unlike pure-WF instances,
+Reify(Σ) carries genuine persistent dynamics. ∎
 
 ---
 
-## Σ — Rank Coverage
+## Σ.10 — Closure (derived)
 
-| Rank | Instantiated | Vacuous / Inherited |
-|:---|:---|:---|
-| **R0** | Σ.0.1.D1 ProjSys · Σ.0.1.D2 Fiber/≈ · Σ.0.2.D1 aspects (persistent-dominant) | horizon locus = R2 kernel; HV-duality (σ vertical / cylinder horizontal); SOL: SOL-2 Div, SOL-6 (≈=equality, separated) exercised; **Finite-Collapse N/A** (uncountable) |
-| **R1** | Σ.1.1.D1 Sub · Σ.1.8.D1/D3 σ/Fix · Σ.1.2.D1 profile · Σ.1.2.T1–T4 + R1 · Σ.1.3.T1 Reach · Σ.1.5.D2/D3 · Σ.1.7.T1 WN_top · Σ.1.11.T1 CNF | d_Σ inline (R1.10); aspect operators (R1.9); minimality basis inherited (R1.6 — constants are the PA-FixNF self-loop witnesses) |
-| **R2** | Σ.2.1.T1 H_S · Σ.2.1.T2 H_I · Σ.2.2.T1 six-class (E/B/C) · Σ.2.3.T1 CNF∞ | — (rank fully instantiated) |
-| **R3** | Σ.3.1.D1 observer · Σ.3.5.D1 CPD | discernibility (R3.1.R3) inherited; ≈=equality ⇒ maximal |
-| **R4** | Σ.4.2.T1 Inst-Emb (universal for subshifts) · Σ.4.3.T1 Mod-Corr | instance algebra / category membership inherited |
-| **R5** | Σ.5.1.D1 AOI · Σ.5.4.T1 NWF six-class (C\*) · Σ.5.3.T1 tiers | AOI impossibility bounds (R5.1.T1–T4) inherited |
-| **R6** | Σ.6.5.D2 Reify (block shifts) / Collapse | FMA + adjunction inherited |
-| **Rω** | Σ.ω.1.T1 self-similarity (proved) | — (rank fully resolved) |
+### Σ ⊧ T_CRPT
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Σ.10.T1 | `Σ-Model` | | **Specialized** | ↪ |
+By Σ.1.T1, Σ is a CRPT instance with a consistent witnessed Mixed profile (PA-FixNF relativized out);
+by Mod-Corr it is a scope-aware model of `T_CRPT`. Hence **Σ ⊧ T_CRPT**, the canonical
+persistent-dominant model. **Source:** `Mod-Corr` (R4.3.T1), `Σ_CRPT` (R4.3.D10). ∎
 
-## Σ — Summary
+### The Shift as a Faithful Embedding
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Σ.10.T2 | `Σ-Faithful` | Φ_Σ | **Novel** | ∅ |
+**Synopsis:** The CRPT embedding of the shift is faithful: Φ_Σ (identity on A^ω) is injective, structure-preserving, and structure-reflecting — the CRPT-derived constructs coincide with the classical symbolic-dynamics notions, and (since ≈_Σ = equality) the embedding reflects every distinction. CRPT founds nothing about the shift; it embeds it faithfully.
 
-**Profile:** Mixed, persistent-dominant; convergent axioms (scoped) + persistent axioms (Global);
-**PA-FixNF intrinsically ABSENT** (constants are unavoidable self-loops). **Aspects:** Conv_Σ =
-eventually-constant (countable), Pers_Σ = the uncountable bulk. **Occupied classes:** WF: E
-(constants), B, C; NWF: **C\*** (eventually-periodic, period ≥ 2) + aperiodic (Tier-1); **F\*/D\*/E\*/
-A\*/B\* empty**. **Canonical forms:** CNF_Σ = eventual constant (Conv); CNF∞_Σ = tail-itinerary class
-(Pers). **Self-application:** self-similar (geometric). **Contrast triad:** λ→ pure-WF (PA-FixNF
-forced); untyped λ Mixed (PA-FixNF a choice; Ω → F\*); shift Mixed persistent-dominant (PA-FixNF
-forced absent; period-1 → Conv, so C\* not F\*). Together they span the WF / Mixed / persistent
-profile space and all three PA-FixNF modalities.
+**Source:** `Inst-Emb` (R4.2.D4), `Iso-Sat` (R4.2.T7), Sameness `Fiber-Unif` (Rω.8.T3); facts Σ.1–Σ.6.
+
+*Novelty Note.* **Basis (credited):** `Inst-Emb` (R4.2.D4) + Σ.1–Σ.6. **New:** the faithful-embedding theorem for the shift. **Why it does not follow:** `Inst-Emb` is abstract; that *this* embedding is faithful is proved from symbolic-dynamics facts.
+
+*Proof.* Φ_Σ is identity on `A^ω` (injective). **Preserving (dictionary):** π = σ; `Fix` = constants;
+`CNF` = eventual constant; `≈` = equality; `↓` = eventually-constant, `∞` = bulk; `CNF∞` = germ at
+infinity; fibers as above — each a definitional identity, and Σ ⊧ T_CRPT (Σ.10.T1). **Reflecting:**
+`≈_Σ` = equality (Σ.3.T2), so *no* distinction is lost — Φ_Σ reflects the full structure (the shift is
+the maximally faithful case). Hence Φ_Σ is a faithful embedding (Sameness ↪). *Relativity:* the
+faithfulness is relative to the coordinate observation (`obs = a₀`) and the Cantor topology; alternative
+observations (block codes, sliding-block factors) give other faithful embeddings — exactly the
+sliding-block-code morphisms of symbolic dynamics. ∎
+
+### Instance Algebra and Self-Similarity
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Σ.10.T3 | `Σ-Self` | | **Specialized** | ↪ |
+**Synopsis:** Every subshift (closed σ-invariant subset) is a sub-instance, so the full shift is universal for symbolic-dynamics instances; and the shift is self-similar — each cylinder is conjugate to the whole space, and the higher block shifts are conjugacies — so its Rω self-application is geometric (self-similarity), not syntactic.
+
+**Source:** algebra R4.1/R4.2; `Inst-Emb` (R4.2.D4); self-application `Self-Model` (Rω.1.T1); self-conjugacy Lind–Marcus §1.4.
+
+**Algebra:** any subshift `X ⊆ A^ω` (closed, σ-invariant) is a CRPT sub-instance `σ|_X` — the full shift
+is a universal object for symbolic systems. **Self-similarity:** `h_a:A^ω→[a]`, `h_a(s)=a·s`, is a
+homeomorphism onto the cylinder `[a]` with `σ∘h_a=id`, and the N-block recoding `β_N` is a conjugacy —
+both carry the Σ-tower onto an internal copy (Sameness ↪). Unlike λ's *syntactic* self-encoding, the
+shift's self-application is **geometric** (self-similar), and unlike λ→ it is **not obstructed**. ∎
+
+---
+
+## Σ — Model-Profile Coverage (audit map)
+
+| § | dimension | D/d | shift realization |
+|:---|:---|:---:|:---|
+| 0 | substrate, π, d_Σ, →_str, 𝒯, LA | **D** | A^ω; σ; d_Σ partial; 𝒯_C Cantor; ≈=equality |
+| 1 | axiom profile | **D** | Mixed, persistent-dominant; **PA-FixNF intrinsically absent** |
+| 2 | aspect × mode | d | ↓ eventually-constant (countable) / ∞ bulk; recurrence + Cantor-limit |
+| 3 | fibers | d | eventual-constant classes / germ-at-infinity; **≈ = equality (separated)** |
+| 4 | horizons | d | H_S=⊤ (k-to-1); H_I=⊤⟺d≥2 |
+| 5 | classifications | d | WF E/B/C; **NWF C\* only, F\* empty (mirror of λ)** |
+| 6 | abstractions + SC + types | d | eventual constant / germ; **SC-4 ⟺ eventually periodic**; EP/AP |
+| 7 | observer + AOI | d | (PV,HC,AD); AOI = symbolic dynamics (trace = the sequence) |
+| 8 | objects | d | eventual-constant classes / germs at infinity |
+| 9 | higher substrate | d | Reify(Σ) = block shifts; Mixed ascent |
+| 10 | closure | d | Σ ⊧ T_CRPT; **faithful embedding Φ_Σ**; universal for subshifts; geometric self-similarity |
+
+**Summary.** The defining data `(A^ω, σ, d_Σ partial, 𝒯_C, LA_Σ)` makes the shift a **Mixed,
+persistent-dominant** CRPT instance; the universal machinery yields its faithful structure — the
+eventually-constant convergent aspect, the uncountable persistent bulk, `≈ = equality` (maximally
+discernible), WF E/B/C and NWF **C\*** (F\* empty — the mirror of λ), `SC-4 ⟺ eventually periodic`, the
+germ-at-infinity persistent canonical form, and the block-shift Reify ascent. The load-bearing result
+is the **faithful embedding** Φ_Σ (Σ.10.T2). The distinctive structural fact is that **PA-FixNF is
+intrinsically absent** (constants are unavoidable self-loops — the third PA-FixNF modality). Self-
+application is geometric (self-similarity); the shift is universal for subshifts. CRPT makes no
+foundational claim — only this faithful embedding.
