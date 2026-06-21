@@ -773,7 +773,7 @@ depends on Q2 (it is vacuous when Q2 = ⊥), creating a lattice stratification.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.2.D2 | `Bool-Pred` | | **Novel** | ∅ |
-**Synopsis:** The Boolean classification predicates encode the six-class partition as a mapping from the eight Boolean combinations of (H_S, H_I, H_O) to the class labels {A, B, C, D, E, F}. Class A: all three ⊥. Class B: H_S ⊤, H_I ⊤, H_O ⊥. Class C: H_S ⊤, H_I ⊥. Class D: H_O ⊤, H_S ⊥. Class E: H_O ⊤, H_S ⊤. Class F: H_S ⊥, H_I ⊤, H_O ⊥ (empty).
+**Synopsis:** The Boolean classification predicates encode the six-class partition as a mapping from the Boolean combinations of (Q1 = Fix, Q2 = H_S, Q3 = H_I) to the class labels {A, B, C, D, E, F}. Non-fixpoints (Q1 = ⊥): Class A: H_S ⊥ (clean, no ramification); Class B: H_S ⊤, H_I ⊥ (ramified, distinguishable); Class C: H_S ⊤, H_I ⊤ (ramified, indistinguishable). Fixpoints (Q1 = ⊤): Class D: H_S ⊥ (isolated fixpoint); Class E: H_S ⊤, H_I ⊥ (fixpoint with distinguishable predecessors); Class F: H_S ⊤, H_I ⊤ (empty, R2.2.T2). H_O = [d_M = 1] is notational (R2.1.R2) and is not a class coordinate.
 
 **Source:** CRPT; from [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o).
 
@@ -872,7 +872,7 @@ category-theoretic sense, but a Boolean stratification).
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T1 | `6-Part` | | **Novel** | ∅ |
-**Synopsis:** The six-class partition assigns every element of 𝒰_M to exactly one of five non-empty classes (Class F is proved empty by R2.2.T2) based on the three boolean horizon predicates H_S, H_I, H_O. Class A: all three ⊥ (no horizon, not boundary). Class B: H_S ⊤, H_I ⊤ (uniform cluster, not boundary). Class C: H_S ⊤, H_I ⊥ (non-uniform cluster). Class D: H_O ⊤, H_S ⊥ (isolated boundary). Class E: H_O ⊤, H_S ⊤ (boundary with siblings). This partition is the structural backbone of the observer theory in R3.
+**Synopsis:** The six-class partition assigns every element of 𝒰_M to exactly one of five non-empty classes (Class F is proved empty by R2.2.T2) based on the predicates Q1 = Fix, Q2 = H_S, Q3 = H_I. Non-fixpoints (Q1 = ⊥): Class A: H_S ⊥ (no ramification); Class B: H_S ⊤, H_I ⊥ (non-uniform cluster, distinguishable); Class C: H_S ⊤, H_I ⊤ (uniform cluster, indistinguishable). Fixpoints (Q1 = ⊤): Class D: H_S ⊥ (isolated fixpoint); Class E: H_S ⊤, H_I ⊥ (fixpoint with distinguishable predecessors). This partition is the structural backbone of the observer theory in R3.
 
 **Source:** CRPT; from [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o).
 
@@ -934,7 +934,7 @@ with 6 atoms. ✓ ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R2.2.T2 | `F=∅` |  | **Novel** | ∅ |
-**Synopsis:** Class F would consist of elements with H_S = ⊥ and H_I = ⊤ but without H_O — isolated elements (no siblings) that nonetheless satisfy the uniform-sibling condition. This class is provably empty: H_I is vacuously satisfied (and hence uninformative) when H_S = ⊥, so no element can non-trivially occupy Class F. This reduces the six boolean combinations to five active classes.
+**Synopsis:** Class F would consist of fixpoints (Q1 = ⊤) with H_S = ⊤ and H_I = ⊤ — fixpoints with siblings whose H_S-siblings are all signature-uniform. This class is provably empty: a fixpoint f has derivation height 0, but any non-fixpoint sibling z ∈ ker(ρ_M, f) has height ≥ 1, so their signatures differ and H_I(f) = ⊥ by [`H_I-Dec` (R2.1.C1)](CRPT_OMEGA_TOWER_R2.md#h_i-decision-criterion). This reduces the six boolean combinations to five active classes.
 
 **Source:** CRPT; from [`6-Part` (R2.2.T1)](CRPT_OMEGA_TOWER_R2.md#six-classes-partition-μt_ρm-as-boolean-stratification) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i).
 

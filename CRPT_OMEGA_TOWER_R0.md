@@ -299,7 +299,7 @@ If n ≥ 1: π^{n−1}(π(x)) = π^n(x) ∈ Fix(π), so π(x) ∈ Conv(π). ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.2.T3 | `CRPT-Aspects` | | **Derived** | ≅∘ |
-**Synopsis:** This instance theorem confirms that the PA-* axiom families in R1 — convergent-aspect (PA-WN, PA-Conf, PA-Fix) and persistent-aspect (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach) — together with the Gateway structure governing the aspect interface, correspond exactly to the coverage classes required by the Tripartite Coverage metatheorem.
+**Synopsis:** This instance theorem confirms that the PA-* axiom families in R1 — convergent-aspect (PA-WN, PA-Conf, PA-FixNF) and persistent-aspect (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach) — together with the Gateway structure governing the aspect interface, correspond exactly to the coverage classes required by the Tripartite Coverage metatheorem.
 
 **Source:** CRPT; from [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage); CRPT instance with ↓_M, ∞_M.
 
@@ -308,7 +308,7 @@ If n ≥ 1: π^{n−1}(π(x)) = π^n(x) ∈ Fix(π), so π(x) ∈ Conv(π). ∎
 *The CRPT axiom system with Conv(ρ_M) = ↓_M and Pers(ρ_M) = ∞_M is the canonical
 realization of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage):*
 
-- *PA-WN + PA-Conf + PA-Fix cover Conv(ρ_M) = ↓_M  [type (i)]*
+- *PA-WN + PA-Conf + PA-FixNF cover Conv(ρ_M) = ↓_M  [type (i)]*
 - *PA-NWF + PA-CoInd + PA-Prod cover Pers(ρ_M) = ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class  [type (ii)]*
 - *the universal axioms PA-Bisim + PA-Reach span both aspects; PA-Reach ensures recursive projection in Pers(ρ_M) reaches its asymptotic destination, bridging finite observability with infinite production  [type (iii), constraint on projection on substrate ∞_M]*
 
@@ -317,7 +317,7 @@ realization of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-cov
 
 *Cross-reference: aspect definitions R1.9.D4–D2 (R1.9.1); axiom system R1.2.1–R1.2.4.*
 
-*Proof.* Instantiating π := ρ_M makes Conv(π) = ↓_M and Pers(π) = ∞_M definitionally ([`Conv` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements); [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m), [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m)). The coverage types of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage) are witnessed clause-by-clause: type (i) by PA-WN + PA-Conf + PA-Fix on ↓_M ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage)(iii)); type (ii) by PA-NWF + PA-CoInd + PA-Prod on ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class; type (iii) by the universal axioms — PA-Reach's destination guarantee makes the persistent aspect finitely observable ([`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence)). ∎
+*Proof.* Instantiating π := ρ_M makes Conv(π) = ↓_M and Pers(π) = ∞_M definitionally ([`Conv` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements); [`↓_M` (R1.9.D4)](CRPT_OMEGA_TOWER_R1.md#convergent-aspect-_m), [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m)). The coverage types of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage) are witnessed clause-by-clause: type (i) by PA-WN + PA-Conf + PA-FixNF on ↓_M ([`Mode-Comp` (R1.4.T1)](CRPT_OMEGA_TOWER_R1.md#aspect-coexistence-and-mode-coverage)(iii)); type (ii) by PA-NWF + PA-CoInd + PA-Prod on ∞_M, with [PA-WN_top (R1.7.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn_top--topological-weak-normalisation--asymptotic-convergence) on its convergence sub-class; type (iii) by the universal axioms — PA-Reach's destination guarantee makes the persistent aspect finitely observable ([`CPer-Ex` (R2.3.T6)](CRPT_OMEGA_TOWER_R2.md#cper-existence)). ∎
 
 ---
 

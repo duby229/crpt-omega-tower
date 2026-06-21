@@ -1,5 +1,18 @@
 # PREFACE: CRPT and the ω-Tower
 
+> **Projection creates fibers.**
+> **Fibers create horizons.**
+> **Horizons create classifications.**
+> **Classifications create abstractions.**
+> **Abstractions become objects.**
+> **Objects become the substrate of a higher level.**
+>
+> *— and the chain recurses, so the tower rises.*
+
+<p align="center"><em>The recursive-projection chain of causality — CRPT in one breath.</em></p>
+
+---
+
 **What is this?**
 
 This document is the official **Preface** to the CRPT ω-Tower Specification (CRPT ω-Tower). It provides conceptual context for the formal specification at R0–Rω.
@@ -83,7 +96,7 @@ Think of it like computer programs: some halt (convergent), some loop forever (p
 **Axioms:**
 - PA-WN (Well-Nededness): Every convergent element reaches fixpoint in finitely many steps
 - PA-Conf (Confluence): All reduction paths to the same element take the same route (no ambiguity)
-- PA-Fix (Fixpoint): Fixpoints are stable under projection
+- PA-FixNF (Fixpoint): Fixpoints are stable under projection
 
 **Authority:** This level imports ARS (abstract rewriting systems) from Baader & Nipkow [1998] and Klop [1992] but formulates the axioms novel from CRPT's perspective.
 

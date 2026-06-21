@@ -158,7 +158,7 @@ canonicalization (WF-Canon) is a theorem (R1), not an axiom.
 
 | Profile | Required Axioms | Typical Use |
 |---------|----------------|-------------|
-| Pure-WF | PA-WN, PA-Conf, PA-Fix | Standard convergent instances; Reify(M) is always Pure-WF |
+| Pure-WF | PA-WN, PA-Conf, PA-FixNF | Standard convergent instances; Reify(M) is always Pure-WF |
 | Native Stratified | PA-WN (scoped ↓_M), PA-NWF, PA-WN_top, PA-Reach | Both aspects ↓_M and ∞_M present |
 | Pure NWF | PA-NWF, PA-CoInd, PA-WN_top | Persistent-only instances (↓_M = ∅) |
 | NWF-Prod | PA-NWF, PA-Prod | Productive persistent instances |
@@ -166,7 +166,7 @@ canonicalization (WF-Canon) is a theorem (R1), not an axiom.
 **Key axiom meanings (the nine PA-* axioms):**
 - **PA-WN:** Every element weakly normalizes (reaches Fix in finitely many ρ_M-steps) — applies to ↓_M
 - **PA-Conf:** All terminating paths from any element converge to the same fixpoint
-- **PA-Fix:** Fixed points are precisely normal forms: Fix(ρ_M) = NF(→_ρ)
+- **PA-FixNF:** Fixed points are precisely normal forms: Fix(ρ_M) = NF(→_ρ)
 - **PA-NWF:** Some elements have infinite orbits: ∞_M ≠ ∅
 - **PA-CoInd:** Coinductive characterization of the persistent aspect ∞_M
 - **PA-Prod:** Each non-fixpoint projection step is observable (productivity)

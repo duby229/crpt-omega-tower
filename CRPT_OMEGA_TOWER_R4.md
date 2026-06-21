@@ -880,10 +880,10 @@ of the reduction relation paths globally, while ↓_M classifies ρ-orbit behavi
 models, scope assignment may restrict PA-WN application to ↓_M via
 [`Scope-Sat` (R4.3.D12)](CRPT_OMEGA_TOWER_R4.md#scope-aware-satisfaction) without changing PA-WN's formula.
 
-**R4.3.2.3A PA-Fix (Fixpoint/Normal-Form Boundary; R1.2 of anchor).**
+**R4.3.2.3A PA-FixNF (Fixpoint/Normal-Form Boundary; R1.2 of anchor).**
 
 ```
-(PA-Fix)  ∀x:U : Fix(x) ↔ NF(x)
+(PA-FixNF)  ∀x:U : Fix(x) ↔ NF(x)
 ```
 
 Together with (S-Fix), this yields the canonical equivalence
@@ -1590,7 +1590,7 @@ Hence ⪯ is a preorder, not necessarily a partial order. ∎
 *Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The PA-* axiom profiles form a bounded (Boolean) lattice (𝒫(𝔄), ⊆) over the projection axioms — intersection as meet, union as join, ∅ as bottom, the full set as top. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Let
-𝔄 := {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}.
+𝔄 := {PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}.
 The powerset lattice (𝒫(𝔄), ⊆) is a bounded lattice of axiom profiles with:
 - meet: S ∧ T := S ∩ T
 - join: S ∨ T := S ∪ T
@@ -1649,7 +1649,7 @@ instantiation, composition, and instance transformation.
 The **category of CRPT instances** Inst_CRPT is defined as:
 
 **Objects:**  All CRPT instances M = (𝒰_M, →_ρ, →_σ, ρ_M, ≃_M, axiom profile) satisfying 
-the PA-axiom system (PA-WN, PA-Conf, PA-Fix, etc., with aspect-specific profiles).
+the PA-axiom system (PA-WN, PA-Conf, PA-FixNF, etc., with aspect-specific profiles).
 
 **Morphisms:** A morphism Φ : M₁ → M₂ is a CRPT instance homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂): a function Φ_𝒰 : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions —
 

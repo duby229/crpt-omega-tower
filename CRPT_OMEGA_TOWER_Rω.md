@@ -116,7 +116,7 @@ satisfies all CRPT substrate axioms and conditions for a genuine CRPT instance.*
     - No branching: every element has at most one →_{ρ_CRPT}-successor (ρ_CRPT(X)). ✓
     - All paths coincide (diamond property trivially holds). ✓
 
-  *PA-Fix:* ρ_CRPT(X) = X ⟺ NF(X).  By definition of →_{ρ_CRPT} and NF (normal form = no outgoing edges). ✓
+  *PA-FixNF:* ρ_CRPT(X) = X ⟺ NF(X).  By definition of →_{ρ_CRPT} and NF (normal form = no outgoing edges). ✓
 
   *PA-Bisim:* Bisimilar structures in finite →_ρ systems have identical orbits (w.f.). ✓
 
@@ -230,7 +230,7 @@ depth values). R1.1.D1 is Class E: the unique fixpoint with non-trivial fiber.*
   dependency is R1.1.D1. Every depth-1 construct (R1 rest: axioms, substrate
   conditions) has ρ_CRPT(X) = R1.1.D1 directly. So the preimage
   ρ_CRPT^{-1}(R1.1.D1) contains all depth-1 elements — the structural axioms
-  PA-WN, PA-Conf, PA-Fix, PA-Bisim, PA-CoInd, PA-Prod, PA-NWF and the axiom
+  PA-WN, PA-Conf, PA-FixNF, PA-Bisim, PA-CoInd, PA-Prod, PA-NWF and the axiom
   system definitions. Therefore H_S(R1.1.D1) = ⊤. ✓
 
   *H_I determination:* H_I(R1.1.D1) = ⊤ iff the kernel ker(ρ_CRPT, R1.1.D1) is

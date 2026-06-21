@@ -50,7 +50,7 @@ is part of the definition of what it means to be a substrate, not an axiom.
 *Derivation:* composed from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate); no content beyond the composition.
 
 The two-relation substrate serves two independent structural purposes:
-1. **→_ρ for recursive projection:** All core CRPT axioms (PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-Bisim) constrain the projection operator ρ_M acting on →_ρ.
+1. **→_ρ for recursive projection:** All core CRPT axioms (PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-CoInd, PA-Prod, PA-Bisim) constrain the projection operator ρ_M acting on →_ρ.
 2. **→_σ for horizontal structure:** The structural relation →_σ is used in observation (R1.9), Gateway definition (R3.2), and aspect connectivity analysis. The distinction is necessary because →_ρ is projection-sequential (determining what ρ_M reaches), while →_σ is structural-ambient (determining what observables see).
 
 3. **Separation required for PA-Reach:** PA-Reach (R1.3) constrains recursive projection ρ_M in the persistent aspect, guaranteeing every persistent orbit a canonically representable asymptotic destination. This requires the two-relation design: if →_ρ and →_σ were a single relation →, then bisimulation-equivariance (C2: x ≈ y ⟹ ρ_M(x) ≈ ρ_M(y)) combined with PA-Conf would force every non-fixpoint x to have a unique →-successor, making non-deterministic →-branches impossible and trivializing PA-NWF. The separation keeps projection (→_ρ) semantically distinct from observation (→_σ), preventing observability constraints from interfering with the core projection axiom system.
@@ -337,7 +337,7 @@ canonical-form duality ([`WF-NWF-Dual` (R2.3.T9)](CRPT_OMEGA_TOWER_R2.md#wfnwf-c
 
 ## R1.2 — The Axiom System
 
-*Purpose.* The Projection Axiom System. This section introduces six of the nine PA-* projection axioms in two groups: three convergent-aspect axioms (PA-WN, PA-Conf, PA-Fix) governing behaviour in ↓_M; and three persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod) governing behaviour in ∞_M. **Scope criterion:** this section owns the **aspect-local step axioms** — the axioms whose carrier is the one-step reduction behaviour of ρ_M within a single aspect. The two **aspect-universal orbit axioms** (PA-Bisim, PA-Reach), whose carrier is the orbit-level observable quotient, follow in R1.3; the **topology-interface axiom** PA-WN_top is collected with the 𝒯 contract in R1.7. All axioms use ρ_M, Fix(ρ_M), and the aspects ↓_M / ∞_M, which are formally defined in R1 — forward-referenced here.*
+*Purpose.* The Projection Axiom System. This section introduces six of the nine PA-* projection axioms in two groups: three convergent-aspect axioms (PA-WN, PA-Conf, PA-FixNF) governing behaviour in ↓_M; and three persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod) governing behaviour in ∞_M. **Scope criterion:** this section owns the **aspect-local step axioms** — the axioms whose carrier is the one-step reduction behaviour of ρ_M within a single aspect. The two **aspect-universal orbit axioms** (PA-Bisim, PA-Reach), whose carrier is the orbit-level observable quotient, follow in R1.3; the **topology-interface axiom** PA-WN_top is collected with the 𝒯 contract in R1.7. All axioms use ρ_M, Fix(ρ_M), and the aspects ↓_M / ∞_M, which are formally defined in R1 — forward-referenced here.*
 
 ---
 
@@ -400,25 +400,34 @@ All →_ρ-paths from the same element converge:
 
 *What it adds:* Without PA-Conf, different →_ρ-paths from the same element may reach different normal forms. Together with PA-WN, guarantees unique canonical abstraction CFix(ρ_M) in ↓_M.
 
-### PA-Fix — Projection Fixpoint Stratification
+### PA-FixNF — Fixpoints Are Normal Forms
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Axiom** | R1.2.Ax3 | `PA-Fix` | | **Novel** | ∅ |
-**Synopsis:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. This pins Fix(ρ_M) as the canonical terminal stratum of projection dynamics, preventing degenerate instances where projection-fixpoints and reduction-normal-forms diverge.
+| **Axiom** | R1.2.Ax3 | `PA-FixNF` | | **Novel** | ∅ |
+**Synopsis:** PA-FixNF requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms — `ρ_M(x) = x ↔ NF(x)`. The name states the identity it licenses: **when PA-FixNF is in Profile(M), Fix(ρ_M) = NF(→_ρ)** ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)) — projection-fixpoints are exactly the reduction-normal forms, and ρ_M has no non-NF self-loops. **When PA-FixNF is absent from Profile(M), only `NF ⊆ Fix(ρ_M)` holds** ([`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix), the unconditional C1 direction): ρ_M may fix a non-normal element via a genuine self-edge `x →_ρ x` (a *self-loop*), making it a **convergent fixpoint that is not a normal form** (e.g. Ω = (λx.xx)(λx.xx) in raw untyped λ-calculus), so `Fix(ρ_M) ⊋ NF(→_ρ)`.
 
 **Source:** CRPT; from [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
 
-*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** PA-Fix requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
+*Novelty Note.* **Basis (credited):** [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** PA-FixNF requires that the fixpoints of the projection strategy ρ_M coincide exactly with the →_ρ-normal forms. **Why it does not follow:** an axiom is a commitment, not a consequence — its independence from the remaining axioms is witnessed by the counterinstance recorded in the matrix of R1.6.
 
 Fixpoints of the projection strategy coincide with reduction normal forms:
 ```
 ∀x ∈ 𝒰 : (ρ_M(x) = x) ↔ NF(x)
 ```
+The forward direction (`NF(x) ⟹ ρ_M(x) = x`) is unconditional, holding in every instance
+by C1 ([`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix)). PA-FixNF adds the converse
+(`ρ_M(x) = x ⟹ NF(x)`): no element is a projection-fixpoint via a non-NF self-loop. The
+converse is **not** entailed by C1 — C1 permits `ρ_M(x) = x` through the genuine self-edge
+`x →_ρ x` — so it is a genuine, independent commitment ([`M_Fix` (R1.6)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)).
 
 *Logical Status:*
-- **All instances:** Global scope over 𝒰.
+- **Profile-tracked** ([`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile)). When declared, Global scope over 𝒰; an instance may also legitimately omit it.
+- **In profile** (`PA-FixNF ∈ Profile(M)`): `Fix(ρ_M) = NF(→_ρ)`; no non-NF self-loops; CFix lands on syntactic normal forms. Typical of typed/strongly-normalising calculi, ZFC, and the self-model.
+- **Absent** (`PA-FixNF ∉ Profile(M)`): `Fix(ρ_M) ⊋ NF(→_ρ)` is permitted; non-NF self-loops are convergent fixpoints (period-1 raw cycles). Typical of raw untyped λ-calculus (Ω). Such instances simply do not assert the NF-identity; the rest of the theory runs over `Fix(ρ_M)`.
 
-*What it adds:* A projection-level fixpoint boundary used by CFix and aspect semantics. WF-Canon (R1) is theorem-level content over this boundary.
+*What it adds:* The identification of the projection-fixpoint boundary with the syntactic
+normal forms. Where it is omitted, CFix and the aspect semantics still operate over
+`Fix(ρ_M)`; only the *normal-form reading* of the boundary is withheld.
 
 ### PA Namespace Discipline
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -430,7 +439,7 @@ Fixpoints of the projection strategy coincide with reduction normal forms:
 
 *Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The PA-* namespace is reserved exclusively for the nine projection axioms; WF-side orbit canonicalization (WF-Canon) is placed as a theorem and existential richness (LA-Rich) as an instance-local axiom, so neither occupies a PA-* slot. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The PA-* namespace is reserved exclusively for Projection Axioms (nine total: the six aspect-local step axioms PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod of R1.2; the topology-interface axiom PA-WN_top of R1.7; the two aspect-universal orbit axioms PA-Bisim, PA-Reach of R1.3 — the namespace spans its sections; each axiom lives in its carrier's fiber). **Namespace discipline:** no tag other than these nine may begin with "PA-". Meta-constructs *about* the axiom system use the "Ax-" prefix (`Ax-NS`, [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile), [`Ax-Lat` (R4.4.T3)](CRPT_OMEGA_TOWER_R4.md#pa--profile-lattice), [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); theorems and remarks about a *specific* axiom drop the prefix and keep the mnemonic ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), [`Prod-Conn` (R3.1.R1)](CRPT_OMEGA_TOWER_R3.md#connection-to-pa-prod-observable)). Axioms are cited without backticks — [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) — distinguishing axiom citations from tag citations at sight. WF-side orbit canonicalization is placed as a theorem (WF-Canon, at R1), not an axiom. Existential richness is placed as an instance-local axiom (LA-Rich(M)), not a PA axiom.
+The PA-* namespace is reserved exclusively for Projection Axioms (nine total: the six aspect-local step axioms PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-CoInd, PA-Prod of R1.2; the topology-interface axiom PA-WN_top of R1.7; the two aspect-universal orbit axioms PA-Bisim, PA-Reach of R1.3 — the namespace spans its sections; each axiom lives in its carrier's fiber). **Namespace discipline:** no tag other than these nine may begin with "PA-". Meta-constructs *about* the axiom system use the "Ax-" prefix (`Ax-NS`, [`Ax-Scope` (R1.5.D1)](CRPT_OMEGA_TOWER_R1.md#pa--scope-declaration), [`Ax-Profile` (R1.5.D3)](CRPT_OMEGA_TOWER_R1.md#instance-axiom-profile), [`Ax-Lat` (R4.4.T3)](CRPT_OMEGA_TOWER_R4.md#pa--profile-lattice), [`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); theorems and remarks about a *specific* axiom drop the prefix and keep the mnemonic ([`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), [`NWF-NE` (R1.9.T5)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--νt_ρm--), [`Prod-Conn` (R3.1.R1)](CRPT_OMEGA_TOWER_R3.md#connection-to-pa-prod-observable)). Axioms are cited without backticks — [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) — distinguishing axiom citations from tag citations at sight. WF-side orbit canonicalization is placed as a theorem (WF-Canon, at R1), not an axiom. Existential richness is placed as an instance-local axiom (LA-Rich(M)), not a PA axiom.
 
 ---
 
@@ -851,7 +860,7 @@ p = 1 this is exactly the pure convergence realization. (iii) By the definition 
 *Novelty Note.* **Basis (credited):** [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). **New:** PA-Reach is independent of the remaining eight PA-* axioms: there exists an instance M_Reach satisfying all other axioms but not PA-Reach. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
 To verify PA-Reach is independent (not derived from other axioms), a witness instance M_Reach is constructed. This is a native stratified instance where:
-- PA-WN, PA-Conf, PA-Fix hold (core finitary axioms)
+- PA-WN, PA-Conf, PA-FixNF hold (core finitary axioms)
 - PA-NWF, PA-Prod, PA-Bisim hold (core NWF axioms)
 - PA-Reach fails: there exists x ∈ ∞_M whose asymptotic destination ω_≈(x) is empty
 
@@ -881,12 +890,12 @@ Then obs distinguishes every pair s_m, s_n (m ≠ n), so no two chain elements a
 bisimilar: every class [s_n]_≈ is visited exactly once by the orbit of s₀.
 
 **Verification:**
-- PA-WN, PA-Conf, PA-Fix: satisfied on ↓_M = {a, b, c} (finitary). ✓
+- PA-WN, PA-Conf, PA-FixNF: satisfied on ↓_M = {a, b, c} (finitary). ✓
 - PA-NWF: ∞_M = {s_n | n} ∪ {f_n | n} both have infinite ρ_M-chains. ✓
 - PA-Prod, PA-Bisim: every non-fixpoint's successor has Observable ≠ 0; bisimulation conditions hold on this structure. ✓
 - PA-Reach **fails**: for x := s₀ ∈ ∞_M, no class is visited cofinally (each exactly once) and the discrete topology admits no accumulation points, so ω_≈(x) = ∅ — (R1) is violated. ✗
 
-Thus M_Reach ⊨ {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-Prod, PA-Bisim} but M_Reach ⊭ PA-Reach, confirming independence.
+Thus M_Reach ⊨ {PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-Prod, PA-Bisim} but M_Reach ⊭ PA-Reach, confirming independence.
 
 ---
 
@@ -978,7 +987,7 @@ In an instance M with aspect partition 𝒰 = ↓_M ∐ ∞_M:
 
 The projection-axiom system:
 ```
-{PA-WN, PA-NWF + PA-WN_top on ∞_M, PA-Conf, PA-CoInd, PA-Prod, PA-Bisim, PA-Reach, PA-Fix}
+{PA-WN, PA-NWF + PA-WN_top on ∞_M, PA-Conf, PA-CoInd, PA-Prod, PA-Bisim, PA-Reach, PA-FixNF}
 ```
 
 possesses the following properties:
@@ -1379,7 +1388,7 @@ compact notation is used for axiom profiles:
 Profile(M) = {
  PA-WN: <scope>,
  PA-Conf: <scope>,
- PA-Fix: <scope>,
+ PA-FixNF: <scope>,
  PA-WN_top: <scope>,
  PA-NWF: <scope>,
  PA-CoInd: <scope>,
@@ -1410,7 +1419,7 @@ falls if it is removed:
 |-------|-----------|------------------------|-------------------------|
 | PA-WN | No | Yes — M_WN: the two-element ≈-cycle a →_ρ b →_ρ a (no fixpoints; all other axioms hold, PA-Reach by recurrence) | Finitary canonicalization on ↓_M: [`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence), [`WN-Tot` (R1.9.T4)](CRPT_OMEGA_TOWER_R1.md#pa-wn-gives-terminating-path-witnesses), totality of d_M — the convergent canonical theory of R1.11 |
 | PA-Conf | No | Yes — M_Conf (below): one element with two distinct normal forms | Orbit-scoped uniqueness: [`CNF-Uniq` (R1.11.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-uniqueness--orbit-scoped-uniqueness), [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient) — canonical forms exist but stop being unique per ≃-class |
-| PA-Fix | No | Yes — M_Fix (below) | Stability of the fixpoint stratum: [`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable) and the Fix = NF reading degrade to per-instance accidents |
+| PA-FixNF | No | Yes — M_Fix (below) | Stability of the fixpoint stratum: [`Fix-Stab` (R1.8.L1)](CRPT_OMEGA_TOWER_R1.md#fixpoints-are-ρ_m-stable) and the Fix = NF reading degrade to per-instance accidents |
 | PA-NWF | No | Yes — M_NWF: any finite pure-WF instance (e.g. a →_ρ b, b fixed) satisfies all others, fails PA-NWF | The persistent aspect may be empty: all of R2.3/R5 NWF theory becomes vacuous; [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) loses its persistent leg |
 | PA-CoInd | **Yes** — from PA-NWF in full SOL ([`Ax-Ind` (R1.6.T1)](CRPT_OMEGA_TOWER_R1.md#axiom-independence)); not derivable in Henkin/schema semantics | Independent only under Henkin semantics | In full SOL: nothing (retained for portability). Under Henkin semantics: the coinduction proof principle — the proofs of [`AOI-BisInv` (R5.3.T3)](CRPT_OMEGA_TOWER_R5.md#bisimulation-invariance) and the ν-side of [`Ind-CoInd` (R3.4.T3)](CRPT_OMEGA_TOWER_R3.md#du-2-inductionco-induction-duality) lose their engine |
 | PA-Prod | No | Yes — M_Prod (below): silent step to an unobservable successor | Non-degeneracy of the labelled reading: [`Obs-Lab-WD` (R1.1.T1)](CRPT_OMEGA_TOWER_R1.md#observation-labelling-is-well-defined-and-anchored)(iii) fails (silent labels), and PV weights may vanish on steps (OC-2) |
@@ -1422,7 +1431,7 @@ WF-Canon is a theorem ([`WF-Canon-Pf` (R1.11.T5)](CRPT_OMEGA_TOWER_R1.md#wf-cano
 PA-Conf + definitions; it occupies no PA-* slot ([`Ax-NS` (R1.2.R2)](CRPT_OMEGA_TOWER_R1.md#pa-namespace-discipline)).
 
 **Note on axiom count:** The strict independence basis here has 8 PA axioms
-{PA-WN, PA-NWF, PA-Conf, PA-Fix, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach} — each is
+{PA-WN, PA-NWF, PA-Conf, PA-FixNF, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach} — each is
 independent of the conjunction of the other seven (counterinstances below, plus
 M_ind for PA-WN_top at [`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top)). PA-WN_top **is** part of the minimal
 basis: its vacuity on pure-WF instances (∞_M = ∅) is a *scope* property, not
@@ -1449,7 +1458,7 @@ the targeted axiom is not derivable from the others.
 
 **Counterinstance M_Conf (PA-Conf independence)**
 
-*Target:* Show PA-Conf is not derivable from {PA-WN, PA-Fix, PA-NWF, PA-CoInd,
+*Target:* Show PA-Conf is not derivable from {PA-WN, PA-FixNF, PA-NWF, PA-CoInd,
 PA-Prod, PA-Bisim, PA-Reach}.
 
 *Construction:* Let 𝒰 = {a, b₁, b₂} with:
@@ -1464,40 +1473,47 @@ PA-Prod, PA-Bisim, PA-Reach}.
   forms with no common reduct. ✗ (PA-Conf violated)
 - **LA-Rich(M_Conf):** not declared (LA_M = ∅); this instance is used only for PA-axiom
   independence and does not require instance-local richness assumptions.
-- **PA-Fix:** Fixpoint structure is explicit (b₁, b₂ are fixpoints). ✓
+- **PA-FixNF:** Fixpoint structure is explicit (b₁, b₂ are fixpoints). ✓
 - **WF-Ext:** Theorem — automatically satisfied. ✓
 - **PA-NWF:** Does not apply (no infinite paths; ∞_M = ∅). Vacuously consistent. ✓
 - **PA-CoInd, PA-Prod, PA-Bisim:** Vacuous (∞_M = ∅; no persistent elements). ✓
 - **PA-Reach:** Vacuous (∞_M = ∅). ✓
 
-*Conclusion:* M_Conf ⊨ {PA-WN, PA-Fix, PA-NWF(vac), PA-CoInd(vac), PA-Prod(vac),
+*Conclusion:* M_Conf ⊨ {PA-WN, PA-FixNF, PA-NWF(vac), PA-CoInd(vac), PA-Prod(vac),
 PA-Bisim(vac), PA-Reach(vac)} but M_Conf ⊭ PA-Conf. Therefore PA-Conf is not
 derivable from the remaining axioms. ∎
 
 ---
 
-**Counterinstance M_Fix (PA-Fix independence)**
+**Counterinstance M_Fix (PA-FixNF independence)**
 
-*Target:* Show PA-Fix is not derivable from {PA-WN, PA-Conf, PA-NWF,
+*Target:* Show PA-FixNF is not derivable from {PA-WN, PA-Conf, PA-NWF,
 PA-CoInd, PA-Prod, PA-Bisim, PA-Reach}.
 
-*Construction:* Let 𝒰 = {a, b} with:
-- →_ρ: a →_ρ b (and no outgoing edge from b)
+*Construction:* Let 𝒰 = {a, n} with:
+- →_ρ: a →_ρ a (a genuine self-edge) and n has no outgoing edge
 - →_σ = →_ρ
-- ρ_M: ρ_M(a) = a, ρ_M(b) = b
+- ρ_M: ρ_M(a) = a, ρ_M(n) = n
+
+This ρ_M is a valid projection operator: C1 holds at a via its *first* disjunct
+(a →_ρ ρ_M(a) = a, a genuine self-edge) and at n via its second (ρ_M(n) = n ∧ NF(n)).
+So a is a **self-loop fixpoint** — ρ_M(a) = a yet a ∉ NF (it has the outgoing edge a →_ρ a) —
+while n is a normal form. Hence Fix(ρ_M) = {a, n} ⊋ NF(→_ρ) = {n}.
 
 *Verification:*
-- **PA-Fix fails:** ρ_M(a) = a, but a is not a normal form because a →_ρ b. So
-  (ρ_M(a)=a) ↔ NF(a) is false. ✗
-- **PA-WN:** a reaches the normal form b in one →_ρ-step; b is already normal. ✓
-- **PA-Conf:** →_ρ is deterministic (at most one successor at each element), hence confluent. ✓
-- **PA-CoInd, PA-NWF:** No persistent chain is required in this WF witness; these clauses are vacuously consistent in the witness profile. ✓
-- **PA-Prod:** Non-fixpoint antecedent is false everywhere (Fix(ρ_M) = {a, b}), so implication is vacuous. ✓
-- **PA-Bisim:** No bisimilar-distinct pair violates ρ-equivalence in this two-state deterministic witness. ✓
-- **PA-Reach:** Vacuous (∞_M = ∅, so the universal quantification over ∞_M is empty). ✓
+- **PA-FixNF fails:** ρ_M(a) = a but a ∉ NF (a →_ρ a), so (ρ_M(a)=a) ↔ NF(a) is false. ✗
+- **PA-WN:** the convergent aspect is total — every element reaches Fix(ρ_M) under iteration
+  (a and n are each already in Fix(ρ_M), d_M = 0), so ↓_M = 𝒰 and ∞_M = ∅. ✓ (The
+  aspect partition targets Fix(ρ_M), not NF(→_ρ); the two coincide only under PA-FixNF.)
+- **PA-Conf:** →_ρ is deterministic (one successor at each element), hence confluent. ✓
+- **PA-CoInd, PA-NWF:** ∞_M = ∅, so the persistent-aspect clauses are scoped-vacuous in this WF witness. ✓
+- **PA-Prod:** the non-fixpoint antecedent is false everywhere (Fix(ρ_M) = 𝒰), so the implication is vacuous. ✓
+- **PA-Bisim:** no bisimilar-distinct pair violates ρ-equivalence in this deterministic witness. ✓
+- **PA-Reach, PA-WN_top:** vacuous (∞_M = ∅). ✓
 
-*Conclusion:* M_Fix satisfies all remaining PA axioms but violates PA-Fix, so
-PA-Fix is independent. ∎
+*Conclusion:* M_Fix is a valid CRPT operator (C1–C3 hold) satisfying all remaining PA axioms
+but violating PA-FixNF, so PA-FixNF is independent. The non-NF self-loop a is the obstruction —
+the same shape as Ω = (λx.xx)(λx.xx) in raw untyped λ-calculus. ∎
 
 ---
 
@@ -1544,7 +1560,7 @@ below is stated only for the full-SOL basis.
 
 **Counterinstance M_Prod (PA-Prod independence)**
 
-*Target:* Show PA-Prod is not derivable from {PA-WN, PA-Conf, PA-Fix, PA-NWF,
+*Target:* Show PA-Prod is not derivable from {PA-WN, PA-Conf, PA-FixNF, PA-NWF,
 PA-CoInd, PA-Bisim, PA-Reach}.
 
 *Construction:* Under the single-step formulation (R1.2),
@@ -1575,19 +1591,19 @@ Let 𝒰 = {a, b, c, d} with:
   On {c,d}: no non-trivial bisimulation (c → d → d loops, unique behavior). ✓
 - **PA-WN:** c ∈ ↓_M: ρ_M(c) = d ∈ Fix, so d_M(c) = 1. ✓
 - **PA-Conf:** ρ_M is deterministic (total function). ✓
-- **PA-Fix:** Fixpoint stratum is explicit and stable under ρ_M in this finite instance. ✓
+- **PA-FixNF:** Fixpoint stratum is explicit and stable under ρ_M in this finite instance. ✓
 - **PA-Reach:** For ∞_M = {a, b}, the orbit of a cycles a → b → a → ..., and the orbit of b cycles b → a → b → .... The class orbit is periodic from n = 0 (recurrence realization, [`Reach-Fin` (R1.3.T2)](CRPT_OMEGA_TOWER_R1.md#finitary-realization-of-pa-reach), with n_M = 0): the asymptotic destination ω_≈ is the recurrent cycle of classes — non-empty, finite, ρ_M-closed, and the orbit lies in it from the start. PA-Reach is satisfied. ✓
 - **PA-Prod FAILS:** c ∉ Fix(ρ_M), but Observable(ρ_M(c)) = Observable(d) = ⊥. ✗
 
 *Conclusion:* M_Prod ⊨ {PA-NWF, PA-CoInd, PA-Bisim, PA-Reach, PA-WN,
-PA-Conf, PA-Fix} but M_Prod ⊭ PA-Prod. Therefore PA-Prod is not
+PA-Conf, PA-FixNF} but M_Prod ⊭ PA-Prod. Therefore PA-Prod is not
 derivable from the remaining axioms. ∎
 
 ---
 
 **Counterinstance M_Bisim (PA-Bisim independence)**
 
-*Target:* Show PA-Bisim is not derivable from {PA-WN, PA-Conf, PA-Fix,
+*Target:* Show PA-Bisim is not derivable from {PA-WN, PA-Conf, PA-FixNF,
 PA-NWF, PA-CoInd, PA-Prod, PA-Reach}.
 
 *Construction:* Let 𝒰 = {a, b, f, g} with:
@@ -1611,7 +1627,7 @@ terminal and match vacuously. Therefore a ≈ b but a ≄_M b.
 *Verification:*
 - **PA-Bisim fails:** a ≈ b but not a ≃_M b. ✗
 - **PA-WN, PA-Conf:** immediate from finite deterministic reduction to normal forms. ✓
-- **PA-Fix:** f,g are exactly the normal forms and exactly the ρ_M-fixpoints. ✓
+- **PA-FixNF:** f,g are exactly the normal forms and exactly the ρ_M-fixpoints. ✓
 - **PA-Prod:** choose Observable(x)=⊤ for all x; PA-Prod holds trivially. ✓
 - **PA-NWF, PA-CoInd:** vacuously consistent in this WF witness profile. ✓
 - **PA-Reach:** vacuous here (no persistent/diverging aspect in the witness profile). ✓
@@ -1623,7 +1639,7 @@ so PA-Bisim is independent. ∎
 
 **Counterinstance M_Reach (PA-Reach independence)**
 
-*Target:* Show PA-Reach is not derivable from {PA-WN, PA-Conf, PA-Fix,
+*Target:* Show PA-Reach is not derivable from {PA-WN, PA-Conf, PA-FixNF,
 PA-NWF, PA-CoInd, PA-Prod, PA-Bisim}.
 
 *Construction:* Let 𝒰 = {f} ∪ {s_n | n ∈ ℕ} with:
@@ -1644,7 +1660,7 @@ PA-NWF, PA-CoInd, PA-Prod, PA-Bisim}.
 - **PA-WN (Scoped(↓_M)):** f ∈ ↓_M with d_M(f) = 0; ρ_M^0(f) = f ∈ Fix(ρ_M). ✓
 - **PA-NWF:** s_0 ∈ ∞_M: ρ_M^n(s_0) = s_n ∉ Fix(ρ_M) for all n ∈ ℕ. ✓
 - **PA-Conf:** ρ_M is a total function, so →_ρ is deterministic and trivially confluent. ✓
-- **PA-Fix:** Fix(ρ_M) = {f} = NF(→_ρ). For f: ρ_M(f) = f ↔ NF(f). For each s_n:
+- **PA-FixNF:** Fix(ρ_M) = {f} = NF(→_ρ). For f: ρ_M(f) = f ↔ NF(f). For each s_n:
   ρ_M(s_n) = s_{n+1} ≠ s_n ↔ s_n ∉ NF(→_ρ). ✓
 - **PA-Prod:** For s_n ∉ Fix: Observable(ρ_M(s_n)) = Observable(s_{n+1}) = ⊤. ✓
 - **PA-CoInd:** The set {s_n | n ∈ ℕ} is the greatest fixed point of the NWF coinduction
@@ -1669,7 +1685,7 @@ We now have counterinstances separating each non-trivial axiom from the rest:
 | PA-WN | Any NWF-only instance (e.g., ℕ with n↦n+1) | No termination |
 | PA-NWF | Any WF-only instance (e.g., {0,1,2} with n↦0) | No infinite paths |
 | PA-Conf | M_Conf: {a, b₁, b₂}, a branches to two NFs | Two normal forms reachable from a |
-| PA-Fix | M_Fix: {a,b}, ρ_M(a)=a but a →_ρ b | Fixpoint not equal to normal form |
+| PA-FixNF | M_Fix: {a,n}, self-loop a →_ρ a with ρ_M(a)=a, a ∉ NF | Non-NF self-loop: a fixpoint that is not a normal form (Fix ⊋ NF) |
 | PA-Prod | M_Prod: {a,b,c,d} with c →_ρ d and Observable(d)=⊥ | One-step productivity failure at convergent boundary |
 | PA-WN_top | M_ind: (ℤ, decrement, discrete topology) ([`WNtop-Ind` (R1.7.T2)](CRPT_OMEGA_TOWER_R1.md#independence-of-pa-wn_top)) | Persistent orbit has no 𝒯-limit in the discrete topology |
 | PA-Bisim | M_Bisim: {a,b,f,g}, a≈b but CFix(a)≠CFix(b) | Bisimulation ≠ ρ-equivalence |
@@ -1686,7 +1702,7 @@ We now have counterinstances separating each non-trivial axiom from the rest:
 *Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** The full independence matrix for the eight-axiom basis: each of the eight basis axioms is independent of the conjunction of the remaining seven. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *In full second-order semantics, the 8-axiom basis
-{PA-WN, PA-NWF, PA-Conf, PA-Fix, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}
+{PA-WN, PA-NWF, PA-Conf, PA-FixNF, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}
 is mutually independent: no basis axiom is derivable from the conjunction of the
 other 7. Moreover, PA-CoInd is derivable from PA-NWF and is therefore not part of
 the basis.*
@@ -2056,21 +2072,25 @@ For n ∈ ℕ:
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R1.8.D3 | `Fix` | Fix(ρ_M) | **Reframed** | ≈ |
-**Synopsis:** The fixed-point set Fix(ρ_M) contains all elements that the projection operator maps to themselves. Under PA-Fix, Fix(ρ_M) equals the set of normal forms NF(→_ρ). Fixed points are the terminal objects of the projection operator — they represent elements that have reached their canonical position.
+**Synopsis:** The fixed-point set Fix(ρ_M) contains all elements that the projection operator maps to themselves. Under PA-FixNF, Fix(ρ_M) equals the set of normal forms NF(→_ρ). Fixed points are the terminal objects of the projection operator — they represent elements that have reached their canonical position.
 
-**Source:** Tarski [1955]; Knaster & Tarski [1928] — fixed-point set of a function, reframed as the canonical resting positions of the projection operator (Fix(ρ_M) = NF(→_ρ) via PA-Fix).
+**Source:** Tarski [1955]; Knaster & Tarski [1928] — fixed-point set of a function, reframed as the canonical resting positions of the projection operator (Fix(ρ_M) = NF(→_ρ) via PA-FixNF).
 
-*Reframing Note.* **Source form:** the fixed-point set of a function (Knaster & Tarski). **CRPT form:** Fix(ρ_M) as the canonical resting positions — the theory's observable output stratum. **The delta:** fixpointhood is strengthened by C1 to dead-end normality, identifying Fix(ρ_M) with NF(→_ρ) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)). **Justification:** mathematical — the identification makes the fixed-point set the codomain of canonicalization rather than an arbitrary invariant set.
+*Reframing Note.* **Source form:** the fixed-point set of a function (Knaster & Tarski). **CRPT form:** Fix(ρ_M) as the canonical resting positions — the theory's observable output stratum. **The delta:** under PA-FixNF, fixpointhood is identified with dead-end normality, giving Fix(ρ_M) = NF(→_ρ) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)). **Justification:** mathematical — where declared, the identification makes the fixed-point set the codomain of canonicalization rather than an arbitrary invariant set.
 
 ```
 Fix(ρ_M) := { x ∈ 𝒰_M | ρ_M(x) = x }
 ```
+Unconditionally NF(→_ρ) ⊆ Fix(ρ_M) ([`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix), from C1).
+Equality Fix(ρ_M) = NF(→_ρ) holds iff PA-FixNF ∈ Profile(M) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf));
+absent PA-FixNF, Fix(ρ_M) may strictly contain NF(→_ρ) via non-NF self-loops (ρ_M(x) = x with
+x →_ρ x, x ∉ NF — convergent fixpoints that are not normal forms).
 
 ### NF ⊆ Fix
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.8.T1 | `NF⊆Fix` |  | **Imported** | ≅ |
-**Synopsis:** Every normal form is a ρ_M-fixpoint: if x has no outgoing →_ρ-edge then C1 forces ρ_M(x) = x, so NF(→_ρ) ⊆ Fix(ρ_M). (PA-Fix gives the converse, hence equality.)
+**Synopsis:** Every normal form is a ρ_M-fixpoint: if x has no outgoing →_ρ-edge then C1 forces ρ_M(x) = x, so NF(→_ρ) ⊆ Fix(ρ_M). (PA-FixNF gives the converse, hence equality.)
 
 **Source:** Baader & Nipkow [1998] §2.1 — normal forms under a reduction strategy.
 
@@ -2084,16 +2104,33 @@ So x ∈ Fix(ρ_M). ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.8.T2 | `Fix=NF` | | **Novel** | ∅ |
-**Synopsis:** Under PA-Fix, the converse also holds: every fixed point is a normal form. This axiom closes the equivalence Fix(ρ_M) = NF(→_ρ), making the two notions interchangeable in any CRPT instance satisfying PA-Fix.
+**Synopsis:** Under PA-FixNF, the converse also holds: every fixed point is a normal form. This axiom closes the equivalence Fix(ρ_M) = NF(→_ρ), making the two notions interchangeable in any CRPT instance satisfying PA-FixNF.
 
-**Source:** CRPT; from [PA-Fix (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fix--projection-fixpoint-stratification) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
+**Source:** CRPT; from [PA-FixNF (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fixnf--fixpoints-are-normal-forms) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form).
 
-*Novelty Note.* **Basis (credited):** [PA-Fix (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fix--projection-fixpoint-stratification) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** Under PA-Fix, the converse also holds: every fixed point is a normal form. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [PA-FixNF (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fixnf--fixpoints-are-normal-forms) + [`NF` (R1.1.D2)](CRPT_OMEGA_TOWER_R1.md#normal-form). **New:** Under PA-FixNF, the converse also holds: every fixed point is a normal form. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Fix(ρ_M) = NF(→_ρ).
 
-*Proof.* NF ⊆ Fix by [`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix). For Fix ⊆ NF: if x ∈ Fix(ρ_M) then ρ_M(x) = x.
-By C1, ρ_M(x) = x requires NF(x). Hence x ∈ NF(→_ρ). ∎
+*Proof.* (Holds in instances with `PA-FixNF ∈ Profile(M)`.) NF ⊆ Fix by [`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix) — unconditional, from C1. For Fix ⊆ NF: if x ∈ Fix(ρ_M) then ρ_M(x) = x; by [PA-FixNF (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fixnf--fixpoints-are-normal-forms), ρ_M(x) = x ⟹ NF(x), so x ∈ NF(→_ρ). (C1 alone does not give this: it permits ρ_M(x) = x via a self-edge x →_ρ x with x ∉ NF; PA-FixNF is exactly the commitment that rules such self-loops out.) ∎
+
+### The Profiled Meaning of a Fixpoint
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R1.8.R7 | `Fix-Profiled` | | **Novel** | ∅ |
+**Synopsis:** What it *means* to be a fixpoint is read through the axiom profile. The bare notion is fixed once: x ∈ Fix(ρ_M) iff ρ_M(x) = x ([`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set)). Its *content* then splits on whether PA-FixNF is declared. With PA-FixNF, a fixpoint is a **normal form** — a syntactic dead-end; without it, a fixpoint is a **ρ_M-stationary point**, which may be a normal form *or* a non-NF self-loop (a period-1 raw cycle). Either way every fixpoint is convergent (d_M = 0, in ↓_M), and NF ⊆ Fix always.
+
+**Source:** CRPT; from [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set) + [PA-FixNF (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fixnf--fixpoints-are-normal-forms) + [`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
+
+*Novelty Note.* **Basis (credited):** [`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set) + [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). **New:** The reading of "fixpoint" is profile-relative — normal form under PA-FixNF, ρ_M-stationary point (possibly a non-NF self-loop) without it — while the bare predicate ρ_M(x)=x and the inclusion NF ⊆ Fix are profile-invariant. **Why it does not follow:** the stated observation is the contribution; the basis fixes the predicate but not its two profiled readings.
+
+The predicate is profile-invariant: **x is a fixpoint iff ρ_M(x) = x** ([`Fix` (R1.8.D3)](CRPT_OMEGA_TOWER_R1.md#fixpoint-set)),
+and **NF(→_ρ) ⊆ Fix(ρ_M) always** ([`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix), from C1). The *meaning* is read off the profile:
+
+- **PA-FixNF ∈ Profile(M):** Fix(ρ_M) = NF(→_ρ) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)). A fixpoint **is a normal form** — a →_ρ-dead-end with no outgoing edge. "Fixpoint", "normal form", and "canonical resting position" are interchangeable. This is the reading for typed/strongly-normalising calculi, ZFC, and the self-model.
+- **PA-FixNF ∉ Profile(M):** Fix(ρ_M) ⊇ NF(→_ρ) may be strict. A fixpoint is a **ρ_M-stationary point**: either a normal form, or a **self-loop** x →_ρ x with ρ_M(x) = x and x ∉ NF — a non-NF fixpoint, the period-1 raw cycle (e.g. Ω = (λx.xx)(λx.xx) in raw untyped λ). Such a fixpoint is *not* a normal form, yet is still convergent.
+
+In **both** readings a fixpoint is convergent — d_M(x) = 0, x ∈ ↓_M ([`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)) — because the aspect partition, the canonical map CFix, the rank d_M, and the six-class partition (R2.2) are all defined over **Fix(ρ_M)**, never over NF(→_ρ) directly. They are therefore profile-uniform; only the *normal-form reading* of the fixpoint boundary is what PA-FixNF supplies. Persistent period-1 behaviour, by contrast, is a distinct ≈-quotient notion (the co-fixpoint / class-F\* machinery, R2.3 / R5) and never coincides with a raw fixpoint.
 
 ### Dead-End Lemma
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -2465,7 +2502,7 @@ The aspect operators use Fix(ρ_M), not NF(→_ρ), because the partition is def
 - Elements in ∞_M never reach Fix(ρ_M); their asymptotic destination is reached by recurrence — or by convergence to a 𝒯-limit wherever PA-WN_top holds, or by their composite ([PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization), [`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)) — and is analysed by the orbit invariant [`AOI-Unif` (R5.3.D10)](CRPT_OMEGA_TOWER_R5.md#unified-aoi) in either mode.
 - Partitioning via Fix(ρ_M) captures both aspects: an element either reaches a fixpoint (↓_M) or never does (∞_M).
 
-**Self-loop elements:** Fixed-point elements (in Fix(ρ_M)) are classified as convergent (they reach a fixpoint in 0 steps) even though they have outgoing →_ρ-edges. This is correct in both settings: they are normal forms, so they should not be classified as diverging.
+**Self-loop elements:** Every projection-fixpoint (x ∈ Fix(ρ_M), ρ_M(x) = x) is classified as convergent — it reaches a fixpoint in 0 steps, so d_M(x) = 0 and x ∈ ↓_M. Two cases arise by profile. **Under PA-FixNF**, Fix(ρ_M) = NF(→_ρ): every fixpoint is a normal form (no outgoing →_ρ-edge), and the convergent classification coincides with normal-form termination. **Absent PA-FixNF**, Fix(ρ_M) may contain a *self-loop* — an element x with a genuine edge x →_ρ x and ρ_M(x) = x but x ∉ NF (it has an outgoing edge). Such an x is a convergent fixpoint that is **not** a normal form (e.g. Ω in raw untyped λ); it is still in ↓_M (it does not diverge — its ρ_M-orbit is constant from step 0), so it is correctly not classified as persistent. The aspect partition uses Fix(ρ_M), not NF(→_ρ), precisely so that this case is handled uniformly in both profiles.
 
 *Cross-reference:* For detailed treatment of native aspect stratification with finitary and topological axes, see R1.2–R1.5 above.
 
@@ -2830,11 +2867,11 @@ definitions, not of any axiom. ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.9.T9 | `Ax-Cov` |  | **Novel** | ∅ |
-**Synopsis:** The axiom coverage theorem: the convergent-aspect axioms (PA-WN, PA-Conf, PA-Fix) and persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach), together with the Gateway structure (→_σ interface), cover all structurally distinct cases of the aspect partition.
+**Synopsis:** The axiom coverage theorem: the convergent-aspect axioms (PA-WN, PA-Conf, PA-FixNF) and persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach), together with the Gateway structure (→_σ interface), cover all structurally distinct cases of the aspect partition.
 
 **Source:** CRPT; from [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness); instance of [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage).
 
-*Novelty Note.* **Basis (credited):** [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness) + [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage). **New:** The axiom coverage theorem: the convergent-aspect axioms (PA-WN, PA-Conf, PA-Fix) and persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach), together with the Gateway structure (→_σ interface), cover all structurally distinct cases of the aspect partition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Asp-Exh` (R1.9.T8)](CRPT_OMEGA_TOWER_R1.md#aspect-exhaustiveness) + [`Ax-Cov-U` (R0.2.T2)](CRPT_OMEGA_TOWER_R0.md#universal-axiom-coverage). **New:** The axiom coverage theorem: the convergent-aspect axioms (PA-WN, PA-Conf, PA-FixNF) and persistent-aspect axioms (PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach), together with the Gateway structure (→_σ interface), cover all structurally distinct cases of the aspect partition. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *The PA-* axiom system partitions all structural commitments on (𝒰, →_ρ, →_σ, 𝒯)
 as follows:*
@@ -2851,9 +2888,9 @@ Any property P of (𝒰, →_ρ, →_σ, ρ_M) falls into one of three categorie
 
 1. **P concerns elements of ↓_M only.** Then P is governed by PA-WN and its
    consequences (RP-1, RP-2, PV-1, CFix(ρ_M) existence, rank function, horizon
-  classification). The WF projection axioms (PA-WN, PA-Conf, PA-Fix)
+  classification). The WF projection axioms (PA-WN, PA-Conf, PA-FixNF)
   together with theorems WF-Canon and WF-Ext provide a complete account of convergent behaviour:
-  termination (PA-WN), uniqueness (PA-Conf), fixpoint stratification (PA-Fix),
+  termination (PA-WN), uniqueness (PA-Conf), fixpoint stratification (PA-FixNF),
   canonicalization totality (WF-Canon), and indiscernibility (WF-Ext, a theorem).
 
 2. **P concerns elements of ∞_M only.** Then P is governed by PA-NWF and its
@@ -3187,22 +3224,27 @@ is injective on equivalence classes, ensuring that no discernible information is
 
 For each x ∈ μT_{ρ,M}: ρ_M^{d_M(x)}(x) ∈ NF(→_ρ).
 
-*Proof.* Let n = d_M(x). By [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m), ρ_M^n(x) ∈ Fix(ρ_M). Under PA-WN,
-Fix(ρ_M) = NF(→_ρ) by [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). So ρ_M^n(x) ∈ NF(→_ρ). ∎
+*Proof.* Let n = d_M(x). By [`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#rank-function--derivation-height-notation-d_m), ρ_M^n(x) ∈ Fix(ρ_M)
+(PA-WN guarantees this n exists). Under PA-FixNF,
+Fix(ρ_M) = NF(→_ρ) by [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf), so ρ_M^n(x) ∈ NF(→_ρ).
+(Absent PA-FixNF, ρ_M^n(x) ∈ Fix(ρ_M) still holds — the canonical form exists — but need not be a →_ρ-normal form.) ∎
 
-### Fix = NF Unconditionally
+### Fix = NF Holds Under PA-FixNF
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.11.R3 | `FixNF-Uncond` | | **Novel** | ∅ |
-**Synopsis:** Fix(ρ_M) = NF(→_ρ) holds unconditionally by the strengthened C1, so canonical forms are normal forms in every setting, not only under PA-WN.
+| **Remark** | R1.11.R3 | `FixNF-Cond` | | **Novel** | ∅ |
+**Synopsis:** The identification Fix(ρ_M) = NF(→_ρ) is **not** unconditional: it holds exactly in instances declaring PA-FixNF, and is independent of PA-WN. Unconditionally, only NF ⊆ Fix(ρ_M) holds (C1); the converse is the profile-tracked commitment PA-FixNF. So `CFix(ρ_M)(x) ∈ NF(→_ρ)` (canonical form is a syntactic normal form) is available precisely when PA-FixNF ∈ Profile(M); otherwise CFix lands in Fix(ρ_M), which may contain non-NF self-loops.
 
-**Source:** CRPT; from [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf).
+**Source:** CRPT; from [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf) + [PA-FixNF (R1.2.Ax3)](CRPT_OMEGA_TOWER_R1.md#pa-fixnf--fixpoints-are-normal-forms) + [`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix).
 
-*Novelty Note.* **Basis (credited):** [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf). **New:** Fix(ρ_M) = NF(→_ρ) holds unconditionally by the strengthened C1, so canonical forms are normal forms in every setting, not only under PA-WN. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf) + [`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix). **New:** The Fix = NF identification is scoped to PA-FixNF (not unconditional, and independent of PA-WN); the unconditional fact is the inclusion NF ⊆ Fix. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-Fix(ρ_M) = NF(→_ρ) unconditionally ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf), from the strengthened
-C1 condition). So ρ_M^{d_M(x)}(x) ∈ Fix(ρ_M) = NF(→_ρ) in all settings.
+Unconditionally, NF(→_ρ) ⊆ Fix(ρ_M) ([`NF⊆Fix` (R1.8.T1)](CRPT_OMEGA_TOWER_R1.md#nf--fix), from C1).
+Under PA-FixNF the reverse inclusion holds as well, giving Fix(ρ_M) = NF(→_ρ)
+([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)); then ρ_M^{d_M(x)}(x) ∈ Fix(ρ_M) = NF(→_ρ).
+Absent PA-FixNF, ρ_M^{d_M(x)}(x) ∈ Fix(ρ_M) still holds, but the limit need not be a
+→_ρ-normal form: it may be a non-NF self-loop (a period-1 raw cycle, e.g. Ω in raw untyped λ).
 
 ### CNF Uniqueness — Orbit-Scoped Uniqueness
 | Type | Label | Tag | Notation | Status | Sameness |

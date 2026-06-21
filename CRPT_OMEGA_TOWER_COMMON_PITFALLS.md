@@ -191,7 +191,7 @@ Confusing "the fiber of x" (L_π(x) in R0's universal framework — elements sha
 
 ## R2.4. PA-* Axioms Select Instance Classes; They Are Not Derived Truths
 
-**Pitfall:** Thinking that PA-WN, PA-Conf, PA-Fix, etc., are "universally true in all of mathematics" or that they must be derived from the substrate definition.
+**Pitfall:** Thinking that PA-WN, PA-Conf, PA-FixNF, etc., are "universally true in all of mathematics" or that they must be derived from the substrate definition.
 
 **What the axioms do** (R1.2):  
 The PA-* axiom family (PA-WN through PA-CoInd) defines **what it means to be a CRPT instance of a particular profile**. A substrate (𝒰, →_ρ, →_σ, 𝒯) satisfying PA-WN is called a "WF-compatible" instance; one additionally satisfying PA-Conf is "confluently WF," and so on.

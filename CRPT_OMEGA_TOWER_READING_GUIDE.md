@@ -32,7 +32,7 @@
    - Study all three theorems with proofs: R0.1.T1–T3
 3. **R1** (75 min) – CRPT substrate
    - R1.1–R1.3: Define CRPT instance, reduction, projection
-   - R1.T1: Complete PA-WN, PA-Conf, PA-Fix axioms
+   - R1.T1: Complete PA-WN, PA-Conf, PA-FixNF axioms
    - R1.8: Canonical normal form and convergence
    - R1.9–R1.10: Aspects and derivation height
 4. **R2–R3** (60 min) – Horizons and observer

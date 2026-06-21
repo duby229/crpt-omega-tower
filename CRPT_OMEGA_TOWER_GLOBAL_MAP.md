@@ -145,7 +145,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 ### CRPT Substrate & Aspects (R1)
 
-- **R1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-Fix)
+- **R1.1.T1 [Sub-Axiom]:** Substrate axioms (PA-WN, PA-Conf, PA-FixNF)
 - **R1.9.T1 [Aspect-Part]:** ↓_M ∪ ∞_M = 𝒰_M (partition into aspects)
 - **R1.9.T2 [Aspect-Prop]:** Aspect properties (disjointness, exhaustiveness)
 - **R1.10.T2 [Depth-Dec]:** Derivation height decreases under ρ_M iteration

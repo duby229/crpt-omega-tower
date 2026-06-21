@@ -365,7 +365,7 @@ fixpoint and a normal form: Fix(ρ_{Collapse}) = NF(→_ρ^{Collapse}) = Q_M = �
 [x]_≃ ∈ Fix(ρ_{Collapse}), so d_{Collapse} ≡ 0. ✓
 (ii) **PA-Conf.** ρ_{Collapse} = id is a total deterministic function and →_ρ^{Collapse}
 has only self-loops, so confluence is trivial. ✓
-(iii) **PA-Fix.** ρ_{Collapse}([x]_≃) = [x]_≃ for every class, and every class is a normal
+(iii) **PA-FixNF.** ρ_{Collapse}([x]_≃) = [x]_≃ for every class, and every class is a normal
 form (only self-loops); hence ρ_{Collapse}([x]) = [x] ⟺ NF([x]), i.e.
 Fix(ρ_{Collapse}) = NF(→_ρ^{Collapse}) ([`Fix=NF` (R1.8.T2)](CRPT_OMEGA_TOWER_R1.md#fix--nf)). ✓
 (iv) **PA-NWF — not inherited, by design.** Since ρ_{Collapse} = id, no class has a
@@ -529,7 +529,7 @@ matter, handled by instantiation, not here; R6's claim is solely about CRPT's ow
 
 The category Inst_CRPT has:
 
-An instance may satisfy any subset of {PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}, or none.
+An instance may satisfy any subset of {PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-CoInd, PA-Prod, PA-WN_top, PA-Bisim, PA-Reach}, or none.
 
 **Morphisms:** An instance homomorphism Φ : M₁ → M₂ is exactly a CRPT homomorphism in the canonical sense of [`Hom` (R4.2.D1)](CRPT_OMEGA_TOWER_R4.md#instance-homomorphism-φ--m₁--m₂) — a function Φ : 𝒰_{M₁} → 𝒰_{M₂} satisfying its four conditions:
 - **Φ_R (Relation preservation):** x →_ρ y ⟹ Φ(x) →_ρ Φ(y)
@@ -1351,13 +1351,13 @@ reductions (Graph Rewriting R1.8, Proof Nets R1.8). ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.6.T3 | `Reify-WFCanon` | | **Novel** | ∅ |
-**Synopsis:** Reify preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Reify(M) is also a WF-Canon instance. All three axioms are verified for the free monoidal algebra with its canonical projection.
+**Synopsis:** Reify preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-FixNF, from which WF-Canon follows as a theorem at R1), then Reify(M) is also a WF-Canon instance. All three axioms are verified for the free monoidal algebra with its canonical projection.
 
 **Source:** CRPT; from [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf).
 
-*Novelty Note.* **Basis (credited):** [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf). **New:** Reify preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-Fix, from which WF-Canon follows as a theorem at R1), then Reify(M) is also a WF-Canon instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf). **New:** Reify preserves the WF-Canon structure: if M is a WF-Canon instance (satisfying PA-WN + PA-Conf + PA-FixNF, from which WF-Canon follows as a theorem at R1), then Reify(M) is also a WF-Canon instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-If M satisfies PA-WN, PA-Conf, and PA-Fix (hence WF-Canon hypotheses), Reify(M)
+If M satisfies PA-WN, PA-Conf, and PA-FixNF (hence WF-Canon hypotheses), Reify(M)
 preserves the WF canonicalization structure on its WF stratum.
 
 *Proof.* Let S ⊆ 𝒰_{Reify(M)} be ≈-closed and consistent. For any x ∈ 𝒰_{Reify(M)},
@@ -1371,11 +1371,11 @@ WF-Canon-1/2 behavior under Reification on the WF stratum. ✓ ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R6.6.T4 | `Reify-Compat` | | **Novel** | ∅ |
-**Synopsis:** Reification compatibility asserts that Reify(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. This is the theorem that makes the tower well-formed: each level is a genuine CRPT instance, not merely a set with some inherited notation.
+**Synopsis:** Reification compatibility asserts that Reify(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-FixNF, the substrate conditions) from M. This is the theorem that makes the tower well-formed: each level is a genuine CRPT instance, not merely a set with some inherited notation.
 
 **Source:** CRPT; from [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf) + [`Reify-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-wf-canon-structure-on-the-wf-stratum).
 
-*Novelty Note.* **Basis (credited):** [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf) + [`Reify-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-wf-canon-structure-on-the-wf-stratum). **New:** Reification compatibility asserts that Reify(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-Fix, the substrate conditions) from M. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Reify-WN` (R6.6.T1)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-wn) + [`Reify-Conf` (R6.6.T2)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-pa-conf) + [`Reify-WFCanon` (R6.6.T3)](CRPT_OMEGA_TOWER_R6.md#reify-preserves-wf-canon-structure-on-the-wf-stratum). **New:** Reification compatibility asserts that Reify(M) is itself a valid CRPT instance — it inherits all the structural properties (PA-WN, PA-Conf, PA-FixNF, the substrate conditions) from M. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
 
@@ -1594,7 +1594,7 @@ construction (Rutten 2000; Jacobs 2016 R2.2) guarantees this. ✓ ∎
 
 *Novelty Note.* **Basis (credited):** [`Reify∞` (R6.8.D2)](CRPT_OMEGA_TOWER_R6.md#nwf-extended-reification) + [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence). **New:** Reify∞(M) satisfies PA-NWF: its persistent aspect ∞_{Reify∞(M)} is non-empty. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-For any mixed instance M satisfying PA-WN + PA-Conf + PA-Fix + PA-NWF + PA-CoInd:
+For any mixed instance M satisfying PA-WN + PA-Conf + PA-FixNF + PA-NWF + PA-CoInd:
 ```
 ∞_{Reify^*(M)}  ≠  ∅
 ```
@@ -2299,7 +2299,7 @@ Let M = (𝒰, →_ρ, →_σ, 𝒯) be a substrate ([`Sub` (R1.1.D1)](CRPT_OMEG
 - PA-NWF on ∞_M (persistent divergence)
 - PA-Conf on all 𝒰 (confluence, topologically)
 - PA-CoInd, PA-Prod, PA-Bisim, PA-Reach (aspect-universal, all of 𝒰)
-- PA-Fix (projection-level fixpoint stratification)
+- PA-FixNF (projection-level fixpoint stratification)
 - WF-Canon (theorem-level WF canonicalization)
 - [`Asp-Strat` (R1.9.D3)](CRPT_OMEGA_TOWER_R1.md#native-aspect-stratification)
 
@@ -2348,7 +2348,7 @@ where the union is disjoint and exhaustive.
 - Aspect partition reduces to ↓_M = 𝒰, ∞_M = ∅
 - CFix(ρ_M) reduces to finitary form: CFix(ρ_M)(x) = ρ_M^{d_M(x)}(x) for all x
 - All class membership (Classes A–F) is determined by (Q1, Q2, Q3) on ↓_M alone
-- Aspect-universal projection axioms (PA-Conf, PA-Fix, etc.) apply; and
+- Aspect-universal projection axioms (PA-Conf, PA-FixNF, etc.) apply; and
  WF-Canon remains theorem-level over ↓_M with the same proof pattern when ∞_M = ∅
 - By [`Nat-CC` (R1.4.T2)](CRPT_OMEGA_TOWER_R1.md#native-structure-consistency-and-completeness), all existing CRPT theorems continue to hold
 
@@ -2387,13 +2387,13 @@ The three analytic instances from the OR-5 test-instantiation suite satisfy the 
 - Satisfies: PA-WN (global; scoped behavior on ↓_M), PA-WN_top on ∞_M (spectral theorem), PA-Conf by spectral uniqueness, all other axioms ✓
 
 *Proof.* We verify the hybrid axiom family
-{PA-WN, PA-Conf, PA-Fix, PA-NWF, PA-CoInd, PA-Prod, PA-Bisim,
+{PA-WN, PA-Conf, PA-FixNF, PA-NWF, PA-CoInd, PA-Prod, PA-Bisim,
 PA-Reach, PA-WN_top(on ∞_M)} instance-by-instance.
 
 **(i) REAL_ANALYSIS (ℝ instance).**
 - PA-WN: each algebraic-stage iterate has a terminating reduction path; on ↓_M this yields finite canonical representatives by construction of the algebraic stratum.
 - PA-Conf: the reduction update is functional at each stage (single ρ_M successor), so branching joins are unique.
-- PA-Fix: fixed points of ρ_M are exactly normal forms in the algebraic layer.
+- PA-FixNF: fixed points of ρ_M are exactly normal forms in the algebraic layer.
 - PA-NWF: the transcendental/analytic completion contributes non-terminating ρ_M-orbits.
 - PA-CoInd: persistent orbit predicates closed under successor are included in the greatest fixed point by standard complete-lattice coinduction.
 - PA-Prod: every non-fixpoint step changes analytic approximation data, hence is observable.
@@ -2404,7 +2404,7 @@ PA-Reach, PA-WN_top(on ∞_M)} instance-by-instance.
 **(ii) METRIC_SPACES (compact metric instance).**
 - PA-WN: contraction-driven convergent aspect admits finite-step canonicalization on ↓_M-designated points.
 - PA-Conf: deterministic contraction update gives unique joins.
-- PA-Fix: strategy fixed points are exactly metric normal forms (fixed points of the contraction stage map).
+- PA-FixNF: strategy fixed points are exactly metric normal forms (fixed points of the contraction stage map).
 - PA-NWF: the persistent accumulation aspect is non-empty by hypothesis of the hybrid instantiation.
 - PA-CoInd: coinductive closure is validated over complete lattice of subsets of X.
 - PA-Prod: every non-fixpoint update yields non-trivial metric information (non-silent successor).
@@ -2415,7 +2415,7 @@ PA-Reach, PA-WN_top(on ∞_M)} instance-by-instance.
 **(iii) FUNCTIONAL_ANALYSIS (Banach/operator instance).**
 - PA-WN: finite-radius operator stratum is canonically reduced in finitely many designated projection stages.
 - PA-Conf: operator update is deterministic, so confluence holds.
-- PA-Fix: ρ_M-fixpoints coincide with operator normal forms in the convergent stratum.
+- PA-FixNF: ρ_M-fixpoints coincide with operator normal forms in the convergent stratum.
 - PA-NWF: essential-spectrum aspect supplies non-terminating ρ_M-orbits.
 - PA-CoInd: greatest-fixed-point coinduction applies to persistent operator predicates.
 - PA-Prod: each non-fixpoint projection step yields observable spectral/projection data.

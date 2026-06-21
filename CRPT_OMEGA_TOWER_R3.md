@@ -766,7 +766,7 @@ granularities (finite-prefix vs limit). Therefore PV∞ = lim PV. ∎
 
 **Meta-Observation DU-4 (Axiom Family Symmetry).** The WF/NWF architecture pairs
 WF theorem-layer canonicalization with NWF coinductive closure:
-WF side {PA-WN, PA-Conf, PA-Fix, WF-Canon} and NWF side {PA-NWF, PA-CoInd, PA-Prod, PA-Bisim}
+WF side {PA-WN, PA-Conf, PA-FixNF, WF-Canon} and NWF side {PA-NWF, PA-CoInd, PA-Prod, PA-Bisim}
 exhibit structural symmetry: PA-WN ↔ PA-NWF (termination/persistence),
 PA-Conf ↔ PA-Bisim (unique result/bisimulation quotient), WF-Canon ↔ PA-CoInd
 (least-fixpoint canonicalization/co-induction). This is a design observation,
