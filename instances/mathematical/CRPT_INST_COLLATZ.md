@@ -1,417 +1,386 @@
 # CRPT ω-Tower — Instance: The Collatz Map (Col, T)
 
-**Instance tag:** `Col` · **Category:** mathematical (arithmetic dynamics) · **File:** `instances/mathematical/CRPT_INST_COLLATZ.md`
+**Instance tag:** `Col` · **Category:** mathematical (arithmetic dynamics) · **Profiled against** [`CRPT_MODEL_PROFILE.md`](../CRPT_MODEL_PROFILE.md).
 
-The Collatz (3n+1) dynamical system, realized as a CRPT instance — a **full ω-tower** in rank/label
-order, CRPT genuinely applied. Labels `Col.r.s.kn` ↔ `Rr.s.kn`; `Source` lines cite the universal
-construct (hyperlinked into `../../CRPT_OMEGA_TOWER_R*.md`). "Model" only at R4. References: Lagarias
-[1985, 2010] *The 3x+1 Problem*; Conway [1972] (generalized Collatz / undecidability).
+A **model specification** for the CRPT ω-Tower: the Collatz (3n+1) system, described in CRPT's
+language, abstract and engine-neutral. **§Col.0–Col.1 are the defining data**; **§Col.2–Col.10 are the
+derived structure**. The single claim is a proved **faithful embedding** (§Col.10). Genesis = the
+recursive-projection chain.
 
-> **Headline structure (CRPT applied).** Carrier ℕ⁺ = {1,2,3,…}; projection the Collatz map
-> `T(n) = n/2` (n even), `3n+1` (n odd). CRPT reads: **`Fix(T) = ∅`** (no n with T(n)=n) and **`NF = ∅`**
-> (T is total), so trivially `Fix = NF = ∅` and **PA-FixNF holds vacuously**; the convergent aspect is
-> **empty** and every number is **persistent** — Col is a **pure-NWF** instance with no fixpoints at
-> all. The known cycle 1 → 4 → 2 → 1 is a **period-3 ≈-attractor**, not a fixpoint. The entire content
-> lives in the persistent ranks (R2.3, R5), and CRPT pins the **Collatz conjecture** to a single,
-> precise statement: *every persistent element is Tier-2 (SC-4) with `CNF∞ = [1-2-4]` and CPD 3*
-> (Col.5.4.T1). Unconditional facts and conjecture-conditional facts are flagged **[uncond]** /
-> **[conj]** throughout; the document is complete — it faithfully records exactly what is known and
-> what the open problem is.
-
----
-
-## Col.0 — Projection-System Layer
-
-### Col.0.1.D1 — The Collatz Projection System
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.0.1.D1 | `Col-ProjSys` | (ℕ⁺, T) | **Specialized** | ↪ |
-**Synopsis:** The carrier is the positive integers and the projection is the Collatz map. The map is total and deterministic; no integer is fixed by it, so every orbit is infinite — the system is purely dynamical.
-
-**Source:** Specialized from [`ProjSys` (R0.1.D1)](../../CRPT_OMEGA_TOWER_R0.md); carrier 𝒰_Col := ℕ⁺, map ρ_Col := T.
-
-```
-T(n) := n/2      if n even
-        3n + 1   if n odd                  𝒰_Col := ℕ⁺ ;  ρ_Col := T  (Col.1.8.D1)
-```
-
-### Col.0.1.D2 — Fiber and Observable Equivalence (Eventual Orbit)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.0.1.D2 | `Col-Fiber` | ≈_Col, ~tail | **Specialized** | ↪ |
-**Synopsis:** Since there are no fixpoints, the convergent fiber is empty; the operative equivalence is tail-equivalence of the orbit (numbers whose forward orbits eventually coincide), which is the persistent fiber structure. The parity observation separates orbits.
-
-**Source:** Specialized from [`Fiber` (R0.1.D2)](../../CRPT_OMEGA_TOWER_R0.md) + [`Tail-Eq` (R5.3.D2)](../../CRPT_OMEGA_TOWER_R5.md).
-
-```
-π₀(n) := n mod 2                                       (parity observation)
-m ~tail n  :⟺  ∃ i,j. T^i(m) = T^j(n)                 (orbits eventually merge)
-m ≈_Col n  :⟺  ∀k. π₀(T^k m) and π₀(T^k n) agree after alignment   (orbit-trace bisimilarity)
-```
-≃_Col (convergent fiber) is **empty** (Conv_Col = ∅, Col.0.2.D1); the persistent canonical datum is
-the ~tail class (Col.2.3.T1).
-
-### Col.0.2.D1 — Aspects: Pure-NWF (No Fixpoints)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.0.2.D1 | `Col-Asp` | Conv_Col, Pers_Col | **Specialized** | ↪ |
-**Synopsis:** The Collatz map has no fixpoints, so no orbit reaches a fixpoint: the convergent aspect is empty and every positive integer is persistent. Col is a pure-NWF instance — every element lives in the persistent aspect.
-
-**Source:** Specialized from [`Asp-Strat` (R1.9.D3)](../../CRPT_OMEGA_TOWER_R1.md).
-
-**[uncond]** Conv_Col = ∅;  Pers_Col = ℕ⁺.
-
-*Proof.* Fix(T) = ∅ (Col.1.8.D3): T(n)=n is impossible in ℕ⁺ (even ⇒ n/2=n ⇒ n=0; odd ⇒ 3n+1=n ⇒
-n=−1/2). Hence for every n and all k, T^k(n) ∉ Fix(T); so no n reaches Fix — Conv_Col = ∅ and
-Pers_Col = ℕ⁺. ∎
+> **What Col is, in CRPT terms (derived below).** Carrier `ℕ⁺`; projection the Collatz map
+> `T(n)=n/2` (even), `3n+1` (odd). CRPT reads: `Fix(T)=∅` (no `n=T(n)`) and `NF=∅` (T total) — so
+> `Fix=NF=∅` and **PA-FixNF holds vacuously**; the convergent aspect is **empty** and every number is
+> persistent. Col is a **Pure-NWF** instance with no fixpoints. The known cycle `1→4→2→1` is a
+> **period-3 ≈-attractor**, not a fixpoint. The entire content lives in the persistent ranks, and CRPT
+> pins the **Collatz conjecture** to a single statement: *every persistent element is Tier-2 (SC-4)
+> with `CNF∞ = [1-2-4]`, CPD 3*. Unconditional vs conjecture-conditional facts are flagged
+> **[uncond]** / **[conj]**; the spec is complete — it records exactly what is known and what is open.
+> References: Lagarias [1985, 2010], Conway [1972, 1987].
 
 ---
 
-## Col.1 — Substrate, Axioms, Operator, Canonical Form
+## Col.0 — Defining Data (the model's own input)
 
-### Col.1.1.D1 — The Collatz Substrate
+*Purpose.* The data an implementation supplies: ℕ⁺, the Collatz map, the (empty) convergence datum,
+the structural relation, the compactified topology, the local axioms.
+
+### Collatz Universe
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.1.1.D1 | `Col-Sub` | (ℕ⁺, →_T, →_σ, 𝒯_∞) | **Specialized** | ↪ |
-**Synopsis:** The substrate is the positive integers with the Collatz step as projection axis, arithmetic/divisibility adjacency as structural axis, and the one-point compactification topology, which supplies a limit (the point ∞) to any orbit that diverges to infinity.
+| **Definition** | Col.0.D1 | `Col-U` | 𝒰_Col | **Specialized** | ↪ |
+**Synopsis:** The universe is the positive integers.
 
-**Source:** Specialized from [`Sub` (R1.1.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** Lagarias [2010]; specialized from the universe `𝒰` of `Sub` (R1.1.D1).
 
 ```
-m →_T n   :⟺  n = T(m)                                   (the deterministic Collatz step)
-m →_σ n   :⟺  m →_T n  ∨  n ∈ {2m, (m−1)/3}              (preimages / arithmetic adjacency; →_T ⊆ →_σ)
-𝒯_∞       := one-point compactification ℕ⁺ ∪ {∞}          (limits for divergent orbits; Hausdorff)
-```
-𝒯_∞ is compact Hausdorff (TopSep), giving every orbit a limit point in ℕ⁺ ∪ {∞} (Col.1.7.T1) —
-either a finite ≈-cycle or ∞.
-
-### Col.1.8.D1 — The Collatz Map as Projection Operator
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.1.8.D1 | `Col-ρ` | ρ_Col = T | **Specialized** | ↪ |
-**Synopsis:** The projection operator is the Collatz map itself — a single deterministic step. It is total and single-valued with no fixpoints, so C1 holds via genuine steps everywhere and the projection never rests.
-
-**Source:** Specialized from [`ρ_M` (R1.8.D1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-ρ_Col := T. **C1:** every n steps (n →_T T(n)); since Fix(T)=∅ and NF=∅, the first disjunct always
-applies (no rest). **C2:** T preserves orbit-trace equivalence (a deterministic step). **C3:**
-vacuous (no fixpoints to fix). Total, single-valued. ✓
-
-### Col.1.8.D3 — No Fixpoints, No Normal Forms
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.8.D3 | `Col-Fix` | Fix(T) | **Specialized** | ↪ |
-**Synopsis:** The Collatz map has no fixpoints and no normal forms, so Fix = NF = ∅ and PA-FixNF holds vacuously. This is the pure-NWF corner where the fixpoint boundary is empty — the period-1 self-loop phenomenon simply does not arise.
-
-**Source:** Specialized from [`Fix` (R1.8.D3)](../../CRPT_OMEGA_TOWER_R1.md) + [`Fix=NF` (R1.8.T2)](../../CRPT_OMEGA_TOWER_R1.md); profiled meaning [`Fix-Profiled` (R1.8.R7)](../../CRPT_OMEGA_TOWER_R1.md).
-
-**[uncond]** Fix(T) = ∅ = NF(→_T); hence Fix = NF (vacuously) and PA-FixNF holds.
-
-*Proof.* T(n)=n is unsolvable in ℕ⁺ (Col.0.2.D1); and T is total so no n is →_T-terminal (NF=∅).
-Thus Fix = NF = ∅: the inclusion Fix ⊆ NF is vacuous, so PA-FixNF is satisfied with no self-loop to
-forbid. (Contrast the shift, whose constants *are* self-loops; the Collatz cycle 1-2-4 is period 3,
-not period 1, so it contributes no fixpoint.) ∎
-
-### Col.1.2.D1 — Collatz Axiom Profile (Pure-NWF)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.1.2.D1 | `Col-Profile` | Profile(Col) | **Specialized** | ↪ |
-**Synopsis:** Col satisfies the persistent axioms globally and the convergent axioms vacuously (Conv = ∅); PA-FixNF holds vacuously. It is a pure-NWF instance — the persistent counterpart to the pure-WF instances.
-
-**Source:** Specialized from [`Ax-Profile` (R1.5.D3)](../../CRPT_OMEGA_TOWER_R1.md), scopes [`Ax-Scope` (R1.5.D1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-```
-Profile(Col) = ( PA-Profile_Col , LA_Col )
-  PA-WN     Scoped-vacuous — Conv = ∅ (no convergent witnesses)
-  PA-Conf   Global         — T deterministic ⇒ trivially confluent                  (Col.1.2.T2)
-  PA-NWF    Global         — Pers = ℕ⁺ ≠ ∅ (every orbit infinite)                   (Col.1.2.T3)
-  PA-Prod   Global         — each step emits a parity bit
-  PA-Bisim  Global         — orbit-trace equivalence is a congruence
-  PA-Reach  Global         — orbit reaches a finite ≈-cycle or ∞ (Col.1.3.T1)       [tier-conditional content]
-  PA-WN_top Global         — one-point compactification supplies orbit limits        (Col.1.7.T1)
-  PA-FixNF  Global (vac.)  — Fix = NF = ∅                                            (Col.1.8.D3)
-  PA-CoInd  theorem(SOL)/LA — νF = Pers = ℕ⁺
-LA_Col = { LA-3n+1 , IC_= }
+𝒰_Col := ℕ⁺ = {1,2,3,…}
 ```
 
-### Col.1.2.T2 — PA-Conf: Determinism
+### The One-Step Projection π_Col = T
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.2.T2 | `Col-Conf` | | **Specialized** | ↪ |
-**Synopsis:** T is a function, so its reduction graph is deterministic and trivially confluent.
+| **Definition** | Col.0.D2 | `Col-π` | π_Col = T, NF | **Specialized** | ↪ |
+**Synopsis:** The projection is the Collatz map: halve if even, 3n+1 if odd. It is total and deterministic, has no fixpoints, and no normal forms (every n steps).
 
-**Source:** Specialized from [PA-Conf (R1.2.Ax2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-*Proof.* →_T is the graph of T; each n has the unique successor T(n), so any two reduction sequences
-coincide. Confluent. ∎
-
-### Col.1.2.T3 — PA-NWF: Every Orbit Is Infinite
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.2.T3 | `Col-NWF` | | **Specialized** | ↪ |
-**Synopsis:** Because there are no fixpoints, every orbit is an infinite ρ-chain: PA-NWF holds maximally — the whole carrier is persistent.
-
-**Source:** Specialized from [PA-NWF (R1.2.Ax4)](../../CRPT_OMEGA_TOWER_R1.md).
-
-**[uncond]** *Proof.* For every n, T^k(n) ∉ Fix(T) = ∅ for all k (Col.1.8.D3), so the orbit never
-reaches Fix — an infinite ρ_Col-chain. Pers_Col = ℕ⁺ ≠ ∅. ∎
-
-### Col.1.3.T1 — PA-Reach: Orbits Reach a Cycle or Infinity
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.3.T1 | `Col-Reach` | | **Specialized** | ↪ |
-**Synopsis:** In the compactified topology every Collatz orbit has a limit set: either a finite ≈-cycle (eventually periodic) or the point ∞ (divergence). PA-Reach holds; *which* destination occurs is the substance of the Collatz problem.
-
-**Source:** Specialized from [PA-Reach (R1.3.Ax2)](../../CRPT_OMEGA_TOWER_R1.md) + Col.1.7.T1.
-
-**[uncond]** Every orbit (T^k(n))_k has a non-empty ω-limit set in ℕ⁺ ∪ {∞} (compactness, Col.1.7.T1):
-either it is bounded (then it enters a finite cycle — eventually periodic, SC-4) or unbounded (then ∞
-is a limit point — divergent, non-SC-4). **[conj]** The Collatz conjecture asserts the destination is
-always the cycle {1,2,4} (no divergence, no other cycle). ∎
-
-### Col.1.5.D2 — Instance-Local Axioms LA_Col
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.1.5.D2 | `Col-LA` | LA_Col | **Specialized** | ↪ |
-**Synopsis:** The instance-local data are the 3n+1 rule (defining →_T) and integer equality.
-
-**Source:** Specialized from [`LA_M` (R1.5.D2)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** Lagarias [1985]; specialized from `ρ_M` (R1.8.D1) / `π` of `ProjSys` (R0.1.D1).
 
 ```
-LA-3n+1 : n →_T (n/2 if 2|n else 3n+1)        IC_= : integer equality
+T(n) := n/2 (n even) ;  3n+1 (n odd)        obs(n) := n mod 2 (the parity bit)
+NF(→_T) := ∅   (T total — every n has a successor)
+```
+**C1–C3.** C1: every `n` steps (`n →_T T(n)`); since `Fix(T)=∅` and `NF=∅`, the first disjunct always
+applies (no rest). C2: T preserves the orbit-trace equivalence (deterministic). C3: vacuous (no
+fixpoints). Single-valued.
+
+### The Convergence Datum d_Col (empty)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.0.D3 | `Col-d` | d_Col, Fix(T) | **Specialized** | ↪ |
+**Synopsis:** The Collatz map has no fixpoints, so the convergence datum is nowhere defined — every orbit is infinite. `Fix = NF = ∅`, and PA-FixNF holds vacuously.
+
+**Source:** specialized from the orbit-termination datum of `ProjSys` (R0.1.D1), `d_M` (R1.10.D2).
+
+```
+Fix(T) := { n | T(n)=n } = ∅        (= NF = ∅; PA-FixNF vacuous — Col.1.T3)
+d_Col(n) := min{ k | T^k(n) ∈ Fix } = undefined for all n   (Conv_Col = ∅)
+```
+**[uncond]** *Proof (Fix = ∅).* `T(n)=n`: even ⟹ `n/2=n` ⟹ `n=0∉ℕ⁺`; odd ⟹ `3n+1=n` ⟹ `n=−1/2∉ℕ⁺`.
+So no fixpoints; `d_Col` is nowhere defined and Col is Pure-NWF (Col.1.T4). ∎
+
+### Structural Relation and Topology
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | Col.0.D4 | `Col-σT` | →_σ, 𝒯_∞ | **Specialized** | ↪ |
+**Synopsis:** The structural relation is the Collatz step with the preimage/arithmetic adjacency; the topology is the one-point compactification `ℕ⁺ ∪ {∞}`, which supplies a limit (the point ∞) to any orbit that diverges to infinity.
+
+**Source:** specialized from the `→_σ`, `𝒯` slots of `Sub` (R1.1.D1).
+
+```
+m →_σ n := T(m)=n ∨ n ∈ {2m, (m−1)/3}        (Collatz step + preimages; →_T ⊆ →_σ)
+𝒯_∞ := one-point compactification ℕ⁺ ∪ {∞}   (compact Hausdorff / TopSep)
 ```
 
-### Col.1.5.D3 — CRPT-Instance Certificate
+### Local Axioms
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.5.D3 | `Col-Inst` | | **Specialized** | ↪ |
-**Synopsis:** Col is a CRPT instance: non-trivial, with a consistent witnessed pure-NWF profile.
+| **Definition** | Col.0.D5 | `Col-LA` | LA_Col, IC_Col | **Specialized** | ↪ |
+**Synopsis:** The instance-local data: the 3n+1 rule and integer equality.
 
-**Source:** Specialized from [`CRPT-Inst` (R1.5.D4)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from `LA_M` (R1.5.D2), `IC_M-LA_M` (R1.5.R4).
 
-*Proof.* (1) Non-trivial: ℕ⁺ ≠ ∅. (2) Consistent: Col.1.2.T2/T3 + Col.1.3.T1 + Col.1.7.T1 + vacuous
-convergent axioms jointly hold. (3) Witness: 1 (in the cycle) witnesses the persistent aspect; no
-convergent witness needed (pure-NWF). ∎
+```
+3n+1 : n ↦ (n/2 if 2|n else 3n+1)        IC_Col : integer equality        native ≈_Col = orbit-trace equivalence
+```
 
-### Col.1.7.T1 — PA-WN_top: Compactified Limits
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.1.7.T1 | `Col-WNtop` | | **Specialized** | ↪ |
-**Synopsis:** The one-point compactification of ℕ⁺ is compact Hausdorff, so every orbit has a limit point and a well-defined ω-limit set, giving PA-WN_top with unique limits.
-
-**Source:** Specialized from [PA-WN_top (R1.7.Ax1)](../../CRPT_OMEGA_TOWER_R1.md); [`TopSep-Uniq` (R1.7.T1)](../../CRPT_OMEGA_TOWER_R1.md).
-
-ℕ⁺ ∪ {∞} is compact Hausdorff; {T^k(n)} has a convergent subnet, so ω(n) ≠ ∅. Bounded orbits limit
-onto a finite cycle; unbounded orbits have ∞ ∈ ω(n). ∎
-
-### Col.1.11.R1 — No Convergent Canonical Form
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Col.1.11.R1 | `Col-NoCNF` | | **Derived** | ≅∘ |
-**Synopsis:** Since Conv = ∅, the WF canonical-form map CNF_Col is empty; the operative canonical datum is the persistent CNF∞ (Col.2.3.T1). Recorded, not omitted.
-
-**Source:** Derived from [`CFix-NM` (R1.11.D1)](../../CRPT_OMEGA_TOWER_R1.md) + Col.0.2.D1.
-
-CNF_Col is defined on Conv_Col = ∅, hence empty. The canonical form of a Collatz number is its
-*persistent* canonical datum CNF∞_Col(n) (its eventual cycle), not a finite normal form.
+> **Implementable core (summary of §Col.0).** A model realizes Col by `(ℕ⁺, T, d_Col≡⊥, →_σ, 𝒯_∞, obs,
+> LA_Col)`. T is trivially computable; orbit behaviour (which cycle / divergence) is the deep content
+> (§Col.6) and is partly open (the Collatz conjecture).
 
 ---
 
-## Col.2 — Horizons and Classification
+## Col.1 — Axiom Profile (what the defining data satisfies)
 
-### Col.2.1.R1 — The WF Six-Class Is Empty; Substrate Ramification Is Non-Uniform
+### Collatz Axiom Profile
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Col.2.1.R1 | `Col-WF6-Empty` | | **Derived** | ≅∘ |
-**Synopsis:** Because the convergent aspect is empty, the WF six-class (R2.2) classifies nothing for Col; the classification lives entirely in the NWF six-class (Col.5.4). At the substrate level the Collatz graph is non-uniformly ramified — some numbers have two T-preimages (2k and (k−1)/3) and some only one — but this concerns the empty WF aspect and so populates no WF class.
+| **Theorem** | Col.1.T1 | `Col-Profile` | Profile(Col) | **Specialized** | ↪ |
+**Synopsis:** Col satisfies the persistent axioms globally and the convergent axioms vacuously (Conv = ∅); PA-FixNF holds vacuously. It is the canonical Pure-NWF instance.
 
-**Source:** Derived from [`6-Part` (R2.2.T1)](../../CRPT_OMEGA_TOWER_R2.md) over μT_ρ = Conv_Col = ∅.
+**Source:** `Ax-Profile` (R1.5.D3), scopes `Ax-Scope` (R1.5.D1), `CRPT-Inst` (R1.5.D4).
 
-T⁻¹(k) = {2k} ∪ ({(k−1)/3} if (k−1)/3 ∈ ℕ⁺ is odd), so |T⁻¹(k)| ∈ {1,2}: the shift-style uniform
-ramification fails. But H_S/H_I feed the *WF* six-class on μT_ρ = ∅, so no WF class is occupied; the
-operative classification is NWF (Col.5.4.T1).
+| axiom | scope | the fact it names | proof |
+|:---|:---|:---|:---|
+| PA-WN | Scoped-vacuous | Conv = ∅ | Col.1.T4 |
+| PA-Conf | Global | T deterministic ⇒ trivially confluent | Col.1.T2 |
+| PA-NWF | Global | Pers = ℕ⁺ ≠ ∅ (every orbit infinite) | Col.1.T2 |
+| PA-Prod | Global | each step emits a parity bit | — |
+| PA-Bisim | Global | orbit-trace equivalence is a congruence | — |
+| PA-Reach | Global | every orbit reaches a finite ≈-cycle or ∞ | Col.6.T2 |
+| PA-WN_top | Global | one-point compactification ⇒ orbit limits exist | Col.0.D4 |
+| PA-FixNF | Global (vac.) | Fix = NF = ∅ | Col.0.D3 |
+| PA-CoInd | SOL-thm / LA | νF = ∞_Col = ℕ⁺ | Col.1.T2 |
 
-### Col.2.3.T1 — Persistent Canonical Form CNF∞_Col
+**Profile type = Pure-NWF.** **CRPT-Inst:** `ℕ⁺≠∅`; witnessed (`1∈∞_Col`); no convergent witness needed
+(pure-NWF). ∎
+
+### Confluence, PA-NWF, PA-CoInd, Pure-NWF
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.2.3.T1 | `Col-CNF∞` | CNF∞_Col | **Specialized** | ↪ |
-**Synopsis:** The persistent canonical form of a Collatz number is the tail-class of its orbit — its eventual cycle. It exists as a finite periodic datum exactly when the orbit is eventually periodic (SC-4), with the cycle length as co-projection depth; whether this holds for all n is the Collatz conjecture.
+| **Theorem** | Col.1.T2 | `Col-NWF` | | **Specialized** | ↪ |
+**Synopsis:** T is a function (trivially confluent); every orbit is infinite (no fixpoints), so the whole carrier is persistent and PA-NWF holds maximally; the persistent aspect is the greatest fixpoint νF.
 
-**Source:** Specialized from [`CNF∞-Def` (R2.3.D6)](../../CRPT_OMEGA_TOWER_R2.md); SC conditions [`SC-1..SC-4` (R2.3.D2–D5)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** PA-Conf (R1.2.Ax2), PA-NWF (R1.2.Ax4), PA-CoInd (R1.2.Ax5).
 
-For n ∈ Pers_Col: CNF∞_Col(n) := [n]_{~tail} = the eventual cycle of n's orbit (when it exists).
-**[uncond]** SC-4(n) ⟺ the orbit of n is eventually periodic (bounded); then CPD_Col(n) = the cycle
-length. The cycle {1,2,4} (length 3) is a known ≈-attractor: CNF∞_Col(1) = [1-2-4], CPD = 3.
-**[conj]** The Collatz conjecture ⟺ CNF∞_Col(n) = [1-2-4] for *all* n (every orbit eventually
-periodic with the single cycle {1,2,4}). ∎
+**[uncond]** *Proof.* **PA-Conf:** →_T is the graph of `T`; unique successor ⟹ confluent. **PA-NWF:**
+`T^k(n)∉Fix(T)=∅` for all `k`, so every orbit is an infinite ρ-chain; `∞_Col=ℕ⁺≠∅`. **PA-CoInd:**
+`F(S)={n|T(n)∈S}∖Fix` monotone, `νF=∞_Col`. ∎
+
+### Pure-NWF Aspect Partition
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.1.T4 | `Col-Asp` | ↓_Col, ∞_Col | **Specialized** | ↪ |
+**[uncond]** `Conv_Col = {n | ∃k. T^k(n)∈Fix} = ∅`; `Pers_Col = ℕ⁺`. Col is **Pure-NWF** — every number
+is persistent. **Source:** `Asp-Strat` (R1.9.D3). ∎
+
+### PA-FixNF Vacuous (no fixpoints)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.1.T3 | `Col-FixNF` | Fix = NF = ∅ | **Specialized** | ↪ |
+**Synopsis:** Fix = NF = ∅, so PA-FixNF holds vacuously — the pure-NWF corner where the fixpoint boundary is empty and the period-1 self-loop phenomenon does not arise. (Contrast the shift, whose constants *are* self-loops; the Collatz cycle 1-2-4 is period 3, contributing no fixpoint.)
+
+**Source:** `Fix-Profiled` (R1.8.R7), PA-FixNF (R1.2.Ax3); via Col.0.D3.
+
+**[uncond]** `Fix(T)=∅=NF` (Col.0.D3): the inclusion `Fix ⊆ NF` is vacuous, PA-FixNF satisfied with no
+self-loop to forbid. ∎
 
 ---
 
-## Col.3 — Observer
+## Col.2 — Aspect × Mode (derived)
 
-### Col.3.1.D1 — The Collatz Observable Triple
+### Aspects and Modes
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.3.1.D1 | `Col-Obs` | (PV_Col, HC_Col, AD_Col) | **Specialized** | ↪ |
-**Synopsis:** The Collatz observer reads a number through its parity-trace (the Collatz word), its NWF class, and — conditionally on reaching the cycle — a discounted stopping-time point value. On the persistent aspect the observer is the orbit's parity itinerary.
+| **Theorem** | Col.2.T1 | `Col-AspMode` | | **Specialized** | ↪ |
+**Synopsis:** Every number is persistent (Conv = ∅). The reach mode on ∞ is recurrence where the orbit is eventually periodic (enters a cycle) and convergence to ∞ where it diverges (in the compactified topology). The convergent aspect and its recurrence-at-a-fixpoint mode are empty.
 
-**Source:** Specialized from [`PV-Obs` (R3.1.D2)](../../CRPT_OMEGA_TOWER_R3.md), [`HC-Obs` (R3.1.D3)](../../CRPT_OMEGA_TOWER_R3.md), [`AD-Obs` (R3.1.D4)](../../CRPT_OMEGA_TOWER_R3.md).
+**Source:** `Asp-Strat` (R1.9.D3), `Mode` (R1.4.D1), `Mode-Comp` (R1.4.T1).
+
+`∞_Col = ℕ⁺`; modes: recurrence (eventual ≈-cycle, SC-4) or convergence to `∞` (divergent orbits),
+Col.6.T2. ∎
+
+---
+
+## Col.3 — Fibers (derived)
+
+### Orbit-Trace Fibers
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.3.T1 | `Col-Fiber` | ≈_Col, ~tail | **Specialized** | ↪ |
+**Synopsis:** Since there are no fixpoints, the convergent fiber is empty; the persistent fiber datum is tail-equivalence of the orbit (numbers whose forward orbits eventually merge). The parity observation drives the orbit trace.
+
+**Source:** `Fiber` (R0.1.D2), `Tail-Eq` (R5.3.D2).
 
 ```
-trace(n) := (π₀(T^k n))_k = the Collatz parity word
-PV_{Col,c}(n) := c^{τ(n)} where τ(n) = total stopping time (steps to first reach 1)   [defined iff SC-4 to 1-2-4]
-HC_Col(n) := NWF class (Col.5.4)        AD_Col(n) := CNF∞_Col(n) = eventual cycle
+m ~tail n :⟺ ∃ i,j. T^i(m)=T^j(n)   (orbits eventually merge)
 ```
-**[conj]** τ(n) is total iff the conjecture holds; **[uncond]** it is defined on every n verified to
-reach 1 (all n < 2.95×10²⁰ as of current computation, Barina [2020]).
+≃_Col (convergent fiber) is empty (Conv=∅); the persistent canonical datum is `[n]_~tail` (Col.6.T1). ∎
+
+### PA-Bisim
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.3.T2 | `Col-Bisim` | ≈_Col | **Specialized** | ↪ |
+**Synopsis:** Orbit-trace (parity itinerary) equivalence is a congruence preserved by T, refining the persistent canonical datum; PA-Bisim holds.
+
+**Source:** PA-Bisim (R1.3.Ax1).
+
+`m ≈_Col n :⟺` same parity itinerary after alignment; preserved by `T`; refines `~tail`. ∎
 
 ---
 
-## Col.4 — Instance Algebra and Model Correspondence
+## Col.4 — Horizons (derived)
 
-### Col.4.2.T1 — Faithful Embedding
+### Substrate Ramification Is Non-Uniform; Co-Horizons
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.4.2.T1 | `Col-Emb` | | **Specialized** | ↪ |
-**Synopsis:** Col instantiates the universal framework as a faithful embedding; it sits in Inst_CRPT among the arithmetic dynamical systems, and the accelerated Collatz map (the "shortcut" map (3n+1)/2 on odds) is an aspect-restricted isomorphic re-presentation.
+| **Remark** | Col.4.R1 | `Col-Horiz` | H_S*, H_I*, H_O* | **Derived** | ≅∘ |
+**Synopsis:** The WF horizons feed the empty convergent aspect, so classify nothing; the operative classification is the NWF co-horizons. At the substrate level the Collatz graph is non-uniformly ramified — `T⁻¹(k) = {2k} ∪ ({(k−1)/3} if it is an odd integer)`, so `|T⁻¹(k)| ∈ {1,2}` — but this concerns the empty WF aspect.
 
-**Source:** Specialized from [`Inst-Emb` (R4.2.D4)](../../CRPT_OMEGA_TOWER_R4.md); [`CRPT-Inst-18` (R4.1.D1)](../../CRPT_OMEGA_TOWER_R4.md).
+**Source:** `H_S` (R2.1.D1), `H_I` (R2.1.D2) over `μT_ρ = Conv_Col = ∅`; co-horizons R5.
 
-The universal vocabulary maps ρ ↦ T, Fix ↦ ∅, ≈ ↦ orbit-trace equivalence, aspect ↦ Pers_Col = ℕ⁺
-faithfully (↪). The shortcut map T'(n) = (3n+1)/2 (odd), n/2 (even) is conjugate on orbits (same
-≈-cycles), an A-Iso re-presentation ([`A-Iso` R4.2.D3](../../CRPT_OMEGA_TOWER_R4.md)).
-
-### Col.4.3.T1 — Model Correspondence: Col ⊧ T_CRPT
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.4.3.T1 | `Col-Model` | | **Specialized** | ↪ |
-**Synopsis:** Col is a model of the CRPT theory under its pure-NWF profile; here only is it called a model. It is a pure-NWF arithmetic model whose persistent classification encodes a famous open problem.
-
-**Source:** Specialized from [`Mod-Corr` (R4.3.T1)](../../CRPT_OMEGA_TOWER_R4.md) over [`Σ_CRPT` (R4.3.D10)](../../CRPT_OMEGA_TOWER_R4.md).
-
-*Proof.* Col.1.5.D3 + Mod-Corr: the Σ_CRPT-structure on ℕ⁺ satisfies the persistent axioms globally
-and the convergent ones vacuously (PA-FixNF vacuous, Col.1.8.D3). Hence Col ⊧ T_CRPT, a pure-NWF
-model. ∎
+`T⁻¹(k) = {2k} ∪ ({(k−1)/3} if (k−1)/3 ∈ ℕ⁺ odd)`: non-uniform ramification, but it feeds the empty
+WF six-class; the operative co-horizons (`H_O*(n)=⊤ ⟺ CPD(n)=1`) live on ∞_Col (Col.5). ∎
 
 ---
 
-## Col.5 — Persistent Invariants (The Core; the Conjecture Lives Here)
+## Col.5 — Classifications (derived)
 
-### Col.5.1.D1 — The Collatz AOI
+### NWF Classification (C\* only; F\*/D\*/E\* empty)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.5.1.D1 | `Col-AOI` | AOI_Col | **Specialized** | ↪ |
-**Synopsis:** The asymptotic orbit invariant of a Collatz number is its ω-limit set (a finite cycle, or ∞) together with its eventual parity-itinerary. This is the complete persistent observable, total by compactness.
+| **Theorem** | Col.5.T1 | `Col-Class` | | **Specialized** | ↪ |
+**Synopsis:** The WF six-class is empty (Conv = ∅). The NWF classification: eventually-cyclic numbers (period p ≥ 2) are class C\*; the period-1 classes D\*/E\*/F\* are empty (no fixpoints — Col.1.T3); divergent (aperiodic) numbers carry only the Tier-1 orbit type.
 
-**Source:** Specialized from [`AOI-Unif` (R5.3.D10)](../../CRPT_OMEGA_TOWER_R5.md).
+**Source:** `6-Part` (R2.2.T1) over `μT_ρ=∅`; NWF six-class R5.
+
+**[uncond]** WF six-class **empty** (Conv=∅). **NWF:** every cycle has period ≥ 2 (no fixpoints, so no
+period-1; the known {1,2,4} cycle has period 3), so eventually-cyclic ⟹ CPD ≥ 2 ⟹ **C\***; the CPD-1
+classes (D\*/E\*/F\*) are **empty**; A\*/B\* empty (co-siblings exist via preimages, share CPD);
+divergent ⟹ Tier-1 only. ∎
+
+---
+
+## Col.6 — Abstractions (derived; the conjecture lives here)
+
+### Persistent Canonical Form CNF∞_Col
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.6.T1 | `Col-Abs` | CNF∞_Col, n_Col | **Specialized** | ↪ |
+**Synopsis:** The persistent canonical form of a number is the tail class of its orbit — its eventual cycle (when bounded) or the divergence datum ∞ (when unbounded). The WF canonical form CNF is empty (Conv = ∅).
+
+**Source:** `CNF∞-Def` (R2.3.D6), `n-Reach` (R2.3.D10); WF `CFix-NM` (R1.11.D1) (empty here).
 
 ```
-AOI_Col(n) := ( ω(n) ⊆ ℕ⁺ ∪ {∞} ,  eventual parity itinerary )
+CNF∞_Col(n) := [n]_~tail = the eventual cycle of n (or ∞ if the orbit diverges)
+n_Col(n)    := depth to the recurrent cycle (when bounded)
 ```
-**[uncond]** AOI_Col is total (Col.1.7.T1: ω(n) ≠ ∅). **[conj]** AOI_Col(n) = ({1,2,4}, (1-0-0)^ω)
-for all n iff the conjecture holds.
+**[uncond]** the known cycle `{1,2,4}` gives `CNF∞_Col(1) = [1-2-4]`, CPD 3. ∎
 
-### Col.5.4.T1 — NWF Classification and the Collatz Conjecture
+### Reach (PA-Reach), Scope Conditions, Orbit Types — and the Conjecture
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.5.4.T1 | `Col-NWF6` | | **Specialized** | ↪ |
-**Synopsis:** CRPT pins the Collatz conjecture to a single NWF-classification statement: the conjecture holds iff every number is a Tier-2 (SC-4) persistent element with co-projection depth 3 and the single attractor [1-2-4] — i.e. all of ℕ⁺ is one NWF class C\* with CNF∞ = [1-2-4]. Its failure modes are exactly the other CRPT options: a divergent (aperiodic, Tier-1, ω ∋ ∞) orbit, or a distinct cycle (different CPD).
+| **Theorem** | Col.6.T2 | `Col-SC` | SC-4; P-AP; Collatz | **Specialized** | ↪ |
+**Synopsis:** In the compactified topology every orbit has a limit set: a finite cycle (eventually periodic, SC-4) or the point ∞ (divergent, non-SC-4). CRPT pins the Collatz conjecture to a single classification statement.
 
-**Source:** Specialized from the NWF classification (R5; co-fixpoint/period machinery) + the tier hierarchy ([`AOI1`–`AOI-Mast` (R5.1.T1–T4)](../../CRPT_OMEGA_TOWER_R5.md)).
+**Source:** PA-Reach (R1.3.Ax2); `SC-1..4` (R2.3.D2–D5); orbit types `OTC` (R5.2.D1); Col.0.D4.
 
-**[uncond]** Every n ∈ Pers_Col is one of three CRPT types:
-| Orbit fate | Tier | CPD | NWF status |
-|:---|:---:|:---:|:---|
-| eventually enters cycle {1,2,4} | 2 (SC-4) | 3 | class **C\*** (CPD 3 ≥ 2), CNF∞ = [1-2-4] |
-| eventually enters a *different* cycle | 2 (SC-4) | p ≠ 3 | class **C\*** (CPD p), CNF∞ = that cycle |
-| diverges (unbounded orbit) | 1 only | — | aperiodic, ω(n) ∋ ∞, AOI = parity itinerary |
+**[uncond]** every orbit `(T^k(n))_k` has a non-empty ω-limit set in `ℕ⁺∪{∞}` (compactness): **bounded**
+(enters a finite cycle, eventually periodic, SC-4, CPD = cycle length ≥ 2) or **unbounded** (`∞∈ω(n)`,
+divergent, non-SC-4, Type AP).
 
-**[conj] Collatz conjecture (CRPT form):** *every* n is in the first row — Pers_Col is uniformly
-Tier-2 with CPD 3 and a unique ≈-attractor [1-2-4]; equivalently the second and third rows are empty.
-
-*Proof.* By Col.1.3.T1 every orbit is bounded-eventually-periodic (Tier-2) or unbounded (Tier-1,
-ω ∋ ∞); eventual periodicity with cycle C gives CNF∞ = [C], CPD = |C| ≥ 2 (cycle length ≥ 2 since
-Fix = ∅, Col.1.8.D3 — no period-1), hence class C\*; the only known cycle is {1,2,4}. The conjecture
-is precisely the assertion that the bounded-to-{1,2,4} case is universal. The classification is
-**complete** (every n is exactly one of the three types); which type each n has is the open content.∎
-
-### Col.5.3.R1 — Three Tiers; What Is Known vs Open
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | Col.5.3.R1 | `Col-Tiers` | | **Derived** | ≅∘ |
-**Synopsis:** All three persistent tiers are present and the document records precisely the boundary between the proved and the open: Tier-1 (orbit type) and Tier-3 (compactified AOI) are unconditional and total; Tier-2 (finite SC-4 cycle + CPD) is known for every individually verified n but its universality is the open conjecture.
-
-**Source:** Derived from the tiered classification (R5) + Col.1.7.T1 + Col.5.4.T1.
-
-| Tier | Requires | Col invariant | Status |
-|:---:|:---|:---|:---|
-| 1 | PA-NWF + PA-Bisim | orbit type, parity itinerary | **[uncond]** total |
-| 2 | SC-4 | NWF class C\*, CPD, CNF∞ = cycle | **[uncond]** per verified n; **[conj]** universal (= Collatz) |
-| 3 | PA-WN_top | ω-limit (cycle or ∞), AOI_Col | **[uncond]** total (compactness, Col.1.7.T1) |
-
-No element is left unclassified: every n has a definite Tier-1 and Tier-3 invariant; the open problem
-is exactly whether Tier-2 with attractor [1-2-4] is universal. The spec is complete; the mathematics
-is what is open.
+**[conj] Collatz conjecture (CRPT form).** *Every* `n` is the bounded case with eventual cycle
+`{1,2,4}` — i.e. Pers_Col is **uniformly Tier-2 (SC-4)** with **CPD 3** and the **single attractor**
+`[1-2-4]`. Its failure modes are exactly the other CRPT options: a divergent (Type AP) orbit, or a
+distinct cycle (different CPD). The classification is **complete** (every `n` is bounded-cyclic or
+divergent); *which* holds for each `n` is the open content. ∎
 
 ---
 
-## Col.6 — Reify Tower
+## Col.7 — Observer & Analysis Layer (derived)
 
-### Col.6.5.D2 — Reify(Col)
+### Observer Triple; AOI = Arithmetic Symbolic Dynamics
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | Col.6.5.D2 | `Col-Reify` | Reify(Col) | **Specialized** | ↪ |
-**Synopsis:** Reifying Col builds the free monoidal algebra over its parity observable {0,1}; the canonical projection is the parity-word recoding, and the persistent dynamics make Reify(Col) genuinely Mixed. Collapse(Col) records the orbit ≈-classes.
+| **Definition** | Col.7.D1 | `Col-Obs` | (PV_Col,HC_Col,AD_Col); OT,OS,OC | **Specialized** | ↪ |
+**Synopsis:** The observer reads a number by its parity itinerary (the Collatz word), its NWF class, and — conditionally on reaching the cycle — a discounted stopping-time value. The AOI hierarchy is the symbolic dynamics of the Collatz orbit.
 
-**Source:** Specialized from [`Reify-Def` (R6.5.D2)](../../CRPT_OMEGA_TOWER_R6.md) + [`FMA` (R6.4.D1)](../../CRPT_OMEGA_TOWER_R6.md); [`Reify⊣Coll` (R6.2.T4)](../../CRPT_OMEGA_TOWER_R6.md).
+**Source:** `PV/HC/AD-Obs` (R3.1.D2–4); `CPD` (R3.5.D2); AOI `OT/OS/OC` (R5.1.D1–3).
 
-Reify(Col) = FMA over Q_Col = {0,1} (parity). The persistent abstraction Q∞ records the orbit
-≈-classes (the cycles / divergence), so the complete observable abstraction is Sem(Col) = Q ⊔ Q∞
-([`Sem` R2.3.D9](../../CRPT_OMEGA_TOWER_R2.md)) — the parity coding plus the asymptotic cycle data.
+```
+OT(n) = parity word (T^k(n) mod 2)_k    OS(n) = asymptotic class frequencies (SC-4)   OC(n) = Borel rank of {OT(n)}
+PV_{Col,c}(n) := c^{τ(n)}, τ(n)=total stopping time   [defined iff n reaches {1,2,4}]
+AD_Col(n) := CNF∞_Col(n) (eventual cycle / ∞)
+```
+**[uncond]** `τ(n)` is defined on every `n` verified to reach 1 (all `n < 2.95×10²⁰`, Barina [2020]);
+**[conj]** total iff the conjecture holds. ∎
 
 ---
 
-## Col.ω — Self-Application (via the Generalized Collatz Family)
+## Col.8 — Objects (derived)
 
-### Col.ω.1.T1 — Self-Application through Conway's FRACTRAN Universality
+### Orbit Objects
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.ω.1.T1 | `Col-Self` | | **Specialized** | ↪ |
-**Synopsis:** The specific 3n+1 map does not internally encode its own dynamics, but the generalized Collatz family it belongs to (Conway's FRACTRAN) is Turing-complete, so the family contains a universal member that simulates every member — including itself. The Rω self-application is realized at the family level as computational universality, a complete and closed account.
+| **Definition** | Col.8.D1 | `Col-Obj` | Q∞_Col, Sem(Col) | **Specialized** | ↪ |
+**Synopsis:** The orbit tail-classes become the persistent objects — the cycles (and the divergence point ∞). The convergent object layer is empty (Conv = ∅).
 
-**Source:** Specialized from [`Self-Model` (Rω.1.T1)](../../CRPT_OMEGA_TOWER_Rω.md); Conway [1972, 1987] (FRACTRAN universality).
+**Source:** `Q∞` (R2.3.D8), `Sem` (R2.3.D9).
 
-The single map T is too rigid to self-encode internally (it is one fixed arithmetic function).
-However Col is one member of the **generalized Collatz / FRACTRAN** family of CRPT instances (piecewise
-n ↦ aᵢn + bᵢ by residue), which is **Turing-complete** (Conway): a universal generalized-Collatz map
-U simulates the orbit of any member m, including U itself, by a CRPT homomorphism from Col_m into a
-sub-system of Col_U (Sameness ↪, [`Inst-Emb` R4.2.D4](../../CRPT_OMEGA_TOWER_R4.md)). Thus the
-self-application is realized within the family by universality; the bare T's self-reference is
-external. This also explains the Collatz problem's difficulty: undecidability of orbit behaviour for
-the general family ([`undecidable` Conway]) is the meta-obstruction behind the open conjecture. ∎
+```
+Q∞_Col := ℕ⁺/~tail   (eventual-cycle classes ∪ {divergence})    Sem(Col) = Q∞_Col   (Q=∅)
+```
+**[conj]** if the conjecture holds, `Q∞_Col` is the single class `[1-2-4]`. ∎
 
 ---
 
-## Col — Rank Coverage
+## Col.9 — Higher Substrate (derived)
 
-| Rank | Instantiated | Vacuous / Inherited |
-|:---|:---|:---|
-| **R0** | Col.0.1.D1 ProjSys · Col.0.1.D2 Fiber (~tail) · Col.0.2.D1 aspects (pure-NWF) | horizon locus = R2 kernel; HV-duality (T / divisibility); SOL-2 Div, SOL-6 trace-bisim; **Finite-Collapse N/A** (ℕ⁺ infinite) |
-| **R1** | Col.1.1.D1 Sub · Col.1.8.D1/D3 T/Fix=∅ · Col.1.2.D1 profile · Col.1.2.T2/T3 + Col.1.3.T1 · Col.1.5.D2/D3 · Col.1.7.T1 WN_top · Col.1.11.R1 (no CNF) | aspect operators (R1.9); minimality inherited (R1.6); PA-WN vacuous |
-| **R2** | Col.2.1.R1 (WF six-class empty) · Col.2.3.T1 CNF∞ | WF horizons feed empty Conv |
-| **R3** | Col.3.1.D1 observer (parity / stopping time) | discernibility inherited |
-| **R4** | Col.4.2.T1 Inst-Emb (shortcut A-Iso) · Col.4.3.T1 Mod-Corr | instance algebra / category membership inherited |
-| **R5** | Col.5.1.D1 AOI · Col.5.4.T1 NWF class + conjecture · Col.5.3.R1 tiers | AOI impossibility bounds (R5.1) inherited |
-| **R6** | Col.6.5.D2 Reify (parity FMA) | adjunction inherited |
-| **Rω** | Col.ω.1.T1 self-application via FRACTRAN universality (proved) | — |
+### Reify(Col)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.9.T1 | `Col-Reify` | Reify(Col) | **Specialized** | ↪ |
+**Synopsis:** Reifying Col builds the free monoidal algebra over the parity observable {0,1}; the persistent dynamics make Reify(Col) genuinely Mixed, and the complete observable abstraction records the orbit cycles.
 
-## Col — Summary
+**Source:** `Reify-Def` (R6.5.D2), `FMA` (R6.4.D1), `Sem` (R2.3.D9).
 
-**Profile:** pure-NWF; persistent axioms Global, convergent axioms vacuous; **Fix = NF = ∅**, PA-FixNF
-vacuously true. **Aspects:** Conv = ∅, Pers = ℕ⁺. **Occupied classes:** WF six-class **empty**; NWF
-class **C\*** (eventually-periodic, period ≥ 2 — no period-1 since Fix = ∅), plus the divergent
-(Tier-1) possibility. **Canonical form:** CNF∞_Col = eventual cycle (= [1-2-4] conjecturally).
-**CRPT locates the open problem:** the Collatz conjecture ⟺ "Pers_Col is uniformly Tier-2 (SC-4) with
-CPD 3 and the single attractor [1-2-4]" (Col.5.4.T1). **Profile-space placement:** the pure-NWF,
-no-fixpoint corner — complementing pure-WF (λ→, GB), Mixed (λ), and persistent-dominant-with-self-loops
-(shift); here the persistent aspect is *everything* and the fixpoint boundary is *empty*.
+`Reify(Col) = FMA({0,1})` (parity words); the persistent abstraction `Q∞` records the cycles, so
+`Sem(Col) = Q ⊔ Q∞` is the parity coding plus the asymptotic cycle data. ∎
+
+---
+
+## Col.10 — Closure (derived)
+
+### Col ⊧ T_CRPT
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.10.T1 | `Col-Model` | | **Specialized** | ↪ |
+By Col.1.T1, Col is a CRPT instance with a consistent witnessed Pure-NWF profile; by Mod-Corr it is a
+scope-aware model of `T_CRPT`. Hence **Col ⊧ T_CRPT**, a pure-NWF arithmetic model whose persistent
+classification encodes a famous open problem. **Source:** `Mod-Corr` (R4.3.T1), `Σ_CRPT` (R4.3.D10). ∎
+
+### Col as a Faithful Embedding
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.10.T2 | `Col-Faithful` | Φ_Col | **Novel** | ∅ |
+**Synopsis:** The CRPT embedding of Col is faithful: Φ_Col (identity on ℕ⁺) is injective, structure-preserving, and structure-reflecting — the CRPT-derived constructs coincide with the classical Collatz-dynamics notions (orbit, eventual cycle, stopping time), and reflect exactly the orbit structure. CRPT founds nothing about Collatz; it embeds it faithfully and *locates* the open problem precisely.
+
+**Source:** `Inst-Emb` (R4.2.D4), Sameness `Fiber-Unif` (Rω.8.T3); facts Col.1–Col.6.
+
+*Novelty Note.* **Basis (credited):** `Inst-Emb` (R4.2.D4) + Col.1–Col.6. **New:** the faithful-embedding theorem for Col, with the conjecture located as a Tier-2/SC-4 universality statement. **Why it does not follow:** `Inst-Emb` is abstract; faithfulness here is proved from arithmetic dynamics.
+
+*Proof.* Φ_Col is identity on `ℕ⁺` (injective). **Preserving (dictionary):** π = T; `Fix` = ∅;
+`∞` = ℕ⁺; `CNF∞` = eventual cycle; orbit type = bounded/divergent — definitional, and Col ⊧ T_CRPT
+(Col.10.T1). **Reflecting:** the orbit-trace equivalence is exactly ≈_Col; distinct eventual cycles ⟹
+distinct CNF∞-classes — no orbit structure lost. Hence Φ_Col faithful (Sameness ↪). The accelerated
+"shortcut" map `T'(n)=(3n+1)/2` (odd), `n/2` (even) is an aspect-restricted iso re-presentation (same
+≈-cycles, `A-Iso` R4.2.D3). *Relativity:* faithful relative to the chosen map T and parity observation;
+the shortcut/2-adic presentations give other faithful embeddings. ∎
+
+### Self-Application via FRACTRAN Universality
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | Col.10.T3 | `Col-Self` | | **Specialized** | ↪ |
+**Synopsis:** The specific 3n+1 map does not internally encode its own dynamics, but the generalized-Collatz family it belongs to (Conway's FRACTRAN) is Turing-complete, so the family contains a universal member simulating every member — including itself. This also explains the conjecture's difficulty (orbit behaviour is undecidable for the general family).
+
+**Source:** `Self-Model` (Rω.1.T1); Conway [1972, 1987] (FRACTRAN universality / undecidability).
+
+The single map `T` is too rigid to self-encode internally. But Col is one member of the **generalized
+Collatz / FRACTRAN** family (piecewise `n ↦ aᵢn + bᵢ` by residue), which is **Turing-complete**
+(Conway): a universal member `U` simulates the orbit of any member `m` by a CRPT homomorphism
+`Col_m ↪ Col_U` (Sameness ↪). The undecidability of orbit behaviour for the general family is the
+meta-obstruction behind the open conjecture. ∎
+
+---
+
+## Col — Model-Profile Coverage (audit map)
+
+| § | dimension | D/d | Collatz realization |
+|:---|:---|:---:|:---|
+| 0 | substrate, π, d_Col, →_σ, 𝒯, LA | **D** | ℕ⁺; T; **Fix=NF=∅, d_Col≡⊥**; 𝒯_∞ compactified; ≈ orbit-trace |
+| 1 | axiom profile | **D** | **Pure-NWF**; PA-FixNF vacuous; PA-NWF maximal |
+| 2 | aspect × mode | d | Conv=∅, ∞=ℕ⁺; recurrence (cycle) / convergence (→∞) |
+| 3 | fibers | d | orbit tail-classes; ≈ = orbit-trace |
+| 4 | horizons | d | WF empty (Conv=∅); non-uniform substrate ramification; co-horizons by CPD |
+| 5 | classifications | d | WF empty; NWF **C\*** (period≥2); F\*/D\*/E\* empty (no fixpoints) |
+| 6 | abstractions + SC + types | d | CNF∞ = eventual cycle; **SC-4 ⟺ bounded orbit**; **Collatz ⟺ uniform Tier-2 CPD-3** |
+| 7 | observer + AOI | d | parity word / stopping time; AOI = Collatz symbolic dynamics |
+| 8 | objects | d | cycle classes (∪ divergence); Q empty |
+| 9 | higher substrate | d | Reify(Col) = parity FMA; Mixed |
+| 10 | closure | d | Col ⊧ T_CRPT; **faithful embedding Φ_Col**; shortcut A-Iso; FRACTRAN self-application |
+
+**Summary.** The defining data `(ℕ⁺, T, Fix=NF=∅, 𝒯_∞, LA_Col)` makes Col a **Pure-NWF** CRPT instance;
+the universal machinery yields its faithful structure — the empty convergent aspect, the all-persistent
+bulk, the NWF class **C\*** (no fixpoints ⟹ no period-1 ⟹ F\*/D\*/E\* empty), and the eventual-cycle
+canonical form. The load-bearing result is the **faithful embedding** Φ_Col (Col.10.T2). The
+distinctive content: CRPT **locates the open Collatz conjecture** as "Pers is uniformly Tier-2 (SC-4)
+with CPD 3 and attractor [1-2-4]" (Col.6.T2) — the spec complete, the mathematics open. CRPT makes no
+foundational claim — only this faithful embedding.
