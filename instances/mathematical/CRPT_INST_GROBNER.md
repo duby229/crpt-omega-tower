@@ -1,375 +1,386 @@
 # CRPT ω-Tower — Instance: Polynomial Reduction modulo a Gröbner Basis (GB)
 
-**Instance tag:** `GB` · **Category:** mathematical (commutative algebra) · **File:** `instances/mathematical/CRPT_INST_GROBNER.md`
+**Instance tag:** `GB` · **Category:** mathematical (commutative algebra) · **Profiled against** [`CRPT_MODEL_PROFILE.md`](../CRPT_MODEL_PROFILE.md).
 
-Polynomial reduction modulo an ideal, realized as a CRPT instance — a **full ω-tower** in rank/label
-order, CRPT genuinely applied. Labels `GB.r.s.kn` ↔ `Rr.s.kn`; `Source` lines cite the universal
-construct (hyperlinked into `../../CRPT_OMEGA_TOWER_R*.md`). "Model" only at R4. References:
-Buchberger [1965], Cox–Little–O'Shea *Ideals, Varieties, and Algorithms* [2015], Becker–Weispfenning
-[1993].
+A **model specification** for the CRPT ω-Tower: polynomial reduction modulo an ideal, described in
+CRPT's language, abstract and engine-neutral. **§GB.0–GB.1 are the defining data**; **§GB.2–GB.10 are
+the derived structure**. The single claim is a proved **faithful embedding** (§GB.10). Genesis = the
+recursive-projection chain.
 
-> **Headline structure (CRPT applied).** Fix a field k, the polynomial ring R = k[x₁,…,xₙ], a monomial
-> order ≤, an ideal I ⊆ R, and a **Gröbner basis** G of I. The projection is **multivariate
-> division**: ρ_G reduces the largest reducible monomial of a polynomial modulo G. CRPT reads a
-> **pure-WF** instance with *rich* canonical forms: `Fix(ρ_G) = NF` = the **reduced polynomials**,
-> which are exactly the standard-monomial representatives of the quotient ring R/I. The
-> characteristic axiom here is **PA-Conf**: confluence holds **iff G is a Gröbner basis**
-> (Buchberger's criterion). This is the instance where confluence is the hard, defining property
-> (contrast λ→, where confluence is automatic and PA-WN is hard), and where the **scoped-confluence**
-> option (`SC-Orb`) becomes visible for non-Gröbner generating sets.
-
----
-
-## GB.0 — Projection-System Layer
-
-### GB.0.1.D1 — The Reduction Projection System
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.0.1.D1 | `GB-ProjSys` | (𝒰_GB, ρ_G) | **Specialized** | ↪ |
-**Synopsis:** The carrier is the polynomial ring; the projection is top-reduction modulo a fixed Gröbner basis. Every reduction sequence terminates and reaches a unique reduced polynomial — the canonical representative of the polynomial's residue class.
-
-**Source:** Specialized from [`ProjSys` (R0.1.D1)](../../CRPT_OMEGA_TOWER_R0.md); carrier 𝒰_GB := R = k[x₁,…,xₙ], map ρ_G ([GB.1.8.D1](#gb18d1--the-reduction-projection-operator-ρ_g)).
-
-```
-R = k[x₁,…,xₙ] ;  monomial order ≤ (a well-order on monomials, multiplicative) ;
-I ⊆ R ideal ;  G = {g₁,…,g_m} a Gröbner basis of I (LT(G) generates LT(I))
-𝒰_GB := R ;  ρ_G := top-reduction by G (GB.1.8.D1)
-```
-
-### GB.0.1.D2 — Fiber and Observable Equivalence = the Quotient Ring
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.0.1.D2 | `GB-Fiber` | ≃_GB, L_GB(p) | **Specialized** | ↪ |
-**Synopsis:** Two polynomials are observably equivalent iff they have the same normal form modulo G — equivalently, iff they are congruent modulo I. The fiber structure is therefore exactly the quotient ring R/I, and the canonical forms are its standard-monomial basis.
-
-**Source:** Specialized from [`Fiber` (R0.1.D2)](../../CRPT_OMEGA_TOWER_R0.md); the residue identification is Cox–Little–O'Shea §5.3.
-
-```
-p ≃_GB q  :⟺  CNF_G(p) = CNF_G(q)  ⟺  p − q ∈ I       (total: every polynomial reduces, GB.1.2.T1)
-L_GB(p)   := p + I  (the coset)
-```
-The canonical forms NF = { reduced polynomials } form a k-vector-space basis of R/I (the *standard
-monomials* — monomials not divisible by any LT(gᵢ)). So unlike degenerate instances, ≃_GB is **rich**:
-its classes are the elements of R/I.
-
-### GB.0.2.D1 — Aspects: Pure-WF
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.0.2.D1 | `GB-Asp` | Conv_GB, Pers_GB | **Specialized** | ↪ |
-**Synopsis:** Because the monomial order is a well-order, every reduction terminates: the convergent aspect is everything and the persistent aspect is empty. Gröbner reduction is a pure-WF instance with rich canonical forms.
-
-**Source:** Specialized from [`Asp-Strat` (R1.9.D3)](../../CRPT_OMEGA_TOWER_R1.md); pure-WF reduction [`AspOps-PureNative` (R1.9.R2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-Conv_GB = R (every polynomial reduces to NF in finitely many steps, GB.1.2.T1); Pers_GB = ∅.
+> **What GB is, in CRPT terms (derived below).** Fix a field `k`, the ring `R = k[x₁,…,xₙ]`, a monomial
+> order `≤`, an ideal `I`, and a **Gröbner basis** `G` of `I`. The projection is multivariate
+> top-reduction `π_G`. CRPT reads a **Pure-WF** instance with *rich* canonical forms: `Fix = NF` = the
+> **reduced polynomials** (the standard-monomial representatives of `R/I`), and `d_G` is **total and
+> decidable** (the monomial order is a well-order). The **characteristic axiom is PA-Conf**: confluence
+> holds **iff `G` is a Gröbner basis** (Buchberger). This is the instance where *confluence* is the
+> hard, defining property (contrast λ→, where PA-WN is hard), and where the **scoped-confluence**
+> phenomenon (`SC-Orb`) makes Buchberger's algorithm a *confluence completion*. References:
+> Buchberger [1965], Cox–Little–O'Shea [2015], Becker–Weispfenning [1993].
 
 ---
 
-## GB.1 — Substrate, Axioms, Operator, Canonical Form
+## GB.0 — Defining Data (the model's own input)
 
-### GB.1.1.D1 — The Gröbner Substrate
+*Purpose.* The data an implementation supplies: the polynomial ring, top-reduction modulo `G`, the
+(total, decidable) convergence datum, the structural relation, the topology, the local axioms.
+
+### GB Universe
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.1.1.D1 | `GB-Sub` | (R, →_G, →_σ, 𝒯_disc) | **Specialized** | ↪ |
-**Synopsis:** The substrate is the polynomial ring with the top-reduction relation as projection axis, the polynomial-arithmetic/support adjacency as structural axis, and the discrete topology (no persistent orbits).
+| **Definition** | GB.0.D1 | `GB-U` | 𝒰_GB | **Specialized** | ↪ |
+**Synopsis:** The universe is the polynomial ring `R = k[x₁,…,xₙ]` over a field, with a fixed monomial order.
 
-**Source:** Specialized from [`Sub` (R1.1.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** Cox–Little–O'Shea [2015] §2; specialized from the universe `𝒰` of `Sub` (R1.1.D1).
+
+*Specialization Note.* **Basis:** the universe slot of `Sub` (R1.1.D1). **Instantiation:** `𝒰 ↦ R = k[x₁,…,xₙ]`, with a monomial order `≤` (a multiplicative well-order, Dickson's Lemma). **Faithful:** these are exactly the polynomials; the ideal `I` and Gröbner basis `G` parameterize the projection (GB.0.D2).
 
 ```
-p →_G q   :⟺  q = p − (c·x^α)·gᵢ  cancels a monomial of p divisible by LT(gᵢ)   (one reduction)
-p →_σ q   :⟺  p →_G q  ∨  q shares support/arithmetic adjacency with p          (→_G ⊆ →_σ)
-𝒯_disc    := discrete (Pers = ∅, PA-WN_top vacuous)
+R = k[x₁,…,xₙ] ;  monomial order ≤ (well-order) ;  I ⊆ R ideal ;  G Gröbner basis of I (LT(G) gen. LT(I))
+𝒰_GB := R
 ```
 
-### GB.1.8.D1 — The Reduction Projection Operator ρ_G
+### The One-Step Projection π_G (top-reduction)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.1.8.D1 | `GB-ρ` | ρ_G | **Specialized** | ↪ |
-**Synopsis:** ρ_G reduces the ≤-largest reducible monomial of p (the deterministic top-reduction strategy), fixing reduced polynomials. Iterating ρ_G is the multivariate division algorithm; modulo a Gröbner basis it computes the unique normal form.
+| **Definition** | GB.0.D2 | `GB-π` | π_G, →_G, NF | **Specialized** | ↪ |
+**Synopsis:** The projection reduces the ≤-largest reducible monomial modulo `G`: subtract the multiple of a generator that cancels it. Fixed points are the reduced polynomials. Iterating is the multivariate division algorithm.
 
-**Source:** Specialized from [`ρ_M` (R1.8.D1)](../../CRPT_OMEGA_TOWER_R1.md); Cox–Little–O'Shea §2.3 (division), §2.6 (Gröbner).
+**Source:** Cox–Little–O'Shea [2015] §2.3, §2.6; specialized from `ρ_M` (R1.8.D1) / `π` of `ProjSys` (R0.1.D1).
 
 ```
-ρ_G(p) := p − (lc·x^α/LT(gᵢ))·gᵢ   for the ≤-largest monomial of p divisible by some LT(gᵢ)
-ρ_G(p) := p                         if p is reduced (no monomial divisible by any LT(gᵢ))
+p →_G q := q = p − (c·x^α/LT(gᵢ))·gᵢ cancels the ≤-largest monomial of p divisible by some LT(gᵢ)
+NF(→_G) := { reduced polynomials: no monomial divisible by any LT(gᵢ) }
+π_G(p)  := the one-step top-reduction (p reducible) ;  := p (p reduced)
 ```
-**C1–C3.** C1: a reducible p steps (p →_G ρ_G(p)); a reduced p is fixed (and is a normal form). No
-self-loop: a reduction strictly lowers the ≤-leading reducible monomial, so ρ_G(p)=p only when p
-reduced. C2: ρ_G respects ≃_GB (reduction preserves the residue mod I). C3: fixes reduced polys.
-Single-valued (largest reducible monomial unique; quotient determined by ≤). ✓
+**C1–C3.** C1: a reducible `p` steps (strictly lowers the ≤-leading reducible monomial); a reduced `p`
+is fixed/terminal. No self-loop: a reduction strictly decreases the monomial multiset (well-order), so
+`π_G(p)=p` only when reduced. C2: π_G preserves the residue mod `I` (so respects `≃_GB`). C3: fixes
+reduced polys. Single-valued (largest reducible monomial unique; quotient determined by `≤`).
 
-### GB.1.8.D3 — Fixpoints = Reduced Polynomials = Normal Forms
+### The Convergence Datum d_G (total and decidable)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.1.8.D3 | `GB-Fix` | Fix(ρ_G) | **Specialized** | ↪ |
-**Synopsis:** The fixpoints are exactly the reduced polynomials, which are the reduction normal forms; termination (well-order) forbids non-NF self-loops, so PA-FixNF holds outright.
+| **Theorem** | GB.0.D3 | `GB-d` | d_G, Fix(π_G) | **Specialized** | ↪ |
+**Synopsis:** The monomial order is a well-order, so reduction terminates: the convergence datum is total and decidable, and the fixpoints are exactly the reduced polynomials (= normal forms).
 
-**Source:** Specialized from [`Fix` (R1.8.D3)](../../CRPT_OMEGA_TOWER_R1.md) + [`Fix=NF` (R1.8.T2)](../../CRPT_OMEGA_TOWER_R1.md); profiled meaning [`Fix-Profiled` (R1.8.R7)](../../CRPT_OMEGA_TOWER_R1.md).
-
-Fix(ρ_G) = NF(→_G) = { reduced polynomials }.
-
-*Proof.* (⊇) reduced ⇒ fixed ([`NF⊆Fix` R1.8.T1](../../CRPT_OMEGA_TOWER_R1.md)). (⊆) if ρ_G(p)=p and p
-reducible, the reduction strictly decreases the ≤-leading reducible monomial, so ρ_G(p)≠p —
-contradiction; hence p reduced. (No self-loops: the monomial order is a well-order, GB.1.2.T1.) ∎
-
-### GB.1.2.D1 — Gröbner Axiom Profile (Pure-WF, PA-FixNF Global)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.1.2.D1 | `GB-Profile` | Profile(GB) | **Specialized** | ↪ |
-**Synopsis:** Gröbner reduction satisfies the convergent axioms and PA-FixNF globally; the persistent axioms are vacuous (Pers = ∅). The signature feature is that PA-Conf is exactly the Gröbner-basis property.
-
-**Source:** Specialized from [`Ax-Profile` (R1.5.D3)](../../CRPT_OMEGA_TOWER_R1.md), scopes [`Ax-Scope` (R1.5.D1)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from the orbit-termination datum of `ProjSys` (R0.1.D1), `d_M` (R1.10.D2); termination Dickson's Lemma (Cox–Little–O'Shea §2.4).
 
 ```
-Profile(GB) = ( PA-Profile_GB , LA_GB )
-  PA-WN     Global          — termination of division (monomial order well-founded)   (GB.1.2.T1)
-  PA-Conf   Global ⟺ Gröbner — Buchberger: all S-polynomials reduce to 0               (GB.1.2.T2)
-  PA-FixNF  Global          — Fix = reduced = NF (no self-loops)                        (GB.1.8.D3)
-  PA-NWF    Scoped-vacuous  — Pers = ∅ (pure-WF)
-  PA-Prod   Global          — each reduction lowers the leading monomial (observable)
-  PA-Bisim  Global          — ≃-classes (= R/I) with reduction-respecting structure
-  PA-Reach  Scoped-vacuous  — ∞ = ∅
-  PA-WN_top Vacuous         — ∞ = ∅
-  PA-CoInd  theorem(SOL)/LA — νF = ∅ (vacuous)
-LA_GB = { LA-poly , IC_= }   (the ring axioms / reduction rule; polynomial equality as identity)
+Fix(π_G) := { p | π_G(p)=p } = NF(→_G)        (reduced polynomials; = NF — GB.1.T3)
+d_G(p)   := min{ n | π_G^n(p) ∈ Fix } ∈ ℕ      (TOTAL; decidable)
 ```
+*Proof (totality + decidability).* Each →_G step replaces a monomial divisible by some `LT(gᵢ)` by a
+combination of strictly ≤-smaller monomials; the monomial multiset strictly decreases in the
+well-founded multiset order, so reduction terminates from **every** `p` (`d_G` total), and since one
+step is computable, `d_G` is computable (`R/I` is decidable). ∎
 
-### GB.1.2.T1 — PA-WN: Termination of Division
+### Structural Relation and Topology
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.1.2.T1 | `GB-WN` | | **Imported** | ≅ |
-**Synopsis:** Multivariate division terminates: every reduction strictly decreases the leading monomial in a well-order, so no infinite reduction exists and every polynomial reaches a reduced form.
+| **Definition** | GB.0.D4 | `GB-σT` | →_σ, 𝒯_disc | **Specialized** | ↪ |
+**Synopsis:** The structural relation is the polynomial-support/arithmetic adjacency (containing →_G); the topology is discrete (no persistent orbits).
 
-**Source:** Specialized from [PA-WN (R1.2.Ax1)](../../CRPT_OMEGA_TOWER_R1.md); Dickson's Lemma / well-ordering of monomial orders (Cox–Little–O'Shea §2.4).
-
-*Proof.* A monomial order is a well-order on monomials (Dickson's Lemma). Each →_G step replaces a
-monomial m = c·x^α (divisible by some LT(gᵢ)) by a k-combination of strictly ≤-smaller monomials.
-The multiset of monomials of p strictly decreases in the multiset extension of ≤ (a well-order), so
-reduction terminates. Hence PA-WN holds Global; d_G(p) = (number of steps to NF) ∈ ℕ. ∎
-
-### GB.1.2.T2 — PA-Conf: Confluence ⟺ Gröbner (Buchberger)
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.1.2.T2 | `GB-Conf` | | **Imported** | ≅ |
-**Synopsis:** Reduction modulo G is confluent if and only if G is a Gröbner basis — equivalently, iff every S-polynomial reduces to zero (Buchberger's criterion). This is the characteristic axiom: PA-Conf is precisely the Gröbner property, and for a non-Gröbner generating set it fails (normal forms become non-unique).
-
-**Source:** Specialized from [PA-Conf (R1.2.Ax2)](../../CRPT_OMEGA_TOWER_R1.md); Buchberger [1965] (S-polynomial criterion).
-
-→_G is confluent ⟺ G is a Gröbner basis of I ⟺ ∀ i,j: S(gᵢ,gⱼ) →_G* 0.
-
-*Proof.* By Newman's Lemma (GB.1.2.T1 gives termination), confluence ⟺ local confluence. The only
-critical pairs of →_G arise from monomials reducible by two generators, i.e. from S-polynomials
-S(gᵢ,gⱼ) = (lcm/LT(gᵢ))gᵢ − (lcm/LT(gⱼ))gⱼ. Local confluence at such overlaps holds ⟺ each
-S(gᵢ,gⱼ) reduces to 0 (Buchberger's criterion). And "all S-polys → 0" ⟺ "G is a Gröbner basis"
-(LT(G) generates LT(I)). Hence PA-Conf ⟺ Gröbner. ∎
-
-### GB.1.2.R1 — Scoped Confluence for Non-Gröbner Generating Sets
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | GB.1.2.R1 | `GB-ScopedConf` | | **Derived** | ≅∘ |
-**Synopsis:** If the generating set F of I is not a Gröbner basis, global PA-Conf fails — distinct reduction paths give distinct "normal forms" — but reduction along the deterministic ρ_F-orbit is still single-valued, so PA-Conf can be declared Scoped(ρ-orbits) and still supports a well-defined orbit canonical form. Buchberger's algorithm is the completion that restores global confluence.
-
-**Source:** Derived from [`SC-Orb` (R1.5.D5)](../../CRPT_OMEGA_TOWER_R1.md) + [`Scope-Suf` (R1.5.T2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-For non-Gröbner F: →_F is terminating but not confluent (the S-polynomial obstruction GB.1.2.T2),
-so global PA-Conf fails. However ρ_F (the deterministic top-reduction) gives each p a unique
-ρ_F-orbit and hence a unique orbit-normal form; declaring **PA-Conf = Scoped(ρ_F-orbits)** is sound
-([`SC-Orb` R1.5.D5](../../CRPT_OMEGA_TOWER_R1.md)). Buchberger's algorithm completes F to a Gröbner
-basis G, promoting PA-Conf to Global — the CRPT reading of Gröbner-basis computation as
-**confluence completion**. This is the instance where the scoped-vs-global confluence distinction is
-concrete and computational.
-
-### GB.1.5.D2 — Instance-Local Axioms LA_GB
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.1.5.D2 | `GB-LA` | LA_GB | **Specialized** | ↪ |
-**Synopsis:** The local data are the polynomial-reduction rule (the ring structure + the ideal generators) and polynomial equality as identity.
-
-**Source:** Specialized from [`LA_M` (R1.5.D2)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from the `→_σ`, `𝒯` slots of `Sub` (R1.1.D1).
 
 ```
-LA-poly : p →_G p − (c x^α/LT(gᵢ)) gᵢ      IC_= : polynomial equality (coefficient-wise)
+p →_σ q := p →_G q ∨ q shares support/arithmetic adjacency with p      (→_G ⊆ →_σ)
+𝒯_disc  := discrete    (Pers_GB = ∅ ⟹ PA-WN_top vacuous)
 ```
 
-### GB.1.5.D3 — CRPT-Instance Certificate
+### Local Axioms
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.1.5.D3 | `GB-Inst` | | **Specialized** | ↪ |
-**Synopsis:** Gröbner reduction is a CRPT instance: non-trivial, with a consistent witnessed pure-WF profile (PA-Conf via the Gröbner property).
+| **Definition** | GB.0.D5 | `GB-LA` | LA_GB, IC_GB | **Specialized** | ↪ |
+**Synopsis:** The instance-local data: the polynomial-reduction rule (the ring + ideal generators) and polynomial equality as the identity condition.
 
-**Source:** Specialized from [`CRPT-Inst` (R1.5.D4)](../../CRPT_OMEGA_TOWER_R1.md).
+**Source:** specialized from `LA_M` (R1.5.D2), `IC_M-LA_M` (R1.5.R4).
 
-*Proof.* (1) Non-trivial: R ≠ 0. (2) Consistent: GB.1.2.T1/T2 + PA-FixNF (GB.1.8.D3) jointly hold for
-a Gröbner basis G; persistent axioms vacuous. (3) Witness: any standard monomial is a reduced
-fixpoint witnessing the WF aspect. ∎
+```
+GB-reduce : p →_G p − (c x^α/LT(gᵢ)) gᵢ      IC_GB : polynomial equality (coefficient-wise)
+native ≈_GB = ≃_GB = congruence mod I (the quotient-ring equality)
+```
 
-### GB.1.11.T1 — CNF_G: Normal Form modulo I
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.1.11.T1 | `GB-CNF` | CNF_G | **Specialized** | ↪ |
-**Synopsis:** Every polynomial has a unique normal form modulo a Gröbner basis — its canonical representative in R/I, expressed in standard monomials. The canonical-form map is total and its image is a vector-space basis of the quotient ring.
-
-**Source:** Specialized from [`CFix-NM` (R1.11.D1)](../../CRPT_OMEGA_TOWER_R1.md) + [`CNF-Uniq` (R1.11.T2)](../../CRPT_OMEGA_TOWER_R1.md).
-
-CNF_G(p) := ρ_G^{d_G(p)}(p), total (GB.1.2.T1), unique iff G Gröbner (GB.1.2.T2). The map
-p ↦ CNF_G(p) is the k-linear projection R ↠ span(standard monomials) ≅ R/I; membership p ∈ I ⟺
-CNF_G(p) = 0 (the ideal-membership test). ∎
+> **Implementable core (summary of §GB.0).** A model realizes GB by `(R, ≤, I, G, π_G, d_G, →_σ, 𝒯_disc,
+> LA_GB)`. `d_G` total & decidable ⟹ GB is fully in the engine's decidable scope (finite computations).
 
 ---
 
-## GB.2 — Horizons and the Six-Class Partition
+## GB.1 — Axiom Profile (what the defining data satisfies)
 
-### GB.2.1.T1 — H_S and H_I (Kernel d-Uniformity)
+### GB Axiom Profile
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.2.1.T1 | `GB-Horiz` | | **Specialized** | ↪ |
-**Synopsis:** Every reducible polynomial has reduction-siblings (add any ideal element with the right leading term), so H_S = ⊤ off the trivial cases; and the invariant horizon follows the universal kernel d-uniformity law, giving H_I = ⊤ at reduction depth ≥ 2.
+| **Theorem** | GB.1.T1 | `GB-Profile` | Profile(GB) | **Specialized** | ↪ |
+**Synopsis:** GB satisfies the convergent axioms and PA-FixNF globally; persistent axioms are vacuous (∞ = ∅). The signature feature is that PA-Conf is exactly the Gröbner-basis property.
 
-**Source:** Specialized from [`H_S` (R2.1.D1)](../../CRPT_OMEGA_TOWER_R2.md) + [`H_I` (R2.1.D2)](../../CRPT_OMEGA_TOWER_R2.md), decided by [`H_I-Dec` (R2.1.C1)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** `Ax-Profile` (R1.5.D3), scopes `Ax-Scope` (R1.5.D1), `CRPT-Inst` (R1.5.D4).
 
-For p with image y = ρ_G(p): the polynomials reducing to y in one step are { y + (c x^α) gᵢ : monomial
-choices } — generally ≥ 2, so **H_S(p) = ⊤** whenever a reduction exists; and **H_I(p) = ⊤ ⟺ d_G(p) ≥
-2**, by the kernel argument of [`Λ.2.1.T2`](../computational/CRPT_INST_LAMBDA.md): if y is reduced
-(d_G(p) ≤ 1) its kernel contains the depth-0 form y; if y is non-reduced (d_G(p) ≥ 2) all preimages
-share depth d_G(p). ∎
+| axiom | scope | the algebra theorem | proof |
+|:---|:---|:---|:---|
+| PA-WN | Global | termination of division (well-order) | GB.1.T2 |
+| PA-Conf | Global ⟺ Gröbner | Buchberger: all S-polynomials reduce to 0 | GB.1.T3a |
+| PA-FixNF | Global | Fix = reduced = NF (no self-loops) | GB.1.T3 |
+| PA-NWF | Scoped-vacuous | ∞_GB = ∅ (pure-WF) | GB.1.T2 |
+| PA-Prod | Global | each reduction lowers the leading monomial | — |
+| PA-Bisim | Global | ≃-classes (= R/I) reduction-respecting | — |
+| PA-Reach / PA-WN_top / PA-CoInd | vacuous | ∞ = ∅ | GB.1.T2 |
 
-### GB.2.2.T1 — Six-Class Partition (E/B/C)
+**Profile type = Pure-WF.** **CRPT-Inst:** `R≠0`; witnessed (any standard monomial is a reduced
+fixpoint). ∎
+
+### Termination, Confluence-iff-Gröbner, Pure-WF
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.2.2.T1 | `GB-6Part` | | **Specialized** | ↪ |
-**Synopsis:** Reduced polynomials (the standard-monomial representatives) are class E; depth-1 polynomials are B; depth-≥2 are C. A, D, F empty. The class structure mirrors any confluent terminating rewriting system; here class E is canonically the quotient ring R/I.
+| **Theorem** | GB.1.T2 | `GB-WN` | | **Imported** | ≅ |
+**Synopsis:** Division terminates (well-order), so PA-WN holds globally and the persistent aspect is empty.
 
-**Source:** Specialized from [`6-Part` (R2.2.T1)](../../CRPT_OMEGA_TOWER_R2.md); F empty by [`F=∅` (R2.2.T2)](../../CRPT_OMEGA_TOWER_R2.md).
+**Source:** PA-WN (R1.2.Ax1), PA-NWF (R1.2.Ax4); Dickson's Lemma.
 
-| Polynomial | d_G | Q1 (Fix) | H_S | H_I | Class |
+*Proof.* The monomial multiset strictly decreases per step in a well-order ⟹ termination ⟹ every `p`
+reaches a reduced form ⟹ `↓_GB = R`, `∞_GB = ∅`; the persistent axioms are scoped-vacuous. ∎
+
+#### GB.1.T3a — PA-Conf ⟺ Gröbner (Buchberger)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.1.T3a | `GB-Conf` | | **Imported** | ≅ |
+**Synopsis:** Reduction modulo `G` is confluent iff `G` is a Gröbner basis — iff every S-polynomial reduces to 0 (Buchberger's criterion). This is the characteristic axiom: PA-Conf *is* the Gröbner property.
+
+**Source:** PA-Conf (R1.2.Ax2); Buchberger [1965].
+
+*Proof.* Termination (GB.1.T2) + Newman: confluence ⟺ local confluence. The critical pairs of →_G come
+from monomials reducible by two generators — i.e. from S-polynomials `S(gᵢ,gⱼ)`; local confluence at
+each holds ⟺ `S(gᵢ,gⱼ) →_G* 0` (Buchberger), ⟺ `LT(G)` generates `LT(I)` ⟺ `G` is a Gröbner basis.
+Hence PA-Conf ⟺ Gröbner. ∎
+
+#### GB.1.R1 — Scoped Confluence for Non-Gröbner Generating Sets
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | GB.1.R1 | `GB-ScopedConf` | | **Derived** | ≅∘ |
+**Synopsis:** For a non-Gröbner generating set `F`, global PA-Conf fails (normal forms are not unique), but the deterministic π_F gives a unique orbit-normal form, so PA-Conf can be declared Scoped(ρ-orbits). Buchberger's algorithm completes `F` to a Gröbner basis — the CRPT reading of Gröbner computation as *confluence completion*.
+
+**Source:** `SC-Orb` (R1.5.D5), `Scope-Suf` (R1.5.T2).
+
+For non-Gröbner `F`, →_F is terminating but not confluent (the S-polynomial obstruction); declaring
+**PA-Conf = Scoped(π_F-orbits)** is sound (`SC-Orb`). Buchberger completion promotes PA-Conf to Global.
+This is the instance where the scoped-vs-global confluence distinction is concrete and computational. ∎
+
+### PA-FixNF Holds
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.1.T3 | `GB-FixNF` | Fix(π_G)=NF | **Specialized** | ↪ |
+**Synopsis:** Termination forbids non-NF self-loops, so Fix = NF (the reduced polynomials); PA-FixNF holds outright.
+
+**Source:** PA-FixNF (R1.2.Ax3); via GB.1.T2.
+
+*Proof.* If `π_G(p)=p` with `p` reducible, the reduction strictly lowers the leading reducible monomial,
+so `π_G(p)≠p` — contradiction. Hence `p` reduced. So `Fix=NF`. ∎
+
+### Aspect Partition
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.1.T4 | `GB-Asp` | ↓_GB, ∞_GB | **Specialized** | ↪ |
+`↓_GB = R` (everything reduces), `∞_GB = ∅`. GB is **Pure-WF**. **Source:** `Asp-Strat` (R1.9.D3),
+`AspOps-PureNative` (R1.9.R2). ∎
+
+---
+
+## GB.2 — Aspect × Mode (derived)
+
+### Aspects and Modes
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.2.T1 | `GB-AspMode` | | **Specialized** | ↪ |
+**Synopsis:** Convergent = everything; persistent = empty; the only mode is recurrence (reduction terminates at the reduced form), d_G total. No aspect/mode variation — pure-WF.
+
+**Source:** `Asp-Strat` (R1.9.D3), `Mode` (R1.4.D1). ∎
+
+---
+
+## GB.3 — Fibers (derived)
+
+### Fibers = the Quotient Ring R/I
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.3.T1 | `GB-Fiber` | ≃_GB, NFC | **Specialized** | ↪ |
+**Synopsis:** Two polynomials are observably equivalent iff congruent mod I iff they share a reduced normal form — so the fiber structure is exactly the quotient ring R/I, and the canonical forms (the standard monomials) are a k-vector-space basis of R/I. Rich, decidable, countably infinite classes.
+
+**Source:** `Fiber` (R0.1.D2) (total — termination), `CNF=CR` (R1.12.T2); residue identification Cox–Little–O'Shea §5.3.
+
+`p ≃_GB q :⟺ CNF_G(p)=CNF_G(q) :⟺ p−q ∈ I`. The NF set (reduced polys) is a basis of R/I (the
+**standard monomials** — those not divisible by any `LT(gᵢ)`); ≃_GB-classes ↔ elements of R/I. Unlike
+trivial set-theoretic NFC, this is rich. ∎
+
+---
+
+## GB.4 — Horizons (derived)
+
+### H_S, H_I, H_O
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.4.T1 | `GB-Horiz` | H_S, H_I, H_O | **Specialized** | ↪ |
+**Synopsis:** A reducible polynomial has reduction-siblings (add any ideal element with the right leading term), so H_S = ⊤ off the trivial cases; H_I follows kernel d-uniformity (H_I = ⊤ ⟺ d ≥ 2). Co-horizons empty (∞ = ∅).
+
+**Source:** `H_S` (R2.1.D1), `H_I` (R2.1.D2), `H_O` (R2.1.D4); `H_I-Dec` (R2.1.C1).
+
+*Proof.* For `p` with `y=π_G(p)`, the preimages reducing to `y` in one step are `{y + (c x^α)gᵢ}` —
+generically ≥ 2 ⟹ **H_S(p)=⊤** whenever `p` is reducible. **H_I:** `d≤1` ⟹ `y` reduced, kernel mixes
+depth 0 (`y`) and 1 ⟹ H_I=⊥; `d=k≥2` ⟹ `y` non-reduced, preimages depth `k` ⟹ H_I=⊤. **H_O:** `d=1`. ∎
+
+---
+
+## GB.5 — Classifications (derived)
+
+### Six-Class (E = R/I, B, C; NWF empty)
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.5.T1 | `GB-6Class` | | **Specialized** | ↪ |
+**Synopsis:** Reduced polynomials (the standard-monomial representatives = R/I) are class E; depth-1 polynomials B; depth-≥2 C. A, D, F empty; all NWF classes empty (∞ = ∅). Class E *is* the quotient ring.
+
+**Source:** `6-Part` (R2.2.T1), `F=∅` (R2.2.T2); NWF six-class R5 (empty).
+
+| polynomial | d_G | Fix | H_S | H_I | class |
 |:---|:---:|:---:|:---:|:---:|:---:|
 | reduced (∈ R/I rep.) | 0 | ⊤ | ⊤ | ⊥ | **E** |
-| depth-1 | 1 | ⊥ | ⊤ | ⊥ | **B** |
-| depth-≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
+| depth 1 | 1 | ⊥ | ⊤ | ⊥ | **B** |
+| depth ≥2 | ≥2 | ⊥ | ⊤ | ⊤ | **C** |
 
-*Proof.* As GB.2.1.T1 + the universal six-class (Q1=Fix, H_S, H_I); H_S=⊤ off isolated cases empties
-A,D; F empty by F=∅. Class **E = the standard monomials = a basis of R/I** — the canonical-form
-stratum is the quotient ring. The NWF six-class (R5) is empty (Pers = ∅). ∎
-
-*Remark.* A polynomial already reduced with no nontrivial sibling (e.g. in I = (0), every polynomial
-is its own unique form) would be class A/D; for a proper ideal with reductions, H_S=⊤ holds for all
-reducible inputs, so the occupied classes are E, B, C.
+H_S=⊤ off trivial cases empties A,D; F=∅; H_I by GB.4.T1. **Class E = standard monomials = R/I** — the
+canonical-form stratum is the quotient ring. NWF six-class empty. (For the trivial ideal `I=(0)` every
+polynomial is its own unique reduced form with no sibling — class A/D; for a proper ideal with
+reductions, E/B/C are occupied.) ∎
 
 ---
 
-## GB.3 — Observer
+## GB.6 — Abstractions (derived)
 
-### GB.3.1.D1 — The Gröbner Observable Triple
+### Canonical Form mod I; SC/orbit types empty
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.3.1.D1 | `GB-Obs` | (PV_GB, HC_GB, AD_GB) | **Specialized** | ↪ |
-**Synopsis:** The observer reads a polynomial via a discounted reduction-length value, its six-class, and uniformly (all converge) its normal form — the residue in R/I. The observer is complete for the quotient: two polynomials are indistinguishable iff congruent mod I.
+| **Theorem** | GB.6.T1 | `GB-Abs` | CNF_G | **Specialized** | ↪ |
+**Synopsis:** The canonical form is the unique normal form modulo a Gröbner basis — the residue in R/I in standard monomials, total and decidable; ideal membership is `CNF_G(p)=0`. No persistent abstraction (∞ = ∅).
 
-**Source:** Specialized from [`PV-Obs` (R3.1.D2)](../../CRPT_OMEGA_TOWER_R3.md), [`HC-Obs` (R3.1.D3)](../../CRPT_OMEGA_TOWER_R3.md), [`AD-Obs` (R3.1.D4)](../../CRPT_OMEGA_TOWER_R3.md).
+**Source:** `CFix-NM` (R1.11.D1), `CNF-Uniq` (R1.11.T2); persistent layer R2.3/R5 (empty).
+
+`CNF_G(p) := π_G^{d_G(p)}(p)`, total (GB.1.T2), unique iff Gröbner (GB.1.T3a); the k-linear projection
+`R ↠ span(standard monomials) ≅ R/I`; `p ∈ I ⟺ CNF_G(p)=0` (the membership test). CNF∞, SC-1..4, and the
+AP/EP/P orbit types are over `∞_GB=∅`, hence empty. ∎
+
+---
+
+## GB.7 — Observer & Analysis Layer (derived)
+
+### Observer Triple
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Definition** | GB.7.D1 | `GB-Obs` | (PV_GB, HC_GB, AD_GB) | **Specialized** | ↪ |
+**Synopsis:** The observer reads a polynomial by a discounted reduction-length value, its six-class, and its residue in R/I; discernibility is congruence mod I (decidable). The AOI hierarchy is empty (∞ = ∅).
+
+**Source:** `PV/HC/AD-Obs` (R3.1.D2–4), `Disc-Obs` (R3.1.R3); AOI R5.1 (empty).
 
 ```
-PV_{GB,c}(p) := c^{d_G(p)}    HC_GB(p) := class ∈ {E,B,C}    AD_GB(p) := CNF_G(p) ∈ R/I
+PV_{GB,c}(p):=c^{d_G(p)}   HC_GB(p):=class∈{E,B,C}   AD_GB(p):=CNF_G(p)∈R/I
+discernibility: congruence mod I (decidable)   AOI: empty
 ```
-Discernibility ([`Disc-Obs` R3.1.R3](../../CRPT_OMEGA_TOWER_R3.md)) = ≃_GB = congruence mod I: the
-observer computes the quotient ring.
+The observer **computes the quotient ring** — GB's special virtue. ∎
 
 ---
 
-## GB.4 — Instance Algebra and Model Correspondence
+## GB.8 — Objects (derived)
 
-### GB.4.2.T1 — Faithful Embedding; Ideal Operations as Algebra
+### The Quotient Ring as Objects
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.4.2.T1 | `GB-Emb` | | **Specialized** | ↪ |
-**Synopsis:** Gröbner reduction instantiates the universal framework as a faithful embedding, and the instance-algebra operations realize ideal operations: intersection of instances ↔ ideal sum/intersection, product ↔ product rings, quotient ↔ further quotient by a larger ideal.
+| **Definition** | GB.8.D1 | `GB-Obj` | Q_GB, Sem(GB) | **Specialized** | ↪ |
+**Synopsis:** The reduced-polynomial classes become the objects — the quotient ring R/I (with its k-vector-space basis of standard monomials). The variety V(I) is the geometric dual. No persistent object layer.
 
-**Source:** Specialized from [`Inst-Emb` (R4.2.D4)](../../CRPT_OMEGA_TOWER_R4.md); instance algebra [`CRPT-Inst-18` (R4.1.D1)](../../CRPT_OMEGA_TOWER_R4.md).
+**Source:** `Ab-Quot-28` (R6.5.D1), `Sem` (R2.3.D9); R/I and V(I) Cox–Little–O'Shea §5,§4.
 
-The universal vocabulary maps ρ ↦ ρ_G, Fix ↦ reduced polys, ≃ ↦ congruence mod I faithfully (↪).
-Ideal containment I ⊆ J induces a CRPT homomorphism R/I ↠ R/J (a quotient/collapse), so the lattice
-of ideals embeds into the instance algebra — Gröbner instances form a sub-poset of `Inst_CRPT`
-mirroring the ideal lattice.
-
-### GB.4.3.T1 — Model Correspondence: GB ⊧ T_CRPT
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.4.3.T1 | `GB-Model` | | **Specialized** | ↪ |
-**Synopsis:** Gröbner reduction is a model of the CRPT theory under its pure-WF profile; here only is it called a model. It is the algebraic pure-WF model whose canonical-form stratum is a quotient ring.
-
-**Source:** Specialized from [`Mod-Corr` (R4.3.T1)](../../CRPT_OMEGA_TOWER_R4.md) over [`Σ_CRPT` (R4.3.D10)](../../CRPT_OMEGA_TOWER_R4.md).
-
-*Proof.* GB.1.5.D3 + Mod-Corr: the Σ_CRPT-structure on R satisfies the convergent axioms globally
-(PA-Conf via Gröbner) and persistent axioms vacuously. Hence GB ⊧ T_CRPT, a pure-WF model. ∎
+`Q_GB := R/≃_GB = R/I` (the quotient ring); `Sem(GB)=Q_GB` (`Q∞=∅`). The objects carry the algebra of
+R/I; `V(I)` (the affine variety) is the geometric dual via the Nullstellensatz. ∎
 
 ---
 
-## GB.5 — Persistent Invariants (Empty)
+## GB.9 — Higher Substrate (derived)
 
-### GB.5.1.R1 — The Persistent Rank Is Unoccupied
+### Reify(GB)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | GB.5.1.R1 | `GB-NoPers` | | **Derived** | ≅∘ |
-**Synopsis:** Termination makes the persistent aspect empty, so the entire R5 layer (AOI, NWF classes, CPD, tiers) is vacuous for Gröbner reduction — recorded, not omitted.
+| **Theorem** | GB.9.T1 | `GB-Reify` | Reify(GB), Collapse(GB) | **Specialized** | ↪ |
+**Synopsis:** Reifying GB builds the free monoidal algebra over the standard monomials; Collapse(GB) is the discrete instance R/I. As pure-WF, GB sits at the reflector base.
 
-**Source:** Derived from GB.0.2.D1 (Pers = ∅) + R5.
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
 
-AOI_GB, CNF∞_GB, CPD_GB, and all NWF classes are defined over Pers_GB = ∅, hence empty. This is the
-pure-WF signature: the persistent machinery is present and classifies nothing.
+`Reify(GB)=FMA(Q_GB)` over the standard monomials; `Collapse(GB)` discrete on R/I; `η_{GB}` iso onto
+R/I — GB at the pure-WF base. ∎
 
 ---
 
-## GB.6 — Reify Tower
+## GB.10 — Closure (derived)
 
-### GB.6.5.D2 — Reify(GB)
+### GB ⊧ T_CRPT
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | GB.6.5.D2 | `GB-Reify` | Reify(GB) | **Specialized** | ↪ |
-**Synopsis:** Reifying Gröbner reduction builds the free monoidal algebra over the standard monomials (the canonical observables); Collapse(GB) is the discrete instance R/I. As a pure-WF instance, GB already sits at the reflector base of the tower.
+| **Theorem** | GB.10.T1 | `GB-Model` | | **Specialized** | ↪ |
+By GB.1.T1, GB is a CRPT instance with a consistent witnessed Pure-WF profile; by Mod-Corr it is a
+scope-aware model of `T_CRPT`. Hence **GB ⊧ T_CRPT**, the algebraic pure-WF model whose canonical-form
+stratum is a quotient ring. **Source:** `Mod-Corr` (R4.3.T1), `Σ_CRPT` (R4.3.D10). ∎
 
-**Source:** Specialized from [`Reify-Def` (R6.5.D2)](../../CRPT_OMEGA_TOWER_R6.md) + [`FMA` (R6.4.D1)](../../CRPT_OMEGA_TOWER_R6.md); [`Reify⊣Coll` (R6.2.T4)](../../CRPT_OMEGA_TOWER_R6.md).
+### GB as a Faithful Embedding
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.10.T2 | `GB-Faithful` | Φ_GB | **Novel** | ∅ |
+**Synopsis:** The CRPT embedding of GB is faithful: Φ_GB (identity on R) is injective, structure-preserving, and structure-reflecting — the CRPT-derived constructs coincide with the classical algebra notions (reduced form, R/I, ideal membership), and reflect exactly the congruence-mod-I structure. On ↓ (= all of R) it is a saturated isomorphism.
 
-Reify(GB) = FMA over Q_GB = standard monomials. Collapse(GB) is discrete on R/I (each residue a
-normal form). η_{GB} is an iso onto R/I — GB is at the pure-WF base ([`Collapse` R6.1](../../CRPT_OMEGA_TOWER_R6.md)).
+**Source:** `Inst-Emb` (R4.2.D4), `Iso-Sat` (R4.2.T7), Sameness `Fiber-Unif` (Rω.8.T3); facts GB.1–GB.6.
+
+*Novelty Note.* **Basis (credited):** `Inst-Emb` (R4.2.D4) + GB.1–GB.6. **New:** the faithful-embedding theorem for GB. **Why it does not follow:** `Inst-Emb` is abstract; that *this* embedding is faithful is proved from the algebra.
+
+*Proof.* Φ_GB is identity on `R` (injective). **Preserving (dictionary):** π-orbit = top-reduction;
+`Fix`=NF=reduced; `CNF`=normal form mod G; `≃`=`≈`=congruence mod I; `↓`=R, `∞`=∅; fibers = R/I-classes
+— definitional/cited, and GB⊧T_CRPT (GB.10.T1). **Reflecting:** distinct residues in R/I ⟹ distinct
+fibers (CNF injective on R/I), and congruence-mod-I is exactly ≃_GB by definition — no structure lost.
+Hence Φ_GB faithful (Sameness ↪); since `↓_GB=R`, a **saturated isomorphism** onto the (whole)
+convergent structure (`Iso-Sat`). *Relativity:* faithful relative to the monomial order `≤` and the
+Gröbner basis (a different `≤` gives a different reduced form / faithful embedding — the standard "term
+order" choice). ∎
+
+### Instance Algebra and Self-Application
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | GB.10.T3 | `GB-Self` | | **Specialized** | ↪ |
+**Synopsis:** The lattice of ideals embeds into the instance algebra (I ⊆ J induces R/I ↠ R/J, a collapse); GB self-applies through substitution endomorphisms and elimination (reduction in R[y]/J restricts to reduction in R), giving self-similar copies. Full Gödel-style self-encoding is external.
+
+**Source:** algebra R4.1/R4.2; `Inst-Emb` (R4.2.D4); elimination Cox–Little–O'Shea §3.
+
+**Algebra:** `I ⊆ J` ⟹ a CRPT homomorphism `R/I ↠ R/J` (quotient/collapse), so the ideal lattice
+embeds into `Inst_CRPT`. **Self-application:** substitution endomorphisms `φ: x_i ↦ p_i` form a monoid
+acting on GB, and an elimination order makes `R[y₁,…,y_r] ↠ R` a CRPT homomorphism carrying the larger
+Gröbner instance onto the smaller — a self-similar embedding (Sameness ↪). Richer self-reference
+(encoding Buchberger as a polynomial datum) is external. ∎
 
 ---
 
-## GB.ω — Self-Application (via Substitution / Elimination)
+## GB — Model-Profile Coverage (audit map)
 
-### GB.ω.1.T1 — Self-Application by Substitution Functoriality
-| Type | Label | Tag | Notation | Status | Sameness |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.ω.1.T1 | `GB-Self` | | **Specialized** | ↪ |
-**Synopsis:** Polynomial reduction self-applies through the substitution endomorphisms of R and through elimination: reduction in R[y]/J restricts (by an elimination order) to reduction in R, so the Gröbner instance contains scaled copies of itself. Full Gödel-style self-encoding is external; the internal self-application is the substitution/elimination structure, completely characterized here.
+| § | dimension | D/d | GB realization |
+|:---|:---|:---:|:---|
+| 0 | substrate, π, d_G, →_σ, 𝒯, LA | **D** | R=k[x⃗]; π_G top-reduction; **d_G total & decidable**; 𝒯_disc; ≈=≃=mod I |
+| 1 | axiom profile | **D** | **Pure-WF**; **PA-Conf ⟺ Gröbner (Buchberger)**; scoped confluence (GB.1.R1) |
+| 2 | aspect × mode | d | ↓ = R, ∞ = ∅; recurrence only |
+| 3 | fibers | d | **R/I** (standard monomials); rich, decidable |
+| 4 | horizons | d | H_S=⊤; H_I=⊤⟺d≥2 |
+| 5 | classifications | d | WF **E = R/I**, B, C; NWF empty |
+| 6 | abstractions + SC + types | d | CNF = normal form mod G (total, decidable); membership = CNF=0; SC/types empty |
+| 7 | observer + AOI | d | (PV,HC,AD) — **computes R/I**; AOI empty |
+| 8 | objects | d | R/I (+ variety V(I)); Q∞ empty |
+| 9 | higher substrate | d | Reify(GB)=FMA(standard monomials); pure-WF base |
+| 10 | closure | d | GB ⊧ T_CRPT; **faithful embedding Φ_GB (iso/saturated)**; ideal lattice; elimination self-similarity |
 
-**Source:** Specialized from [`Self-Model` (Rω.1.T1)](../../CRPT_OMEGA_TOWER_Rω.md); elimination theory Cox–Little–O'Shea §3.
-
-Substitution endomorphisms φ: R → R (x_i ↦ p_i) form a monoid acting on the instance, and an
-**elimination order** makes the projection R[y₁,…,y_r] ↠ R (eliminate the y's) a CRPT homomorphism
-carrying the larger Gröbner instance onto the smaller — a self-similar embedding of GB into GB
-(Sameness ↪, [`Inst-Emb` R4.2.D4](../../CRPT_OMEGA_TOWER_R4.md)). This realizes the Rω layer
-internally as the elimination/substitution self-structure; richer self-reference (encoding
-Buchberger's algorithm as a polynomial datum) is carried out in an external metatheory and is not
-needed for the self-application certificate. ∎
-
----
-
-## GB — Rank Coverage
-
-| Rank | Instantiated | Vacuous / Inherited |
-|:---|:---|:---|
-| **R0** | GB.0.1.D1 ProjSys · GB.0.1.D2 Fiber (= R/I) · GB.0.2.D1 aspects (pure-WF) | horizon locus = R2 kernel; HV-duality (→_G / support); SOL-1 (→_G\* closure); **Finite-Collapse N/A** (R infinite) |
-| **R1** | GB.1.1.D1 Sub · GB.1.8.D1/D3 ρ_G/Fix · GB.1.2.D1 profile · GB.1.2.T1/T2 + R1.2.R1 scoped · GB.1.5.D2/D3 · GB.1.11.T1 CNF | d_G inline (R1.10); aspect operators degenerate (R1.9.R2); minimality inherited (R1.6) |
-| **R2** | GB.2.1.T1 H_S/H_I · GB.2.2.T1 six-class (E = R/I) | persistent CNF∞ (R2.3) **empty** |
-| **R3** | GB.3.1.D1 observer (computes R/I) | CPD empty; coinduction degenerate |
-| **R4** | GB.4.2.T1 Inst-Emb (ideal lattice) · GB.4.3.T1 Mod-Corr | algebra/category membership inherited |
-| **R5** | GB.5.1.R1 (rank provably empty) | AOI / NWF / tiers empty |
-| **R6** | GB.6.5.D2 Reify/Collapse (WF base) | FMA + adjunction inherited |
-| **Rω** | GB.ω.1.T1 self-application (substitution/elimination, proved) | — |
-
-## GB — Summary
-
-**Profile:** pure-WF; convergent axioms + **PA-FixNF Global**; **PA-Conf ⟺ Gröbner basis**
-(Buchberger) — the characteristic axiom; persistent axioms vacuous. **Aspects:** Conv = R, Pers = ∅.
-**Occupied classes:** E (= standard monomials = R/I), B, C. **Canonical form:** CNF_G total, image =
-the quotient ring R/I. **Distinctive CRPT content:** confluence is the hard/defining axiom (not PA-WN),
-and the **scoped-confluence** option (GB.1.2.R1) makes Buchberger's algorithm a *confluence
-completion* — phenomena the functional/dynamical instances do not exhibit.
+**Summary.** The defining data `(R, ≤, I, G, π_G, d_G total+decidable, 𝒯_disc, LA_GB)` makes GB a
+**Pure-WF** CRPT instance; the universal machinery yields its faithful structure — the convergent
+six-class with **E = the quotient ring R/I**, the persistent half **provably empty**, and the
+canonical form computing residues (`p∈I ⟺ CNF_G(p)=0`). The load-bearing result is the **faithful
+embedding** Φ_GB (GB.10.T2), a saturated isomorphism. The distinctive CRPT content: **PA-Conf is the
+characteristic axiom** (= Gröbner basis), and the **scoped-confluence** option (GB.1.R1) makes
+Buchberger's algorithm a *confluence completion* — phenomena no functional/dynamical instance exhibits.
+CRPT makes no foundational claim — only this faithful embedding.
