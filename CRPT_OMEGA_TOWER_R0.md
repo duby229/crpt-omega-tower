@@ -875,16 +875,18 @@ SOL boundary is detected precisely by H_I^π.*
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.7.T1 | `SOL-Nec-U` | | **Novel** | ∅ |
-**Synopsis:** SOL necessity (universal): any theory of a projection system that expresses all π-observable properties and names the within-fiber →_σ-structure at an H_I^π-positive fixpoint must use second-order logic — first-order logic cannot capture it.
+**Synopsis:** SOL necessity (universal): any theory of a projection system that expresses all π-observable properties and names the within-fiber →_σ-structure at an H_I^π-positive element (necessarily a non-fixpoint — H_I^π is ⊥ on Fix(π) by `Bool-Strat` R0.4.T1) must use second-order logic — first-order logic cannot capture it.
 
 **Source:** CRPT, building on Immerman [1986] (transitive closure inexpressible in FOL); Fagin et al. [1995] *Reasoning About Knowledge*; Milner [1980]; Park [1981]; the identification of exactly two primitive SOL sources is CRPT-original.
 
-*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** SOL necessity (universal): any theory of a projection system that expresses all π-observable properties and names the within-fiber →_σ-structure at an H_I^π-positive fixpoint must use second-order logic — first-order logic cannot capture it. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** the imported foundations cited above. **New:** SOL necessity (universal): any theory of a projection system that expresses all π-observable properties and names the within-fiber →_σ-structure at an H_I^π-positive element (necessarily a non-fixpoint — H_I^π is ⊥ on Fix(π) by `Bool-Strat` R0.4.T1) must use second-order logic — first-order logic cannot capture it. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *Let Π = (𝒰, π, →_σ) be any projection system. If T(Π) is a formal theory of Π
 that (a) can express all π-observable properties and (b) can name the →_σ-interior
-structure of fibers L_π(y) for some y ∈ Fix(π) with H_I^π(y) = ⊤, then T(Π)
-requires second-order logic. The SOL arises from exactly two primitive sources:*
+structure of the kernel ker_π(x) for some x with H_I^π(x) = ⊤ — a Class C element,
+necessarily x ∉ Fix(π), since H_I^π is ⊥ on Fix(π) (`Bool-Strat` R0.4.T1: a fixpoint's
+one-step kernel is never d_π-uniform) — then T(Π) requires second-order logic. The SOL
+arises from exactly two primitive sources:*
 
 ```
 Source 1 (Reduction closure):   the reflexive-transitive closure π* and the
@@ -908,11 +910,11 @@ quantification over ℕ — an ω-complete statement, not FO-expressible on inst
 where the realization of ℕ is non-standard.
 
 Source 2: The witness ∃σ : ℕ → 𝒰 for x ∈ Pers(π) is a second-order existential
-(quantifying over functions). The condition H_I^π(y) = ⊤ requires quantifying
-over all elements of L_π(y) and asserting their sig_π-equality — the →_σ-based
-bisimilarity computation, which is the greatest fixed-point of a monotone operator
-(Milner [1980]; Park [1981]), hence SOL by the Knaster-Tarski theorem applied to
-𝒫(𝒰 × 𝒰).
+(quantifying over functions). The condition H_I^π(x) = ⊤ requires quantifying
+over all elements of the kernel ker_π(x) and asserting their sig_π-equality — the
+→_σ-based bisimilarity computation, which is the greatest fixed-point of a monotone
+operator (Milner [1980]; Park [1981]), hence SOL by the Knaster-Tarski theorem applied
+to 𝒫(𝒰 × 𝒰).
 
 **Scope of Completeness:** The two sources are complete for SOL that arises from **theories
 that quantify over the projection-system structural components: π, the structural relation, Conv(π), Pers(π),
