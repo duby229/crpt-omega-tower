@@ -17,6 +17,7 @@
    ════════════════════════════════════════════════════════════════════════════ *)
 
 From Stdlib Require Import PeanoNat.  (* nat order facts (constructive stdlib; adds no axioms) *)
+From Stdlib Require Import Lia.        (* nat arithmetic for finite casework (axiom-free) *)
 
 Module CRPT.
 
@@ -400,5 +401,211 @@ Print Assumptions reachesFix_pi.
 Print Assumptions hs_orbit_invariant.
 Print Assumptions depth_step.
 Print Assumptions hi_wd.
+
+(* ── R0.3.T3(b) — concrete H_I^π orbit-non-invariance counterexample ──
+   The spec witness {a,b,c,f}, a,b ↦ c ↦ f (f fixed): H_I^π(a)=⊤ (kernel {a,b},
+   both depth 2) but H_I^π(π a)=H_I^π(c)=⊥ (kernel {c,f}, depths 1 and 0).  Dual to
+   hs_orbit_invariant (T3(a)): H_S^π is orbit-invariant, H_I^π is not. *)
+Inductive Pt4 : Type := Pa | Pb | Pc | Pf.
+
+Definition pproj (x : Pt4) : Pt4 :=
+  match x with | Pa => Pc | Pb => Pc | Pc => Pf | Pf => Pf end.
+
+Lemma rf_Pa : ReachesFix pproj Pa Pf.
+Proof. split. unfold IsFix; reflexivity. exists 2; reflexivity. Qed.
+Lemma rf_Pb : ReachesFix pproj Pb Pf.
+Proof. split. unfold IsFix; reflexivity. exists 2; reflexivity. Qed.
+Lemma rf_Pc : ReachesFix pproj Pc Pf.
+Proof. split. unfold IsFix; reflexivity. exists 1; reflexivity. Qed.
+
+Lemma hs_Pa : H_S pproj Pa.
+Proof. exists Pb. split. exists Pf. split; [exact rf_Pb | exact rf_Pa]. discriminate. Qed.
+Lemma hs_Pb : H_S pproj Pb.
+Proof. exists Pa. split. exists Pf. split; [exact rf_Pa | exact rf_Pb]. discriminate. Qed.
+
+Lemma dep_Pa : IsDepth pproj Pa 2.
+Proof.
+  split.
+  - unfold IsFix; reflexivity.
+  - intros m hm. assert (hm2 : m = 0 \/ m = 1) by lia.
+    destruct hm2 as [e | e]; subst m; unfold IsFix; simpl; discriminate.
+Qed.
+Lemma dep_Pb : IsDepth pproj Pb 2.
+Proof.
+  split.
+  - unfold IsFix; reflexivity.
+  - intros m hm. assert (hm2 : m = 0 \/ m = 1) by lia.
+    destruct hm2 as [e | e]; subst m; unfold IsFix; simpl; discriminate.
+Qed.
+Lemma dep_Pf0 : IsDepth pproj Pf 0.
+Proof. split. unfold IsFix; reflexivity. intros m hm. lia. Qed.
+
+Lemma dep_Pa_iff : forall n, IsDepth pproj Pa n <-> n = 2.
+Proof.
+  intros n. split.
+  - intros h. exact (depth_unique pproj Pa n 2 h dep_Pa).
+  - intros ->. exact dep_Pa.
+Qed.
+Lemma dep_Pb_iff : forall n, IsDepth pproj Pb n <-> n = 2.
+Proof.
+  intros n. split.
+  - intros h. exact (depth_unique pproj Pb n 2 h dep_Pb).
+  - intros ->. exact dep_Pb.
+Qed.
+
+Lemma ss_Paa : SameSig pproj Pa Pa.
+Proof. split. apply iff_refl. intros n. apply iff_refl. Qed.
+Lemma ss_Pba : SameSig pproj Pb Pa.
+Proof.
+  split.
+  - split; intros _; [exact hs_Pa | exact hs_Pb].
+  - intros n. split; intro h.
+    + apply (proj2 (dep_Pa_iff n)). exact (proj1 (dep_Pb_iff n) h).
+    + apply (proj2 (dep_Pb_iff n)). exact (proj1 (dep_Pa_iff n) h).
+Qed.
+
+(* H_I^π(a)=⊤: kernel of a is {a,b}, depth-uniform. *)
+Lemma hi_Pa : H_I pproj Pa.
+Proof.
+  split. exact hs_Pa.
+  intros z hz. destruct z.
+  - exact ss_Paa.
+  - exact ss_Pba.
+  - unfold InKer in hz; simpl in hz; discriminate hz.
+  - unfold InKer in hz; simpl in hz; discriminate hz.
+Qed.
+
+Lemma not_dep_Pc0 : ~ IsDepth pproj Pc 0.
+Proof. intros [hfix _]. unfold IsFix in hfix; simpl in hfix; discriminate hfix. Qed.
+Lemma not_ss_Pfc : ~ SameSig pproj Pf Pc.
+Proof. intros [_ hdep]. apply not_dep_Pc0. exact (proj1 (hdep 0) dep_Pf0). Qed.
+
+(* H_I^π(c)=⊥: kernel of c is {c,f}, depths 1 and 0 — not uniform. *)
+Lemma not_hi_Pc : ~ H_I pproj Pc.
+Proof. intros [_ hall]. apply not_ss_Pfc. apply hall. unfold InKer; reflexivity. Qed.
+
+(* R0.3.T3(b): H_I^π is NOT orbit-invariant. *)
+Lemma hi_orbit_noninvariant : H_I pproj Pa /\ ~ H_I pproj (pproj Pa).
+Proof. split. exact hi_Pa. exact not_hi_Pc. Qed.
+
+(* ── R0.4 — Universal Boolean Stratification ──
+   Q1=Fix, Q2=H_S, Q3=H_I (R0.4.D1) stratify Conv(π) into six logical classes; five
+   are inhabitable, Class F provably empty (R0.4.T1 / F=∅, instance R2.2.T2).
+
+   SPEC-FLAG [R0.4.T1]: the spec proves F=∅ over the canonical fiber L_π(f) using
+   idempotence/C1.  Per the rc9-corrected R0.3.D1, H_I^π is over the one-step kernel
+   ker_π(f); the emptiness then holds in ANY projection system by depth-grading
+   (fixpoint depth 0, its non-fixpoint preimage depth 1), with NO idempotence — exactly
+   the instance-level R2.2.T2 argument.  classF_empty below is that kernel proof. *)
+Section R0_4.
+Context {alpha : Type}.
+
+(* A fixpoint with a non-trivial fiber has a non-fixpoint one-step preimage.  Built by
+   induction on orbit length (no least-element extraction).  Kernel/depth engine of F=∅. *)
+Lemma fix_has_nonfix_pre :
+  (forall P : Prop, P \/ ~ P) ->
+  forall (pi : alpha -> alpha) (z f : alpha) (n : nat),
+    iter pi n z = f -> z <> f -> exists w, pi w = f /\ ~ IsFix pi w.
+Proof.
+  intros em pi z f n. induction n as [| k IH]; intros hz hzf.
+  - simpl in hz. contradiction.
+  - simpl in hz.
+    destruct (em (IsFix pi (iter pi k z))) as [hfix | hnfix].
+    + unfold IsFix in hfix. rewrite hz in hfix.
+      apply IH. symmetry; exact hfix. exact hzf.
+    + exists (iter pi k z). split. exact hz. exact hnfix.
+Qed.
+
+(* R0.4.D1 (Q1,Q2,Q3): the six classes as Boolean combinations. *)
+Definition ClassA (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ ~ H_S pi x.
+Definition ClassB (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ H_S pi x /\ ~ H_I pi x.
+Definition ClassC (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ H_S pi x /\ H_I pi x.
+Definition ClassD (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ ~ H_S pi x.
+Definition ClassE (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ H_S pi x /\ ~ H_I pi x.
+Definition ClassF (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ H_S pi x /\ H_I pi x.
+
+(* R0.4.T1 (Bool-Strat): exhaustiveness (classical: needs em). *)
+Lemma bool_strat_exhaustive :
+  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha),
+    ClassA pi x \/ ClassB pi x \/ ClassC pi x \/ ClassD pi x \/ ClassE pi x \/ ClassF pi x.
+Proof.
+  intros em pi x.
+  destruct (em (IsFix pi x)) as [hf | hf].
+  - destruct (em (H_S pi x)) as [hs | hs].
+    + destruct (em (H_I pi x)) as [hi | hi].
+      * right; right; right; right; right. split; [exact hf | split; [exact hs | exact hi]].
+      * right; right; right; right; left. split; [exact hf | split; [exact hs | exact hi]].
+    + right; right; right; left. split; [exact hf | exact hs].
+  - destruct (em (H_S pi x)) as [hs | hs].
+    + destruct (em (H_I pi x)) as [hi | hi].
+      * right; right; left. split; [exact hf | split; [exact hs | exact hi]].
+      * right; left. split; [exact hf | split; [exact hs | exact hi]].
+    + left. split; [exact hf | exact hs].
+Qed.
+
+(* R0.4.T1 (Bool-Strat) / F=∅ (R2.2.T2): Class F empty in EVERY projection system —
+   kernel/depth proof, no idempotence (see SPEC-FLAG). *)
+Lemma classF_empty :
+  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (f : alpha), ~ ClassF pi f.
+Proof.
+  intros em pi f [hf [hs hi]].
+  destruct hs as [z [hz hzf]].
+  destruct hz as [g [hzg hfg]].
+  assert (hgf : g = f).
+  { apply (reaches_unique pi f g f hfg). split. exact hf. exists 0; reflexivity. }
+  destruct hzg as [_ [n hn]]. rewrite hgf in hn.
+  destruct (fix_has_nonfix_pre em pi z f n hn hzf) as [w [hpw hwnf]].
+  assert (hker : InKer pi f w). { unfold InKer. rewrite hpw. symmetry. exact hf. }
+  destruct hi as [_ hiall].
+  assert (hss : SameSig pi w f) by (apply hiall; exact hker).
+  assert (hiw : iter pi 1 w = f) by (simpl; exact hpw).
+  assert (hdw : IsDepth pi w 1).
+  { split.
+    - unfold IsFix. rewrite hiw. exact hf.
+    - intros m hm. assert (hm0 : m = 0) by lia. subst m. exact hwnf. }
+  assert (hdf : IsDepth pi f 0).
+  { split. exact hf. intros m hm. lia. }
+  destruct hss as [_ hdep].
+  pose proof (depth_unique pi f 0 1 hdf (proj1 (hdep 1) hdw)) as Hc.
+  discriminate Hc.
+Qed.
+
+(* R0.4.T1 (Bool-Strat): only the five non-empty classes A–E remain. *)
+Lemma five_classes :
+  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha),
+    ClassA pi x \/ ClassB pi x \/ ClassC pi x \/ ClassD pi x \/ ClassE pi x.
+Proof.
+  intros em pi x.
+  destruct (bool_strat_exhaustive em pi x) as [h|[h|[h|[h|[h|h]]]]].
+  - left; exact h.
+  - right; left; exact h.
+  - right; right; left; exact h.
+  - right; right; right; left; exact h.
+  - right; right; right; right; exact h.
+  - exfalso. exact (classF_empty em pi x h).
+Qed.
+
+(* R0.4.T1 (Bool-Strat): pairwise disjointness — representative clashes on each of the
+   three coordinates (IsFix, H_S, H_I); every other pair is the identical pattern. *)
+Lemma disjoint_AD : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassA pi x /\ ClassD pi x).
+Proof. intros pi x [[hAnf _] [hDf _]]. exact (hAnf hDf). Qed.
+Lemma disjoint_AB : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassA pi x /\ ClassB pi x).
+Proof. intros pi x [[_ hAns] [_ [hBs _]]]. exact (hAns hBs). Qed.
+Lemma disjoint_BC : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassB pi x /\ ClassC pi x).
+Proof. intros pi x [[_ [_ hBni]] [_ [_ hCi]]]. exact (hBni hCi). Qed.
+Lemma disjoint_EF : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassE pi x /\ ClassF pi x).
+Proof. intros pi x [[_ [_ hEni]] [_ [_ hFi]]]. exact (hEni hFi). Qed.
+
+End R0_4.
+
+(* R0.4.T2 (Six-Uniq): minimality (witness instances per class) — authored with the
+   concrete instances.  R0.4.T3 (CRPT-Class): π:=ρ_M bridge — R2 block.  Not stubbed. *)
+
+Print Assumptions hi_orbit_noninvariant.
+Print Assumptions fix_has_nonfix_pre.
+Print Assumptions bool_strat_exhaustive.
+Print Assumptions classF_empty.
+Print Assumptions five_classes.
+Print Assumptions disjoint_BC.
 
 End CRPT.

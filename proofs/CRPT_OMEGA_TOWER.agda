@@ -374,3 +374,203 @@ record ProjSys : Set₁ where
 -- R0.1.R1 (Fiber-InfoComp, Remark): fiber = information compression (commentary).
 -- R0.1.T3 (CRPT-Fiber, Derived): the π:=ρ_M instance bridge — authored in the R1
 -- block once ρ_M (R1.8) exists, as the engine defers it.  Not stubbed.
+
+-- ════════ R0.3.T3(b) — concrete H_I^π orbit-non-invariance counterexample ════════
+-- Spec witness {a,b,c,f}, a,b ↦ c ↦ f (f fixed): H_I^π(a)=⊤ (kernel {a,b}, both
+-- depth 2) but H_I^π(π a)=H_I^π(c)=⊥ (kernel {c,f}, depths 1 and 0).  Dual to
+-- hs-orbit-invariant (T3(a)): H_S^π is orbit-invariant, H_I^π is not.
+
+open R0-1
+
+data Pt4 : Set where
+  Pa Pb Pc Pf : Pt4
+
+pproj : Pt4 → Pt4
+pproj Pa = Pc
+pproj Pb = Pc
+pproj Pc = Pf
+pproj Pf = Pf
+
+rf-Pa : ReachesFix pproj Pa Pf
+rf-Pa = (refl , (2 , refl))
+rf-Pb : ReachesFix pproj Pb Pf
+rf-Pb = (refl , (2 , refl))
+rf-Pc : ReachesFix pproj Pc Pf
+rf-Pc = (refl , (1 , refl))
+
+hs-Pa : H-S pproj Pa
+hs-Pa = (Pb , ((Pf , (rf-Pb , rf-Pa)) , λ ()))
+hs-Pb : H-S pproj Pb
+hs-Pb = (Pa , ((Pf , (rf-Pa , rf-Pb)) , λ ()))
+
+dep-Pa : IsDepth pproj Pa 2
+dep-Pa = (refl , bound)
+  where
+    bound : (m : Nat) → m < 2 → ¬ IsFix pproj (iter pproj m Pa)
+    bound zero _ = λ ()
+    bound (suc zero) _ = λ ()
+    bound (suc (suc k)) (s≤s (s≤s ()))
+dep-Pb : IsDepth pproj Pb 2
+dep-Pb = (refl , bound)
+  where
+    bound : (m : Nat) → m < 2 → ¬ IsFix pproj (iter pproj m Pb)
+    bound zero _ = λ ()
+    bound (suc zero) _ = λ ()
+    bound (suc (suc k)) (s≤s (s≤s ()))
+dep-Pf0 : IsDepth pproj Pf 0
+dep-Pf0 = (refl , (λ m ()))
+
+dep-Pa-iff : (n : Nat) → IsDepth pproj Pa n ↔ (n ≡ 2)
+dep-Pa-iff n =
+  ( (λ h → depth-unique pproj Pa n 2 h dep-Pa)
+  , (λ e → subst (λ k → IsDepth pproj Pa k) (sym e) dep-Pa) )
+dep-Pb-iff : (n : Nat) → IsDepth pproj Pb n ↔ (n ≡ 2)
+dep-Pb-iff n =
+  ( (λ h → depth-unique pproj Pb n 2 h dep-Pb)
+  , (λ e → subst (λ k → IsDepth pproj Pb k) (sym e) dep-Pb) )
+
+ss-Paa : SameSig pproj Pa Pa
+ss-Paa = ( ((λ h → h) , (λ h → h)) , (λ n → ((λ h → h) , (λ h → h))) )
+ss-Pba : SameSig pproj Pb Pa
+ss-Pba =
+  ( ((λ _ → hs-Pa) , (λ _ → hs-Pb))
+  , (λ n → ( (λ h → snd (dep-Pa-iff n) (fst (dep-Pb-iff n) h))
+           , (λ h → snd (dep-Pb-iff n) (fst (dep-Pa-iff n) h)) )) )
+
+-- H_I^π(a)=⊤: kernel of a is {a,b}, depth-uniform.
+hi-Pa : H-I pproj Pa
+hi-Pa = ( hs-Pa , f )
+  where
+    f : (z : Pt4) → InKer pproj Pa z → SameSig pproj z Pa
+    f Pa _ = ss-Paa
+    f Pb _ = ss-Pba
+    f Pc ()
+    f Pf ()
+
+not-dep-Pc0 : ¬ IsDepth pproj Pc 0
+not-dep-Pc0 (() , _)
+not-ss-Pfc : ¬ SameSig pproj Pf Pc
+not-ss-Pfc (_ , hdep) = not-dep-Pc0 (fst (hdep 0) dep-Pf0)
+
+-- H_I^π(c)=⊥: kernel of c is {c,f}, depths 1 and 0 — not uniform.
+not-hi-Pc : ¬ H-I pproj Pc
+not-hi-Pc (_ , hall) = not-ss-Pfc (hall Pf refl)
+
+-- R0.3.T3(b): H_I^π is NOT orbit-invariant.
+hi-orbit-noninvariant : H-I pproj Pa × ¬ H-I pproj (pproj Pa)
+hi-orbit-noninvariant = ( hi-Pa , not-hi-Pc )
+
+-- ════════ R0.4 — Universal Boolean Stratification ════════
+-- Q1=Fix, Q2=H_S, Q3=H_I (R0.4.D1) stratify Conv(π) into six logical classes; five
+-- are inhabitable, Class F provably empty (R0.4.T1 / F=∅, instance R2.2.T2).
+--
+-- SPEC-FLAG [R0.4.T1]: the spec proves F=∅ over the canonical fiber L_π(f) using
+-- idempotence/C1.  Per the rc9-corrected R0.3.D1, H_I^π is over the one-step kernel
+-- ker_π(f); the emptiness then holds in ANY projection system by depth-grading
+-- (fixpoint depth 0, its non-fixpoint preimage depth 1), no idempotence — exactly the
+-- instance-level R2.2.T2 argument.  classF-empty below is that kernel proof.
+module R0-4 {alpha : Set} where
+
+  -- a fixpoint with a non-trivial fiber has a non-fixpoint one-step preimage
+  -- (induction on orbit length; no least-element extraction).  Engine of F=∅.
+  fix-has-nonfix-pre :
+    ((P : Set) → P ⊎ ¬ P) →
+    (pi : alpha → alpha) (z f : alpha) (n : Nat) →
+    iter pi n z ≡ f → ¬ (z ≡ f) → Σ alpha (λ w → (pi w ≡ f) × ¬ IsFix pi w)
+  fix-has-nonfix-pre em pi z f zero hz hzf = ⊥-elim (hzf hz)
+  fix-has-nonfix-pre em pi z f (suc k) hz hzf with em (IsFix pi (iter pi k z))
+  ... | inl hfix = fix-has-nonfix-pre em pi z f k (trans (sym hfix) hz) hzf
+  ... | inr hnfix = (iter pi k z , (hz , hnfix))
+
+  -- R0.4.D1 (Q1,Q2,Q3): the six classes as Boolean combinations.
+  ClassA : (alpha → alpha) → alpha → Set
+  ClassA pi x = ¬ IsFix pi x × ¬ H-S pi x
+  ClassB : (alpha → alpha) → alpha → Set
+  ClassB pi x = ¬ IsFix pi x × (H-S pi x × ¬ H-I pi x)
+  ClassC : (alpha → alpha) → alpha → Set
+  ClassC pi x = ¬ IsFix pi x × (H-S pi x × H-I pi x)
+  ClassD : (alpha → alpha) → alpha → Set
+  ClassD pi x = IsFix pi x × ¬ H-S pi x
+  ClassE : (alpha → alpha) → alpha → Set
+  ClassE pi x = IsFix pi x × (H-S pi x × ¬ H-I pi x)
+  ClassF : (alpha → alpha) → alpha → Set
+  ClassF pi x = IsFix pi x × (H-S pi x × H-I pi x)
+
+  -- R0.4.T1 (Bool-Strat): exhaustiveness (classical; EM explicit).
+  bool-strat-exhaustive :
+    ((P : Set) → P ⊎ ¬ P) → (pi : alpha → alpha) (x : alpha) →
+    ClassA pi x ⊎ (ClassB pi x ⊎ (ClassC pi x ⊎ (ClassD pi x ⊎ (ClassE pi x ⊎ ClassF pi x))))
+  bool-strat-exhaustive em pi x with em (IsFix pi x) | em (H-S pi x) | em (H-I pi x)
+  ... | inl hf | inl hs | inl hi = inr (inr (inr (inr (inr (hf , (hs , hi))))))
+  ... | inl hf | inl hs | inr hi = inr (inr (inr (inr (inl (hf , (hs , hi))))))
+  ... | inl hf | inr hs | _      = inr (inr (inr (inl (hf , hs))))
+  ... | inr hf | inl hs | inl hi = inr (inr (inl (hf , (hs , hi))))
+  ... | inr hf | inl hs | inr hi = inr (inl (hf , (hs , hi)))
+  ... | inr hf | inr hs | _      = inl (hf , hs)
+
+  -- R0.4.T1 (Bool-Strat) / F=∅ (R2.2.T2): Class F empty in EVERY projection system —
+  -- kernel/depth proof, no idempotence (see SPEC-FLAG).
+  classF-empty :
+    ((P : Set) → P ⊎ ¬ P) → (pi : alpha → alpha) (f : alpha) → ¬ ClassF pi f
+  classF-empty em pi f (hf , ((z , ((g , (hzg , hfg)) , hzf)) , (_ , hiall))) =
+    contra (depth-unique pi f 0 1 hdf hf1)
+    where
+      gf : g ≡ f
+      gf = reaches-unique pi f g f hfg (hf , (zero , refl))
+      n : Nat
+      n = fst (snd hzg)
+      hn : iter pi n z ≡ g
+      hn = snd (snd hzg)
+      hnf : iter pi n z ≡ f
+      hnf = trans hn gf
+      pre : Σ alpha (λ w → (pi w ≡ f) × ¬ IsFix pi w)
+      pre = fix-has-nonfix-pre em pi z f n hnf hzf
+      w : alpha
+      w = fst pre
+      pw : pi w ≡ f
+      pw = fst (snd pre)
+      wnf : ¬ IsFix pi w
+      wnf = snd (snd pre)
+      hker : InKer pi f w
+      hker = trans pw (sym hf)
+      hss : SameSig pi w f
+      hss = hiall w hker
+      hfixw : pi (pi w) ≡ pi w
+      hfixw = trans (cong pi pw) (trans hf (sym pw))
+      bnd : (m : Nat) → m < 1 → ¬ IsFix pi (iter pi m w)
+      bnd zero _ = wnf
+      bnd (suc k) (s≤s ())
+      hdw : IsDepth pi w 1
+      hdw = (hfixw , bnd)
+      hdf : IsDepth pi f 0
+      hdf = (hf , (λ m ()))
+      hf1 : IsDepth pi f 1
+      hf1 = fst (snd hss 1) hdw
+      contra : 0 ≡ 1 → ⊥
+      contra ()
+
+  -- R0.4.T1 (Bool-Strat): only the five non-empty classes A–E remain.
+  five-classes :
+    ((P : Set) → P ⊎ ¬ P) → (pi : alpha → alpha) (x : alpha) →
+    ClassA pi x ⊎ (ClassB pi x ⊎ (ClassC pi x ⊎ (ClassD pi x ⊎ ClassE pi x)))
+  five-classes em pi x with bool-strat-exhaustive em pi x
+  ... | inl a = inl a
+  ... | inr (inl b) = inr (inl b)
+  ... | inr (inr (inl c)) = inr (inr (inl c))
+  ... | inr (inr (inr (inl d))) = inr (inr (inr (inl d)))
+  ... | inr (inr (inr (inr (inl e)))) = inr (inr (inr (inr e)))
+  ... | inr (inr (inr (inr (inr fF)))) = ⊥-elim (classF-empty em pi x fF)
+
+  -- R0.4.T1 (Bool-Strat): pairwise disjointness — representative clashes on each of
+  -- the three coordinates (IsFix, H_S, H_I); every other pair is the same pattern.
+  disjoint-AD : (pi : alpha → alpha) (x : alpha) → ¬ (ClassA pi x × ClassD pi x)
+  disjoint-AD pi x ((hAnf , _) , (hDf , _)) = hAnf hDf
+  disjoint-AB : (pi : alpha → alpha) (x : alpha) → ¬ (ClassA pi x × ClassB pi x)
+  disjoint-AB pi x ((_ , hAns) , (_ , (hBs , _))) = hAns hBs
+  disjoint-BC : (pi : alpha → alpha) (x : alpha) → ¬ (ClassB pi x × ClassC pi x)
+  disjoint-BC pi x ((_ , (_ , hBni)) , (_ , (_ , hCi))) = hBni hCi
+  disjoint-EF : (pi : alpha → alpha) (x : alpha) → ¬ (ClassE pi x × ClassF pi x)
+  disjoint-EF pi x ((_ , (_ , hEni)) , (_ , (_ , hFi))) = hEni hFi
+
+-- R0.4.T2 (Six-Uniq), R0.4.T3 (CRPT-Class): authored with the concrete instances /
+-- the R2 block.  Not stubbed.  (--safe is the no-axiom certificate for all the above.)

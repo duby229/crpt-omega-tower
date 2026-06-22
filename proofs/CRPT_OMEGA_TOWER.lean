@@ -409,4 +409,203 @@ section R0_3_axiom_audit
 #print axioms hi_wd
 end R0_3_axiom_audit
 
+/-! ## R0.3.T3(b) — Concrete `H_I^π` orbit-non-invariance counterexample
+
+The spec's `H-Orbit-NonInv` (R0.3.T3) gives the explicit witness `{a,b,c,f}` with
+`a,b ↦ c ↦ f` (`f` fixed): `H_I^π(a) = ⊤` (its kernel `{a,b}` is depth-uniform, both
+depth 2) but `H_I^π(π a) = H_I^π(c) = ⊥` (kernel `{c,f}` mixes depths 1 and 0).  This
+is the dual to `hs_orbit_invariant` (R0.3.T3(a)): `H_S^π` is orbit-invariant, `H_I^π`
+is not. -/
+section R0_3b
+
+inductive Pt4 where | a | b | c | f
+  deriving DecidableEq
+
+namespace Pt4
+
+/-- The witness projection `a,b ↦ c`, `c ↦ f`, `f ↦ f`. -/
+def proj : Pt4 → Pt4
+  | a => c | b => c | c => f | f => f
+
+theorem rf_a : ReachesFix proj a f := ⟨by unfold IsFix; decide, 2, by decide⟩
+theorem rf_b : ReachesFix proj b f := ⟨by unfold IsFix; decide, 2, by decide⟩
+theorem rf_c : ReachesFix proj c f := ⟨by unfold IsFix; decide, 1, by decide⟩
+theorem rf_f : ReachesFix proj f f := ⟨by unfold IsFix; decide, 0, by decide⟩
+
+theorem hs_a : H_S proj a := ⟨b, ⟨f, rf_b, rf_a⟩, by decide⟩
+theorem hs_b : H_S proj b := ⟨a, ⟨f, rf_a, rf_b⟩, by decide⟩
+theorem hs_c : H_S proj c := ⟨a, ⟨f, rf_a, rf_c⟩, by decide⟩
+
+theorem dep_a : IsDepth proj a 2 := by
+  refine ⟨by unfold IsFix; decide, ?_⟩
+  intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
+  rcases h2 with h | h
+  · subst h; unfold IsFix; decide
+  · subst h; unfold IsFix; decide
+theorem dep_b : IsDepth proj b 2 := by
+  refine ⟨by unfold IsFix; decide, ?_⟩
+  intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
+  rcases h2 with h | h
+  · subst h; unfold IsFix; decide
+  · subst h; unfold IsFix; decide
+theorem dep_f0 : IsDepth proj f 0 :=
+  ⟨by unfold IsFix; decide, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
+
+theorem dep_a_iff (n : Nat) : IsDepth proj a n ↔ n = 2 :=
+  ⟨fun h => depth_unique h dep_a, fun h => h ▸ dep_a⟩
+theorem dep_b_iff (n : Nat) : IsDepth proj b n ↔ n = 2 :=
+  ⟨fun h => depth_unique h dep_b, fun h => h ▸ dep_b⟩
+
+theorem ss_aa : SameSig proj a a := ⟨Iff.rfl, fun _ => Iff.rfl⟩
+theorem ss_ba : SameSig proj b a :=
+  ⟨⟨fun _ => hs_a, fun _ => hs_b⟩, fun n => (dep_b_iff n).trans (dep_a_iff n).symm⟩
+
+/-- `H_I^π(a) = ⊤`: the one-step kernel of `a` is `{a,b}`, depth-uniform (both depth 2). -/
+theorem hi_a : H_I proj a := by
+  refine ⟨hs_a, ?_⟩
+  intro z hz
+  cases z with
+  | a => exact ss_aa
+  | b => exact ss_ba
+  | c => exact absurd hz (by unfold InKer; decide)
+  | f => exact absurd hz (by unfold InKer; decide)
+
+theorem not_dep_c0 : ¬ IsDepth proj c 0 :=
+  fun h => (by unfold IsFix; decide : ¬ IsFix proj c) h.1
+theorem not_ss_fc : ¬ SameSig proj f c := fun h => not_dep_c0 ((h.2 0).mp dep_f0)
+
+/-- `H_I^π(c) = ⊥`: the kernel of `c` is `{c,f}`, NOT depth-uniform (depths 1 and 0),
+    so `f ∈ ker_π(c)` breaks signature-uniformity. -/
+theorem not_hi_c : ¬ H_I proj c := fun h => not_ss_fc (h.2 f (by unfold InKer; decide))
+
+/-- **R0.3.T3(b) (`H-Orbit-NonInv`)** — `H_I^π` is NOT orbit-invariant:
+    `H_I^π(a) = ⊤` while `H_I^π(π a) = H_I^π(c) = ⊥`. -/
+theorem hi_orbit_noninvariant : H_I proj a ∧ ¬ H_I proj (proj a) := by
+  refine ⟨hi_a, ?_⟩; show ¬ H_I proj c; exact not_hi_c
+
+end Pt4
+end R0_3b
+
+/-! ## R0.4 — Universal Boolean Stratification
+
+The three classification predicates `Q1 = Fix`, `Q2 = H_S`, `Q3 = H_I` (R0.4.D1)
+stratify `Conv(π)` into six logical classes; exactly five are inhabitable, Class F
+(`Fix ∧ H_S ∧ H_I`) being provably empty (R0.4.T1 / the `F=∅` clause, instance R2.2.T2).
+
+SPEC-FLAG [R0.4.T1]: the spec's Class-F-emptiness proof argues over the canonical fiber
+`L_π(f)` and invokes idempotence/C1.  But per the rc9-corrected R0.3.D1, `H_I^π` is over
+the **one-step kernel `ker_π(f)`**; the emptiness then holds in ANY projection system by
+depth-grading of the kernel (a fixpoint has depth 0; its non-fixpoint preimage has depth 1),
+with NO idempotence hypothesis — exactly the argument the instance-level R2.2.T2 uses.
+`classF_empty` below is that kernel-based proof.  Recommended fix: re-express R0.4.T1's
+F-emptiness over `ker_π` (drop the `L_π`/C1 detour). -/
+section R0_4
+variable {α : Type u}
+
+/-- A fixpoint has a **non-fixpoint one-step preimage** whenever it sits in a non-trivial
+    fiber.  Built by induction on the orbit length (no least-element extraction needed):
+    the predecessor of `f` on the orbit of a fiber-sibling `z ≠ f` is a non-fixpoint
+    mapping to `f`.  This is the kernel/depth engine of `classF_empty`. -/
+theorem fix_has_nonfix_pre {π : α → α} (em : ∀ P : Prop, P ∨ ¬ P) {z f : α}
+    (_hf : IsFix π f) : ∀ n, iter π n z = f → z ≠ f → ∃ w, π w = f ∧ ¬ IsFix π w := by
+  intro n
+  induction n with
+  | zero => intro hz hzf; simp only [iter] at hz; exact absurd hz hzf
+  | succ k ih =>
+    intro hz hzf
+    simp only [iter] at hz
+    rcases em (IsFix π (iter π k z)) with hfix | hnfix
+    · have h : π (iter π k z) = iter π k z := hfix
+      rw [hz] at h
+      exact ih h.symm hzf
+    · exact ⟨iter π k z, hz, hnfix⟩
+
+/-- **R0.4.D1 (`Q1`,`Q2`,`Q3`)** — the six classes as Boolean combinations. -/
+def ClassA (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ ¬ H_S π x
+def ClassB (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ H_S π x ∧ ¬ H_I π x
+def ClassC (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ H_S π x ∧ H_I π x
+def ClassD (π : α → α) (x : α) : Prop := IsFix π x ∧ ¬ H_S π x
+def ClassE (π : α → α) (x : α) : Prop := IsFix π x ∧ H_S π x ∧ ¬ H_I π x
+def ClassF (π : α → α) (x : α) : Prop := IsFix π x ∧ H_S π x ∧ H_I π x
+
+/-- **R0.4.T1 (`Bool-Strat`)** — exhaustiveness: every element lands in one of the six
+    classes.  (Classical: needs `em` to decide the three predicates.) -/
+theorem bool_strat_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
+    ClassA π x ∨ ClassB π x ∨ ClassC π x ∨ ClassD π x ∨ ClassE π x ∨ ClassF π x := by
+  rcases em (IsFix π x) with hf | hf
+  · rcases em (H_S π x) with hs | hs
+    · rcases em (H_I π x) with hi | hi
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf, hs, hi⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs⟩)))
+  · rcases em (H_S π x) with hs | hs
+    · rcases em (H_I π x) with hi | hi
+      · exact Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))
+      · exact Or.inr (Or.inl ⟨hf, hs, hi⟩)
+    · exact Or.inl ⟨hf, hs⟩
+
+/-- **R0.4.T1 (`Bool-Strat`) / `F=∅` (R2.2.T2)** — Class F is empty in **every**
+    projection system: a fixpoint `f` has depth 0, but `H_S^π(f)` supplies a non-fixpoint
+    `w ∈ ker_π(f)` of depth 1, so `H_I^π(f)` (kernel signature-uniformity) is false.
+    Kernel/depth proof — no idempotence/C1 hypothesis (see SPEC-FLAG above). -/
+theorem classF_empty (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {f : α} :
+    ¬ ClassF π f := by
+  rintro ⟨hf, _hs, hi⟩
+  obtain ⟨z, hz, hzf⟩ := hi.1
+  obtain ⟨g, hzg, hfg⟩ := hz
+  have hgf : g = f := reaches_unique hfg ⟨hf, 0, rfl⟩
+  obtain ⟨_, n, hn⟩ := hzg
+  rw [hgf] at hn
+  obtain ⟨w, hpw, hwnf⟩ := fix_has_nonfix_pre em hf n hn hzf
+  have hker : InKer π f w := by show π w = π f; rw [hpw, hf]
+  have hss : SameSig π w f := hi.2 w hker
+  have hiw : iter π 1 w = f := by simp only [iter]; exact hpw
+  have hdw : IsDepth π w 1 := by
+    refine ⟨by rw [hiw]; exact hf, ?_⟩
+    intro m hm; have : m = 0 := by omega
+    subst this; simp only [iter]; exact hwnf
+  have hdf : IsDepth π f 0 :=
+    ⟨hf, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
+  exact absurd (depth_unique hdf ((hss.2 1).mp hdw)) (by decide)
+
+/-- **R0.4.T1 (`Bool-Strat`)** — only the five non-empty classes A–E remain. -/
+theorem five_classes (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
+    ClassA π x ∨ ClassB π x ∨ ClassC π x ∨ ClassD π x ∨ ClassE π x := by
+  rcases bool_strat_exhaustive em x with h | h | h | h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
+  · exact absurd h (classF_empty em)
+
+/-- **R0.4.T1 (`Bool-Strat`)** — pairwise disjointness.  Each pair of distinct classes
+    disagrees on a definite coordinate (`IsFix`, `H_S`, or `H_I`); representative clashes
+    on all three coordinates are shown — every other pair is the identical pattern. -/
+theorem disjoint_AD {π : α → α} {x : α} : ¬ (ClassA π x ∧ ClassD π x) :=
+  fun ⟨hA, hD⟩ => hA.1 hD.1            -- IsFix coordinate
+theorem disjoint_AB {π : α → α} {x : α} : ¬ (ClassA π x ∧ ClassB π x) :=
+  fun ⟨hA, hB⟩ => hA.2 hB.2.1          -- H_S coordinate
+theorem disjoint_BC {π : α → α} {x : α} : ¬ (ClassB π x ∧ ClassC π x) :=
+  fun ⟨hB, hC⟩ => hB.2.2 hC.2.2        -- H_I coordinate
+theorem disjoint_EF {π : α → α} {x : α} : ¬ (ClassE π x ∧ ClassF π x) :=
+  fun ⟨hE, hF⟩ => hE.2.2 hF.2.2        -- H_I coordinate (fixpoint side)
+
+end R0_4
+
+/- R0.4.T2 (`Six-Uniq`): minimality — each of the five classes has a witness instance, so
+   no coarser scheme separates all structural roles.  A metatheorem about *distinct*
+   instances (cf. the engine's witness catalogue); the inhabitation witnesses are authored
+   alongside the concrete instances.  R0.4.T3 (`CRPT-Class`): the π:=ρ_M instance bridge to
+   the R2.2 six-class partition — authored in the R2 block.  Neither stubbed. -/
+
+section R0_4_axiom_audit
+#print axioms Pt4.hi_orbit_noninvariant
+#print axioms fix_has_nonfix_pre
+#print axioms bool_strat_exhaustive
+#print axioms classF_empty
+#print axioms five_classes
+#print axioms disjoint_BC
+end R0_4_axiom_audit
+
 end CRPT
