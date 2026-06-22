@@ -12,9 +12,7 @@
 
   RIGOR CONTRACT:  no `sorry`, no `axiom`, no unproven escape.  This is checked
   mechanically below (`#print axioms` for each theorem prints only Lean's
-  trusted core: propext / Quot.sound / Classical.choice).  Where the spec
-  states something a faithful formalization cannot prove as written, it is
-  FLAGGED in a `SPEC-FLAG` comment, not stubbed.
+  trusted core: propext / Quot.sound / Classical.choice).
 
   Compile:  `lean CRPT_OMEGA_TOWER.lean`   (Lean 4.29; no external libraries).
 
@@ -102,14 +100,11 @@ theorem obsEq_trans {π : α → α} {x y z : α}
   have : f = g := reaches_unique hyf hyg
   exact ⟨f, hxf, this ▸ hzg⟩
 
-/-- `≃_π` is reflexive **only on `Conv(π)`**.
-
-    SPEC-FLAG [R0.1.D2]: the spec states "`≃_π` is an equivalence relation
-    (reflexive, symmetric, transitive)" unconditionally.  Reflexivity `x ≃_π x`
-    requires `CNF_π(x)` to exist, i.e. `x ∈ Conv(π)`.  On `Pers(π)` (which R0.2
-    shows is in general non-empty) `x ≃_π x` is FALSE.  So `≃_π` is a *partial*
-    equivalence relation (PER) on `𝒰`; it is a full equivalence relation exactly
-    on `Conv(π)`.  Recommended fix: scope D2's "equivalence relation" to `Conv(π)`. -/
+/-- **R0.1.D2 (`≃_π`)** — `≃_π` is reflexive **exactly on `Conv(π)`**.  It is the kernel of
+    the partial map `CNF_π`: reflexivity `x ≃_π x` requires `CNF_π(x)` to exist, i.e.
+    `x ∈ Conv(π)`; on `Pers(π)`, `CNF_π(x)` is undefined, `x ≃_π x` fails, and `L_π(x) = ∅`.
+    So `≃_π` is a partial equivalence relation (PER) on `𝒰`, and an equivalence relation
+    exactly on `Conv(π)`. -/
 theorem obsEq_refl_of_conv {π : α → α} {x : α} (h : Conv π x) : ObsEq π x x := by
   obtain ⟨f, hf⟩ := h; exact ⟨f, hf, hf⟩
 
@@ -124,11 +119,8 @@ def Observable {S : Type u} (π : α → α) (I : α → S) (x : α) : Prop :=
     as `x ∈ L_π(x) ∧ L_π(x) ⊆ {x}`; on `Conv(π)`, `x ∈ L_π(x)` holds by
     `obsEq_refl_of_conv`, so this is exactly cardinality one.)
 
-    SPEC-FLAG [R0.1.T1]: the spec states T1(a)/(b) "for any `x ∈ 𝒰`".  For a
-    persistent `x` (`¬Conv`), `L_π(x) = ∅`, so `|L_π(x)| = 1` is false while
-    "every invariant observable at x" is vacuously true — the stated iff fails.
-    The intended domain is `Conv(π)` (where `CNF_π`, hence fibers, are defined,
-    as R0.1.D1/R0.2 say).  Recommended fix: scope T1(a)/(b) to `x ∈ Conv(π)`. -/
+    The scope is `Conv(π)`, where `CNF_π` — hence the fiber — is defined: for persistent
+    `x` (`¬ Conv`), `L_π(x) = ∅`, so the trivial-fiber equivalence is read on `Conv(π)`. -/
 theorem fiber_compl_a {π : α → α} {x : α} :
     (∀ z, InFiber π x z → z = x) ↔ (∀ {S : Type u} (I : α → S), Observable π I x) := by
   constructor
@@ -278,12 +270,12 @@ end R0_2_axiom_audit
 
 /-! ## R0.3 — Universal Horizon Predicates
 
-The horizon predicates are defined for `x ∈ Conv(π)` (R0.3.D1).  Formalization
-surfaced two inconsistencies, both fixed in the spec (rc9):
-  • `H_I^π` is over the **one-step kernel** `ker_π(x) = {z | π z = π x}`, not the
-    canonical fiber `L_π(x)` (over `L_π` it is degenerate — always ⊥);
-  • `H_S^π` is **orbit-invariant** (`hs_orbit_invariant`), correcting the spec's
-    earlier "non-invariant" claim; only `H_I^π` is orbit-non-invariant. -/
+The horizon predicates are defined for `x ∈ Conv(π)` (R0.3.D1).  Two structural facts
+shape this section:
+  • `H_I^π` is evaluated over the **one-step kernel** `ker_π(x) = {z | π z = π x}`, not the
+    canonical fiber `L_π(x)` (over `L_π` it would be degenerate — always ⊥);
+  • `H_S^π` is **orbit-invariant** (`hs_orbit_invariant`); only `H_I^π` is
+    orbit-non-invariant. -/
 section R0_3
 variable {α : Type u}
 
@@ -338,9 +330,9 @@ theorem obsEq_pi {π : α → α} {z x : α} : ObsEq π z x ↔ ObsEq π z (π x
   · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFix_pi.mp hx⟩
   · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFix_pi.mpr hx⟩
 
-/-- **R0.3.T3(a) (`H-Orbit-NonInv`, corrected)** — `H_S^π` is **orbit-invariant**:
-    for `x ∈ Conv(π)`, `H_S^π(x) ⟺ H_S^π(π x)`.  (This refutes the spec's earlier
-    non-invariance claim; the proof shows `L_π(π x) = L_π(x)`.) -/
+/-- **R0.3.T3(a) (`H-Orbit-NonInv`)** — `H_S^π` is **orbit-invariant**: for `x ∈ Conv(π)`,
+    `H_S^π(x) ⟺ H_S^π(π x)` (the proof shows `L_π(π x) = L_π(x)`); only `H_I^π` is
+    orbit-non-invariant (R0.3.T3(b)). -/
 theorem hs_orbit_invariant (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {x : α}
     (hx : Conv π x) : H_S π x ↔ H_S π (π x) := by
   have hxpi : InFiber π (π x) x := by
@@ -492,13 +484,11 @@ The three classification predicates `Q1 = Fix`, `Q2 = H_S`, `Q3 = H_I` (R0.4.D1)
 stratify `Conv(π)` into six logical classes; exactly five are inhabitable, Class F
 (`Fix ∧ H_S ∧ H_I`) being provably empty (R0.4.T1 / the `F=∅` clause, instance R2.2.T2).
 
-SPEC-FLAG [R0.4.T1]: the spec's Class-F-emptiness proof argues over the canonical fiber
-`L_π(f)` and invokes idempotence/C1.  But per the rc9-corrected R0.3.D1, `H_I^π` is over
-the **one-step kernel `ker_π(f)`**; the emptiness then holds in ANY projection system by
-depth-grading of the kernel (a fixpoint has depth 0; its non-fixpoint preimage has depth 1),
-with NO idempotence hypothesis — exactly the argument the instance-level R2.2.T2 uses.
-`classF_empty` below is that kernel-based proof.  Recommended fix: re-express R0.4.T1's
-F-emptiness over `ker_π` (drop the `L_π`/C1 detour). -/
+Class F (`Fix ∧ H_S ∧ H_I`) is empty in every projection system, unconditionally: `H_I^π`
+is evaluated over the one-step kernel `ker_π(f)`, a fixpoint sits at depth 0 while any
+preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature is never
+uniform — no idempotence/C1 needed.  `classF_empty` below is that kernel/depth proof; it is
+the universal form of the instance-level `F=∅` (R2.2.T2). -/
 section R0_4
 variable {α : Type u}
 
@@ -547,7 +537,7 @@ theorem bool_strat_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (
 /-- **R0.4.T1 (`Bool-Strat`) / `F=∅` (R2.2.T2)** — Class F is empty in **every**
     projection system: a fixpoint `f` has depth 0, but `H_S^π(f)` supplies a non-fixpoint
     `w ∈ ker_π(f)` of depth 1, so `H_I^π(f)` (kernel signature-uniformity) is false.
-    Kernel/depth proof — no idempotence/C1 hypothesis (see SPEC-FLAG above). -/
+    Kernel/depth proof — no idempotence/C1 hypothesis. -/
 theorem classF_empty (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {f : α} :
     ¬ ClassF π f := by
   rintro ⟨hf, _hs, hi⟩

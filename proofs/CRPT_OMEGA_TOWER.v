@@ -114,8 +114,8 @@ Proof.
   - rewrite Hfg. exact hzg.
 Qed.
 
-(* SPEC-FLAG resolved in rc9 (R0.1.D2): ≃_π is reflexive *only on Conv(π)* — a
-   partial equivalence relation on 𝒰.  (Spec corrected to state exactly this.) *)
+(* R0.1.D2 (≃_π): ≃_π is reflexive *exactly on Conv(π)* — the kernel of the partial
+   map CNF_π, hence a partial equivalence relation on 𝒰, an equivalence on Conv(π). *)
 Lemma obsEq_refl_of_conv : forall (pi : alpha -> alpha) (x : alpha), Conv pi x -> ObsEq pi x x.
 Proof. intros pi x [f hf]. exists f. split; assumption. Qed.
 
@@ -123,7 +123,7 @@ Proof. intros pi x [f hf]. exists f. split; assumption. Qed.
 Definition Observable {S : Type} (pi : alpha -> alpha) (I : alpha -> S) (x : alpha) : Prop :=
   forall z, InFiber pi x z -> I z = I x.
 
-(* R0.1.T1(a) (Fiber-Compl), scoped to Conv(π) per rc9 fix:
+(* R0.1.T1(a) (Fiber-Compl), on Conv(π) (where CNF_π, hence the fiber, is defined):
    L_π(x) = {x}  ⟺  every invariant is π-observable at x. *)
 Lemma fiber_compl_a : forall (pi : alpha -> alpha) (x : alpha),
   (forall z, InFiber pi x z -> z = x)
@@ -245,9 +245,9 @@ End R0_2.
    as the engine defers it.  Not stubbed. *)
 
 (* ── R0.3 — Universal Horizon Predicates ──
-   Defined for x ∈ Conv(π).  rc9 fixes (found via formalization): H_I over the
-   one-step kernel ker_π (not the CNF-fiber, where it is degenerate); H_S is
-   orbit-INVARIANT (hs_orbit_invariant), correcting the spec's prior claim. *)
+   Defined for x ∈ Conv(π).  H_I is evaluated over the one-step kernel ker_π (not the
+   CNF-fiber, where it would be degenerate); H_S is orbit-INVARIANT (hs_orbit_invariant),
+   and only H_I is orbit-non-invariant. *)
 Section R0_3.
 Context {alpha : Type}.
 
@@ -271,7 +271,7 @@ Proof.
   - exfalso. exact (hnl m h hmf).
 Qed.
 
-(* R0.3.D1 (ker_π): one-step kernel (the rc9-corrected H_I locus, matching R2.1.D2). *)
+(* R0.3.D1 (ker_π): one-step kernel (the H_I locus, matching R2.1.D2). *)
 Definition InKer (pi : alpha -> alpha) (x z : alpha) : Prop := pi z = pi x.
 
 Definition SameSig (pi : alpha -> alpha) (x z : alpha) : Prop :=
@@ -492,11 +492,11 @@ Proof. split. exact hi_Pa. exact not_hi_Pc. Qed.
    Q1=Fix, Q2=H_S, Q3=H_I (R0.4.D1) stratify Conv(π) into six logical classes; five
    are inhabitable, Class F provably empty (R0.4.T1 / F=∅, instance R2.2.T2).
 
-   SPEC-FLAG [R0.4.T1]: the spec proves F=∅ over the canonical fiber L_π(f) using
-   idempotence/C1.  Per the rc9-corrected R0.3.D1, H_I^π is over the one-step kernel
-   ker_π(f); the emptiness then holds in ANY projection system by depth-grading
-   (fixpoint depth 0, its non-fixpoint preimage depth 1), with NO idempotence — exactly
-   the instance-level R2.2.T2 argument.  classF_empty below is that kernel proof. *)
+   Class F (Fix ∧ H_S ∧ H_I) is empty in every projection system, unconditionally:
+   H_I^π is evaluated over the one-step kernel ker_π(f), a fixpoint sits at depth 0 while
+   any preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature
+   is never uniform — no idempotence/C1 needed.  classF_empty below is that kernel/depth
+   proof; it is the universal form of the instance-level F=∅ (R2.2.T2). *)
 Section R0_4.
 Context {alpha : Type}.
 
@@ -544,7 +544,7 @@ Proof.
 Qed.
 
 (* R0.4.T1 (Bool-Strat) / F=∅ (R2.2.T2): Class F empty in EVERY projection system —
-   kernel/depth proof, no idempotence (see SPEC-FLAG). *)
+   kernel/depth proof, no idempotence. *)
 Lemma classF_empty :
   (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (f : alpha), ~ ClassF pi f.
 Proof.

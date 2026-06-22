@@ -152,7 +152,8 @@ module R0-1 {alpha : Set} where
   obsEq-trans pi x y z (f , (hxf , hyf)) (g , (hyg , hzg)) =
     (f , (hxf , subst (λ w → ReachesFix pi z w) (sym (reaches-unique pi y f g hyf hyg)) hzg))
 
-  -- SPEC-FLAG resolved in rc9 (R0.1.D2): ≃_π reflexive *only on Conv(π)* (a PER).
+  -- R0.1.D2 (≃_π): ≃_π is reflexive *exactly on Conv(π)* — the kernel of the partial
+  -- map CNF_π, hence a partial equivalence relation on 𝒰, an equivalence on Conv(π).
   obsEq-refl-of-conv : (pi : alpha → alpha) (x : alpha) → Conv pi x → ObsEq pi x x
   obsEq-refl-of-conv pi x (f , hf) = (f , (hf , hf))
 
@@ -160,7 +161,7 @@ module R0-1 {alpha : Set} where
   Observable : {S : Set} (pi : alpha → alpha) (I : alpha → S) (x : alpha) → Set
   Observable pi I x = (z : alpha) → InFiber pi x z → I z ≡ I x
 
-  -- R0.1.T1(a) (Fiber-Compl), scoped to Conv(π) per rc9 fix (two directions).
+  -- R0.1.T1(a) (Fiber-Compl), on Conv(π) (where CNF_π, hence the fiber, is defined; two directions).
   fiber-compl-a-fwd : (pi : alpha → alpha) (x : alpha)
                     → ((z : alpha) → InFiber pi x z → z ≡ x)
                     → {S : Set} (I : alpha → S) → Observable pi I x
@@ -253,8 +254,8 @@ module R0-1 {alpha : Set} where
   -- Instance theorem π := ρ_M (Conv = ↓_M, Pers = ∞_M), authored in the R1 block.
 
   -- ════════ R0.3 — Universal Horizon Predicates ════════
-  -- rc9 fixes (found here): H_I over the one-step kernel ker_π (not the CNF-fiber,
-  -- where it is degenerate); H_S is orbit-INVARIANT (hs-orbit-invariant).
+  -- H_I is evaluated over the one-step kernel ker_π (not the CNF-fiber, where it would
+  -- be degenerate); H_S is orbit-INVARIANT (hs-orbit-invariant), only H_I is not.
 
   -- R0.3.D1 (H_S^π): structural ramification |L_π(x)| > 1.
   H-S : (alpha → alpha) → alpha → Set
@@ -275,7 +276,7 @@ module R0-1 {alpha : Set} where
   ... | inr (inl n≡m) = n≡m
   ... | inr (inr m<n) = ⊥-elim (hnl m m<n hmf)
 
-  -- R0.3.D1 (ker_π): one-step kernel (rc9-corrected H_I locus, matching R2.1.D2).
+  -- R0.3.D1 (ker_π): one-step kernel (the H_I locus, matching R2.1.D2).
   InKer : (alpha → alpha) → alpha → alpha → Set
   InKer pi x z = pi z ≡ pi x
 
@@ -464,11 +465,11 @@ hi-orbit-noninvariant = ( hi-Pa , not-hi-Pc )
 -- Q1=Fix, Q2=H_S, Q3=H_I (R0.4.D1) stratify Conv(π) into six logical classes; five
 -- are inhabitable, Class F provably empty (R0.4.T1 / F=∅, instance R2.2.T2).
 --
--- SPEC-FLAG [R0.4.T1]: the spec proves F=∅ over the canonical fiber L_π(f) using
--- idempotence/C1.  Per the rc9-corrected R0.3.D1, H_I^π is over the one-step kernel
--- ker_π(f); the emptiness then holds in ANY projection system by depth-grading
--- (fixpoint depth 0, its non-fixpoint preimage depth 1), no idempotence — exactly the
--- instance-level R2.2.T2 argument.  classF-empty below is that kernel proof.
+-- Class F (Fix ∧ H_S ∧ H_I) is empty in every projection system, unconditionally: H_I^π
+-- is evaluated over the one-step kernel ker_π(f), a fixpoint sits at depth 0 while any
+-- preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature is
+-- never uniform — no idempotence/C1 needed.  classF-empty below is that kernel/depth
+-- proof; it is the universal form of the instance-level F=∅ (R2.2.T2).
 module R0-4 {alpha : Set} where
 
   -- a fixpoint with a non-trivial fiber has a non-fixpoint one-step preimage
@@ -509,7 +510,7 @@ module R0-4 {alpha : Set} where
   ... | inr hf | inr hs | _      = inl (hf , hs)
 
   -- R0.4.T1 (Bool-Strat) / F=∅ (R2.2.T2): Class F empty in EVERY projection system —
-  -- kernel/depth proof, no idempotence (see SPEC-FLAG).
+  -- kernel/depth proof, no idempotence.
   classF-empty :
     ((P : Set) → P ⊎ ¬ P) → (pi : alpha → alpha) (f : alpha) → ¬ ClassF pi f
   classF-empty em pi f (hf , ((z , ((g , (hzg , hfg)) , hzf)) , (_ , hiall))) =
