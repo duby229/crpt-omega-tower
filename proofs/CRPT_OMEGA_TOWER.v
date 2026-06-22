@@ -710,4 +710,36 @@ Print Assumptions nstrip_depth.
 Print Assumptions nobsEq_iff_last.
 Print Assumptions ninf_dual_unbounded.
 
+(* ── R0.6 — Universal Horizontal-Vertical Duality (static) ──
+   R0.6.T1 (HV-Dual-Static): the vertical dimension is the π-orbit (observable / canonical
+   form), the horizontal dimension is within-fiber structure (unobservable); orthogonal.
+   (i) the vertical coordinate CNF_π is a fiber invariant (hv_vertical_invariant);
+   (ii) horizontal differences are π-unobservable (hv_horizontal_unobservable);
+   horizontal is a genuine degree of freedom (Pt4 witness: a ≃ b, a <> b). *)
+Section R0_6.
+Context {alpha : Type}.
+
+Lemma hv_vertical_invariant (pi : alpha -> alpha) (z x : alpha) :
+  ObsEq pi z x -> forall f, ReachesFix pi z f <-> ReachesFix pi x f.
+Proof.
+  intros [g [hzg hxg]] f. split.
+  - intro hzf. assert (hfg : f = g) by exact (reaches_unique pi z f g hzf hzg).
+    rewrite hfg. exact hxg.
+  - intro hxf. assert (hfg : f = g) by exact (reaches_unique pi x f g hxf hxg).
+    rewrite hfg. exact hzg.
+Qed.
+
+Lemma hv_horizontal_unobservable {S : Type} (pi : alpha -> alpha) (I : alpha -> S) (z x : alpha) :
+  InFiber pi x z -> I z <> I x -> ~ Observable pi I x.
+Proof. intros hz hI hobs. apply hI. apply hobs. exact hz. Qed.
+
+End R0_6.
+
+Lemma hv_independence_witness : ObsEq pproj Pa Pb /\ Pa <> Pb.
+Proof. split. - exists Pf. split; [exact rf_Pa | exact rf_Pb]. - discriminate. Qed.
+
+Print Assumptions hv_vertical_invariant.
+Print Assumptions hv_horizontal_unobservable.
+Print Assumptions hv_independence_witness.
+
 End CRPT.

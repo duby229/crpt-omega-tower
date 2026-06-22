@@ -732,4 +732,50 @@ section R0_5_axiom_audit
 #print axioms NEList.inf_dual_unbounded
 end R0_5_axiom_audit
 
+/-! ## R0.6 — Universal Horizontal-Vertical Duality (static)
+
+**R0.6.T1 (`HV-Dual-Static`)** — in any projection system the **vertical** dimension is the
+π-orbit (the observable / canonical-form direction) and the **horizontal** dimension is the
+within-fiber structure (the unobservable direction); the two are orthogonal.  Crisp content:
+(i) the vertical coordinate `CNF_π` is constant on each fiber — invariant under horizontal
+(≃_π) moves (`hv_vertical_invariant`); (ii) horizontal differences are π-unobservable — any
+invariant separating two fiber-siblings is not π-observable (`hv_horizontal_unobservable`,
+the Fiber-Compl direction); and the horizontal dimension is a genuine degree of freedom,
+witnessed by the Pt4 instance (`a ≃ b`, `a ≠ b`).  (R0.6.R1 relates this static duality to
+the dynamic `Inf-Dual` R0.5; R0.6.T2 `CRPT-HV-Static` is the π:=ρ_M tower bridge to R6.9.) -/
+section R0_6
+variable {α : Type u}
+
+/-- **R0.6.T1 (`HV-Dual-Static`)**, vertical half — the canonical form is a **fiber
+    invariant**: observably-equivalent elements reach exactly the same fixpoints, so the
+    vertical (orbit-limit) coordinate is unchanged by horizontal (≃_π) moves. -/
+theorem hv_vertical_invariant {π : α → α} {z x : α} (h : ObsEq π z x) (f : α) :
+    ReachesFix π z f ↔ ReachesFix π x f := by
+  obtain ⟨g, hzg, hxg⟩ := h
+  constructor
+  · intro hzf; have hfg : f = g := reaches_unique hzf hzg; rw [hfg]; exact hxg
+  · intro hxf; have hfg : f = g := reaches_unique hxf hxg; rw [hfg]; exact hzg
+
+/-- **R0.6.T1 (`HV-Dual-Static`)**, horizontal half — horizontal differences are
+    π-**unobservable**: any invariant `I` separating a fiber-sibling `z ∈ L_π(x)` from `x`
+    fails to be π-observable at `x`.  The vertical coordinate cannot see within-fiber motion. -/
+theorem hv_horizontal_unobservable {S : Type u} {π : α → α} {I : α → S} {z x : α}
+    (hz : InFiber π x z) (hI : I z ≠ I x) : ¬ Observable π I x :=
+  fun hobs => hI (hobs z hz)
+
+end R0_6
+
+/-- **R0.6.T1 (`HV-Dual-Static`)**, orthogonality witness — the horizontal dimension is a
+    genuine degree of freedom: in the Pt4 instance `a` and `b` share the vertical coordinate
+    (both reach `f`, so `a ≃ b`) yet are distinct horizontal positions (`a ≠ b`). -/
+theorem hv_independence_witness :
+    ObsEq Pt4.proj Pt4.a Pt4.b ∧ Pt4.a ≠ Pt4.b :=
+  ⟨⟨Pt4.f, Pt4.rf_a, Pt4.rf_b⟩, by decide⟩
+
+section R0_6_axiom_audit
+#print axioms hv_vertical_invariant
+#print axioms hv_horizontal_unobservable
+#print axioms hv_independence_witness
+end R0_6_axiom_audit
+
 end CRPT

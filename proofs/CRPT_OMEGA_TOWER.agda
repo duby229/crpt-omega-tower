@@ -685,3 +685,26 @@ ne-inf-dual-unbounded : {A : Set} (a : A) (n : Nat) → Σ (NEList A) (λ w → 
 ne-inf-dual-unbounded a n =
   ( ne-rep a n
   , subst (λ k → IsDepth ne-strip (ne-rep a n) k) (ne-rep-depth a n) (ne-strip-depth (ne-rep a n)) )
+
+-- ════════ R0.6 — Universal Horizontal-Vertical Duality (static) ════════
+-- R0.6.T1 (HV-Dual-Static): the vertical dimension is the π-orbit (observable / canonical
+-- form), the horizontal dimension is within-fiber structure (unobservable); orthogonal.
+-- (i) the vertical coordinate is a fiber invariant (hv-vertical-invariant);
+-- (ii) horizontal differences are π-unobservable (hv-horizontal-unobservable);
+-- horizontal is a genuine degree of freedom (Pt4 witness: a ≃ b, a ≢ b).
+
+hv-vertical-invariant : {A : Set} (pi : A → A) (z x : A)
+                      → ObsEq pi z x → (f : A) → ReachesFix pi z f ↔ ReachesFix pi x f
+hv-vertical-invariant pi z x (g , (hzg , hxg)) f = (fwd , bwd)
+  where
+    fwd : ReachesFix pi z f → ReachesFix pi x f
+    fwd hzf = subst (λ t → ReachesFix pi x t) (sym (reaches-unique pi z f g hzf hzg)) hxg
+    bwd : ReachesFix pi x f → ReachesFix pi z f
+    bwd hxf = subst (λ t → ReachesFix pi z t) (sym (reaches-unique pi x f g hxf hxg)) hzg
+
+hv-horizontal-unobservable : {A : Set} {S : Set} (pi : A → A) (I : A → S) (z x : A)
+                           → InFiber pi x z → ¬ (I z ≡ I x) → ¬ Observable pi I x
+hv-horizontal-unobservable pi I z x hz hI hobs = hI (hobs z hz)
+
+hv-independence-witness : ObsEq pproj Pa Pb × ¬ (Pa ≡ Pb)
+hv-independence-witness = ( (Pf , (rf-Pa , rf-Pb)) , (λ ()) )
