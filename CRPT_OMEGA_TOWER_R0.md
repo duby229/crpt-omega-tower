@@ -1093,7 +1093,7 @@ This section defines the morphism conditions universally and proves category law
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R0.9.D1 | `ProjMor` | Φ : Π₁ → Π₂ | **Reframed** | ≈ |
-**Synopsis:** A morphism of projection systems is a function between universes that preserves all four components: the reduction relation (Φ-R), observable equivalence (Φ-≃), the projection map (Φ-π), and the structural relation (Φ-L). These conditions make projection systems into a category where structure-preserving maps are precisely the CRPT homomorphisms of R4.
+**Synopsis:** A morphism of projection systems is a function between universes that preserves all four components: the structural relation →_σ (Φ-R), observable equivalence (Φ-≃), the projection map up to ≃ (Φ-π), and the local-axiom profile (Φ-L). These conditions make projection systems into a category where structure-preserving maps are precisely the CRPT homomorphisms of R4.
 
 **Source:** Mac Lane [1971] *Categories for the Working Mathematician* §I.1 — morphisms of structured sets, reframed as projection-system morphisms.
 
@@ -1110,7 +1110,10 @@ A *morphism* Φ : Π₁ → Π₂ between projection systems is a function
        x ≃_{π₁} y  ⟹  Φ_𝒰(x) ≃_{π₂} Φ_𝒰(y)
 
 (Φ-π)  Projection commutativity (up to ≃_{π₂}):
-       Φ_𝒰(π₁(x)) ≃_{π₂} π₂(Φ_𝒰(x))    for all x ∈ 𝒰₁
+       Φ_𝒰(π₁(x)) = π₂(Φ_𝒰(x))  ∨  Φ_𝒰(π₁(x)) ≃_{π₂} π₂(Φ_𝒰(x))    for all x ∈ 𝒰₁
+       — the reflexive closure of ≃_{π₂}.  Since ≃_{π₂} is a PER (reflexive only on
+       Conv(π₂), R0.1.D2), the equality disjunct is what the identity morphism uses and is
+       required for id to be a morphism when π₂(Φ_𝒰(x)) is persistent.
 
 (Φ-L)  Local axiom compatibility:
        the local axiom profile of Π₁ pushes forward consistently into
@@ -1130,13 +1133,16 @@ A *morphism* Φ : Π₁ → Π₂ between projection systems is a function
 *Projection systems with morphisms satisfying (Φ-R), (Φ-≃), (Φ-π), (Φ-L)
 form a (possibly large) category* **ProjSys** *with:*
 
-- *Identity: id_Π := id_{𝒰} satisfying all conditions trivially.*
+- *Identity: id_Π := id_{𝒰}; (Φ-R) and (Φ-≃) hold trivially, and (Φ-π) holds by its
+  equality disjunct (id(π(x)) = π(id(x)) literally).*
 - *Composition: (Ψ ∘ Φ)_𝒰 := Ψ_𝒰 ∘ Φ_𝒰, closed under all four conditions.*
 - *Category laws: unitality and associativity hold by those of function composition.*
 
 *Proof.* (Φ-R) is closed under composition (standard). (Φ-≃): if x ≃_{π₁} y
 then Φ_𝒰(x) ≃_{π₂} Φ_𝒰(y) by Φ, and Ψ_𝒰(Φ_𝒰(x)) ≃_{π₃} Ψ_𝒰(Φ_𝒰(y)) by Ψ.
-(Φ-π): Ψ_𝒰(Φ_𝒰(π₁(x))) ≃_{π₂} Ψ_𝒰(π₂(Φ_𝒰(x))) ≃_{π₃} π₃(Ψ_𝒰(Φ_𝒰(x))).
+(Φ-π): the reflexive closure is closed under Ψ_𝒰 (the equality disjunct by congruence, the
+≃ disjunct by Ψ's (Φ-≃)) and is transitive, so
+Ψ_𝒰(Φ_𝒰(π₁(x))) (= or ≃_{π₃}) Ψ_𝒰(π₂(Φ_𝒰(x))) (= or ≃_{π₃}) π₃(Ψ_𝒰(Φ_𝒰(x))).
 (Φ-L): non-contradiction pushes forward under composition by transitivity.
 Category laws are inherited from function composition. ∎
 
