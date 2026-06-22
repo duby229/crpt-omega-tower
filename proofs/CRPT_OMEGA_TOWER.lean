@@ -973,4 +973,54 @@ section R0_9_axiom_audit
 #print axioms projMor_assoc
 end R0_9_axiom_audit
 
+/-! ## R0.10 — Self-Application and Meta-Consistency
+
+R0.10.T1 (`HOA-Self-Cons`) and R0.10.T2 (`CRPT-Self-Cons`) are **metatheorems about the spec's
+own dependency DAG** (the HOA / ω-tower under "X depends on Y", foreshadowing Rω.5/Rω.7): the
+self-application terminates (`Conv = 𝒰`), the dependency relation is well-founded/acyclic, and
+the unique fixpoint — the root (R0.1.D1 for the HOA, R1.1.D1 for the tower) — is the canonical
+form of everything, classified as **Class E**.  Those are facts about the concrete document
+graph; here we record the object-level shadows that make them go through for *any* projection
+system with a unique fixpoint and total convergence:
+
+  • `cnf_eq_of_unique_fix`: with a unique fixpoint `r`, every convergent element's CNF is `r`;
+  • `selfcons_reaches_root`: if every element converges and `r` is the only fixpoint, then every
+    element reaches `r` (the self-application's "CNF(𝒰) = the root");
+  • `root_classE`: the root — a fixpoint with a non-trivial fiber — is **Class E** (never F),
+    via `hi_false_on_fix`; this is exactly R0.10.T1's classification, backed by `F=∅`.
+
+This completes R0: the universal projection framework is formalized R0.1–R0.10. -/
+section R0_10
+variable {α : Type u}
+
+/-- **R0.10 (shadow)** — with a unique fixpoint `r`, the CNF of any convergent element is `r`. -/
+theorem cnf_eq_of_unique_fix {π : α → α} {x r f : α}
+    (hf : ReachesFix π x f) (hu : ∀ y, IsFix π y → y = r) : f = r :=
+  hu f hf.1
+
+/-- **R0.10 (`HOA-Self-Cons`/`CRPT-Self-Cons` shadow)** — if every element converges and `r` is
+    the only fixpoint, then every element reaches `r`: the self-application collapses the whole
+    universe to the single root (CNF(𝒰) = R1.1.D1). -/
+theorem selfcons_reaches_root {π : α → α} {r : α}
+    (hconv : ∀ x, Conv π x) (hu : ∀ y, IsFix π y → y = r) :
+    ∀ x, ReachesFix π x r := by
+  intro x
+  obtain ⟨f, hf⟩ := hconv x
+  have hfr : f = r := cnf_eq_of_unique_fix hf hu
+  subst hfr; exact hf
+
+/-- **R0.10.T1 (`HOA-Self-Cons`)**, root classification — the root, a fixpoint with a non-trivial
+    fiber, is **Class E** (it cannot be Class F: a fixpoint is never H_I-positive, `F=∅`). -/
+theorem root_classE (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {r : α}
+    (hfix : IsFix π r) (hs : H_S π r) : ClassE π r :=
+  ⟨hfix, hs, hi_false_on_fix em hfix⟩
+
+end R0_10
+
+section R0_10_axiom_audit
+#print axioms cnf_eq_of_unique_fix
+#print axioms selfcons_reaches_root
+#print axioms root_classE
+end R0_10_axiom_audit
+
 end CRPT

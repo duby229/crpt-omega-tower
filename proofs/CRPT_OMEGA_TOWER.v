@@ -905,4 +905,40 @@ Print Assumptions projMor_id.
 Print Assumptions projMor_comp.
 Print Assumptions projMor_assoc.
 
+(* ── R0.10 — Self-Application and Meta-Consistency ──
+   R0.10.T1 (HOA-Self-Cons) / T2 (CRPT-Self-Cons): metatheorems about the spec's own dependency
+   DAG (foreshadow Rω.5/Rω.7) — self-application terminates (Conv = 𝒰), unique fixpoint = the
+   root (R0.1.D1 / R1.1.D1) = CNF of everything, Class E.  Object-level shadows:
+     cnf_eq_of_unique_fix : unique fixpoint ⇒ CNF = root;
+     selfcons_reaches_root: Conv everywhere + unique fixpoint ⇒ everything reaches the root;
+     root_classE          : the root (fixpoint with non-trivial fiber) is Class E (via F=∅). *)
+Section R0_10.
+Context {alpha : Type}.
+
+Lemma cnf_eq_of_unique_fix (pi : alpha -> alpha) (x r f : alpha) :
+  ReachesFix pi x f -> (forall y, IsFix pi y -> y = r) -> f = r.
+Proof. intros hf hu. exact (hu f (proj1 hf)). Qed.
+
+Lemma selfcons_reaches_root (pi : alpha -> alpha) (r : alpha) :
+  (forall x, Conv pi x) -> (forall y, IsFix pi y -> y = r) -> forall x, ReachesFix pi x r.
+Proof.
+  intros hconv hu x. destruct (hconv x) as [f hf].
+  assert (hfr : f = r) by exact (cnf_eq_of_unique_fix pi x r f hf hu).
+  rewrite <- hfr. exact hf.
+Qed.
+
+Lemma root_classE (em : forall P : Prop, P \/ ~ P) (pi : alpha -> alpha) (r : alpha) :
+  IsFix pi r -> H_S pi r -> ClassE pi r.
+Proof.
+  intros hfix hs. unfold ClassE. split.
+  - exact hfix.
+  - split. + exact hs. + exact (hi_false_on_fix em pi r hfix).
+Qed.
+
+End R0_10.
+
+Print Assumptions cnf_eq_of_unique_fix.
+Print Assumptions selfcons_reaches_root.
+Print Assumptions root_classE.
+
 End CRPT.

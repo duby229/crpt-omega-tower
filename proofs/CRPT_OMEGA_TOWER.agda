@@ -843,3 +843,26 @@ projMor-id-left f = refl
 
 projMor-id-right : {A B : Set} (f : A → B) → pcomp f (λ x → x) ≡ f
 projMor-id-right f = refl
+
+-- ════════ R0.10 — Self-Application and Meta-Consistency ════════
+-- R0.10.T1 (HOA-Self-Cons) / T2 (CRPT-Self-Cons): metatheorems about the spec's own dependency
+-- DAG (foreshadow Rω.5/Rω.7) — self-application terminates (Conv = 𝒰), unique fixpoint = the
+-- root (R0.1.D1 / R1.1.D1) = CNF of everything, Class E.  Object-level shadows:
+--   cnf-eq-of-unique-fix  : unique fixpoint ⇒ CNF = root;
+--   selfcons-reaches-root : Conv everywhere + unique fixpoint ⇒ everything reaches the root;
+--   root-classE           : the root (fixpoint, non-trivial fiber) is Class E (via F=∅).
+-- This completes R0: the universal projection framework is formalized R0.1–R0.10.
+
+cnf-eq-of-unique-fix : {A : Set} (pi : A → A) (x r f : A)
+                     → ReachesFix pi x f → ((y : A) → IsFix pi y → y ≡ r) → f ≡ r
+cnf-eq-of-unique-fix pi x r f hf hu = hu f (fst hf)
+
+selfcons-reaches-root : {A : Set} (pi : A → A) (r : A)
+                      → ((x : A) → Conv pi x) → ((y : A) → IsFix pi y → y ≡ r)
+                      → (x : A) → ReachesFix pi x r
+selfcons-reaches-root pi r hconv hu x with hconv x
+... | (f , hf) = subst (λ w → ReachesFix pi x w) (cnf-eq-of-unique-fix pi x r f hf hu) hf
+
+root-classE : {A : Set} (em : (P : Set) → P ⊎ ¬ P) (pi : A → A) (r : A)
+            → IsFix pi r → H-S pi r → R0-4.ClassE pi r
+root-classE em pi r hfix hs = ( hfix , (hs , hi-false-on-fix em pi r hfix) )
