@@ -742,4 +742,42 @@ Print Assumptions hv_vertical_invariant.
 Print Assumptions hv_horizontal_unobservable.
 Print Assumptions hv_independence_witness.
 
+(* ── R0.7 — Universal SOL Necessity ──
+   R0.7.T1 (SOL-Nec-U), T2 (Finite-Collapse), T3 (CRPT-SOL) are metatheorems about FOL/SOL
+   expressiveness over the instance class + an R4 bridge (imports: Immerman/Fagin — transitive
+   closure ∉ FOL; Knaster–Tarski/Park/Milner — greatest-fixpoint bisimulation = SOL;
+   Cormen/Hopcroft — finite decidability).  Recorded by object-level carriers + structural
+   facts, meta-claims documented:
+     hi_false_on_fix    : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
+     conv_iff_reach     : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier (π*/closure);
+     pers_iff_forall    : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier (ω-witness). *)
+Section R0_7.
+Context {alpha : Type}.
+
+Lemma hi_false_on_fix (em : forall P : Prop, P \/ ~ P) (pi : alpha -> alpha) (y : alpha) :
+  IsFix pi y -> ~ H_I pi y.
+Proof. intros hy hi. exact (classF_empty em pi y (conj hy (conj (proj1 hi) hi))). Qed.
+
+Lemma conv_iff_reach (pi : alpha -> alpha) (x : alpha) :
+  Conv pi x <-> exists n, IsFix pi (iter pi n x).
+Proof.
+  split.
+  - intro h. exact (proj2 (convN_iff_conv pi x) h).
+  - intro h. exact (proj1 (convN_iff_conv pi x) h).
+Qed.
+
+Lemma pers_iff_forall (pi : alpha -> alpha) (x : alpha) :
+  Pers pi x <-> forall n, ~ IsFix pi (iter pi n x).
+Proof.
+  split.
+  - intros hp n hf. exact (hp (ex_intro _ n hf)).
+  - intros h hc. destruct hc as [n hn]. exact (h n hn).
+Qed.
+
+End R0_7.
+
+Print Assumptions hi_false_on_fix.
+Print Assumptions conv_iff_reach.
+Print Assumptions pers_iff_forall.
+
 End CRPT.

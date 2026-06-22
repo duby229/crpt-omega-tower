@@ -778,4 +778,55 @@ section R0_6_axiom_audit
 #print axioms hv_independence_witness
 end R0_6_axiom_audit
 
+/-! ## R0.7 — Universal SOL Necessity
+
+R0.7.T1 (`SOL-Nec-U`), R0.7.T2 (`Finite-Collapse`), R0.7.T3 (`CRPT-SOL`) are **metatheorems
+about logical expressiveness** (FOL vs SOL definability over the class of projection systems)
+and an instance bridge: they quantify over formal theories / the whole instance class and rest
+on imported results (Immerman [1986], Fagin et al. [1995]: transitive closure ∉ FOL;
+Knaster–Tarski/Park/Milner: greatest-fixpoint bisimulation = SOL; Cormen/Hopcroft: finite
+decidability).  They are not object-level propositions of a single projection system, so they
+are recorded by their object-level *carriers* and *structural facts*, the meta-claims documented:
+
+  • the two SOL sources are carried by the **reach** relation (Σ⁰₁: `∃ n, π^n x ∈ Fix`) and its
+    **ω-quantified dual** (Π⁰₁: `∀ n, π^n x ∉ Fix`) — `conv_iff_reach`, `pers_iff_forall`
+    (Source 1 = the closure π*/`Pers`; Source 2 = the ω-witness and the greatest-fixpoint
+    bisimulation);
+  • the SOL detector H_I^π is positive only at **non-fixpoints** (Class C) — `hi_false_on_fix`
+    proves H_I^π is ⊥ on Fix(π), matching R0.3.T4 (`H_I-SOL`) and the corrected R0.7.T1 trigger;
+  • R0.7.T2 (Finite-Collapse): on a finite instance the reach `∃ n` is a bounded search
+    (pigeonhole), so the SOL constructs are decidable (imported BFS/partition refinement);
+    R0.7.T3 (CRPT-SOL): the T_CRPT SOL-assumption census → R4 bridge. -/
+section R0_7
+variable {α : Type u}
+
+/-- **R0.7 (structural fact behind `SOL-Nec-U`)** — the SOL detector `H_I^π` is **⊥ on
+    fixpoints**: no fixpoint is `H_I^π`-positive (its one-step kernel is never d_π-uniform).
+    This is what makes `SOL-Nec-U` (R0.7.T1) trigger only at non-fixpoints (Class C); it is the
+    `F=∅` content (`classF_empty`). -/
+theorem hi_false_on_fix (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {y : α}
+    (hy : IsFix π y) : ¬ H_I π y :=
+  fun hi => classF_empty em ⟨hy, hi.1, hi⟩
+
+/-- **R0.7 Source 1 carrier** — reach (the π*-closure datum): `x` converges iff some iterate
+    is a fixpoint (the Σ⁰₁ shape whose FOL-inexpressibility over infinite instances is Source 1). -/
+theorem conv_iff_reach {π : α → α} {x : α} :
+    Conv π x ↔ ∃ n, IsFix π (iter π n x) := convN_iff_conv.symm
+
+/-- **R0.7 Source 2 carrier** — persistence as the ω-quantified dual of reach (the Π⁰₁ shape
+    whose witness `∃ σ : ℕ → 𝒰` is Source 2): `x` is persistent iff no iterate is a fixpoint. -/
+theorem pers_iff_forall {π : α → α} {x : α} :
+    Pers π x ↔ ∀ n, ¬ IsFix π (iter π n x) := by
+  constructor
+  · intro hp n hf; exact hp ⟨n, hf⟩
+  · intro h hc; obtain ⟨n, hn⟩ := hc; exact h n hn
+
+end R0_7
+
+section R0_7_axiom_audit
+#print axioms hi_false_on_fix
+#print axioms conv_iff_reach
+#print axioms pers_iff_forall
+end R0_7_axiom_audit
+
 end CRPT

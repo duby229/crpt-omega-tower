@@ -708,3 +708,28 @@ hv-horizontal-unobservable pi I z x hz hI hobs = hI (hobs z hz)
 
 hv-independence-witness : ObsEq pproj Pa Pb × ¬ (Pa ≡ Pb)
 hv-independence-witness = ( (Pf , (rf-Pa , rf-Pb)) , (λ ()) )
+
+-- ════════ R0.7 — Universal SOL Necessity ════════
+-- R0.7.T1 (SOL-Nec-U), T2 (Finite-Collapse), T3 (CRPT-SOL): metatheorems on FOL/SOL
+-- expressiveness over the instance class + an R4 bridge (imports as in the spec).  Recorded
+-- by object-level carriers + structural facts; meta-claims documented:
+--   hi-false-on-fix : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
+--   conv-iff-reach  : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier;
+--   pers-iff-forall : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier.
+
+hi-false-on-fix : {A : Set} (em : (P : Set) → P ⊎ ¬ P) (pi : A → A) (y : A)
+                → IsFix pi y → ¬ H-I pi y
+hi-false-on-fix em pi y hy hi = R0-4.classF-empty em pi y (hy , (fst hi , hi))
+
+conv-iff-reach : {A : Set} (pi : A → A) (x : A)
+               → Conv pi x ↔ Σ Nat (λ n → IsFix pi (iter pi n x))
+conv-iff-reach pi x = ( conv→convN pi x , convN→conv pi x )
+
+pers-iff-forall : {A : Set} (pi : A → A) (x : A)
+                → Pers pi x ↔ ((n : Nat) → ¬ IsFix pi (iter pi n x))
+pers-iff-forall pi x = ( fwd , bwd )
+  where
+    fwd : Pers pi x → (n : Nat) → ¬ IsFix pi (iter pi n x)
+    fwd hp n hf = hp (n , hf)
+    bwd : ((n : Nat) → ¬ IsFix pi (iter pi n x)) → Pers pi x
+    bwd h hc = h (fst hc) (snd hc)
