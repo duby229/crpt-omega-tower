@@ -575,3 +575,113 @@ module R0-4 {alpha : Set} where
 
 -- R0.4.T2 (Six-Uniq), R0.4.T3 (CRPT-Class): authored with the concrete instances /
 -- the R2 block.  Not stubbed.  (--safe is the no-axiom certificate for all the above.)
+
+-- ════════ R0.5 — Universal Inf-Dual: Reification and Tower Meta-Theorem ════════
+-- R0.5.D1 (TowerReify): Reify(Π) on the free monoid of non-empty words over the fiber
+-- representatives A = 𝒰/≃_π, with the left-strip projection ne-strip (drop the first atom;
+-- atoms are fixpoints).  Instantiates the R0.1 framework at π := ne-strip: fixpoints are the
+-- atoms, every word converges, d_{π'}(w) = ne-depth w (= |w|−1).  R0.5.T2 (Reify-Quot-Inv):
+-- ≃_ne-strip is the kernel of ne-last (a bijection onto A), so the abstraction quotient is
+-- invariant.  R0.5.T1(a) (Inf-Dual-U): vertical depth is unbounded.
+
+data NEList (A : Set) : Set where
+  ne-one  : A → NEList A
+  ne-cons : A → NEList A → NEList A
+
+ne-last : {A : Set} → NEList A → A
+ne-last (ne-one a)    = a
+ne-last (ne-cons _ w) = ne-last w
+
+ne-len : {A : Set} → NEList A → Nat
+ne-len (ne-one _)    = suc zero
+ne-len (ne-cons _ w) = suc (ne-len w)
+
+ne-strip : {A : Set} → NEList A → NEList A          -- R0.5.D1: left-strip π'
+ne-strip (ne-one a)    = ne-one a
+ne-strip (ne-cons _ w) = w
+
+ne-depth : {A : Set} → NEList A → Nat               -- = |w| − 1
+ne-depth (ne-one _)    = zero
+ne-depth (ne-cons _ w) = suc (ne-depth w)
+
+ne-rep : {A : Set} → A → Nat → NEList A
+ne-rep a zero    = ne-one a
+ne-rep a (suc n) = ne-cons a (ne-rep a n)
+
+pred' : Nat → Nat
+pred' zero    = zero
+pred' (suc n) = n
+
+n≢sucn : (n : Nat) → ¬ (n ≡ suc n)
+n≢sucn zero    ()
+n≢sucn (suc n) e = n≢sucn n (cong pred' e)
+
+ne-one-inj : {A : Set} {x y : A} → ne-one x ≡ ne-one y → x ≡ y
+ne-one-inj refl = refl
+
+ne-not-cons-self : {A : Set} (a : A) (w : NEList A) → ¬ (w ≡ ne-cons a w)
+ne-not-cons-self a w e = n≢sucn (ne-len w) (cong ne-len e)
+
+ne-iter-succ : {A : Set} (n : Nat) (x : NEList A)
+             → iter ne-strip (suc n) x ≡ iter ne-strip n (ne-strip x)
+ne-iter-succ n x = sym (iter-shift ne-strip n x)
+
+ne-iter-cons : {A : Set} (n : Nat) (a : A) (w : NEList A)
+             → iter ne-strip (suc n) (ne-cons a w) ≡ iter ne-strip n w
+ne-iter-cons n a w = ne-iter-succ n (ne-cons a w)
+
+ne-reaches-last : {A : Set} (w : NEList A) → iter ne-strip (ne-depth w) w ≡ ne-one (ne-last w)
+ne-reaches-last (ne-one a)    = refl
+ne-reaches-last (ne-cons a w) = trans (ne-iter-cons (ne-depth w) a w) (ne-reaches-last w)
+
+ne-isfix-one : {A : Set} (a : A) → IsFix ne-strip (ne-one a)
+ne-isfix-one a = refl
+
+-- R0.5.D1: ne-one (ne-last w) is the canonical form of w.
+ne-strip-reaches : {A : Set} (w : NEList A) → ReachesFix ne-strip w (ne-one (ne-last w))
+ne-strip-reaches w = (refl , (ne-depth w , ne-reaches-last w))
+
+ne-strip-conv : {A : Set} (w : NEList A) → Conv ne-strip w
+ne-strip-conv w = (ne-one (ne-last w) , ne-strip-reaches w)
+
+ne-not-fix-lt : {A : Set} (w : NEList A) (m : Nat)
+              → m < ne-depth w → ¬ IsFix ne-strip (iter ne-strip m w)
+ne-not-fix-lt (ne-one a)    m       ()
+ne-not-fix-lt (ne-cons a w) zero    _        = λ hf → ne-not-cons-self a w hf
+ne-not-fix-lt (ne-cons a w) (suc k) (s≤s hk) =
+  λ hf → ne-not-fix-lt w k hk (subst (λ t → IsFix ne-strip t) (ne-iter-cons k a w) hf)
+
+-- R0.5.D1: d_{π'}(w) = ne-depth w (= |w| − 1).
+ne-strip-depth : {A : Set} (w : NEList A) → IsDepth ne-strip w (ne-depth w)
+ne-strip-depth w = ( fst-comp , (λ m hm → ne-not-fix-lt w m hm) )
+  where
+    fst-comp : IsFix ne-strip (iter ne-strip (ne-depth w) w)
+    fst-comp = subst (λ t → IsFix ne-strip t) (sym (ne-reaches-last w)) (ne-isfix-one (ne-last w))
+
+-- R0.5.T2 (Reify-Quot-Inv): ≃_ne-strip is exactly the kernel of ne-last; since
+-- ne-last (ne-one a) = a, ne-last is a surjection onto A whose kernel is ≃_ne-strip, so the
+-- abstraction quotient 𝒰'/≃_{π'} ≅ A = 𝒰/≃_π is invariant under reification.
+ne-obsEq-iff-last : {A : Set} (w w' : NEList A) → ObsEq ne-strip w w' ↔ (ne-last w ≡ ne-last w')
+ne-obsEq-iff-last w w' = (fwd , bwd)
+  where
+    fwd : ObsEq ne-strip w w' → ne-last w ≡ ne-last w'
+    fwd (f , (hw , hw')) = ne-one-inj (trans (sym e1) e2)
+      where
+        e1 : f ≡ ne-one (ne-last w)
+        e1 = reaches-unique ne-strip w f (ne-one (ne-last w)) hw (ne-strip-reaches w)
+        e2 : f ≡ ne-one (ne-last w')
+        e2 = reaches-unique ne-strip w' f (ne-one (ne-last w')) hw' (ne-strip-reaches w')
+    bwd : ne-last w ≡ ne-last w' → ObsEq ne-strip w w'
+    bwd h = ( ne-one (ne-last w)
+            , ( ne-strip-reaches w
+              , subst (λ a → ReachesFix ne-strip w' (ne-one a)) (sym h) (ne-strip-reaches w') ) )
+
+ne-rep-depth : {A : Set} (a : A) (n : Nat) → ne-depth (ne-rep a n) ≡ n
+ne-rep-depth a zero    = refl
+ne-rep-depth a (suc n) = cong suc (ne-rep-depth a n)
+
+-- R0.5.T1(a) (Inf-Dual-U): vertical depth is unbounded in Reify(Π).
+ne-inf-dual-unbounded : {A : Set} (a : A) (n : Nat) → Σ (NEList A) (λ w → IsDepth ne-strip w n)
+ne-inf-dual-unbounded a n =
+  ( ne-rep a n
+  , subst (λ k → IsDepth ne-strip (ne-rep a n) k) (ne-rep-depth a n) (ne-strip-depth (ne-rep a n)) )

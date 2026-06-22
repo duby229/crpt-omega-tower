@@ -598,4 +598,138 @@ section R0_4_axiom_audit
 #print axioms disjoint_BC
 end R0_4_axiom_audit
 
+/-! ## R0.5 — Universal Inf-Dual: Reification and Tower Meta-Theorem
+
+**R0.5.D1 (`TowerReify`)** — the tower reification Reify(Π) on the free monoid of non-empty
+words over the fiber representatives `A = 𝒰/≃_π`, with the **left-strip** projection π'
+(drop the first atom; single atoms are fixpoints).  We model the words by `NEList A` and π'
+by `strip`.  The construction instantiates the R0.1 framework at π := `strip`: the fixpoints
+are exactly the atoms, every word converges, and the orbit depth is `|w| − 1` (`depth`).
+**R0.5.T2 (`Reify-Quot-Inv`)** — the abstraction quotient is invariant: `≃_strip` is the
+kernel of `last`, which is a bijection onto `A`.  **R0.5.T1(a) (`Inf-Dual-U`)** — vertical
+depth is unbounded: words of every depth exist.  (R0.5.T1(b) is the persistence→infinite-
+`→_σ'`-chain direction, carried by the structural relation; R0.5.T1(c)/R0.5.T3 are the
+tower/instance bridges to R6.9 — developed there.) -/
+section R0_5
+universe v
+variable {A : Type v}
+
+/-- **R0.5.D1 (`TowerReify`)** — non-empty words over the fiber representatives `A`. -/
+inductive NEList (A : Type v) where
+  | one  : A → NEList A
+  | cons : A → NEList A → NEList A
+
+namespace NEList
+
+/-- the last atom — the canonical-form atom reached by left-strip. -/
+def last : NEList A → A
+  | one a    => a
+  | cons _ w => last w
+
+/-- word length. -/
+def len : NEList A → Nat
+  | one _    => 1
+  | cons _ w => len w + 1
+
+/-- **R0.5.D1** — the left-strip projection π': drop the first atom; atoms are fixpoints. -/
+def strip : NEList A → NEList A
+  | one a    => one a
+  | cons _ w => w
+
+/-- orbit depth `d_{π'}(w) = |w| − 1`. -/
+def depth : NEList A → Nat
+  | one _    => 0
+  | cons _ w => depth w + 1
+
+/-- `len` strictly grows under `cons`, so no word equals its own extension. -/
+theorem ne_cons_self (a : A) (w : NEList A) : ¬ (w = cons a w) := by
+  intro h; have h2 := congrArg len h; simp only [len] at h2; omega
+
+/-- atoms are π'-fixpoints. -/
+theorem isFix_one (a : A) : IsFix strip (one a) := rfl
+
+/-- `iter strip (n+1) x = iter strip n (strip x)` — peel one atom (via the shift law). -/
+theorem iter_succ_strip (n : Nat) (x : NEList A) :
+    iter strip (n+1) x = iter strip n (strip x) := (iter_shift strip n x).symm
+
+/-- one left-strip on a `cons`. -/
+theorem iter_strip_cons (n : Nat) (a : A) (w : NEList A) :
+    iter strip (n+1) (cons a w) = iter strip n w := iter_succ_strip n (cons a w)
+
+/-- the orbit reaches the singleton of the last atom in exactly `depth w` steps. -/
+theorem reaches_last : ∀ w : NEList A, iter strip (depth w) w = one (last w)
+  | one _    => rfl
+  | cons a w => by
+      calc iter strip (depth (cons a w)) (cons a w)
+          = iter strip (depth w) w := iter_strip_cons (depth w) a w
+        _ = one (last w)           := reaches_last w
+        _ = one (last (cons a w))  := rfl
+
+/-- **R0.5.D1** — `one (last w)` is the canonical form of `w` (a `strip`-fixpoint reached). -/
+theorem strip_reaches (w : NEList A) : ReachesFix strip w (one (last w)) :=
+  ⟨rfl, depth w, reaches_last w⟩
+
+/-- every word converges (the reified instance is pure-WF). -/
+theorem strip_conv (w : NEList A) : Conv strip w := ⟨one (last w), strip_reaches w⟩
+
+/-- no iterate before `depth w` is a fixpoint (minimality of the depth). -/
+theorem not_fix_lt_depth :
+    ∀ (w : NEList A) (m : Nat), m < depth w → ¬ IsFix strip (iter strip m w)
+  | one _,    m, hm => absurd hm (Nat.not_lt_zero m)
+  | cons a w, m, hm => by
+      cases m with
+      | zero      => intro hf; exact ne_cons_self a w hf
+      | succ k    =>
+          have hm' : k + 1 < depth w + 1 := hm
+          have hk : k < depth w := by omega
+          rw [iter_strip_cons]; exact not_fix_lt_depth w k hk
+
+/-- **R0.5.D1** — `d_{π'}(w) = depth w` (= `|w| − 1`): the orbit depth is the word length minus one. -/
+theorem strip_depth (w : NEList A) : IsDepth strip w (depth w) :=
+  ⟨by rw [reaches_last w]; exact isFix_one (last w), fun m hm => not_fix_lt_depth w m hm⟩
+
+/-- **R0.5.T2 (`Reify-Quot-Inv`)** — `≃_strip` is exactly the kernel of `last`:
+    two words are observably equivalent iff they share their last atom.  Since
+    `last (one a) = a`, `last` is a surjection onto `A` whose kernel is `≃_strip`,
+    so the abstraction quotient `𝒰'/≃_{π'} ≅ A = 𝒰/≃_π` is invariant under reification. -/
+theorem obsEq_iff_last (w w' : NEList A) : ObsEq strip w w' ↔ last w = last w' := by
+  constructor
+  · rintro ⟨f, hw, hw'⟩
+    have e1 : f = one (last w)  := reaches_unique hw  (strip_reaches w)
+    have e2 : f = one (last w') := reaches_unique hw' (strip_reaches w')
+    have : one (last w) = one (last w') := e1 ▸ e2
+    injection this
+  · intro h
+    exact ⟨one (last w), strip_reaches w, h.symm ▸ strip_reaches w'⟩
+
+/-- `last` is a section's retraction: `last (one a) = a` (so `last` is onto `A`). -/
+theorem last_one (a : A) : last (one a) = a := rfl
+
+/-- a word of every depth: `rep a n` has `depth = n`. -/
+def rep (a : A) : Nat → NEList A
+  | 0     => one a
+  | n + 1 => cons a (rep a n)
+
+theorem rep_depth (a : A) : ∀ n, depth (rep a n) = n
+  | 0     => rfl
+  | n + 1 => by show depth (cons a (rep a n)) = n + 1; rw [show depth (cons a (rep a n)) = depth (rep a n) + 1 from rfl, rep_depth a n]
+
+/-- **R0.5.T1(a) (`Inf-Dual-U`)** — vertical depth is unbounded in Reify(Π): for every
+    `n` there is a word of orbit-depth exactly `n` (any atom seeds the tower). -/
+theorem inf_dual_unbounded (a : A) (n : Nat) : ∃ w : NEList A, IsDepth strip w n := by
+  refine ⟨rep a n, ?_⟩
+  have h := strip_depth (rep a n)
+  rw [rep_depth a n] at h
+  exact h
+
+end NEList
+end R0_5
+
+section R0_5_axiom_audit
+#print axioms NEList.strip_reaches
+#print axioms NEList.strip_depth
+#print axioms NEList.obsEq_iff_last
+#print axioms NEList.inf_dual_unbounded
+end R0_5_axiom_audit
+
 end CRPT

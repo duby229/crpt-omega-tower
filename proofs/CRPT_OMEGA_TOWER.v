@@ -608,4 +608,106 @@ Print Assumptions classF_empty.
 Print Assumptions five_classes.
 Print Assumptions disjoint_BC.
 
+(* ── R0.5 — Universal Inf-Dual: Reification and Tower Meta-Theorem ──
+   R0.5.D1 (TowerReify): Reify(Π) on the free monoid of non-empty words over the fiber
+   representatives A = 𝒰/≃_π, with the left-strip projection nstrip (drop the first atom;
+   atoms are fixpoints).  Instantiates the R0.1 framework at π := nstrip: fixpoints are the
+   atoms, every word converges, d_{π'}(w) = ndepth w (= |w|−1).  R0.5.T2 (Reify-Quot-Inv):
+   ≃_nstrip is the kernel of nlast, a bijection onto A, so the abstraction quotient is
+   invariant.  R0.5.T1(a) (Inf-Dual-U): vertical depth is unbounded. *)
+
+Inductive NEList (A : Type) : Type :=
+  | NEone  : A -> NEList A
+  | NEcons : A -> NEList A -> NEList A.
+Arguments NEone {A} _.
+Arguments NEcons {A} _ _.
+
+Fixpoint nlast {A} (w : NEList A) : A :=
+  match w with NEone a => a | NEcons _ w' => nlast w' end.
+Fixpoint nlen {A} (w : NEList A) : nat :=
+  match w with NEone _ => 1 | NEcons _ w' => S (nlen w') end.
+Definition nstrip {A} (w : NEList A) : NEList A :=        (* R0.5.D1: left-strip π' *)
+  match w with NEone a => NEone a | NEcons _ w' => w' end.
+Fixpoint ndepth {A} (w : NEList A) : nat :=               (* = |w| - 1 *)
+  match w with NEone _ => 0 | NEcons _ w' => S (ndepth w') end.
+Fixpoint nrep {A} (a : A) (n : nat) : NEList A :=
+  match n with O => NEone a | S k => NEcons a (nrep a k) end.
+
+Lemma ne_ncons_self {A} (a : A) (w : NEList A) : w <> NEcons a w.
+Proof. intro h. apply (f_equal nlen) in h. simpl in h. lia. Qed.
+
+Lemma iter_succ_nstrip {A} (n : nat) (x : NEList A) :
+  iter nstrip (S n) x = iter nstrip n (nstrip x).
+Proof. exact (eq_sym (iter_shift nstrip n x)). Qed.
+
+Lemma iter_nstrip_cons {A} (n : nat) (a : A) (w : NEList A) :
+  iter nstrip (S n) (NEcons a w) = iter nstrip n w.
+Proof. exact (iter_succ_nstrip n (NEcons a w)). Qed.
+
+Lemma nreaches_last {A} (w : NEList A) : iter nstrip (ndepth w) w = NEone (nlast w).
+Proof.
+  induction w as [a | a w IH].
+  - reflexivity.
+  - assert (Hd : ndepth (NEcons a w) = S (ndepth w)) by reflexivity.
+    rewrite Hd, iter_nstrip_cons, IH. reflexivity.
+Qed.
+
+(* R0.5.D1: NEone (nlast w) is the canonical form of w. *)
+Lemma nstrip_reaches {A} (w : NEList A) : ReachesFix nstrip w (NEone (nlast w)).
+Proof. split. - unfold IsFix; reflexivity. - exists (ndepth w). apply nreaches_last. Qed.
+
+Lemma nstrip_conv {A} (w : NEList A) : Conv nstrip w.
+Proof. exists (NEone (nlast w)). apply nstrip_reaches. Qed.
+
+Lemma not_fix_lt_ndepth {A} (w : NEList A) (m : nat) :
+  m < ndepth w -> ~ IsFix nstrip (iter nstrip m w).
+Proof.
+  revert m. induction w as [a | a w IH]; intros m hm.
+  - simpl in hm. exfalso. lia.
+  - destruct m as [| k].
+    + unfold IsFix; simpl. exact (ne_ncons_self a w).
+    + rewrite iter_nstrip_cons. apply IH. simpl in hm. lia.
+Qed.
+
+(* R0.5.D1: d_{π'}(w) = ndepth w (= |w| - 1). *)
+Lemma nstrip_depth {A} (w : NEList A) : IsDepth nstrip w (ndepth w).
+Proof.
+  split.
+  - rewrite nreaches_last. unfold IsFix; reflexivity.
+  - intros m hm. exact (not_fix_lt_ndepth w m hm).
+Qed.
+
+(* R0.5.T2 (Reify-Quot-Inv): ≃_nstrip is exactly the kernel of nlast; since
+   nlast (NEone a) = a, nlast is a surjection onto A whose kernel is ≃_nstrip, so the
+   abstraction quotient 𝒰'/≃_{π'} ≅ A = 𝒰/≃_π is invariant under reification. *)
+Lemma nobsEq_iff_last {A} (w w' : NEList A) :
+  ObsEq nstrip w w' <-> nlast w = nlast w'.
+Proof.
+  split.
+  - intros [f [hw hw']].
+    assert (e1 : f = NEone (nlast w))  by exact (reaches_unique nstrip w f (NEone (nlast w)) hw (nstrip_reaches w)).
+    assert (e2 : f = NEone (nlast w')) by exact (reaches_unique nstrip w' f (NEone (nlast w')) hw' (nstrip_reaches w')).
+    assert (heq : NEone (nlast w) = NEone (nlast w')) by (rewrite <- e1; exact e2).
+    injection heq as he. exact he.
+  - intro h. exists (NEone (nlast w)). split.
+    + apply nstrip_reaches.
+    + rewrite h. apply nstrip_reaches.
+Qed.
+
+Lemma nrep_depth {A} (a : A) (n : nat) : ndepth (nrep a n) = n.
+Proof. induction n as [| k IH]. - reflexivity. - simpl. rewrite IH. reflexivity. Qed.
+
+(* R0.5.T1(a) (Inf-Dual-U): vertical depth is unbounded in Reify(Π). *)
+Lemma ninf_dual_unbounded {A} (a : A) (n : nat) : exists w : NEList A, IsDepth nstrip w n.
+Proof.
+  exists (nrep a n).
+  pose proof (nstrip_depth (nrep a n)) as H.
+  rewrite (nrep_depth a n) in H. exact H.
+Qed.
+
+Print Assumptions nstrip_reaches.
+Print Assumptions nstrip_depth.
+Print Assumptions nobsEq_iff_last.
+Print Assumptions ninf_dual_unbounded.
+
 End CRPT.
