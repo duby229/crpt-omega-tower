@@ -571,11 +571,11 @@ Q3(x)  :=  H_I^π(x)           [invisible ramification; defined only when Q2(x) 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.4.T1 | `Bool-Strat` | | **Novel** | ∅ |
-**Synopsis:** The Boolean Stratification theorem proves that the six Boolean combinations of Q1, Q2, Q3 yield exactly five non-empty classes — the sixth (Class F: Q2 = ⊥ ∧ Q3 = ⊤) is logically empty. This is the universal proof that the CRPT six-class partition is complete and non-redundant.
+**Synopsis:** The Boolean Stratification theorem proves that the six Boolean combinations of Q1, Q2, Q3 yield exactly five non-empty classes — the sixth (Class F: Q1 = ⊤ ∧ Q2 = ⊤ ∧ Q3 = ⊤, a fixpoint with a signature-uniform non-trivial kernel) is empty in every projection system, unconditionally (by depth-grading of the one-step kernel — no idempotence/C1 hypothesis). This is the universal proof that the CRPT six-class partition is complete and non-redundant.
 
 **Source:** CRPT; from `Q1`, `Q2`, [`Q3` (R0.4.D1)](CRPT_OMEGA_TOWER_R0.md#classification-predicates).
 
-*Novelty Note.* **Basis (credited):** [`Q3` (R0.4.D1)](CRPT_OMEGA_TOWER_R0.md#classification-predicates). **New:** The Boolean Stratification theorem proves that the six Boolean combinations of Q1, Q2, Q3 yield exactly five non-empty classes — the sixth (Class F: Q2 = ⊥ ∧ Q3 = ⊤) is logically empty. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Q3` (R0.4.D1)](CRPT_OMEGA_TOWER_R0.md#classification-predicates). **New:** The Boolean Stratification theorem proves that the six Boolean combinations of Q1, Q2, Q3 yield exactly five non-empty classes — the sixth (Class F: Q1 = ⊤ ∧ Q2 = ⊤ ∧ Q3 = ⊤, a fixpoint with a signature-uniform non-trivial kernel) is empty in every projection system, unconditionally (by depth-grading of the one-step kernel — no idempotence/C1 hypothesis). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *The joint classification by (Q1, Q2, Q3) yields exactly six logically distinct,
 jointly exhaustive, pairwise disjoint classes:*
@@ -589,9 +589,11 @@ Class E:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊥    — fixpoint, distinguishable sibling 
 Class F:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊤    — fixpoint, indistinguishable sibling fiber
 ```
 
-*Class F is provably empty in any projection system where π is idempotent on
-Fix(π) (π(f) = f for all f ∈ Fix(π)) — in particular, in any projection system
-satisfying condition C1.*
+*Class F is provably empty in **every** projection system Π — unconditionally, with
+no idempotence or C1 hypothesis. The emptiness is a depth-grading fact about the
+one-step kernel: a fixpoint sits at depth 0, while any preimage that makes its fiber
+non-trivial sits at depth 1, so the kernel signature is never uniform. (Its CRPT
+instance is [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance); the same kernel/depth argument serves at both levels.)*
 
 *Proof.*
 
@@ -602,16 +604,33 @@ determinate). Q3 = H_I^π is well-defined when Q2 = ⊤ (unique solution by
 row is subdivided by Q3 into 2 sub-cases each (non-fixpoints: B vs C; fixpoints:
 E vs F), giving 4 + 2 = 6 total classes. Every x ∈ Conv(π) is in exactly one. ✓
 
-*Class F emptiness.* Suppose f ∈ Fix(π) with Q2(f) = ⊤ and Q3(f) = ⊤. Then
-H_I^π(f) = ⊤, so ∀z ∈ L_π(f) : sig_π(z) = sig_π(f). Since f ∈ Fix(π):
-d_π(f) = 0. For any z ∈ L_π(f) with z ≠ f: if z ∉ Fix(π), then d_π(z) ≥ 1 ≠ 0
-= d_π(f), so sig_π(z) ≠ sig_π(f), contradicting H_I^π(f) = ⊤. So all elements
-of L_π(f) must be in Fix(π). But if z ∈ Fix(π) ∩ L_π(f), then CNF_π(z) =
-CNF_π(f) = f (since f ∈ Fix(π), π(f) = f, so the canonical form of every element
-in L_π(f) is f). If additionally C1 holds (π is idempotent: π(π(x)) = π(x) for
-all x, which on Fix(π) means π(f) = f always), then z ∈ L_π(f) ∩ Fix(π) means
-π(z) = z and CNF_π(z) = z = f, so z = f. Therefore L_π(f) = {f}, giving Q2(f) = ⊥.
-Contradiction with Q2(f) = ⊤. Class F = ∅. ✓ ∎
+*Class F emptiness.* Let f ∈ Fix(π) with Q2(f) = H_S^π(f) = ⊤; we show
+Q3(f) = H_I^π(f) = ⊥, so no element satisfies all three. Recall H_I^π is evaluated
+over the **one-step kernel** ker_π(f) = {z | π(z) = π(f)} (R0.3.D1), and
+sig_π(x) = (H_S^π(x), d_π(x)).
+
+(i) Since f ∈ Fix(π), d_π(f) = 0.
+
+(ii) By H_S^π(f) = ⊤, |L_π(f)| > 1, so there is z ≠ f with CNF_π(z) = f; hence
+z ∈ Conv(π), and z ∉ Fix(π) (else z = CNF_π(z) = f). Let k := d_π(z) ≥ 1 and
+w := π^{k−1}(z).
+
+(iii) π(w) = π^k(z) = CNF_π(z) = f. Since f ∈ Fix(π), π(f) = f, so π(w) = π(f) and
+therefore **w ∈ ker_π(f)**.
+
+(iv) w ∉ Fix(π): otherwise w = π(w) = f gives π^{k−1}(z) = f with k−1 < k,
+contradicting the minimality of k = d_π(z). Hence d_π(w) = 1 (π(w) = f ∈ Fix(π),
+w ∉ Fix(π)).
+
+(v) sig_π(w) = (H_S^π(w), 1) and sig_π(f) = (H_S^π(f), 0) differ in their d_π-component
+(1 ≠ 0), while w ∈ ker_π(f). So ker_π(f) is not d_π-uniform; by the kernel definition
+of H_I^π (equivalently [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem), Case 2), H_I^π(f) = ⊥.
+
+Thus Q3(f) = ⊥ for every fixpoint with Q2 = ⊤, so Class F = ∅. The argument uses only
+Fix(π), the orbit-depth d_π, the canonical fiber L_π (for H_S^π) and the one-step
+kernel ker_π (for H_I^π) — **no idempotence/C1 property of π** — so the emptiness is
+unconditional, and it is exactly the kernel/depth argument of the CRPT instance
+[`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance). ✓ ∎
 
 ### Uniqueness of the Six-Class Scheme
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -650,9 +669,10 @@ Any merger of two distinct classes removes a distinction that is required by
 *Derivation:* composed from [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem) + [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates); no content beyond the composition.
 
 *The CRPT six-class partition {A, B, C, D, E, F} (`Bool-Pred` R2.2.D2) is the
-canonical realization of [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem). Class F = ∅ by `F=∅` (R2.2.T2,
-R2.2.2), confirmed by the universal argument of R0.4.T1 via C1 (R1.8.D1,
-idempotence condition).*
+canonical realization of [`Bool-Strat` (R0.4.T1)](CRPT_OMEGA_TOWER_R0.md#boolean-stratification-theorem). Class F = ∅ by `F=∅` (R2.2.T2),
+which is the CRPT instance of the unconditional universal argument of R0.4.T1 — the
+same kernel/depth fact (a fixpoint's one-step kernel is never d_M-uniform), with no
+idempotence/C1 hypothesis at either level.*
 
 *Cross-reference: six-class partition [`Bool-Pred` (R2.2.D2)](CRPT_OMEGA_TOWER_R2.md#independent-boolean-predicates); [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-deterministic-crpt-instance).*
 
