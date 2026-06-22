@@ -780,4 +780,53 @@ Print Assumptions hi_false_on_fix.
 Print Assumptions conv_iff_reach.
 Print Assumptions pers_iff_forall.
 
+(* ── R0.8 — Universal Stability Classification ──
+   R0.8.D1 (SC-Form) / R0.8.T1 (SC-Strat-U) are topological (𝒯-limit of a persistent orbit;
+   three tiers by convergence strength) — 𝒯 enters at R1.7, so the tiers are recorded there.
+   Here the topology-free discrete shadow:
+     eventually_const_imp_conv : an eventually-constant orbit reaches Fix (is convergent);
+     pers_not_eventually_const : hence no persistent orbit is eventually constant (so at R0/
+       discrete there is no persistent stable form — Tier 1/2/3 need the R1.7 topology);
+     asymptotically_periodic_not_SC : the period-2 map (negb) is persistent with no single-point
+       stable form (R0.8.T1 "asymptotically π-periodic ⇒ ∉ SC(Π)"). *)
+Section R0_8.
+Context {alpha : Type}.
+
+Definition EventuallyConst (pi : alpha -> alpha) (x : alpha) : Prop :=
+  exists N v, forall n, N <= n -> iter pi n x = v.
+
+Lemma eventually_const_imp_conv (pi : alpha -> alpha) (x : alpha) :
+  EventuallyConst pi x -> Conv pi x.
+Proof.
+  intros [N [v hv]].
+  assert (hvN : iter pi N x = v) by (apply hv; lia).
+  assert (hvN1 : iter pi (S N) x = v) by (apply hv; lia).
+  assert (hfix : pi v = v).
+  { assert (hstep : pi (iter pi N x) = iter pi (S N) x) by reflexivity.
+    rewrite hvN, hvN1 in hstep. exact hstep. }
+  exists v. split. exact hfix. exists N. exact hvN.
+Qed.
+
+Lemma pers_not_eventually_const (pi : alpha -> alpha) (x : alpha) :
+  Pers pi x -> ~ EventuallyConst pi x.
+Proof.
+  intros hp h. apply hp. apply (proj2 (convN_iff_conv pi x)).
+  apply eventually_const_imp_conv. exact h.
+Qed.
+
+End R0_8.
+
+Lemma negb_no_fix (b : bool) : ~ IsFix negb b.
+Proof. red. destruct b; discriminate. Qed.
+
+Lemma negb_persistent : Pers negb true.
+Proof. apply (proj2 (pers_iff_forall negb true)). intro n. apply negb_no_fix. Qed.
+
+Lemma asymptotically_periodic_not_SC : Pers negb true /\ ~ EventuallyConst negb true.
+Proof. split. - exact negb_persistent. - apply pers_not_eventually_const. exact negb_persistent. Qed.
+
+Print Assumptions eventually_const_imp_conv.
+Print Assumptions pers_not_eventually_const.
+Print Assumptions asymptotically_periodic_not_SC.
+
 End CRPT.

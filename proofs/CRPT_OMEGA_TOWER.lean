@@ -829,4 +829,72 @@ section R0_7_axiom_audit
 #print axioms pers_iff_forall
 end R0_7_axiom_audit
 
+/-! ## R0.8 — Universal Stability Classification
+
+R0.8.D1 (`SC-Form`) and R0.8.T1 (`SC-Strat-U`) are **topological**: a stable canonical form is
+the 𝒯-limit `lim_n π^n(x)` of a persistent orbit, and the three tiers (Tier 1 converges to a
+π-fixpoint limit; Tier 2 Cauchy; Tier 3 needs a completeness/compactness axiom) are graded by
+topological convergence strength.  The R0 carrier model has no topology (𝒯 enters at the R1.7
+interface, PA-WN_top), so the tiers are recorded there; here we formalize the **topology-free
+combinatorial shadow** — the discrete reading, where a "stable form" is an *eventually-constant*
+orbit:
+
+  • `eventually_const_imp_conv`: an eventually-constant orbit reaches a fixpoint, i.e. is
+    **convergent** — so a *discrete* stable form is exactly reaching Fix;
+  • `pers_not_eventually_const`: hence **no persistent orbit is eventually constant** — at R0
+    (discrete) there is no persistent stable form, which is precisely why Tier 1/2/3 require the
+    genuine topology of R1.7 (this is also why the R0.8.T1 Tier-1 paraphrase is "converges to a
+    π-fixpoint limit", never "eventually constant", for persistent x);
+  • `asymptotically_periodic_not_SC`: the period-2 map on `Bool` is persistent with no
+    single-point stable form — the object-level witness of R0.8.T1's "asymptotically π-periodic
+    ⇒ ∉ SC(Π)" (no shift-invariant single limit for a ≥2-cycle).
+
+R0.8.T2 (`CRPT-SC`) is the π:=ρ_M bridge to the CNF∞ / SC-1..4 / 3-Tier theory of R2/R5. -/
+section R0_8
+variable {α : Type u}
+
+/-- the **discrete** stable canonical form: the orbit is eventually constant. -/
+def EventuallyConst (π : α → α) (x : α) : Prop := ∃ N v, ∀ n, N ≤ n → iter π n x = v
+
+/-- **R0.8 (discrete shadow)** — an eventually-constant orbit reaches a fixpoint, hence is
+    convergent: a *discrete* stable form is exactly reaching `Fix(π)`. -/
+theorem eventually_const_imp_conv {π : α → α} {x : α} (h : EventuallyConst π x) : Conv π x := by
+  obtain ⟨N, v, hv⟩ := h
+  have hvN  : iter π N x = v := hv N (Nat.le_refl N)
+  have hvN1 : iter π (N + 1) x = v := hv (N + 1) (Nat.le_succ N)
+  have hfix : π v = v := by
+    have hstep : π (iter π N x) = iter π (N + 1) x := rfl
+    rw [hvN, hvN1] at hstep; exact hstep
+  exact ⟨v, hfix, N, hvN⟩
+
+/-- **R0.8 (discrete shadow)** — no **persistent** orbit is eventually constant: at R0 (the
+    discrete reading) there is no persistent stable form, which is exactly why R0.8.T1's tiers
+    require the genuine topology of R1.7 (and why Tier 1 is "converges to a π-fixpoint limit",
+    never "eventually constant", for persistent x). -/
+theorem pers_not_eventually_const {π : α → α} {x : α} (hp : Pers π x) : ¬ EventuallyConst π x :=
+  fun h => hp (convN_iff_conv.mpr (eventually_const_imp_conv h))
+
+end R0_8
+
+/-- the two-element period-2 map (`Bool.not`) has no fixpoint. -/
+theorem not_no_fix (b : Bool) : ¬ IsFix Bool.not b := by
+  cases b <;> intro h <;> exact Bool.noConfusion h
+
+/-- the period-2 orbit is persistent (it never reaches a fixpoint). -/
+theorem swap_persistent : Pers Bool.not true :=
+  pers_iff_forall.mpr (fun n => not_no_fix (iter Bool.not n true))
+
+/-- **R0.8.T1 (`SC-Strat-U`), asymptotically-periodic witness** — the period-2 map on `Bool`
+    is persistent yet has no single-point (discrete) stable form: the object-level instance of
+    "asymptotically π-periodic ⇒ ∉ SC(Π)" (a ≥2-cycle admits no shift-invariant single limit). -/
+theorem asymptotically_periodic_not_SC :
+    Pers Bool.not true ∧ ¬ EventuallyConst Bool.not true :=
+  ⟨swap_persistent, pers_not_eventually_const swap_persistent⟩
+
+section R0_8_axiom_audit
+#print axioms eventually_const_imp_conv
+#print axioms pers_not_eventually_const
+#print axioms asymptotically_periodic_not_SC
+end R0_8_axiom_audit
+
 end CRPT

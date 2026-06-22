@@ -733,3 +733,54 @@ pers-iff-forall pi x = ( fwd , bwd )
     fwd hp n hf = hp (n , hf)
     bwd : ((n : Nat) → ¬ IsFix pi (iter pi n x)) → Pers pi x
     bwd h hc = h (fst hc) (snd hc)
+
+-- ════════ R0.8 — Universal Stability Classification ════════
+-- R0.8.D1 (SC-Form) / R0.8.T1 (SC-Strat-U) are topological (𝒯-limit of a persistent orbit;
+-- three tiers by convergence strength); 𝒯 enters at R1.7, so the tiers are recorded there.
+-- Here the topology-free discrete shadow:
+--   eventually-const-imp-conv : an eventually-constant orbit reaches Fix (is convergent);
+--   pers-not-eventually-const : no persistent orbit is eventually constant (no discrete stable
+--     form — Tier 1/2/3 need the R1.7 topology);
+--   asymptotically-periodic-not-SC : the period-2 map is persistent with no single-point stable
+--     form (R0.8.T1 "asymptotically π-periodic ⇒ ∉ SC(Π)").
+
+≤-refl : (n : Nat) → n ≤ n
+≤-refl zero    = z≤n
+≤-refl (suc n) = s≤s (≤-refl n)
+
+≤-succ-self : (n : Nat) → n ≤ suc n
+≤-succ-self zero    = z≤n
+≤-succ-self (suc n) = s≤s (≤-succ-self n)
+
+EventuallyConst : {A : Set} (pi : A → A) (x : A) → Set
+EventuallyConst {A} pi x = Σ Nat (λ N → Σ A (λ v → (n : Nat) → N ≤ n → iter pi n x ≡ v))
+
+eventually-const-imp-conv : {A : Set} (pi : A → A) (x : A) → EventuallyConst pi x → Conv pi x
+eventually-const-imp-conv pi x (N , (v , hv)) = (v , (hfix , (N , hvN)))
+  where
+    hvN : iter pi N x ≡ v
+    hvN = hv N (≤-refl N)
+    hvN1 : iter pi (suc N) x ≡ v
+    hvN1 = hv (suc N) (≤-succ-self N)
+    hfix : pi v ≡ v
+    hfix = trans (sym (cong pi hvN)) hvN1
+
+pers-not-eventually-const : {A : Set} (pi : A → A) (x : A) → Pers pi x → ¬ EventuallyConst pi x
+pers-not-eventually-const pi x hp h = hp (conv→convN pi x (eventually-const-imp-conv pi x h))
+
+data Two : Set where
+  t0 t1 : Two
+
+swap : Two → Two
+swap t0 = t1
+swap t1 = t0
+
+swap-no-fix : (b : Two) → ¬ IsFix swap b
+swap-no-fix t0 ()
+swap-no-fix t1 ()
+
+swap-persistent : Pers swap t0
+swap-persistent = snd (pers-iff-forall swap t0) (λ n → swap-no-fix (iter swap n t0))
+
+asymptotically-periodic-not-SC : Pers swap t0 × ¬ EventuallyConst swap t0
+asymptotically-periodic-not-SC = ( swap-persistent , pers-not-eventually-const swap t0 swap-persistent )
