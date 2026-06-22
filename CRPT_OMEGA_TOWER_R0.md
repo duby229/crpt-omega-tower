@@ -1017,11 +1017,11 @@ canonical form.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.8.T1 | `SC-Strat-U` | | **Novel** | ∅ |
-**Synopsis:** Persistent elements stratify into three tiers by how their orbit behaves asymptotically: unconditionally stable (orbit is eventually constant), Cauchy-convergent (orbit is Cauchy in the topology), and axiom-requiring (neither of the above — requires PA-CoInd for any canonical treatment). This stratification is universal, not CRPT-specific.
+**Synopsis:** Persistent elements stratify into three tiers by how their orbit behaves asymptotically: unconditionally stable (orbit converges to a π-fixpoint limit in 𝒯 — a fixpoint approached but, since x is persistent, never reached), Cauchy-convergent (orbit is Cauchy in the topology), and axiom-requiring (neither of the above — requires PA-CoInd for any canonical treatment). This stratification is universal, not CRPT-specific.
 
 **Source:** CRPT; from [`SC-Form` (R0.8.D1)](CRPT_OMEGA_TOWER_R0.md#stable-canonical-form-for-persistent-elements).
 
-*Novelty Note.* **Basis (credited):** [`SC-Form` (R0.8.D1)](CRPT_OMEGA_TOWER_R0.md#stable-canonical-form-for-persistent-elements). **New:** Persistent elements stratify into three tiers by how their orbit behaves asymptotically: unconditionally stable (orbit is eventually constant), Cauchy-convergent (orbit is Cauchy in the topology), and axiom-requiring (neither of the above — requires PA-CoInd for any canonical treatment). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`SC-Form` (R0.8.D1)](CRPT_OMEGA_TOWER_R0.md#stable-canonical-form-for-persistent-elements). **New:** Persistent elements stratify into three tiers by how their orbit behaves asymptotically: unconditionally stable (orbit converges to a π-fixpoint limit in 𝒯 — a fixpoint approached but, since x is persistent, never reached), Cauchy-convergent (orbit is Cauchy in the topology), and axiom-requiring (neither of the above — requires PA-CoInd for any canonical treatment). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *Elements of Pers(π) stratify into exactly three tiers:*
 
