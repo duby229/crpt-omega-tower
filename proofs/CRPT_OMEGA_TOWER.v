@@ -941,4 +941,26 @@ Print Assumptions cnf_eq_of_unique_fix.
 Print Assumptions selfcons_reaches_root.
 Print Assumptions root_classE.
 
+(* ── R0 — deferred-item registry (audit trail) ──
+   Every R0 Def/Thm/Lem/Cor is either formalized above or listed here as deferred-by-nature —
+   an instance/tower bridge authored at its pi:=rho_M home rank, or a metatheorem about logic /
+   the dependency DAG.  None is stubbed.
+     R0.1.T3  CRPT-Fiber      — instance bridge (pi:=rho_M) -> R1/R2
+     R0.2.T2  Ax-Cov-U        — metatheorem; object kernel ax_cov_kernel done
+     R0.2.T3  CRPT-Aspects    — instance bridge -> R1
+     R0.3.T4  H_I-SOL         — FOL/SOL metatheorem -> R0.7
+     R0.3.T5  CRPT-Horiz      — instance bridge -> R2
+     R0.4.T2  Six-Uniq        — minimality witnesses -> authored with the instances
+     R0.4.T3  CRPT-Class      — instance bridge -> R2.2
+     R0.5.T3  CRPT-InfDual    — instance/tower bridge -> R6.9
+     R0.6.T2  CRPT-HV-Static  — instance/tower bridge -> R6.9
+     R0.7.T1  SOL-Nec-U       — metatheorem; carriers conv_iff_reach/pers_iff_forall,
+                                detector hi_false_on_fix done
+     R0.7.T2  Finite-Collapse — finite-decidability metatheorem (imported)
+     R0.7.T3  CRPT-SOL        — instance bridge -> R4
+     R0.8.T2  CRPT-SC         — instance bridge -> R2/R5
+     R0.9.T2  CRPT-InstCat    — instance bridge (full subcategory) -> R4
+     R0.10.T1/T2 HOA-Self-Cons & CRPT-Self-Cons — DAG metatheorems; shadows cnf_eq_of_unique_fix,
+                                selfcons_reaches_root, root_classE done; full facts -> Rω.5/7 *)
+
 End CRPT.
