@@ -897,4 +897,80 @@ section R0_8_axiom_audit
 #print axioms asymptotically_periodic_not_SC
 end R0_8_axiom_audit
 
+/-! ## R0.9 — Universal Projection Category
+
+R0.9.D1 (`ProjMor`): a morphism Φ : Π₁ → Π₂ is a carrier map preserving the structural relation
+→_σ (Φ-R), observable equivalence ≃_π (Φ-≃), and the projection up to ≃ (Φ-π).  The local-axiom
+condition (Φ-L) is vacuous at R0 — a ProjSys (𝒰, π, →_σ) carries no local axioms (those are
+R1.5).  (Φ-π) is the **reflexive closure** of ≃_π₂ (`ObsEqR` = `= ∨ ≃`): since ≃_π is a PER
+(R0.1.D2), the equality disjunct is exactly what makes the identity a morphism on systems with
+persistent π-images.  R0.9.T1 (`ProjSys-Cat`): identities exist (`projMor_id`), composition
+closes (`projMor_comp`), and the category laws are those of function composition
+(`projMor_assoc`, `projMor_id_left`, `projMor_id_right`).  R0.9.T2 (`CRPT-InstCat`: Inst_CRPT a
+full subcategory) is the bridge → R4. -/
+section R0_9
+variable {α β γ δ : Type u}
+
+/-- the reflexive closure of `ObsEq` (`= ∨ ≃`) — the relation `(Φ-π)` commutes up to. -/
+def ObsEqR {S : Type u} (π : S → S) (a b : S) : Prop := a = b ∨ ObsEq π a b
+
+theorem obsEqR_refl {S : Type u} (π : S → S) (a : S) : ObsEqR π a a := Or.inl rfl
+
+theorem obsEqR_trans {S : Type u} {π : S → S} {a b c : S}
+    (h₁ : ObsEqR π a b) (h₂ : ObsEqR π b c) : ObsEqR π a c := by
+  rcases h₁ with rfl | h₁
+  · exact h₂
+  · rcases h₂ with rfl | h₂
+    · exact Or.inr h₁
+    · exact Or.inr (obsEq_trans h₁ h₂)
+
+/-- **R0.9.D1 (`ProjMor`)** — a morphism of projection systems: a carrier map preserving →_σ
+    (Φ-R), ≃_π (Φ-≃), and π up to the reflexive closure of ≃ (Φ-π).  (Φ-L vacuous at R0.) -/
+structure IsProjMor (π₁ : α → α) (σ₁ : α → α → Prop) (π₂ : β → β) (σ₂ : β → β → Prop)
+    (f : α → β) : Prop where
+  mR : ∀ x y, σ₁ x y → σ₂ (f x) (f y)
+  mE : ∀ x y, ObsEq π₁ x y → ObsEq π₂ (f x) (f y)
+  mπ : ∀ x, ObsEqR π₂ (f (π₁ x)) (π₂ (f x))
+
+/-- **R0.9.T1 (`ProjSys-Cat`)**, identity — `id` is a morphism; (Φ-π) holds by the equality
+    disjunct (id(π x) = π(id x) literally). -/
+theorem projMor_id (π : α → α) (σ : α → α → Prop) : IsProjMor π σ π σ id :=
+  ⟨fun _ _ h => h, fun _ _ h => h, fun _ => obsEqR_refl π _⟩
+
+/-- a `ProjMor` carries the reflexive closure of ≃ forward (equality by congruence, ≃ by Φ-≃). -/
+theorem projMor_obsEqR {π₁ : α → α} {σ₁ : α → α → Prop} {π₂ : β → β} {σ₂ : β → β → Prop}
+    {f : α → β} (hf : IsProjMor π₁ σ₁ π₂ σ₂ f) {a b : α} (h : ObsEqR π₁ a b) :
+    ObsEqR π₂ (f a) (f b) := by
+  rcases h with rfl | h
+  · exact Or.inl rfl
+  · exact Or.inr (hf.mE a b h)
+
+/-- **R0.9.T1 (`ProjSys-Cat`)**, composition — morphisms compose (all conditions close). -/
+theorem projMor_comp {π₁ : α → α} {σ₁ : α → α → Prop} {π₂ : β → β} {σ₂ : β → β → Prop}
+    {π₃ : γ → γ} {σ₃ : γ → γ → Prop} {f : α → β} {g : β → γ}
+    (hf : IsProjMor π₁ σ₁ π₂ σ₂ f) (hg : IsProjMor π₂ σ₂ π₃ σ₃ g) :
+    IsProjMor π₁ σ₁ π₃ σ₃ (g ∘ f) :=
+  ⟨fun x y h => hg.mR (f x) (f y) (hf.mR x y h),
+   fun x y h => hg.mE (f x) (f y) (hf.mE x y h),
+   fun x => obsEqR_trans (projMor_obsEqR hg (hf.mπ x)) (hg.mπ (f x))⟩
+
+/-- **R0.9.T1 (`ProjSys-Cat`)**, category laws — inherited from function composition. -/
+theorem projMor_id_left  {f : α → β} : id ∘ f = f := rfl
+theorem projMor_id_right {f : α → β} : f ∘ id = f := rfl
+theorem projMor_assoc {f : α → β} {g : β → γ} {h : γ → δ} :
+    (h ∘ g) ∘ f = h ∘ (g ∘ f) := rfl
+
+end R0_9
+
+/- R0.9.T2 (`CRPT-InstCat`): Inst_CRPT is the full subcategory of ProjSys on instances satisfying
+   the PA-* system; the CRPT Hom conditions Φ_R/Φ_E/Φ_ρ/Φ_LA (R4.2.D1) are the ProjMor conditions.
+   The π:=ρ_M instance bridge — authored in the R4 block.  Not stubbed. -/
+
+section R0_9_axiom_audit
+#print axioms obsEqR_trans
+#print axioms projMor_id
+#print axioms projMor_comp
+#print axioms projMor_assoc
+end R0_9_axiom_audit
+
 end CRPT

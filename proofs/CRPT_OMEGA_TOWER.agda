@@ -784,3 +784,62 @@ swap-persistent = snd (pers-iff-forall swap t0) (λ n → swap-no-fix (iter swap
 
 asymptotically-periodic-not-SC : Pers swap t0 × ¬ EventuallyConst swap t0
 asymptotically-periodic-not-SC = ( swap-persistent , pers-not-eventually-const swap t0 swap-persistent )
+
+-- ════════ R0.9 — Universal Projection Category ════════
+-- R0.9.D1 (ProjMor): a carrier map preserving →_σ (mR), ≃_π (mE), and π up to the reflexive
+-- closure of ≃ (mpi = ObsEqR).  (Φ-L vacuous at R0.)  ObsEqR (= ⊎ ≃) makes id a morphism even
+-- when π(f x) is persistent (≃_π is a PER, R0.1.D2).  R0.9.T1 (ProjSys-Cat): identities
+-- (projMor-id), composition (projMor-comp), category laws from function composition.  R0.9.T2
+-- (CRPT-InstCat: Inst_CRPT a full subcategory) → R4 bridge.
+
+ObsEqR : {S : Set} (pi : S → S) (a b : S) → Set
+ObsEqR pi a b = (a ≡ b) ⊎ ObsEq pi a b
+
+obsEqR-refl : {S : Set} (pi : S → S) (a : S) → ObsEqR pi a a
+obsEqR-refl pi a = inl refl
+
+obsEqR-trans : {S : Set} (pi : S → S) (a b c : S) → ObsEqR pi a b → ObsEqR pi b c → ObsEqR pi a c
+obsEqR-trans pi a b c (inl refl) h2        = h2
+obsEqR-trans pi a b c (inr h1)   (inl refl) = inr h1
+obsEqR-trans pi a b c (inr h1)   (inr h2)   = inr (obsEq-trans pi a b c h1 h2)
+
+record IsProjMor {A B : Set} (pi1 : A → A) (sig1 : A → A → Set)
+                 (pi2 : B → B) (sig2 : B → B → Set) (f : A → B) : Set where
+  field
+    mR  : (x y : A) → sig1 x y → sig2 (f x) (f y)
+    mE  : (x y : A) → ObsEq pi1 x y → ObsEq pi2 (f x) (f y)
+    mpi : (x : A) → ObsEqR pi2 (f (pi1 x)) (pi2 (f x))
+open IsProjMor
+
+pcomp : {A B C : Set} → (B → C) → (A → B) → (A → C)
+pcomp g f = λ x → g (f x)
+
+projMor-id : {A : Set} (pi : A → A) (sig : A → A → Set) → IsProjMor pi sig pi sig (λ x → x)
+projMor-id pi sig = record
+  { mR = λ x y h → h ; mE = λ x y h → h ; mpi = λ x → obsEqR-refl pi (pi x) }
+
+projMor-comp : {A B C : Set}
+  (pi1 : A → A) (sig1 : A → A → Set) (pi2 : B → B) (sig2 : B → B → Set)
+  (pi3 : C → C) (sig3 : C → C → Set) (f : A → B) (g : B → C)
+  → IsProjMor pi1 sig1 pi2 sig2 f → IsProjMor pi2 sig2 pi3 sig3 g
+  → IsProjMor pi1 sig1 pi3 sig3 (pcomp g f)
+projMor-comp {A} {B} {C} pi1 sig1 pi2 sig2 pi3 sig3 f g hf hg = record
+  { mR  = λ x y h → mR hg (f x) (f y) (mR hf x y h)
+  ; mE  = λ x y h → mE hg (f x) (f y) (mE hf x y h)
+  ; mpi = λ x → obsEqR-trans pi3 (g (f (pi1 x))) (g (pi2 (f x))) (pi3 (g (f x)))
+                  (step1 x) (mpi hg (f x)) }
+  where
+    step1 : (x : A) → ObsEqR pi3 (g (f (pi1 x))) (g (pi2 (f x)))
+    step1 x with mpi hf x
+    ... | inl e = inl (cong g e)
+    ... | inr o = inr (mE hg (f (pi1 x)) (pi2 (f x)) o)
+
+projMor-assoc : {A B C D : Set} (f : A → B) (g : B → C) (h : C → D)
+              → pcomp (pcomp h g) f ≡ pcomp h (pcomp g f)
+projMor-assoc f g h = refl
+
+projMor-id-left : {A B : Set} (f : A → B) → pcomp (λ x → x) f ≡ f
+projMor-id-left f = refl
+
+projMor-id-right : {A B : Set} (f : A → B) → pcomp f (λ x → x) ≡ f
+projMor-id-right f = refl

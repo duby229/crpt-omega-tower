@@ -829,4 +829,80 @@ Print Assumptions eventually_const_imp_conv.
 Print Assumptions pers_not_eventually_const.
 Print Assumptions asymptotically_periodic_not_SC.
 
+(* ── R0.9 — Universal Projection Category ──
+   R0.9.D1 (ProjMor): a carrier map preserving →_σ (mR), ≃_π (mE), and π up to the reflexive
+   closure of ≃ (mpi = ObsEqR).  (Φ-L vacuous at R0.)  ObsEqR (= ∨ ≃) makes id a morphism even
+   when π(f x) is persistent (≃_π is a PER, R0.1.D2).  R0.9.T1 (ProjSys-Cat): identities
+   (projMor_id), composition (projMor_comp), category laws from function composition.  R0.9.T2
+   (CRPT-InstCat: Inst_CRPT a full subcategory) → R4 bridge. *)
+
+Definition ObsEqR {S : Type} (pi : S -> S) (a b : S) : Prop := a = b \/ ObsEq pi a b.
+
+Lemma obsEqR_refl {S : Type} (pi : S -> S) (a : S) : ObsEqR pi a a.
+Proof. left. reflexivity. Qed.
+
+Lemma obsEqR_trans {S : Type} (pi : S -> S) (a b c : S) :
+  ObsEqR pi a b -> ObsEqR pi b c -> ObsEqR pi a c.
+Proof.
+  intros [-> | h1] h2.
+  - exact h2.
+  - destruct h2 as [-> | h2].
+    + right. exact h1.
+    + right. exact (obsEq_trans pi a b c h1 h2).
+Qed.
+
+Record IsProjMor {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop)
+       (pi2 : B -> B) (sig2 : B -> B -> Prop) (f : A -> B) : Prop := {
+  mR  : forall x y, sig1 x y -> sig2 (f x) (f y);
+  mE  : forall x y, ObsEq pi1 x y -> ObsEq pi2 (f x) (f y);
+  mpi : forall x, ObsEqR pi2 (f (pi1 x)) (pi2 (f x))
+}.
+
+Definition pcomp {A B C : Type} (g : B -> C) (f : A -> B) : A -> C := fun x => g (f x).
+
+Lemma projMor_id {A : Type} (pi : A -> A) (sig : A -> A -> Prop) :
+  IsProjMor pi sig pi sig (fun x => x).
+Proof.
+  constructor.
+  - intros x y h. exact h.
+  - intros x y h. exact h.
+  - intros x. apply obsEqR_refl.
+Qed.
+
+Lemma projMor_comp {A B C : Type}
+  (pi1 : A -> A) (sig1 : A -> A -> Prop) (pi2 : B -> B) (sig2 : B -> B -> Prop)
+  (pi3 : C -> C) (sig3 : C -> C -> Prop) (f : A -> B) (g : B -> C)
+  (hf : IsProjMor pi1 sig1 pi2 sig2 f) (hg : IsProjMor pi2 sig2 pi3 sig3 g) :
+  IsProjMor pi1 sig1 pi3 sig3 (pcomp g f).
+Proof.
+  destruct hf as [hfR hfE hfpi]. destruct hg as [hgR hgE hgpi].
+  constructor.
+  - intros x y h. exact (hgR (f x) (f y) (hfR x y h)).
+  - intros x y h. exact (hgE (f x) (f y) (hfE x y h)).
+  - intros x.
+    apply (obsEqR_trans pi3 (g (f (pi1 x))) (g (pi2 (f x))) (pi3 (g (f x)))).
+    + destruct (hfpi x) as [e | o].
+      * left. rewrite e. reflexivity.
+      * right. exact (hgE (f (pi1 x)) (pi2 (f x)) o).
+    + exact (hgpi (f x)).
+Qed.
+
+Lemma projMor_assoc {A B C D : Type} (f : A -> B) (g : B -> C) (h : C -> D) :
+  pcomp (pcomp h g) f = pcomp h (pcomp g f).
+Proof. reflexivity. Qed.
+
+Lemma projMor_id_left {A B : Type} (f : A -> B) : pcomp (fun x => x) f = f.
+Proof. reflexivity. Qed.
+
+Lemma projMor_id_right {A B : Type} (f : A -> B) : pcomp f (fun x => x) = f.
+Proof. reflexivity. Qed.
+
+(* R0.9.T2 (CRPT-InstCat): Inst_CRPT a full subcategory of ProjSys; the Hom conditions
+   Φ_R/Φ_E/Φ_ρ/Φ_LA (R4.2.D1) are the ProjMor conditions — π:=ρ_M bridge in the R4 block. *)
+
+Print Assumptions obsEqR_trans.
+Print Assumptions projMor_id.
+Print Assumptions projMor_comp.
+Print Assumptions projMor_assoc.
+
 End CRPT.
