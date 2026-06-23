@@ -3530,22 +3530,29 @@ x and y are *orbit-equivalent* if they have the same canonical normal form (or l
 
 Under PA-Conf, this definition is equivalent to the orbit-coincidence characterization ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient)), and it extends directly to the native aspect-stratified setting. ≃_M is aspect-agnostic: it works identically on both finitary (↓_M) and topological (∞_M) aspects.
 
-### ≃_M is an Equivalence Relation
+### ≃_M is a Partial Equivalence Relation
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R1.12.T1 | `≃-Eq` |  | **Novel** | ∅ |
-**Synopsis:** ≃_M is an equivalence relation: observable equivalence is reflexive, symmetric, and transitive on 𝒰_M — immediate from equality of canonical forms CFix(ρ_M).
+**Synopsis:** ≃_M is a partial equivalence relation (PER): symmetric and transitive on all of 𝒰_M, and reflexive **exactly on dom(CFix(ρ_M))** = ↓_M ∪ the PA-WN_top sub-class of ∞_M — hence a genuine equivalence relation on its domain of definition (and a total equivalence under the full native profile, where the canonical representative CFix/CPer is total). Immediate from equality of canonical forms where they are defined; the same partiality as ≃_π ([R0.1.D2](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence)), since CFix(ρ_M) is partial (R1.10.R2).
 
 **Source:** CRPT; from [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 
-*Novelty Note.* **Basis (credited):** [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** ≃_M is an equivalence relation: observable equivalence is reflexive, symmetric, and transitive on 𝒰_M — immediate from equality of canonical forms CFix(ρ_M). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m). **New:** ≃_M is a partial equivalence relation — symmetric and transitive on 𝒰_M, reflexive exactly on dom(CFix(ρ_M)) (a genuine equivalence on its domain) — immediate from equality of canonical forms where defined. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-≃_M is reflexive, symmetric,
-and transitive on all of 𝒰.
+≃_M is symmetric and transitive on all of 𝒰, and reflexive exactly on dom(CFix(ρ_M)) =
+↓_M ∪ { x ∈ ∞_M | PA-WN_top holds at x }: it is a **partial equivalence relation** on 𝒰
+and a genuine equivalence relation on its domain. Under the full native profile (CFix/CPer
+total, equivalently reading ≃_M aspect-generally as ≃∞ on ∞_M) it is a total equivalence.
 
-*Proof.* Reflexivity: CFix(ρ_M)(x) = CFix(ρ_M)(x). ✓
-Symmetry: if CFix(ρ_M)(x) = CFix(ρ_M)(y), then CFix(ρ_M)(y) = CFix(ρ_M)(x). ✓
-Transitivity: if CFix(ρ_M)(x) = CFix(ρ_M)(y) and CFix(ρ_M)(y) = CFix(ρ_M)(z), then CFix(ρ_M)(x) = CFix(ρ_M)(z). ✓ ∎
+*Proof.* Symmetry: if CFix(ρ_M)(x) = CFix(ρ_M)(y) then CFix(ρ_M)(y) = CFix(ρ_M)(x). ✓
+Transitivity: if CFix(ρ_M)(x) = CFix(ρ_M)(y) and CFix(ρ_M)(y) = CFix(ρ_M)(z) then
+CFix(ρ_M)(x) = CFix(ρ_M)(z). ✓ Reflexivity at x requires CFix(ρ_M)(x) to exist: it holds for
+x ∈ ↓_M ([`CNF-Ex` (R1.11.T1)](CRPT_OMEGA_TOWER_R1.md#cnf-existence)) and for x ∈ ∞_M under
+PA-WN_top ([`TopSep-Uniq` (R1.7.T1)](CRPT_OMEGA_TOWER_R1.md#uniqueness-of-topological-limits-under-topsep));
+for persistent x without PA-WN_top, CFix(ρ_M)(x) is undefined, so reflexivity is taken in the
+aspect-general reading via ≃∞ ([`≃∞` (R2.3.D7)](CRPT_OMEGA_TOWER_R2.md#--persistent-orbit-equivalence)),
+total on ∞_M by [PA-Reach (R1.3.Ax2)](CRPT_OMEGA_TOWER_R1.md#pa-reach--recursive-projection-horizon-stabilization). ∎
 
 ### Orbit-Coincidence Biconditional under PA-WN + PA-Conf
 | Type | Label | Tag | Notation | Status | Sameness |
