@@ -1571,4 +1571,68 @@ section R1_6_axiom_audit
 #print axioms mReach_not_horizonStabilization
 end R1_6_axiom_audit
 
+/-! ## R1.7 — The Substrate Topology
+
+The topology 𝒯 is modeled abstractly by its open-set predicate `Open : (𝒰 → Prop) → Prop`.  `TopSep`
+(D1) is Hausdorff separation; `Top-Lim` (D2) is sequence convergence via neighbourhoods; `TopSep-Uniq`
+(T1) — Hausdorff ⟹ unique limits — is proven (the classic argument).  `PA-WN_top` (Ax1, the
+topology-interface axiom certifying the convergence mode) is a profile predicate: every persistent
+orbit converges to a 𝒯-limit (its CFix).  `WNtop-Ind` (T2) is the `M_ind` independence witness. -/
+section R1_7
+variable {Carrier : Type u}
+
+/-- **R1.7.D1 (`TopSep`)** — Hausdorff (T₂) separation: distinct points have disjoint open
+    neighbourhoods. -/
+def Hausdorff (Open : (Carrier → Prop) → Prop) : Prop :=
+  ∀ x y, x ≠ y → ∃ U V, Open U ∧ Open V ∧ U x ∧ V y ∧ ∀ z, ¬ (U z ∧ V z)
+
+/-- **R1.7.D2 (`Top-Lim`)** — the sequence `s` converges to `L`: every open neighbourhood of `L`
+    eventually contains the sequence. -/
+def Converges (Open : (Carrier → Prop) → Prop) (s : Nat → Carrier) (L : Carrier) : Prop :=
+  ∀ U, Open U → U L → ∃ N, ∀ n, N ≤ n → U (s n)
+
+/-- **R1.7.T1 (`TopSep-Uniq`)** — in a Hausdorff space limits are unique. -/
+theorem limit_unique (em : ∀ P : Prop, P ∨ ¬ P) {Open : (Carrier → Prop) → Prop}
+    (haus : Hausdorff Open) {s : Nat → Carrier} {L₁ L₂ : Carrier}
+    (h₁ : Converges Open s L₁) (h₂ : Converges Open s L₂) : L₁ = L₂ := by
+  rcases em (L₁ = L₂) with h | hne
+  · exact h
+  · exfalso
+    obtain ⟨U, V, hU, hV, hUL, hVL, hdisj⟩ := haus L₁ L₂ hne
+    obtain ⟨N₁, hN₁⟩ := h₁ U hU hUL
+    obtain ⟨N₂, hN₂⟩ := h₂ V hV hVL
+    exact hdisj (s (max N₁ N₂)) ⟨hN₁ _ (Nat.le_max_left _ _), hN₂ _ (Nat.le_max_right _ _)⟩
+
+/-- **R1.7.Ax1 (`PA-WN_top`)** — topological weak normalisation: every persistent orbit converges to
+    a 𝒯-limit (its CFix on ∞_M), certifying the convergence mode.  A profile predicate (independent,
+    optional — `WNtop-Ind` R1.7.T2). -/
+def PAWNtop (Open : (Carrier → Prop) → Prop) (projection : Carrier → Carrier) : Prop :=
+  ∀ x, IsPersistent projection x → ∃ L, Converges Open (fun n => iterate projection n x) L
+
+end R1_7
+
+/-- **R1.7.T2 (`WNtop-Ind`)** — `M_ind = (ℕ, succ, discrete topology)`: a persistent orbit with no
+    𝒯-limit (in the discrete topology only eventually-constant sequences converge), so PA-WN_top is
+    independent of the remaining axioms. -/
+def mInd_open : (Nat → Prop) → Prop := fun _ => True
+
+theorem mInd_not_PAWNtop : ¬ PAWNtop mInd_open Nat.succ := by
+  intro h
+  have hpers : IsPersistent Nat.succ 0 := by rintro ⟨n, hn⟩; exact Nat.succ_ne_self _ hn
+  obtain ⟨L, hL⟩ := h 0 hpers
+  obtain ⟨N, hN⟩ := hL (· = L) trivial rfl
+  have hbig := hN (max N (L + 1)) (Nat.le_max_left _ _)
+  simp only [mReach_iterate] at hbig
+  have hle : L + 1 ≤ max N (L + 1) := Nat.le_max_right _ _
+  omega
+
+section R1_7_axiom_audit
+#print axioms limit_unique
+#print axioms mInd_not_PAWNtop
+end R1_7_axiom_audit
+
+/- R1.7 deferrals (not stubbed): the substrate's topology 𝒯 is a free parameter (`Top-Inst` R1.7.R1);
+   the convergence-mode realization on ∞_M (`Reach-Top` R1.3.T3, CFix as 𝒯-limit) lands at R1.8/R2
+   where ρ_M and CFix exist. -/
+
 end CRPT

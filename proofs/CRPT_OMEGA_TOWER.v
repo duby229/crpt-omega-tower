@@ -1440,4 +1440,61 @@ Print Assumptions mProd_not_productivity.
 Print Assumptions mConf_not_confluence.
 Print Assumptions mReach_not_horizonStabilization.
 
+(* ## R1.7 — The Substrate Topology.
+   The topology 𝒯 is modeled by its open-set predicate Open : (𝒰 -> Prop) -> Prop.  TopSep (D1) is
+   Hausdorff; Top-Lim (D2) is sequence convergence; TopSep-Uniq (T1) — Hausdorff => unique limits —
+   is proven.  PA-WN_top (Ax1) is a profile predicate (persistent orbits converge to a 𝒯-limit);
+   WNtop-Ind (T2) is the M_ind independence witness. *)
+Section R1_7.
+Context {Carrier : Type}.
+
+(* R1.7.D1 (TopSep) — Hausdorff (T2) separation. *)
+Definition Hausdorff (Open : (Carrier -> Prop) -> Prop) : Prop :=
+  forall x y, x <> y -> exists U V, Open U /\ Open V /\ U x /\ V y /\ (forall z, ~ (U z /\ V z)).
+
+(* R1.7.D2 (Top-Lim) — the sequence s converges to L. *)
+Definition Converges (Open : (Carrier -> Prop) -> Prop) (s : nat -> Carrier) (L : Carrier) : Prop :=
+  forall U, Open U -> U L -> exists N, forall n, N <= n -> U (s n).
+
+(* R1.7.T1 (TopSep-Uniq) — in a Hausdorff space limits are unique. *)
+Lemma limit_unique (em : forall P : Prop, P \/ ~ P) (Open : (Carrier -> Prop) -> Prop)
+  (haus : Hausdorff Open) (s : nat -> Carrier) (L1 L2 : Carrier)
+  (h1 : Converges Open s L1) (h2 : Converges Open s L2) : L1 = L2.
+Proof.
+  destruct (em (L1 = L2)) as [h | hne].
+  - exact h.
+  - exfalso. destruct (haus L1 L2 hne) as [U [V [hU [hV [hUL [hVL hdisj]]]]]].
+    destruct (h1 U hU hUL) as [N1 hN1]. destruct (h2 V hV hVL) as [N2 hN2].
+    apply (hdisj (s (Nat.max N1 N2))). split.
+    + apply hN1. apply Nat.le_max_l.
+    + apply hN2. apply Nat.le_max_r.
+Qed.
+
+(* R1.7.Ax1 (PA-WN_top) — every persistent orbit converges to a 𝒯-limit (its CFix on ∞_M). *)
+Definition PAWNtop (Open : (Carrier -> Prop) -> Prop) (projection : Carrier -> Carrier) : Prop :=
+  forall x, IsPersistent projection x -> exists L, Converges Open (fun n => iterate projection n x) L.
+
+End R1_7.
+
+(* R1.7.T2 (WNtop-Ind) — M_ind = (nat, succ, discrete topology): a persistent orbit with no 𝒯-limit,
+   so PA-WN_top is independent. *)
+Definition mInd_open : (nat -> Prop) -> Prop := fun _ => True.
+Lemma mInd_not_PAWNtop : ~ PAWNtop mInd_open S.
+Proof.
+  intro h.
+  assert (hpers : IsPersistent S 0).
+  { unfold IsPersistent, ConvergentInSteps. intros [n hn]. unfold IsFixpoint in hn. lia. }
+  destruct (h 0 hpers) as [L hL].
+  destruct (hL (fun z => z = L) I eq_refl) as [N hN].
+  pose proof (hN (Nat.max N (L + 1)) (Nat.le_max_l _ _)) as hbig.
+  cbv beta in hbig. rewrite mReach_iterate in hbig.
+  pose proof (Nat.le_max_r N (L + 1)) as hle. lia.
+Qed.
+
+(* R1.7 deferrals (not stubbed): the topology 𝒯 is a free substrate parameter (Top-Inst R1.7.R1); the
+   convergence-mode realization on ∞_M (Reach-Top R1.3.T3, CFix as 𝒯-limit) lands at R1.8/R2. *)
+
+Print Assumptions limit_unique.
+Print Assumptions mInd_not_PAWNtop.
+
 End CRPT.

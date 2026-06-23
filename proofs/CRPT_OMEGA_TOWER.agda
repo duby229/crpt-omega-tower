@@ -1319,3 +1319,70 @@ mReach-not-horizonStabilization h with h 0 mReach-persistent
 -- R1.6 deferrals (cross-rank / metatheorem, not stubbed): M_Bisim (needs ≈ and CFix, R2); M_ind for
 -- PA-WN_top is WNtop-Ind (R1.7.T2); the full Ax-Ind (R1.6.T1) metatheorem + No-Split (R1.6.R1) are
 -- the matrix bookkeeping.
+
+-- ## R1.7 — The Substrate Topology.
+-- The topology 𝒯 is modeled by its open-set predicate Open : (𝒰 → Set) → Set (so the definitions
+-- live in Set₁).  TopSep (D1) is Hausdorff; Top-Lim (D2) is sequence convergence; TopSep-Uniq (T1)
+-- — Hausdorff ⇒ unique limits — is proven.  PA-WN_top (Ax1) is a profile predicate; WNtop-Ind (T2)
+-- is the M_ind independence witness.
+
+-- nat helpers (max and ≤ facts) for the topology theorems.
+maxN : Nat → Nat → Nat
+maxN zero    m       = m
+maxN (suc n) zero    = suc n
+maxN (suc n) (suc m) = suc (maxN n m)
+≤-maxN-l : (n m : Nat) → n ≤ maxN n m
+≤-maxN-l zero    m       = z≤n
+≤-maxN-l (suc n) zero    = ≤-refl (suc n)
+≤-maxN-l (suc n) (suc m) = s≤s (≤-maxN-l n m)
+≤-maxN-r : (n m : Nat) → m ≤ maxN n m
+≤-maxN-r zero    m       = ≤-refl m
+≤-maxN-r (suc n) zero    = z≤n
+≤-maxN-r (suc n) (suc m) = s≤s (≤-maxN-r n m)
+≤-suc-absurd : (n : Nat) → suc n ≤ n → ⊥
+≤-suc-absurd zero    ()
+≤-suc-absurd (suc n) (s≤s le) = ≤-suc-absurd n le
+
+-- R1.7.D1 (TopSep) — Hausdorff (T2) separation.
+Hausdorff : {Carrier : Set} (Open : (Carrier → Set) → Set) → Set₁
+Hausdorff {Carrier} Open =
+  (x y : Carrier) → ¬ (x ≡ y) → Σ (Carrier → Set) (λ U → Σ (Carrier → Set) (λ V →
+    Open U × Open V × U x × V y × ((z : Carrier) → ¬ (U z × V z))))
+
+-- R1.7.D2 (Top-Lim) — the sequence s converges to L.
+Converges : {Carrier : Set} (Open : (Carrier → Set) → Set) (s : Nat → Carrier) (L : Carrier) → Set₁
+Converges {Carrier} Open s L =
+  (U : Carrier → Set) → Open U → U L → Σ Nat (λ N → (n : Nat) → N ≤ n → U (s n))
+
+-- R1.7.T1 (TopSep-Uniq) — in a Hausdorff space limits are unique.
+limit-unique : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) {Open : (Carrier → Set) → Set}
+  → Hausdorff Open → {s : Nat → Carrier} {L1 L2 : Carrier}
+  → Converges Open s L1 → Converges Open s L2 → L1 ≡ L2
+limit-unique em haus {s} {L1} {L2} h1 h2 with em (L1 ≡ L2)
+... | inl h = h
+... | inr hne with haus L1 L2 hne
+...   | (U , (V , (hU , (hV , (hUL , (hVL , hdisj)))))) with h1 U hU hUL | h2 V hV hVL
+...     | (N1 , hN1) | (N2 , hN2) =
+          ⊥-elim (hdisj (s (maxN N1 N2))
+                    (hN1 (maxN N1 N2) (≤-maxN-l N1 N2) , hN2 (maxN N1 N2) (≤-maxN-r N1 N2)))
+
+-- R1.7.Ax1 (PA-WN_top) — every persistent orbit converges to a 𝒯-limit (its CFix on ∞_M).
+PAWNtop : {Carrier : Set} (Open : (Carrier → Set) → Set) (projection : Carrier → Carrier) → Set₁
+PAWNtop {Carrier} Open projection =
+  (x : Carrier) → IsPersistent projection x → Σ Carrier (λ L → Converges Open (λ n → iterate projection n x) L)
+
+-- R1.7.T2 (WNtop-Ind) — M_ind = (Nat, succ, discrete topology): a persistent orbit with no 𝒯-limit.
+mInd-open : (Nat → Set) → Set
+mInd-open _ = TrueR
+mInd-not-PAWNtop : ¬ PAWNtop mInd-open suc
+mInd-not-PAWNtop h with h 0 mReach-persistent
+... | (L , hL) with hL (λ z → z ≡ L) trueR refl
+...   | (N , hN) = ≤-suc-absurd L (subst (λ q → suc L ≤ q) e hr)
+  where
+    e : maxN N (suc L) ≡ L
+    e = trans (sym (mReach-iterate (maxN N (suc L)))) (hN (maxN N (suc L)) (≤-maxN-l N (suc L)))
+    hr : suc L ≤ maxN N (suc L)
+    hr = ≤-maxN-r N (suc L)
+
+-- R1.7 deferrals (not stubbed): the topology 𝒯 is a free substrate parameter (Top-Inst R1.7.R1); the
+-- convergence-mode realization on ∞_M (Reach-Top R1.3.T3, CFix as 𝒯-limit) lands at R1.8/R2.
