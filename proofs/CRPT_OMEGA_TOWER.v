@@ -1292,4 +1292,58 @@ Print Assumptions aspect_disjoint.
 Print Assumptions aspect_exhaustive.
 Print Assumptions convergent_recurrence.
 
+(* ## R1.5 — Instance Axiom Profiles.
+   The scope/profile layer.  Most of R1.5 is organizational meta-structure; the substrate-expressible
+   cores are formalized: the scope-satisfaction predicate (Ax-Scope D1) and scoped orbit confluence
+   (SC-Orb D5) with its sufficiency for canonical-form uniqueness (Scope-Suf T2).  The profile
+   bookkeeping (LA_M D2, Ax-Profile D3, CRPT-Inst D4) and the finite-decidability metatheorem
+   (Prof-CC T1) are the R4 model-correspondence territory. *)
+Section R1_5.
+Context {Carrier : Type}.
+
+(* R1.5.D1 (Ax-Scope) — an axiom P holds at scope S when it holds on every element of S.
+   Global = (S = ⊤); Vacuous = (S = ∅); Scoped(S) = general; Fails = its negation. *)
+Definition ScopedOn (P : Carrier -> Prop) (S : Carrier -> Prop) : Prop := forall x, S x -> P x.
+
+(* a globally-true axiom holds at every scope. *)
+Lemma scopedOn_of_global (P : Carrier -> Prop) (h : forall x, P x) (S : Carrier -> Prop) :
+  ScopedOn P S.
+Proof. intros x _. exact (h x). Qed.
+
+(* an axiom with an empty scope holds vacuously. *)
+Lemma scopedOn_vacuous (P : Carrier -> Prop) (S : Carrier -> Prop) (h : forall x, ~ S x) :
+  ScopedOn P S.
+Proof. intros x hx. destruct (h x hx). Qed.
+
+(* R1.5.D5 (SC-Orb) — scoped confluence along ρ_M-orbits: the ρ_M-orbit meets the normal forms in at
+   most one element.  Strictly weaker than global confluence (PA-Conf). *)
+Definition ScopedConfluenceOrbit (projection : Carrier -> Carrier) (reduction : Carrier -> Carrier -> Prop) : Prop :=
+  forall x n m, NormalForm reduction (iterate projection n x) -> NormalForm reduction (iterate projection m x) ->
+    iterate projection n x = iterate projection m x.
+
+(* R1.5.T2 (Scope-Suf) — scoped orbit confluence suffices for canonical-form uniqueness: if the
+   ρ_M-orbit of x reaches a normal form, that normal form is unique. *)
+Lemma scope_sufficiency (projection : Carrier -> Carrier) (reduction : Carrier -> Carrier -> Prop)
+  (hSC : ScopedConfluenceOrbit projection reduction) (x : Carrier)
+  (h : exists n, NormalForm reduction (iterate projection n x)) :
+  exists f, (exists n, iterate projection n x = f /\ NormalForm reduction f) /\
+            (forall m, NormalForm reduction (iterate projection m x) -> iterate projection m x = f).
+Proof.
+  destruct h as [n hn].
+  exists (iterate projection n x). split.
+  - exists n. split; [reflexivity | exact hn].
+  - intros m hm. exact (hSC x m n hm hn).
+Qed.
+
+End R1_5.
+
+(* R1.5 deferrals (meta / cross-rank, not stubbed): LA_M (D2, instance-local axiom schema),
+   Ax-Profile (D3, nine-entry PA-* profile record), CRPT-Inst (D4, substrate + profile bundle) are the
+   model-correspondence bookkeeping authored at R4; Prof-CC (R1.5.T1) is a finite-decidability
+   metatheorem; remarks R1-R5 are commentary. *)
+
+Print Assumptions scopedOn_of_global.
+Print Assumptions scopedOn_vacuous.
+Print Assumptions scope_sufficiency.
+
 End CRPT.

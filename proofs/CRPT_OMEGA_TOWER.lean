@@ -1401,4 +1401,63 @@ section R1_4_axiom_audit
 #print axioms convergent_recurrence
 end R1_4_axiom_audit
 
+/-! ## R1.5 — Instance Axiom Profiles
+
+The scope/profile layer: how an instance declares which PA-* axioms it satisfies and over which
+subset.  Most of R1.5 is organizational meta-structure (the four-valued scope system, the
+instance-local axiom schema, the profile record, the CRPT-instance bundle, decidable consistency).
+The substrate-expressible cores are formalized: the scope-satisfaction predicate (`Ax-Scope` D1) and
+scoped orbit confluence (`SC-Orb` D5) with its sufficiency for canonical-form uniqueness (`Scope-Suf`
+T2).  The profile bookkeeping (`LA_M` D2, `Ax-Profile` D3, `CRPT-Inst` D4) and the finite-decidability
+metatheorem (`Prof-CC` T1) are the R4 model-correspondence territory. -/
+section R1_5
+variable {Carrier : Type u}
+
+/-- **R1.5.D1 (`Ax-Scope`)** — an axiom (as a predicate `P`) holds at **scope** `S` when it holds on
+    every element of `S`.  `Global` is `S = ⊤`; `Vacuous` is `S = ∅`; `Scoped(S)` is the general case;
+    `Fails` is its negation. -/
+def ScopedOn (P : Carrier → Prop) (S : Carrier → Prop) : Prop := ∀ x, S x → P x
+
+/-- a globally-true axiom holds at every scope. -/
+theorem scopedOn_of_global {P : Carrier → Prop} (h : ∀ x, P x) (S : Carrier → Prop) :
+    ScopedOn P S := fun x _ => h x
+
+/-- an axiom with an empty scope holds vacuously. -/
+theorem scopedOn_vacuous {P : Carrier → Prop} {S : Carrier → Prop} (h : ∀ x, ¬ S x) :
+    ScopedOn P S := fun x hx => absurd hx (h x)
+
+/-- **R1.5.D5 (`SC-Orb`)** — scoped confluence along ρ_M-orbits: the ρ_M-orbit meets the normal forms
+    in at most one element (it cannot reach two distinct normal forms).  Strictly weaker than global
+    confluence (PA-Conf). -/
+def ScopedConfluenceOrbit (projection : Carrier → Carrier)
+    (reduction : Carrier → Carrier → Prop) : Prop :=
+  ∀ x n m, NormalForm reduction (iterate projection n x) →
+    NormalForm reduction (iterate projection m x) →
+    iterate projection n x = iterate projection m x
+
+/-- **R1.5.T2 (`Scope-Suf`)** — scoped orbit confluence suffices for canonical-form uniqueness: if the
+    ρ_M-orbit of `x` reaches a normal form, that normal form is unique (so `CFix(ρ_M)(x)` is
+    well-defined from `SC-Orb` alone, without global PA-Conf). -/
+theorem scope_sufficiency {projection : Carrier → Carrier} {reduction : Carrier → Carrier → Prop}
+    (hSC : ScopedConfluenceOrbit projection reduction) (x : Carrier)
+    (h : ∃ n, NormalForm reduction (iterate projection n x)) :
+    ∃ f, (∃ n, iterate projection n x = f ∧ NormalForm reduction f) ∧
+         (∀ m, NormalForm reduction (iterate projection m x) → iterate projection m x = f) := by
+  obtain ⟨n, hn⟩ := h
+  exact ⟨iterate projection n x, ⟨n, rfl, hn⟩, fun m hm => hSC x m n hm hn⟩
+
+end R1_5
+
+/- R1.5 deferrals (meta / cross-rank, not stubbed): `LA_M` (D2, the instance-local axiom schema —
+   arbitrary instance-specific commitments), `Ax-Profile` (D3, the nine-entry PA-* profile record),
+   and `CRPT-Inst` (D4, substrate + profile bundle with non-triviality / consistency / witness) are
+   the model-correspondence bookkeeping authored at R4; `Prof-CC` (R1.5.T1, profile consistency is
+   constructively checkable) is a finite-decidability metatheorem; remarks R1–R5 are commentary. -/
+
+section R1_5_axiom_audit
+#print axioms scopedOn_of_global
+#print axioms scopedOn_vacuous
+#print axioms scope_sufficiency
+end R1_5_axiom_audit
+
 end CRPT

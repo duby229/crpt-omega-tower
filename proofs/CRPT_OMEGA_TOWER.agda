@@ -1184,3 +1184,45 @@ convergent-recurrence {Carrier} projection bisimilar brefl x (n , hn) = n , (1 ,
 -- R1.4 deferrals (cross-rank, not stubbed): the convergence (topological) mode + Mode-Comp (R1.4.T1)
 -- full coverage (i)/(iii) need PA-WN/PA-Reach/PA-WN_top + 𝒯 (R1.7); Nat-CC (R1.4.T2) and the remarks
 -- Nat-Reg (R1) / Inf-Dual-Expl (R2) assemble at R1.7/R1.9.  AOI analysis layer is R5.
+
+-- ## R1.5 — Instance Axiom Profiles.
+-- The scope/profile layer.  Most of R1.5 is organizational meta-structure; the substrate-expressible
+-- cores are formalized: the scope-satisfaction predicate (Ax-Scope D1) and scoped orbit confluence
+-- (SC-Orb D5) with its sufficiency for canonical-form uniqueness (Scope-Suf T2).  The profile
+-- bookkeeping (LA_M D2, Ax-Profile D3, CRPT-Inst D4) and the finite-decidability metatheorem
+-- (Prof-CC T1) are the R4 model-correspondence territory.
+
+-- R1.5.D1 (Ax-Scope) — an axiom P holds at scope S when it holds on every element of S.
+ScopedOn : {Carrier : Set} (P : Carrier → Set) (S : Carrier → Set) → Set
+ScopedOn {Carrier} P S = (x : Carrier) → S x → P x
+
+-- a globally-true axiom holds at every scope.
+scopedOn-of-global : {Carrier : Set} (P : Carrier → Set) (h : (x : Carrier) → P x) (S : Carrier → Set)
+  → ScopedOn P S
+scopedOn-of-global P h S x _ = h x
+
+-- an axiom with an empty scope holds vacuously.
+scopedOn-vacuous : {Carrier : Set} (P : Carrier → Set) (S : Carrier → Set) (h : (x : Carrier) → ¬ S x)
+  → ScopedOn P S
+scopedOn-vacuous P S h x hx = ⊥-elim (h x hx)
+
+-- R1.5.D5 (SC-Orb) — scoped confluence along ρ_M-orbits: the ρ_M-orbit meets the normal forms in at
+-- most one element.  Strictly weaker than global confluence (PA-Conf).
+ScopedConfluenceOrbit : {Carrier : Set} (projection : Carrier → Carrier) (reduction : Carrier → Carrier → Set) → Set
+ScopedConfluenceOrbit {Carrier} projection reduction =
+  (x : Carrier) (n m : Nat) → NormalForm reduction (iterate projection n x) → NormalForm reduction (iterate projection m x)
+  → iterate projection n x ≡ iterate projection m x
+
+-- R1.5.T2 (Scope-Suf) — scoped orbit confluence suffices for canonical-form uniqueness: if the
+-- ρ_M-orbit of x reaches a normal form, that normal form is unique.
+scope-sufficiency : {Carrier : Set} (projection : Carrier → Carrier) (reduction : Carrier → Carrier → Set)
+  (hSC : ScopedConfluenceOrbit projection reduction) (x : Carrier)
+  (h : Σ Nat (λ n → NormalForm reduction (iterate projection n x)))
+  → Σ Carrier (λ f → (Σ Nat (λ n → (iterate projection n x ≡ f) × NormalForm reduction f))
+                    × ((m : Nat) → NormalForm reduction (iterate projection m x) → iterate projection m x ≡ f))
+scope-sufficiency projection reduction hSC x (n , hn) =
+  iterate projection n x , ((n , (refl , hn)) , (λ m hm → hSC x m n hm hn))
+
+-- R1.5 deferrals (meta / cross-rank, not stubbed): LA_M (D2), Ax-Profile (D3), CRPT-Inst (D4) are the
+-- model-correspondence bookkeeping authored at R4; Prof-CC (R1.5.T1) is a finite-decidability
+-- metatheorem; remarks R1-R5 are commentary.
