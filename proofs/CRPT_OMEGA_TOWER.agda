@@ -1226,3 +1226,96 @@ scope-sufficiency projection reduction hSC x (n , hn) =
 -- R1.5 deferrals (meta / cross-rank, not stubbed): LA_M (D2), Ax-Profile (D3), CRPT-Inst (D4) are the
 -- model-correspondence bookkeeping authored at R4; Prof-CC (R1.5.T1) is a finite-decidability
 -- metatheorem; remarks R1-R5 are commentary.
+
+-- ## R1.6 — Axiom Minimality and Independence.
+-- Ax-Ind (R1.6.T1): each PA-* axiom is independent of the conjunction of the rest, witnessed by a
+-- counterinstance failing it.  Substrate-expressible failure witnesses formalized here: M_WN, M_NWF,
+-- M_Fix, M_Conf, M_Prod, M_Reach.  M_Bisim (needs ≈ and CFix, R2), M_ind for PA-WN_top (R1.7.T2), and
+-- the full Ax-Ind metatheorem + No-Split (R1.6.R1) are at their home ranks.
+
+-- M_WN (PA-WN independence) — the two-element ≈-cycle a →_ρ b →_ρ a has no normal form.
+mWN-reduction : Two → Two → Set
+mWN-reduction a b = b ≡ swap a
+mWN-not-weakNormalization : ¬ WeakNormalization mWN-reduction
+mWN-not-weakNormalization h with h t0
+... | (y , (_ , hy)) = hy (swap y , refl)
+
+-- M_NWF (PA-NWF independence) — a finite pure-WF system has no persistent element.
+mNWF-projection : Two → Two
+mNWF-projection _ = t0
+mNWF-not-nonWellFounded : ¬ NonWellFounded mNWF-projection
+mNWF-not-nonWellFounded (x , hx) = hx (1 , refl)
+
+-- M_Fix (PA-FixNF independence) — a non-normal self-loop a →_ρ a with ρ_M(a) = a.
+mFix-reduction : Two → Two → Set
+mFix-reduction a b = (a ≡ t0) × (b ≡ t0)
+mFix-not-fixpointsAreNormalForms : ¬ FixpointsAreNormalForms (λ x → x) mFix-reduction
+mFix-not-fixpointsAreNormalForms h = fst (h t0) refl (t0 , (refl , refl))
+
+-- M_Prod (PA-Prod independence) — a non-fixpoint whose ρ_M-successor carries no observable content.
+mProd-projection : Two → Two
+mProd-projection _ = t0
+mProd-observable : Two → Two
+mProd-observable _ = t0
+mProd-not-productivity : ¬ Productivity mProd-projection mProd-observable t0
+mProd-not-productivity h = h t1 (λ ()) refl
+
+-- M_Conf (PA-Conf independence) — one element branching to two distinct normal forms.
+record TrueR : Set where
+  constructor trueR
+data Conf3 : Set where
+  cA cB1 cB2 : Conf3
+mConf-reduction : Conf3 → Conf3 → Set
+mConf-reduction cA cB1 = TrueR
+mConf-reduction cA cB2 = TrueR
+mConf-reduction _  _   = ⊥
+mConf-reach-cA-cB1 : ReductionReachable mConf-reduction cA cB1
+mConf-reach-cA-cB1 = 1 , (cB1 , (trueR , refl))
+mConf-reach-cA-cB2 : ReductionReachable mConf-reduction cA cB2
+mConf-reach-cA-cB2 = 1 , (cB2 , (trueR , refl))
+mConf-reach-cB1 : (z : Conf3) → ReductionReachable mConf-reduction cB1 z → z ≡ cB1
+mConf-reach-cB1 z (zero  , hn)            = sym hn
+mConf-reach-cB1 z (suc k , (w , (hw , _))) = ⊥-elim hw
+mConf-reach-cB2 : (z : Conf3) → ReductionReachable mConf-reduction cB2 z → z ≡ cB2
+mConf-reach-cB2 z (zero  , hn)            = sym hn
+mConf-reach-cB2 z (suc k , (w , (hw , _))) = ⊥-elim hw
+mConf-not-confluence : ¬ Confluence mConf-reduction
+mConf-not-confluence h with h cA cB1 cB2 mConf-reach-cA-cB1 mConf-reach-cA-cB2
+... | (z , (h1 , h2)) = bad (trans (sym (mConf-reach-cB1 z h1)) (mConf-reach-cB2 z h2))
+  where bad : cB1 ≡ cB2 → ⊥
+        bad ()
+
+-- M_Reach (PA-Reach independence) — successor on Nat; ≈-class orbit (≈ = equality) never eventually
+-- periodic.
+plus0 : (m : Nat) → m + 0 ≡ m
+plus0 zero    = refl
+plus0 (suc k) = cong suc (plus0 k)
+suc-injective : {a b : Nat} → suc a ≡ suc b → a ≡ b
+suc-injective refl = refl
+n+suc≢n : (n q : Nat) → n + suc q ≡ n → ⊥
+n+suc≢n zero    q ()
+n+suc≢n (suc m) q eq = n+suc≢n m q (suc-injective eq)
+0<p→suc : {p : Nat} → 0 < p → Σ Nat (λ p' → p ≡ suc p')
+0<p→suc (s≤s {n = p'} _) = p' , refl
+mReach-iterate : (j : Nat) → iterate suc j 0 ≡ j
+mReach-iterate zero    = refl
+mReach-iterate (suc k) = cong suc (mReach-iterate k)
+mReach-persistent : IsPersistent suc 0
+mReach-persistent (n , hn) = no-fix (iterate suc n 0) hn
+  where no-fix : (m : Nat) → ¬ (suc m ≡ m)
+        no-fix m ()
+mReach-not-horizonStabilization : ¬ HorizonStabilization suc (_≡_)
+mReach-not-horizonStabilization h with h 0 mReach-persistent
+... | (n , (p , (hp , hper))) with 0<p→suc hp
+...   | (p' , hpeq) = n+suc≢n n p' eq3
+  where
+    eq1 : (n + p + 0) ≡ (n + 0)
+    eq1 = trans (sym (mReach-iterate (n + p + 0))) (trans (hper 0) (mReach-iterate (n + 0)))
+    eq2 : (n + p) ≡ n
+    eq2 = trans (sym (plus0 (n + p))) (trans eq1 (plus0 n))
+    eq3 : (n + suc p') ≡ n
+    eq3 = subst (λ q → (n + q) ≡ n) hpeq eq2
+
+-- R1.6 deferrals (cross-rank / metatheorem, not stubbed): M_Bisim (needs ≈ and CFix, R2); M_ind for
+-- PA-WN_top is WNtop-Ind (R1.7.T2); the full Ax-Ind (R1.6.T1) metatheorem + No-Split (R1.6.R1) are
+-- the matrix bookkeeping.

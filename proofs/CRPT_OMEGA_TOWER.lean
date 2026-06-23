@@ -1460,4 +1460,115 @@ section R1_5_axiom_audit
 #print axioms scope_sufficiency
 end R1_5_axiom_audit
 
+/-! ## R1.6 — Axiom Minimality and Independence
+
+`Ax-Ind` (R1.6.T1): each PA-* axiom is independent of the conjunction of the rest, witnessed by a
+counterinstance satisfying all the others but failing it.  The substrate-expressible failure
+witnesses — each a concrete projection system on which one R1.2/R1.3 axiom-predicate is false — are
+formalized here: `M_WN`, `M_NWF`, `M_Fix`, `M_Conf`, `M_Prod`, `M_Reach`.  `M_Bisim` (needs the actual
+bisimilarity ≈ and CFix, R2), `M_ind` for PA-WN_top (R1.7.T2), and the full `Ax-Ind` metatheorem +
+the "satisfies the other seven" bookkeeping + `No-Split` (R1.6.R1) are at their home ranks. -/
+section R1_6
+
+/-- **M_WN** (R1.6, PA-WN independence) — the two-element ≈-cycle `a →_ρ b →_ρ a` has no normal form,
+    so weak normalisation fails. -/
+def mWN_reduction : Bool → Bool → Prop := fun a b => b = !a
+
+theorem mWN_not_weakNormalization : ¬ WeakNormalization mWN_reduction := by
+  intro h
+  obtain ⟨y, _, hy⟩ := h true
+  exact hy ⟨!y, rfl⟩
+
+/-- **M_NWF** (R1.6, PA-NWF independence) — a finite pure-WF system (everything maps to a fixpoint)
+    has no persistent element, so non-well-foundedness fails. -/
+def mNWF_projection : Bool → Bool := fun _ => false
+
+theorem mNWF_not_nonWellFounded : ¬ NonWellFounded mNWF_projection := by
+  intro h
+  obtain ⟨x, hx⟩ := h
+  exact hx ⟨1, rfl⟩
+
+/-- **M_Fix** (R1.6, PA-FixNF independence) — a non-normal self-loop `a →_ρ a` with `ρ_M(a) = a`: a
+    projection-fixpoint that is not a normal form, so `Fix = NF` fails. -/
+def mFix_reduction : Bool → Bool → Prop := fun a b => a = true ∧ b = true
+
+theorem mFix_not_fixpointsAreNormalForms :
+    ¬ FixpointsAreNormalForms (id : Bool → Bool) mFix_reduction := by
+  intro h
+  exact (h true).mp rfl ⟨true, rfl, rfl⟩
+
+/-- **M_Prod** (R1.6, PA-Prod independence) — a non-fixpoint whose ρ_M-successor carries no observable
+    content, so productivity fails. -/
+def mProd_projection : Bool → Bool := fun _ => false
+def mProd_observable : Bool → Bool := fun _ => false
+
+theorem mProd_not_productivity : ¬ Productivity mProd_projection mProd_observable false := by
+  intro h
+  exact h true (by unfold IsFixpoint mProd_projection; decide) rfl
+
+/-- **M_Conf** (R1.6, PA-Conf independence) — one element branching to two distinct normal forms. -/
+inductive Conf3 where
+  | cA | cB1 | cB2
+
+def mConf_reduction : Conf3 → Conf3 → Prop
+  | Conf3.cA, Conf3.cB1 => True
+  | Conf3.cA, Conf3.cB2 => True
+  | _, _ => False
+
+theorem mConf_reach_cA_cB1 : ReductionReachable mConf_reduction Conf3.cA Conf3.cB1 :=
+  ⟨1, Conf3.cB1, trivial, rfl⟩
+theorem mConf_reach_cA_cB2 : ReductionReachable mConf_reduction Conf3.cA Conf3.cB2 :=
+  ⟨1, Conf3.cB2, trivial, rfl⟩
+
+theorem mConf_reach_cB1 (z : Conf3) (h : ReductionReachable mConf_reduction Conf3.cB1 z) :
+    z = Conf3.cB1 := by
+  obtain ⟨n, hn⟩ := h
+  cases n with
+  | zero => exact hn.symm
+  | succ k => obtain ⟨_, hw, _⟩ := hn; cases hw
+theorem mConf_reach_cB2 (z : Conf3) (h : ReductionReachable mConf_reduction Conf3.cB2 z) :
+    z = Conf3.cB2 := by
+  obtain ⟨n, hn⟩ := h
+  cases n with
+  | zero => exact hn.symm
+  | succ k => obtain ⟨_, hw, _⟩ := hn; cases hw
+
+theorem mConf_not_confluence : ¬ Confluence mConf_reduction := by
+  intro h
+  obtain ⟨z, h1, h2⟩ := h Conf3.cA Conf3.cB1 Conf3.cB2 mConf_reach_cA_cB1 mConf_reach_cA_cB2
+  have e2 : Conf3.cB1 = Conf3.cB2 := (mConf_reach_cB1 z h1) ▸ (mConf_reach_cB2 z h2)
+  exact Conf3.noConfusion e2
+
+/-- **M_Reach** (R1.6, PA-Reach independence) — the successor on ℕ: a persistent orbit whose ≈-class
+    orbit (with ≈ = equality) is never eventually periodic, so horizon stabilization fails. -/
+theorem mReach_iterate (j : Nat) : iterate Nat.succ j 0 = j := by
+  induction j with
+  | zero => rfl
+  | succ k ih => exact congrArg Nat.succ ih
+
+theorem mReach_not_horizonStabilization : ¬ HorizonStabilization Nat.succ (Eq) := by
+  intro h
+  have hpers : IsPersistent Nat.succ 0 := by
+    rintro ⟨n, hn⟩; exact Nat.succ_ne_self _ hn
+  obtain ⟨n, p, hp, hper⟩ := h 0 hpers
+  have hk := hper 0
+  rw [mReach_iterate, mReach_iterate] at hk
+  omega
+
+end R1_6
+
+/- R1.6 deferrals (cross-rank / metatheorem, not stubbed): `M_Bisim` (PA-Bisim independence) needs the
+   actual bisimilarity ≈ and CFix (R2); `M_ind` (PA-WN_top independence) is `WNtop-Ind` (R1.7.T2); the
+   full `Ax-Ind` (R1.6.T1) metatheorem (each axiom independent of the conjunction of the rest, incl.
+   the "satisfies the other seven" checks) and `No-Split` (R1.6.R1) are the matrix bookkeeping. -/
+
+section R1_6_axiom_audit
+#print axioms mWN_not_weakNormalization
+#print axioms mNWF_not_nonWellFounded
+#print axioms mFix_not_fixpointsAreNormalForms
+#print axioms mProd_not_productivity
+#print axioms mConf_not_confluence
+#print axioms mReach_not_horizonStabilization
+end R1_6_axiom_audit
+
 end CRPT

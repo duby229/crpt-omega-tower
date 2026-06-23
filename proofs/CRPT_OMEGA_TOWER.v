@@ -1346,4 +1346,98 @@ Print Assumptions scopedOn_of_global.
 Print Assumptions scopedOn_vacuous.
 Print Assumptions scope_sufficiency.
 
+(* ## R1.6 — Axiom Minimality and Independence.
+   Ax-Ind (R1.6.T1): each PA-* axiom is independent of the conjunction of the rest, witnessed by a
+   counterinstance failing it.  The substrate-expressible failure witnesses are formalized here:
+   M_WN, M_NWF, M_Fix, M_Conf, M_Prod, M_Reach.  M_Bisim (needs ≈ and CFix, R2), M_ind for PA-WN_top
+   (R1.7.T2), and the full Ax-Ind metatheorem + No-Split (R1.6.R1) are at their home ranks. *)
+Section R1_6.
+
+(* M_WN (PA-WN independence) — the two-element ≈-cycle a →_ρ b →_ρ a has no normal form. *)
+Definition mWN_reduction (a b : bool) : Prop := b = negb a.
+Lemma mWN_not_weakNormalization : ~ WeakNormalization mWN_reduction.
+Proof. intro h. destruct (h true) as [y [_ hy]]. apply hy. exists (negb y). reflexivity. Qed.
+
+(* M_NWF (PA-NWF independence) — a finite pure-WF system has no persistent element. *)
+Definition mNWF_projection (_ : bool) : bool := false.
+Lemma mNWF_not_nonWellFounded : ~ NonWellFounded mNWF_projection.
+Proof. intros [x hx]. apply hx. exists 1. reflexivity. Qed.
+
+(* M_Fix (PA-FixNF independence) — a non-normal self-loop a →_ρ a with ρ_M(a) = a. *)
+Definition mFix_reduction (a b : bool) : Prop := a = true /\ b = true.
+Lemma mFix_not_fixpointsAreNormalForms : ~ FixpointsAreNormalForms (fun x : bool => x) mFix_reduction.
+Proof.
+  intro h. destruct (h true) as [hmp _].
+  assert (hf : IsFixpoint (fun x : bool => x) true) by reflexivity.
+  apply (hmp hf). exists true. split; reflexivity.
+Qed.
+
+(* M_Prod (PA-Prod independence) — a non-fixpoint whose ρ_M-successor carries no observable content. *)
+Definition mProd_projection (_ : bool) : bool := false.
+Definition mProd_observable (_ : bool) : bool := false.
+Lemma mProd_not_productivity : ~ Productivity mProd_projection mProd_observable false.
+Proof.
+  intro h.
+  assert (hc : ~ IsFixpoint mProd_projection true).
+  { unfold IsFixpoint, mProd_projection. discriminate. }
+  exact (h true hc eq_refl).
+Qed.
+
+(* M_Conf (PA-Conf independence) — one element branching to two distinct normal forms. *)
+Inductive Conf3 : Type := cA | cB1 | cB2.
+Definition mConf_reduction (a b : Conf3) : Prop :=
+  match a, b with
+  | cA, cB1 => True
+  | cA, cB2 => True
+  | _, _ => False
+  end.
+Lemma mConf_reach_cA_cB1 : ReductionReachable mConf_reduction cA cB1.
+Proof. exists 1, cB1. split; [exact I | reflexivity]. Qed.
+Lemma mConf_reach_cA_cB2 : ReductionReachable mConf_reduction cA cB2.
+Proof. exists 1, cB2. split; [exact I | reflexivity]. Qed.
+Lemma mConf_reach_cB1 : forall z, ReductionReachable mConf_reduction cB1 z -> z = cB1.
+Proof.
+  intros z [n hn]. destruct n as [| k]; simpl in hn.
+  - exact (eq_sym hn).
+  - destruct hn as [w [hw _]]. destruct hw.
+Qed.
+Lemma mConf_reach_cB2 : forall z, ReductionReachable mConf_reduction cB2 z -> z = cB2.
+Proof.
+  intros z [n hn]. destruct n as [| k]; simpl in hn.
+  - exact (eq_sym hn).
+  - destruct hn as [w [hw _]]. destruct hw.
+Qed.
+Lemma mConf_not_confluence : ~ Confluence mConf_reduction.
+Proof.
+  intro h. destruct (h cA cB1 cB2 mConf_reach_cA_cB1 mConf_reach_cA_cB2) as [z [h1 h2]].
+  pose proof (mConf_reach_cB1 z h1) as e1. pose proof (mConf_reach_cB2 z h2) as e2.
+  rewrite e1 in e2. discriminate e2.
+Qed.
+
+(* M_Reach (PA-Reach independence) — the successor on nat: a persistent orbit whose ≈-class orbit
+   (≈ = equality) is never eventually periodic. *)
+Lemma mReach_iterate : forall j, iterate S j 0 = j.
+Proof. induction j as [| k IH]; simpl; [reflexivity | rewrite IH; reflexivity]. Qed.
+Lemma mReach_not_horizonStabilization : ~ HorizonStabilization S (@eq nat).
+Proof.
+  intro h.
+  assert (hpers : IsPersistent S 0).
+  { unfold IsPersistent, ConvergentInSteps. intros [n hn]. unfold IsFixpoint in hn. lia. }
+  destruct (h 0 hpers) as [n [p [hp hper]]].
+  pose proof (hper 0) as hk. rewrite !mReach_iterate in hk. lia.
+Qed.
+
+End R1_6.
+
+(* R1.6 deferrals (cross-rank / metatheorem, not stubbed): M_Bisim (needs ≈ and CFix, R2); M_ind for
+   PA-WN_top is WNtop-Ind (R1.7.T2); the full Ax-Ind (R1.6.T1) metatheorem + No-Split (R1.6.R1) are
+   the matrix bookkeeping. *)
+
+Print Assumptions mWN_not_weakNormalization.
+Print Assumptions mNWF_not_nonWellFounded.
+Print Assumptions mFix_not_fixpointsAreNormalForms.
+Print Assumptions mProd_not_productivity.
+Print Assumptions mConf_not_confluence.
+Print Assumptions mReach_not_horizonStabilization.
+
 End CRPT.
