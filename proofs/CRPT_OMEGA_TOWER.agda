@@ -1437,3 +1437,64 @@ canonicalForm-unique S {x} {f} {g} hf hg = reaches-unique (rs-projection S) x f 
 -- R1.8 deferrals (cross-rank, not stubbed): Dead-End (T3) depth-decrement and RP=Abs (T4, Galois
 -- insertion) need d_M / ≤_ρ → R1.10; Obs-Lab (R1.1.D8) / Obs-Lab-WD (R1.1.T1) need the Observable
 -- Contract codomain → assembled with the instances.
+
+-- ## R1.9 — Aspect Partition.
+-- The aspects ↓_M (ConvergentAspect) / ∞_M (PersistentAspect) are the R0.2 dichotomy at ρ_M (R1.4);
+-- Part (T3) is the R1.4 exhaustiveness/disjointness.  New here: the lattice operators (Pre_ρ D1,
+-- T^conv/T^pers D2, L-Mono L1) and the ρ_M-closure of each aspect (↓-Closed T1 = R0.2
+-- convergent-closed, ∞-Closed T2).  WN-Tot (T4)/NWF-NE (T5) restate R1.2 predicates; Inf-Dual (T7) →
+-- R6.9 tower bridge.
+
+-- R1.9.D1 (Pre_ρ) — ρ-predecessor operator.
+PreImage : {Carrier : Set} (projection : Carrier → Carrier) (X : Carrier → Set) (x : Carrier) → Set
+PreImage projection X x = X (projection x)
+-- R1.9.D2 (T^conv / T^pers) — aspect operators.
+Tconv : {Carrier : Set} (projection : Carrier → Carrier) (X : Carrier → Set) (x : Carrier) → Set
+Tconv projection X x = IsFixpoint projection x ⊎ PreImage projection X x
+Tpers : {Carrier : Set} (projection : Carrier → Carrier) (X : Carrier → Set) (x : Carrier) → Set
+Tpers projection X x = PreImage projection X x
+
+-- R1.9.L1 (L-Mono) — the aspect operators are monotone.
+tconv-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
+  → (x : Carrier) → Tconv projection X x → Tconv projection Y x
+tconv-mono projection h x (inl hf) = inl hf
+tconv-mono projection h x (inr hp) = inr (h _ hp)
+tpers-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
+  → (x : Carrier) → Tpers projection X x → Tpers projection Y x
+tpers-mono projection h x hp = h _ hp
+
+-- R1.9.T1 (↓-Closed) — the convergent aspect is ρ_M-closed (= R0.2 convergent-closed).
+convergentAspect-closed : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → ConvergentAspect projection x → ConvergentAspect projection (projection x)
+convergentAspect-closed projection {x} h = convergent-closed projection x h
+
+-- if ρ_M(x) converges then so does x (one extra step).
+conv-of-conv-projection : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → ConvergentInSteps projection (projection x) → ConvergentInSteps projection x
+conv-of-conv-projection projection {x} (n , hn) =
+  suc n , subst (IsFixpoint projection) (iterate-shift projection n x) hn
+
+-- R1.9.T2 (∞-Closed) — the persistent aspect is ρ_M-closed.
+persistentAspect-closed : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → PersistentAspect projection x → PersistentAspect projection (projection x)
+persistentAspect-closed projection h hc = h (conv-of-conv-projection projection hc)
+
+-- R1.9.T3 (Part) — the aspect partition 𝒰 = ↓_M ⊔ ∞_M: exhaustive and disjoint (R1.4).
+aspect-partition : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (projection : Carrier → Carrier) (x : Carrier)
+  → (ConvergentAspect projection x ⊎ PersistentAspect projection x)
+    × (¬ (ConvergentAspect projection x × PersistentAspect projection x))
+aspect-partition em projection x =
+  (aspect-exhaustive em projection x) , (λ hpair → aspect-disjoint projection x (fst hpair) (snd hpair))
+
+-- R1.9.T4 (WN-Tot) — PA-WN gives every element a terminating →_ρ-path (restates the axiom).
+wn-total : {Carrier : Set} {reduction : Carrier → Carrier → Set} → WeakNormalization reduction
+  → (x : Carrier) → Σ Carrier (λ y → ReductionReachable reduction x y × NormalForm reduction y)
+wn-total hwn x = hwn x
+
+-- R1.9.T5 (NWF-NE) — PA-NWF makes the persistent aspect non-empty (restates the axiom).
+nwf-nonempty : {Carrier : Set} {projection : Carrier → Carrier} → NonWellFounded projection
+  → Σ Carrier (λ x → PersistentAspect projection x)
+nwf-nonempty hnwf = hnwf
+
+-- R1.9 deferrals (tower bridge, not stubbed): Inf-Dual (R1.9.T7) → R6.9; the Asp-Strat (D3)
+-- fixed-point characterization (↓_M = lfp T^conv, ∞_M = gfp T^pers) uses Tarski (L-Mono is its premise).

@@ -1564,4 +1564,79 @@ Print Assumptions fix_eq_nf.
 Print Assumptions fix_stable.
 Print Assumptions canonicalForm_unique.
 
+(* ## R1.9 — Aspect Partition.
+   The aspects ↓_M (ConvergentAspect) / ∞_M (PersistentAspect) are the R0.2 dichotomy at ρ_M (R1.4);
+   Part (T3) is the R1.4 exhaustiveness/disjointness.  New here: the lattice operators (Pre_ρ D1,
+   T^conv/T^pers D2, L-Mono L1) and the ρ_M-closure of each aspect (↓-Closed T1 = R0.2
+   convergent_closed, ∞-Closed T2).  WN-Tot (T4)/NWF-NE (T5) restate R1.2 predicates; Inf-Dual (T7)
+   is a tower bridge → R6.9. *)
+Section R1_9.
+Context {Carrier : Type}.
+
+(* R1.9.D1 (Pre_ρ) — ρ-predecessor operator. *)
+Definition PreImage (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Carrier) : Prop := X (projection x).
+(* R1.9.D2 (T^conv / T^pers) — aspect operators. *)
+Definition Tconv (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Carrier) : Prop :=
+  IsFixpoint projection x \/ PreImage projection X x.
+Definition Tpers (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Carrier) : Prop :=
+  PreImage projection X x.
+
+(* R1.9.L1 (L-Mono) — the aspect operators are monotone. *)
+Lemma tconv_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
+  forall x, Tconv projection X x -> Tconv projection Y x.
+Proof. intros x [hf | hp]; [left; exact hf | right; exact (h _ hp)]. Qed.
+Lemma tpers_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
+  forall x, Tpers projection X x -> Tpers projection Y x.
+Proof. intros x hp. exact (h _ hp). Qed.
+
+(* R1.9.T1 (↓-Closed) — the convergent aspect is ρ_M-closed (= R0.2 convergent_closed). *)
+Lemma convergentAspect_closed (projection : Carrier -> Carrier) (x : Carrier)
+  (h : ConvergentAspect projection x) : ConvergentAspect projection (projection x).
+Proof. exact (convergent_closed projection x h). Qed.
+
+(* if ρ_M(x) converges then so does x (one extra step). *)
+Lemma conv_of_conv_projection (projection : Carrier -> Carrier) (x : Carrier)
+  (h : ConvergentInSteps projection (projection x)) : ConvergentInSteps projection x.
+Proof.
+  destruct h as [n hn]. exists (S n).
+  assert (e : iterate projection (S n) x = iterate projection n (projection x)).
+  { exact (eq_sym (iterate_shift projection n x)). }
+  rewrite e. exact hn.
+Qed.
+
+(* R1.9.T2 (∞-Closed) — the persistent aspect is ρ_M-closed. *)
+Lemma persistentAspect_closed (projection : Carrier -> Carrier) (x : Carrier)
+  (h : PersistentAspect projection x) : PersistentAspect projection (projection x).
+Proof. intro hc. exact (h (conv_of_conv_projection projection x hc)). Qed.
+
+(* R1.9.T3 (Part) — the aspect partition 𝒰 = ↓_M ⊔ ∞_M: exhaustive and disjoint (R1.4). *)
+Lemma aspect_partition (em : forall P : Prop, P \/ ~ P) (projection : Carrier -> Carrier) (x : Carrier) :
+  (ConvergentAspect projection x \/ PersistentAspect projection x) /\
+  ~ (ConvergentAspect projection x /\ PersistentAspect projection x).
+Proof.
+  split.
+  - exact (aspect_exhaustive em projection x).
+  - intros [hc hp]. exact (aspect_disjoint projection x hc hp).
+Qed.
+
+(* R1.9.T4 (WN-Tot) — PA-WN gives every element a terminating →_ρ-path (restates the axiom). *)
+Lemma wn_total (reduction : Carrier -> Carrier -> Prop) (hwn : WeakNormalization reduction) (x : Carrier) :
+  exists y, ReductionReachable reduction x y /\ NormalForm reduction y.
+Proof. exact (hwn x). Qed.
+
+(* R1.9.T5 (NWF-NE) — PA-NWF makes the persistent aspect non-empty (restates the axiom). *)
+Lemma nwf_nonempty (projection : Carrier -> Carrier) (hnwf : NonWellFounded projection) :
+  exists x, PersistentAspect projection x.
+Proof. exact hnwf. Qed.
+
+End R1_9.
+
+(* R1.9 deferrals (tower bridge, not stubbed): Inf-Dual (R1.9.T7, horizontal-vertical infinity duality)
+   → R6.9; the Asp-Strat (D3) fixed-point characterization (↓_M = lfp T^conv, ∞_M = gfp T^pers) uses
+   Tarski (L-Mono above is its monotonicity premise). *)
+
+Print Assumptions convergentAspect_closed.
+Print Assumptions persistentAspect_closed.
+Print Assumptions aspect_partition.
+
 End CRPT.

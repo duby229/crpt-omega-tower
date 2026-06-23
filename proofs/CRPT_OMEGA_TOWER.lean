@@ -1706,4 +1706,83 @@ section R1_8_axiom_audit
 #print axioms canonicalForm_unique
 end R1_8_axiom_audit
 
+/-! ## R1.9 — Aspect Partition
+
+The aspect stratification.  The aspects ↓_M (`ConvergentAspect`) and ∞_M (`PersistentAspect`) are the
+R0.2 dichotomy at ρ_M (R1.4); their exhaustiveness/disjointness (`Part` T3) is the R1.4
+`aspect_exhaustive`/`aspect_disjoint`.  New here: the lattice operators (`Pre_ρ` D1, `T^conv`/`T^pers`
+D2, `L-Mono` L1) and the ρ_M-closure of each aspect (`↓-Closed` T1 = R0.2 `convergent_closed`,
+`∞-Closed` T2).  `WN-Tot` (T4) / `NWF-NE` (T5) restate the R1.2 axiom predicates; `Inf-Dual` (T7,
+horizontal-vertical infinity duality) is a tower bridge → R6.9. -/
+section R1_9
+variable {Carrier : Type u}
+
+/-- **R1.9.D1 (`Pre_ρ`)** — the ρ-predecessor operator: `x` whose ρ_M-image lies in `X`. -/
+def PreImage (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carrier) : Prop :=
+  X (projection x)
+
+/-- **R1.9.D2 (`T^conv`)** — the convergent aspect operator (its least fixpoint is ↓_M). -/
+def Tconv (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carrier) : Prop :=
+  IsFixpoint projection x ∨ PreImage projection X x
+
+/-- **R1.9.D2 (`T^pers`)** — the persistent aspect operator (its greatest fixpoint is ∞_M). -/
+def Tpers (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carrier) : Prop :=
+  PreImage projection X x
+
+/-- **R1.9.L1 (`L-Mono`)** — the aspect operators are monotone. -/
+theorem tconv_mono (projection : Carrier → Carrier) {X Y : Carrier → Prop} (h : ∀ z, X z → Y z) :
+    ∀ x, Tconv projection X x → Tconv projection Y x :=
+  fun _ hx => hx.imp id (fun hp => h _ hp)
+theorem tpers_mono (projection : Carrier → Carrier) {X Y : Carrier → Prop} (h : ∀ z, X z → Y z) :
+    ∀ x, Tpers projection X x → Tpers projection Y x :=
+  fun _ hx => h _ hx
+
+/-- **R1.9.T1 (`↓-Closed`)** — the convergent aspect is ρ_M-closed (= R0.2 `convergent_closed`). -/
+theorem convergentAspect_closed {projection : Carrier → Carrier} {x : Carrier}
+    (h : ConvergentAspect projection x) : ConvergentAspect projection (projection x) :=
+  convergent_closed h
+
+/-- if ρ_M(x) converges then so does x (one extra step). -/
+theorem conv_of_conv_projection {projection : Carrier → Carrier} {x : Carrier}
+    (h : ConvergentInSteps projection (projection x)) : ConvergentInSteps projection x := by
+  obtain ⟨n, hn⟩ := h
+  refine ⟨n + 1, ?_⟩
+  have e : iterate projection (n + 1) x = iterate projection n (projection x) :=
+    (iterate_shift projection n x).symm
+  rw [e]; exact hn
+
+/-- **R1.9.T2 (`∞-Closed`)** — the persistent aspect is ρ_M-closed. -/
+theorem persistentAspect_closed {projection : Carrier → Carrier} {x : Carrier}
+    (h : PersistentAspect projection x) : PersistentAspect projection (projection x) :=
+  fun hc => h (conv_of_conv_projection hc)
+
+/-- **R1.9.T3 (`Part`)** — the aspect partition 𝒰 = ↓_M ⊔ ∞_M: exhaustive and disjoint (R1.4). -/
+theorem aspect_partition (em : ∀ P : Prop, P ∨ ¬ P) (projection : Carrier → Carrier) (x : Carrier) :
+    (ConvergentAspect projection x ∨ PersistentAspect projection x) ∧
+    ¬ (ConvergentAspect projection x ∧ PersistentAspect projection x) :=
+  ⟨aspect_exhaustive em projection x, fun ⟨hc, hp⟩ => aspect_disjoint hc hp⟩
+
+/-- **R1.9.T4 (`WN-Tot`)** — PA-WN gives every element a terminating →_ρ-path (restates the axiom). -/
+theorem wn_total {reduction : Carrier → Carrier → Prop} (hwn : WeakNormalization reduction)
+    (x : Carrier) : ∃ y, ReductionReachable reduction x y ∧ NormalForm reduction y := hwn x
+
+/-- **R1.9.T5 (`NWF-NE`)** — PA-NWF makes the persistent aspect non-empty (restates the axiom). -/
+theorem nwf_nonempty {projection : Carrier → Carrier} (hnwf : NonWellFounded projection) :
+    ∃ x, PersistentAspect projection x := hnwf
+
+end R1_9
+
+/- R1.9 deferrals (tower bridge, not stubbed): `Inf-Dual` (R1.9.T7, horizontal-vertical infinity
+   duality — within-fiber horizontal structure at level Mₙ becomes vertical composition depth at
+   Mₙ₊₁) is authored with the tower at R6.9; the `Asp-Strat` (D3) fixed-point characterization
+   (↓_M = lfp T^conv, ∞_M = gfp T^pers) uses the Tarski machinery (`L-Mono` above is its monotonicity
+   premise). -/
+
+section R1_9_axiom_audit
+#print axioms convergentAspect_closed
+#print axioms persistentAspect_closed
+#print axioms aspect_partition
+#print axioms tconv_mono
+end R1_9_axiom_audit
+
 end CRPT
