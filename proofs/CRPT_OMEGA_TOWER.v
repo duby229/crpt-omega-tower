@@ -1237,4 +1237,59 @@ End R1_3.
 
 Print Assumptions eventuallyPeriodic_of_periodic.
 
+(* ## R1.4 — Aspects and Canonicalization Modes.
+   Two orthogonal axes.  The aspect axis classifies an element by ρ_M-orbit fate — convergent ↓_M
+   (reaches Fix) / persistent ∞_M (never does); the R0.2 dichotomy at ρ_M, topology-free.  The mode
+   axis classifies the reach mechanism: recurrence (finitary — finite-depth iterate equality in the
+   ≈-quotient) and convergence (topological — a 𝒯-limit).  The recurrence mode is formalized here;
+   the convergence mode + full Mode-Comp coverage (R1.4.T1) + Nat-CC (R1.4.T2) assemble at R1.7/R1.9. *)
+Section R1_4.
+Context {Carrier : Type}.
+
+(* R1.4.D1 (Mode), aspect axis — convergent aspect ↓_M (= R0.2 ConvergentInSteps at ρ_M). *)
+Definition ConvergentAspect (projection : Carrier -> Carrier) (x : Carrier) : Prop :=
+  ConvergentInSteps projection x.
+(* R1.4.D1 (Mode), aspect axis — persistent aspect ∞_M (= R0.2 IsPersistent at ρ_M). *)
+Definition PersistentAspect (projection : Carrier -> Carrier) (x : Carrier) : Prop :=
+  IsPersistent projection x.
+
+(* R1.4.T1 (Mode-Comp)(ii), aspect disjointness — ↓_M ∩ ∞_M = ∅. *)
+Lemma aspect_disjoint (projection : Carrier -> Carrier) (x : Carrier) :
+  ConvergentAspect projection x -> PersistentAspect projection x -> False.
+Proof. intros hc hp. exact (hp hc). Qed.
+
+(* R1.4.T1 (Mode-Comp), aspect exhaustiveness — 𝒰 = ↓_M ∪ ∞_M (classically). *)
+Lemma aspect_exhaustive (em : forall P : Prop, P \/ ~ P) (projection : Carrier -> Carrier) (x : Carrier) :
+  ConvergentAspect projection x \/ PersistentAspect projection x.
+Proof. exact (em (ConvergentInSteps projection x)). Qed.
+
+(* R1.4.D1 (Mode), recurrence (finitary) mode — finite-depth iterate equality in the ≈-quotient. *)
+Definition RecurrenceMode (projection : Carrier -> Carrier) (bisimilar : Carrier -> Carrier -> Prop) (x : Carrier) : Prop :=
+  EventuallyPeriodic projection bisimilar x.
+
+(* R1.4.D1 (Mode) — on ↓_M recurrence applies: a convergent orbit is eventually constant at its
+   fixpoint (a recurrent 1-cycle), hence in the recurrence mode. *)
+Lemma convergent_recurrence (projection : Carrier -> Carrier) (bisimilar : Carrier -> Carrier -> Prop)
+  (refl : forall a, bisimilar a a) (x : Carrier) (h : ConvergentAspect projection x) :
+  RecurrenceMode projection bisimilar x.
+Proof.
+  destruct h as [n hn].
+  assert (key : forall j, iterate projection (n + j) x = iterate projection n x).
+  { intro j. rewrite iterate_add_l. exact (iterate_fixpoint projection (iterate projection n x) hn j). }
+  exists n, 1. split.
+  - lia.
+  - intro k. replace (n + 1 + k) with (n + (1 + k)) by lia.
+    rewrite (key (1 + k)). rewrite (key k). exact (refl _).
+Qed.
+
+End R1_4.
+
+(* R1.4 deferrals (cross-rank, not stubbed): the convergence (topological) mode + Mode-Comp
+   (R1.4.T1) full coverage (i)/(iii) need PA-WN/PA-Reach/PA-WN_top + 𝒯 (R1.7); Nat-CC (R1.4.T2) and
+   the remarks Nat-Reg (R1) / Inf-Dual-Expl (R2) assemble at R1.7/R1.9.  AOI analysis layer is R5. *)
+
+Print Assumptions aspect_disjoint.
+Print Assumptions aspect_exhaustive.
+Print Assumptions convergent_recurrence.
+
 End CRPT.

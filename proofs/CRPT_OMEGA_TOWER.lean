@@ -1332,4 +1332,73 @@ section R1_3_axiom_audit
 #print axioms eventuallyPeriodic_of_periodic
 end R1_3_axiom_audit
 
+/-! ## R1.4 — Aspects and Canonicalization Modes
+
+Two orthogonal axes.  The **aspect axis** classifies an element by ρ_M-orbit fate — the convergent
+aspect ↓_M (reaches Fix) and the persistent aspect ∞_M (never does); this is the R0.2 dichotomy at
+ρ_M, intrinsic and topology-free.  The **mode axis** classifies the reach mechanism: **recurrence**
+(finitary — finite-depth iterate equality in the ≈-quotient: the ↓_M 1-cycle at Fix and the ∞_M
+recurrent cycle) and **convergence** (topological — a 𝒯-limit).  The recurrence mode is formalized
+here; the convergence mode, the full mode coverage (`Mode-Comp` R1.4.T1, needs PA-WN/PA-Reach/
+PA-WN_top + 𝒯) and `Nat-CC` (R1.4.T2) assemble at R1.7/R1.9.  AOI is the analysis layer, not a mode
+(R5). -/
+section R1_4
+variable {Carrier : Type u}
+
+/-- **R1.4.D1 (`Mode`)**, aspect axis — the **convergent aspect** ↓_M: the ρ_M-orbit reaches a
+    fixpoint in finitely many steps (= R0.2 `ConvergentInSteps` at ρ_M). -/
+def ConvergentAspect (projection : Carrier → Carrier) (x : Carrier) : Prop :=
+  ConvergentInSteps projection x
+
+/-- **R1.4.D1 (`Mode`)**, aspect axis — the **persistent aspect** ∞_M: the ρ_M-orbit never reaches a
+    fixpoint (= R0.2 `IsPersistent` at ρ_M). -/
+def PersistentAspect (projection : Carrier → Carrier) (x : Carrier) : Prop :=
+  IsPersistent projection x
+
+/-- **R1.4.T1 (`Mode-Comp`)(ii)**, aspect disjointness — `↓_M ∩ ∞_M = ∅`: no element is both
+    convergent and persistent. -/
+theorem aspect_disjoint {projection : Carrier → Carrier} {x : Carrier}
+    (hc : ConvergentAspect projection x) (hp : PersistentAspect projection x) : False :=
+  hp hc
+
+/-- **R1.4.T1 (`Mode-Comp`)**, aspect exhaustiveness — `𝒰 = ↓_M ∪ ∞_M`: every element is convergent
+    or persistent (classically). -/
+theorem aspect_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) (projection : Carrier → Carrier) (x : Carrier) :
+    ConvergentAspect projection x ∨ PersistentAspect projection x :=
+  em (ConvergentInSteps projection x)
+
+/-- **R1.4.D1 (`Mode`)**, recurrence (finitary) mode — the canonical object is reached by finite-depth
+    iterate equality in the ≈-quotient: the ↓_M 1-cycle at a fixpoint or the ∞_M recurrent cycle.
+    (The convergence/topological mode assembles at R1.7.) -/
+def RecurrenceMode (projection : Carrier → Carrier) (bisimilar : Carrier → Carrier → Prop)
+    (x : Carrier) : Prop :=
+  EventuallyPeriodic projection bisimilar x
+
+/-- **R1.4.D1 (`Mode`)** — on the convergent aspect, recurrence applies: a convergent orbit is
+    eventually constant at its fixpoint (a recurrent 1-cycle), hence in the recurrence mode. -/
+theorem convergent_recurrence {projection : Carrier → Carrier} {bisimilar : Carrier → Carrier → Prop}
+    (refl : ∀ a, bisimilar a a) {x : Carrier} (h : ConvergentAspect projection x) :
+    RecurrenceMode projection bisimilar x := by
+  obtain ⟨n, hn⟩ := h
+  refine ⟨n, 1, Nat.one_pos, fun k => ?_⟩
+  have key : ∀ j, iterate projection (n + j) x = iterate projection n x :=
+    fun j => by rw [iterate_add]; exact iterate_fixpoint hn j
+  have e1 : iterate projection (n + 1 + k) x = iterate projection n x := by
+    rw [Nat.add_assoc]; exact key (1 + k)
+  have e2 : iterate projection (n + k) x = iterate projection n x := key k
+  rw [e1, e2]; exact refl _
+
+end R1_4
+
+/- R1.4 deferrals (cross-rank, not stubbed): the convergence (topological) mode + `Mode-Comp`
+   (R1.4.T1) full mode coverage (i)/(iii) need PA-WN/PA-Reach/PA-WN_top and the topology 𝒯 (R1.7);
+   `Nat-CC` (R1.4.T2, native structure consistency/completeness) and the remarks `Nat-Reg` (R1) and
+   `Inf-Dual-Expl` (R2) assemble at R1.7/R1.9.  The AOI analysis layer is R5. -/
+
+section R1_4_axiom_audit
+#print axioms aspect_disjoint
+#print axioms aspect_exhaustive
+#print axioms convergent_recurrence
+end R1_4_axiom_audit
+
 end CRPT
