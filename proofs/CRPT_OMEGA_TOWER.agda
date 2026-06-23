@@ -1093,3 +1093,40 @@ greatestFixpoint-postfixed Φ hΦ x (P , (hP , hPx)) =
 
 -- R1.2.R1 (WN-vs-SN): PA-WN is weak (∃ terminating path), not strong (∀ paths terminate).  R1.2.R2
 -- (Ax-NS): namespace discipline (commentary).  R1.2.R3 OC-2 and R1.2.R4 (Prod-SingleStep) → R3.
+
+-- ## R1.3 — Universal Axioms.
+-- The two aspect-universal orbit axioms (profile predicates).  PA-Bisim binds bisimilarity ≈ to
+-- observable equivalence ≃_M.  PA-Reach gives every persistent orbit a canonically representable
+-- asymptotic destination; its substrate-expressible recurrence realization (the ≈-class orbit is
+-- eventually periodic onto a finite ρ_M-cycle of classes) is formalized here.  The topological
+-- convergence face (ω_≈ over 𝒯, Reach-Top), Reach-Decomp, and the canonical persistent
+-- representative CPer (via n_M / CFix / 𝒯) assemble at R1.7/R2; ≃_M itself is R1.12.
+
+-- R1.3.Ax1 (PA-Bisim) — bisimulation congruence: bisimilarity refines observable equivalence.
+BisimulationCongruence : {Carrier : Set} (bisimilar observableEquivalence : Carrier → Carrier → Set) → Set
+BisimulationCongruence {Carrier} bisimilar observableEquivalence =
+  (x y : Carrier) → bisimilar x y → observableEquivalence x y
+
+-- the ≈-class orbit of x is eventually periodic: after a transient n it repeats with positive period p.
+EventuallyPeriodic : {Carrier : Set} (projection : Carrier → Carrier) (bisimilar : Carrier → Carrier → Set) (x : Carrier) → Set
+EventuallyPeriodic {Carrier} projection bisimilar x =
+  Σ Nat (λ n → Σ Nat (λ p → (0 < p) ×
+    ((k : Nat) → bisimilar (iterate projection (n + p + k) x) (iterate projection (n + k) x))))
+
+-- R1.3.Ax2 (PA-Reach), recurrence realization — every persistent orbit's ≈-class orbit is eventually
+-- periodic onto a finite ρ_M-closed cycle of classes (its asymptotic destination ω_≈).
+HorizonStabilization : {Carrier : Set} (projection : Carrier → Carrier) (bisimilar : Carrier → Carrier → Set) → Set
+HorizonStabilization {Carrier} projection bisimilar =
+  (x : Carrier) → IsPersistent projection x → EventuallyPeriodic projection bisimilar x
+
+-- a periodic recurrence gives eventual periodicity (transient 0) — a sanity witness.
+eventuallyPeriodic-of-periodic : {Carrier : Set} (projection : Carrier → Carrier) (bisimilar : Carrier → Carrier → Set)
+  (x : Carrier) (p : Nat) (hp : 0 < p)
+  (hper : (k : Nat) → bisimilar (iterate projection (p + k) x) (iterate projection k x))
+  → EventuallyPeriodic projection bisimilar x
+eventuallyPeriodic-of-periodic projection bisimilar x p hp hper = 0 , (p , (hp , hper))
+
+-- R1.3 deferrals (cross-rank, not stubbed): PA-Reach full ω_≈ statement + the topological
+-- convergence face Reach-Top (R1.3.T3) need 𝒯 (R1.7); Reach-Fin (R1.3.T2), Reach-Decomp (R1.3.T4),
+-- and the canonical persistent representative CPer (R1.3.D1, via n_M / CFix) use the quotient ω-limit
+-- machinery of R2.3; the aspect-aware observable equivalence ≃_M is R1.12.

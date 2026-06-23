@@ -1278,4 +1278,58 @@ section R1_2_axiom_audit
 #print axioms greatestFixpoint_postfixed
 end R1_2_axiom_audit
 
+/-! ## R1.3 — Universal Axioms
+
+The two aspect-universal orbit axioms (profile predicates), whose carrier is the orbit-level
+observable quotient.  PA-Bisim binds bisimilarity ≈ to observable equivalence ≃_M.  PA-Reach gives
+every persistent orbit a canonically representable asymptotic destination; its substrate-expressible
+**recurrence realization** (the ≈-class orbit is eventually periodic onto a finite ρ_M-cycle of
+classes — the NWF mirror of PA-WN's reach of Fix at depth d_M) is formalized here.  The topological
+convergence face (ω_≈ over 𝒯, `Reach-Top` R1.3.T3), the decomposition `Reach-Decomp` (R1.3.T4), and
+the canonical persistent representative `CPer` (R1.3.D1, via n_M / CFix / 𝒯) assemble at R1.7/R2;
+≃_M itself is R1.12. -/
+section R1_3
+variable {Carrier : Type u}
+
+/-- **R1.3.Ax1 (`PA-Bisim`)** — bisimulation congruence: bisimilarity refines observable equivalence
+    (`x ≈ y ⟹ x ≃_M y`).  Stated over the bisimilarity relation and the observable equivalence
+    relation ≃_M (R1.12). -/
+def BisimulationCongruence (bisimilar observableEquivalence : Carrier → Carrier → Prop) : Prop :=
+  ∀ x y, bisimilar x y → observableEquivalence x y
+
+/-- the ≈-class orbit of `x` is **eventually periodic**: after a transient of length `n` it repeats
+    with some positive period `p` (up to bisimilarity) — a finite ρ_M-cycle of classes. -/
+def EventuallyPeriodic (projection : Carrier → Carrier) (bisimilar : Carrier → Carrier → Prop)
+    (x : Carrier) : Prop :=
+  ∃ n p, 0 < p ∧ ∀ k, bisimilar (iterate projection (n + p + k) x) (iterate projection (n + k) x)
+
+/-- **R1.3.Ax2 (`PA-Reach`)**, recurrence realization — every persistent orbit's ≈-class orbit is
+    eventually periodic onto a finite ρ_M-closed cycle of classes (its asymptotic destination ω_≈).
+    The topological convergence face and the full ω_≈ statement assemble at R1.7/R2. -/
+def HorizonStabilization (projection : Carrier → Carrier)
+    (bisimilar : Carrier → Carrier → Prop) : Prop :=
+  ∀ x, IsPersistent projection x → EventuallyPeriodic projection bisimilar x
+
+/-- a single periodic point gives eventual periodicity: if the orbit returns to its start up to
+    bisimilarity after `p > 0` steps **at every later index** (the recurrence the destination cycle
+    provides), the orbit is eventually periodic (transient `0`).  A sanity witness for the predicate. -/
+theorem eventuallyPeriodic_of_periodic (projection : Carrier → Carrier)
+    (bisimilar : Carrier → Carrier → Prop) (x : Carrier) (p : Nat) (hp : 0 < p)
+    (hper : ∀ k, bisimilar (iterate projection (p + k) x) (iterate projection k x)) :
+    EventuallyPeriodic projection bisimilar x :=
+  ⟨0, p, hp, fun k => by simpa using hper k⟩
+
+end R1_3
+
+/- R1.3 deferrals (cross-rank, not stubbed): PA-Reach full ω_≈ statement (R1/R2/R3) + the topological
+   convergence face `Reach-Top` (R1.3.T3) need the topology 𝒯 (R1.7); `Reach-Fin` (R1.3.T2, the
+   recurrence realization theorem) and `Reach-Decomp` (R1.3.T4) and the canonical persistent
+   representative `CPer` (R1.3.D1, via the reachability depth n_M / CFix) use the quotient ω-limit
+   machinery of R2.3; the aspect-aware observable equivalence ≃_M is R1.12.  Authored at their home
+   ranks. -/
+
+section R1_3_axiom_audit
+#print axioms eventuallyPeriodic_of_periodic
+end R1_3_axiom_audit
+
 end CRPT

@@ -1197,4 +1197,44 @@ End R1_2.
 Print Assumptions park_coinduction.
 Print Assumptions greatestFixpoint_postfixed.
 
+(* ## R1.3 — Universal Axioms.
+   The two aspect-universal orbit axioms (profile predicates).  PA-Bisim binds bisimilarity ≈ to
+   observable equivalence ≃_M.  PA-Reach gives every persistent orbit a canonically representable
+   asymptotic destination; its substrate-expressible recurrence realization (the ≈-class orbit is
+   eventually periodic onto a finite ρ_M-cycle of classes) is formalized here.  The topological
+   convergence face (ω_≈ over 𝒯, Reach-Top), Reach-Decomp, and the canonical persistent
+   representative CPer (via n_M / CFix / 𝒯) assemble at R1.7/R2; ≃_M itself is R1.12. *)
+Section R1_3.
+Context {Carrier : Type}.
+
+(* R1.3.Ax1 (PA-Bisim) — bisimulation congruence: bisimilarity refines observable equivalence. *)
+Definition BisimulationCongruence (bisimilar observableEquivalence : Carrier -> Carrier -> Prop) : Prop :=
+  forall x y, bisimilar x y -> observableEquivalence x y.
+
+(* the ≈-class orbit of x is eventually periodic: after a transient n it repeats with positive period p. *)
+Definition EventuallyPeriodic (projection : Carrier -> Carrier) (bisimilar : Carrier -> Carrier -> Prop)
+  (x : Carrier) : Prop :=
+  exists n p, 0 < p /\ forall k, bisimilar (iterate projection (n + p + k) x) (iterate projection (n + k) x).
+
+(* R1.3.Ax2 (PA-Reach), recurrence realization — every persistent orbit's ≈-class orbit is eventually
+   periodic onto a finite ρ_M-closed cycle of classes (its asymptotic destination ω_≈). *)
+Definition HorizonStabilization (projection : Carrier -> Carrier) (bisimilar : Carrier -> Carrier -> Prop) : Prop :=
+  forall x, IsPersistent projection x -> EventuallyPeriodic projection bisimilar x.
+
+(* a periodic recurrence gives eventual periodicity (transient 0) — a sanity witness. *)
+Lemma eventuallyPeriodic_of_periodic (projection : Carrier -> Carrier) (bisimilar : Carrier -> Carrier -> Prop)
+  (x : Carrier) (p : nat) (hp : 0 < p)
+  (hper : forall k, bisimilar (iterate projection (p + k) x) (iterate projection k x)) :
+  EventuallyPeriodic projection bisimilar x.
+Proof. exists 0, p. split; [exact hp | intro k; exact (hper k)]. Qed.
+
+End R1_3.
+
+(* R1.3 deferrals (cross-rank, not stubbed): PA-Reach full ω_≈ statement + the topological
+   convergence face Reach-Top (R1.3.T3) need 𝒯 (R1.7); Reach-Fin (R1.3.T2), Reach-Decomp (R1.3.T4),
+   and the canonical persistent representative CPer (R1.3.D1, via n_M / CFix) use the quotient
+   ω-limit machinery of R2.3; the aspect-aware observable equivalence ≃_M is R1.12. *)
+
+Print Assumptions eventuallyPeriodic_of_periodic.
+
 End CRPT.
