@@ -1639,4 +1639,53 @@ Print Assumptions convergentAspect_closed.
 Print Assumptions persistentAspect_closed.
 Print Assumptions aspect_partition.
 
+(* ## R1.10 — Derivation Height d_M.
+   ≤_ρ (D1) is ρ_M-reachability (a preorder, ≤ρ-PO L1); d_M (D2) is the derivation height = the R0.3
+   IsOrbitDepth at ρ_M.  d-WD (T1) = orbitDepth_unique, Depth-Dec (T2, d_M(ρ_M x)=d_M(x)-1) =
+   orbitDepth_step (discharges the deferred R1.8 Dead-End depth-decrement), Fix-D0 (T3, fixpoints have
+   depth 0).  RP=Abs (R1.8.T4) is the order-theoretic packaging; its core is canonicalForm_unique +
+   derivationHeight_step. *)
+Section R1_10.
+Context {Carrier : Type}.
+
+(* R1.10.D1 (≤_ρ) — the ρ_M-reachability preorder. *)
+Definition ReachableVia (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  exists n, iterate projection n x = y.
+(* R1.10.L1 (≤ρ-PO) — reflexivity and transitivity. *)
+Lemma reachableVia_refl (projection : Carrier -> Carrier) (x : Carrier) : ReachableVia projection x x.
+Proof. exists 0. reflexivity. Qed.
+Lemma reachableVia_trans (projection : Carrier -> Carrier) (x y z : Carrier)
+  (hxy : ReachableVia projection x y) (hyz : ReachableVia projection y z) : ReachableVia projection x z.
+Proof.
+  destruct hxy as [n hn]. destruct hyz as [m hm].
+  exists (n + m). rewrite iterate_add_l. rewrite hn. exact hm.
+Qed.
+
+(* R1.10.D2 (d_M) — the derivation height = the R0.3 IsOrbitDepth at ρ_M. *)
+Definition DerivationHeight (projection : Carrier -> Carrier) (x : Carrier) (n : nat) : Prop :=
+  IsOrbitDepth projection x n.
+(* R1.10.T1 (d-WD) — well-defined (unique). *)
+Lemma derivationHeight_unique (projection : Carrier -> Carrier) (x : Carrier) (n m : nat)
+  (hn : DerivationHeight projection x n) (hm : DerivationHeight projection x m) : n = m.
+Proof. exact (orbitDepth_unique projection x n m hn hm). Qed.
+(* R1.10.T2 (Depth-Dec) — strict depth decrease d_M(ρ_M x)=d_M(x)-1 (discharges R1.8 Dead-End depth). *)
+Lemma derivationHeight_step (projection : Carrier -> Carrier) (x : Carrier) (n : nat)
+  (h : DerivationHeight projection x (S n)) : DerivationHeight projection (projection x) n.
+Proof. exact (orbitDepth_step projection x n h). Qed.
+(* R1.10.T3 (Fix-D0) — fixpoints have derivation height zero. *)
+Lemma fixpoint_depth_zero (projection : Carrier -> Carrier) (x : Carrier) (h : IsFixpoint projection x) :
+  DerivationHeight projection x 0.
+Proof. split; [exact h | intros m hm; inversion hm]. Qed.
+
+End R1_10.
+
+(* R1.10 deferrals (cross-rank, not stubbed): dM-Domain (R1.10.R2: d_M total exactly on ↓_M; persistent
+   counterpart n_M, R2.3.D10); RP=Abs Galois packaging (R1.8.T4) — core is canonicalForm_unique /
+   derivationHeight_step here. *)
+
+Print Assumptions reachableVia_trans.
+Print Assumptions derivationHeight_unique.
+Print Assumptions derivationHeight_step.
+Print Assumptions fixpoint_depth_zero.
+
 End CRPT.

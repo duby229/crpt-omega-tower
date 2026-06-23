@@ -1785,4 +1785,67 @@ section R1_9_axiom_audit
 #print axioms tconv_mono
 end R1_9_axiom_audit
 
+/-! ## R1.10 — Derivation Height d_M
+
+The rank along the ρ_M-orbit.  `≤_ρ` (D1) is ρ_M-reachability (a preorder, `≤ρ-PO` L1); `d_M` (D2) is
+the derivation height — the least depth to Fix — which is the R0.3 `IsOrbitDepth` at ρ_M.  Its theory
+reuses R0: `d-WD` (T1, uniqueness) = `orbitDepth_unique`, `Depth-Dec` (T2, `d_M(ρ_M x) = d_M(x)−1`) =
+`orbitDepth_step` — **this discharges the deferred R1.8 Dead-End depth-decrement** — and `Fix-D0` (T3,
+fixpoints have depth 0).  `RP=Abs` (R1.8.T4, the Galois insertion CFix : (↓_M,≤_ρ) ⇄ (Fix,=)) is the
+order-theoretic packaging of these; its abstraction/uniqueness content is `canonicalForm_unique`
+(R1.8) + d_M monotonicity here. -/
+section R1_10
+variable {Carrier : Type u}
+
+/-- **R1.10.D1 (`≤_ρ`)** — the ρ_M-reachability preorder: `y` is reachable from `x` by iterating ρ_M. -/
+def ReachableVia (projection : Carrier → Carrier) (x y : Carrier) : Prop :=
+  ∃ n, iterate projection n x = y
+
+/-- **R1.10.L1 (`≤ρ-PO`)**, reflexivity. -/
+theorem reachableVia_refl (projection : Carrier → Carrier) (x : Carrier) :
+    ReachableVia projection x x := ⟨0, rfl⟩
+
+/-- **R1.10.L1 (`≤ρ-PO`)**, transitivity. -/
+theorem reachableVia_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (hxy : ReachableVia projection x y) (hyz : ReachableVia projection y z) :
+    ReachableVia projection x z := by
+  obtain ⟨n, hn⟩ := hxy
+  obtain ⟨m, hm⟩ := hyz
+  exact ⟨n + m, by rw [iterate_add, hn, hm]⟩
+
+/-- **R1.10.D2 (`d_M`)** — the derivation height: `n` is the least depth at which the ρ_M-orbit of `x`
+    reaches a fixpoint (= the R0.3 `IsOrbitDepth` at ρ_M; total exactly on ↓_M). -/
+def DerivationHeight (projection : Carrier → Carrier) (x : Carrier) (n : Nat) : Prop :=
+  IsOrbitDepth projection x n
+
+/-- **R1.10.T1 (`d-WD`)** — the derivation height is well-defined (unique). -/
+theorem derivationHeight_unique {projection : Carrier → Carrier} {x : Carrier} {n m : Nat}
+    (hn : DerivationHeight projection x n) (hm : DerivationHeight projection x m) : n = m :=
+  orbitDepth_unique hn hm
+
+/-- **R1.10.T2 (`Depth-Dec`)** — strict depth decrease: `d_M(ρ_M x) = d_M(x) − 1`.  This discharges
+    the deferred R1.8 `Dead-End` depth-decrement. -/
+theorem derivationHeight_step {projection : Carrier → Carrier} {x : Carrier} {n : Nat}
+    (h : DerivationHeight projection x (n + 1)) : DerivationHeight projection (projection x) n :=
+  orbitDepth_step h
+
+/-- **R1.10.T3 (`Fix-D0`)** — fixpoints have derivation height zero. -/
+theorem fixpoint_depth_zero {projection : Carrier → Carrier} {x : Carrier}
+    (h : IsFixpoint projection x) : DerivationHeight projection x 0 :=
+  ⟨h, fun m hm => absurd hm (Nat.not_lt_zero m)⟩
+
+end R1_10
+
+/- R1.10 deferrals (cross-rank, not stubbed): `dM-Domain` (R1.10.R2: d_M total exactly on ↓_M; the
+   persistent counterpart is the reachability depth n_M, R2.3.D10); the `RP=Abs` Galois-insertion
+   packaging (R1.8.T4) over (↓_M,≤_ρ) ⇄ (Fix,=) — its core (CFix abstraction + uniqueness + depth
+   monotonicity) is `canonicalForm_unique`/`derivationHeight_step` here. -/
+
+section R1_10_axiom_audit
+#print axioms reachableVia_trans
+#print axioms derivationHeight_unique
+#print axioms derivationHeight_step
+#print axioms fixpoint_depth_zero
+end R1_10_axiom_audit
+
 end CRPT

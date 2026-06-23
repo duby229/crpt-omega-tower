@@ -1498,3 +1498,40 @@ nwf-nonempty hnwf = hnwf
 
 -- R1.9 deferrals (tower bridge, not stubbed): Inf-Dual (R1.9.T7) → R6.9; the Asp-Strat (D3)
 -- fixed-point characterization (↓_M = lfp T^conv, ∞_M = gfp T^pers) uses Tarski (L-Mono is its premise).
+
+-- ## R1.10 — Derivation Height d_M.
+-- ≤_ρ (D1) is ρ_M-reachability (a preorder, ≤ρ-PO L1); d_M (D2) is the derivation height = the R0.3
+-- IsOrbitDepth at ρ_M.  d-WD (T1) = orbitDepth-unique, Depth-Dec (T2) = orbitDepth-step (discharges
+-- the deferred R1.8 Dead-End depth-decrement), Fix-D0 (T3, fixpoints have depth 0).  RP=Abs (R1.8.T4)
+-- is the order-theoretic packaging; its core is canonicalForm-unique + derivationHeight-step.
+
+-- R1.10.D1 (≤_ρ) — the ρ_M-reachability preorder.
+ReachableVia : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier) → Set
+ReachableVia projection x y = Σ Nat (λ n → iterate projection n x ≡ y)
+-- R1.10.L1 (≤ρ-PO) — reflexivity and transitivity.
+reachableVia-refl : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) → ReachableVia projection x x
+reachableVia-refl projection x = 0 , refl
+reachableVia-trans : {Carrier : Set} (projection : Carrier → Carrier) {x y z : Carrier}
+  → ReachableVia projection x y → ReachableVia projection y z → ReachableVia projection x z
+reachableVia-trans projection {x} (n , hn) (m , hm) =
+  (n + m) , trans (iterate-add-l projection n m x) (trans (cong (iterate projection m) hn) hm)
+
+-- R1.10.D2 (d_M) — the derivation height = the R0.3 IsOrbitDepth at ρ_M.
+DerivationHeight : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) (n : Nat) → Set
+DerivationHeight projection x n = IsOrbitDepth projection x n
+-- R1.10.T1 (d-WD) — well-defined (unique).
+derivationHeight-unique : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier} {n m : Nat}
+  → DerivationHeight projection x n → DerivationHeight projection x m → n ≡ m
+derivationHeight-unique projection {x} {n} {m} hn hm = orbitDepth-unique projection x n m hn hm
+-- R1.10.T2 (Depth-Dec) — strict depth decrease d_M(ρ_M x)=d_M(x)-1 (discharges R1.8 Dead-End depth).
+derivationHeight-step : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier} {n : Nat}
+  → DerivationHeight projection x (suc n) → DerivationHeight projection (projection x) n
+derivationHeight-step projection {x} {n} h = orbitDepth-step projection x n h
+-- R1.10.T3 (Fix-D0) — fixpoints have derivation height zero.
+fixpoint-depth-zero : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → IsFixpoint projection x → DerivationHeight projection x 0
+fixpoint-depth-zero projection h = h , (λ m ())
+
+-- R1.10 deferrals (cross-rank, not stubbed): dM-Domain (R1.10.R2: d_M total exactly on ↓_M; persistent
+-- counterpart n_M, R2.3.D10); RP=Abs Galois packaging (R1.8.T4) — core is canonicalForm-unique /
+-- derivationHeight-step here.
