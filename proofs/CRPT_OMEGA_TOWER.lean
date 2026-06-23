@@ -1650,7 +1650,7 @@ variable {Carrier : Type u}
 /-- **R1.8.D1 (`ρ_M`)** — the projection operator, packaged over a substrate: a deterministic
     `projection` on the carrier with **C1 (Step-or-Fix)** `stepOrFix` and **C2 (bisimulation
     equivariance)** `equivariance`.  (C3, idempotence on fixpoints, is automatic — `c3_idempotent`.) -/
-structure ReductionStrategy (Carrier : Type u) where
+structure ProjectionOperator (Carrier : Type u) where
   reduction    : Carrier → Carrier → Prop
   bisimilar    : Carrier → Carrier → Prop
   projection   : Carrier → Carrier
@@ -1659,7 +1659,7 @@ structure ReductionStrategy (Carrier : Type u) where
 
 /-- **R1.8.T1 (`NF⊆Fix`)** — every normal form is a ρ_M-fixpoint (from C1: a normal form has no
     →_ρ-step, so ρ_M must fix it). -/
-theorem nf_subset_fix (S : ReductionStrategy Carrier) {x : Carrier}
+theorem nf_subset_fix (S : ProjectionOperator Carrier) {x : Carrier}
     (hnf : NormalForm S.reduction x) : IsFixpoint S.projection x := by
   rcases S.stepOrFix x with hstep | ⟨hfix, _⟩
   · exact absurd ⟨S.projection x, hstep⟩ hnf
@@ -1667,17 +1667,17 @@ theorem nf_subset_fix (S : ReductionStrategy Carrier) {x : Carrier}
 
 /-- **R1.8.R3 (`C3-Idem`)** — idempotence on fixpoints is automatic: `ρ_M(ρ_M x) = ρ_M x` for a
     fixpoint `x`. -/
-theorem c3_idempotent (S : ReductionStrategy Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
+theorem c3_idempotent (S : ProjectionOperator Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
     S.projection (S.projection x) = S.projection x := congrArg S.projection h
 
 /-- **R1.8.L1 (`Fix-Stab`)** — fixpoints are ρ_M-stable: every iterate of a fixpoint is itself. -/
-theorem fix_stable (S : ReductionStrategy Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
+theorem fix_stable (S : ProjectionOperator Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
     ∀ n, iterate S.projection n x = x := iterate_fixpoint h
 
 /-- **R1.8.T2 (`Fix=NF`)** — under PA-FixNF, fixpoints coincide with normal forms.  The converse
     (NF ⟹ Fix) is the unconditional C1 half (`nf_subset_fix`); the forward (Fix ⟹ NF) is exactly the
     PA-FixNF commitment. -/
-theorem fix_eq_nf (S : ReductionStrategy Carrier)
+theorem fix_eq_nf (S : ProjectionOperator Carrier)
     (paFixNF : FixpointsAreNormalForms S.projection S.reduction) (x : Carrier) :
     IsFixpoint S.projection x ↔ NormalForm S.reduction x :=
   ⟨(paFixNF x).mp, fun hnf => nf_subset_fix S hnf⟩
@@ -1685,10 +1685,10 @@ theorem fix_eq_nf (S : ReductionStrategy Carrier)
 /-- **R1.8.D4 (`Rec-Proj`)** — the canonical fixpoint map CFix(ρ_M): `x` reaches the fixpoint `f`
     (the R0 `ReachesFixpoint` at ρ_M).  On convergent elements it is the canonical form; uniqueness is
     `reaches_unique`. -/
-def CanonicalForm (S : ReductionStrategy Carrier) (x f : Carrier) : Prop :=
+def CanonicalForm (S : ProjectionOperator Carrier) (x f : Carrier) : Prop :=
   ReachesFixpoint S.projection x f
 
-theorem canonicalForm_unique (S : ReductionStrategy Carrier) {x f g : Carrier}
+theorem canonicalForm_unique (S : ProjectionOperator Carrier) {x f g : Carrier}
     (hf : CanonicalForm S x f) (hg : CanonicalForm S x g) : f = g :=
   reaches_unique hf hg
 
@@ -1961,5 +1961,26 @@ section R1_12_axiom_audit
 #print axioms churchRosser_common_reduct
 #print axioms normalFormFiber_disjoint
 end R1_12_axiom_audit
+
+/- ## R1 — deferred-item registry (audit trail)
+
+Every R1 Def/Thm/Lem/Cor is either formalized above or listed here as deferred-by-nature — a
+cross-rank dependency (topology / quotient / instance / tower) or a metatheorem, with its home rank.
+None is stubbed.
+
+  R1.1.D8/T1    Obs-Lab / Obs-Lab-WD        — Observable Contract codomain → with the instances
+  R1.2.R1/R3/R4 WN-vs-SN, OC-2, Prod-SingleStep — non-det witness / PV step-weight → R3 / instances
+  R1.3.Ax2/D1   PA-Reach (full ω_≈), CPer   — recurrence core done; topological face + CPer → R2.3
+  R1.3.T2/T3/T4 Reach-Fin/Top/Decomp        — ω-limit machinery → R2.3 / R1.7 (convergence done)
+  R1.4.T1/T2    Mode-Comp (i)(iii), Nat-CC  — convergence-mode coverage (PA-WN_top) → R1.7/R1.9
+  R1.5.D2/D3/D4/T1  LA_M, Ax-Profile, CRPT-Inst, Prof-CC — model-correspondence bookkeeping → R4
+  R1.6          M_Bisim, full Ax-Ind, No-Split — ≈/CFix witness → R2; independence metatheorem
+  R1.7.R1       Top-Inst                    — 𝒯 a free substrate parameter (no obligation)
+  R1.8.T4       RP=Abs (Galois insertion)   — order packaging; core done (canonicalForm_unique, R1.10)
+  R1.9.T7/D3    Inf-Dual, Asp-Strat lfp/gfp — tower duality → R6.9; Tarski characterization
+  R1.10.R2      dM-Domain, n_M              — persistent reachability depth → R2.3
+  R1.11.D2/T4   Abs-R0, Abs=RP              — abstraction / observer reading → R3.1
+  R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M → R2.3
+-/
 
 end CRPT

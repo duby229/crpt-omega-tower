@@ -288,13 +288,13 @@ module R0-1 {Carrier : Set} where
   InvariantHorizon projection x = StructuralHorizon projection x × ((z : Carrier) → InKernel projection x z → SameStructuralSignature projection z x)
 
   -- R0.3.T1(a) (Horiz-Ind): H_S^π(x) ⟺ some invariant π-unobservable at x.
-  horizon-indicators-a-fwd : (projection : Carrier → Carrier) (x : Carrier) → StructuralHorizon projection x
+  horizon-indicatopo-a-fwd : (projection : Carrier → Carrier) (x : Carrier) → StructuralHorizon projection x
                   → Σ Set (λ S → Σ (Carrier → S) (λ I → Σ Carrier (λ z → InFiber projection x z × ¬ (I z ≡ I x))))
-  horizon-indicators-a-fwd = fiber-completeness-b-fwd
-  horizon-indicators-a-bwd : (projection : Carrier → Carrier) (x : Carrier)
+  horizon-indicatopo-a-fwd = fiber-completeness-b-fwd
+  horizon-indicatopo-a-bwd : (projection : Carrier → Carrier) (x : Carrier)
                   → Σ Set (λ S → Σ (Carrier → S) (λ I → Σ Carrier (λ z → InFiber projection x z × ¬ (I z ≡ I x))))
                   → StructuralHorizon projection x
-  horizon-indicators-a-bwd = fiber-completeness-b-bwd
+  horizon-indicatopo-a-bwd = fiber-completeness-b-bwd
 
   -- an orbit and its one-step tail reach the same fixpoints.
   reachesFixpoint→ : (projection : Carrier → Carrier) (x f : Carrier) → ReachesFixpoint projection x f → ReachesFixpoint projection (projection x) f
@@ -1395,44 +1395,44 @@ mInd-not-PAWNtop h with h 0 mReach-persistent
 -- depth-decrement of Dead-End (T3) and RP=Abs (T4, the Galois insertion) need d_M / ≤_ρ → R1.10.
 
 -- R1.8.D1 (ρ_M) — the projection operator: a deterministic projection with C1 and C2.
-record ReductionStrategy (Carrier : Set) : Set₁ where
+record ProjectionOperator (Carrier : Set) : Set₁ where
   field
-    rs-reduction    : Carrier → Carrier → Set
-    rs-bisimilar    : Carrier → Carrier → Set
-    rs-projection   : Carrier → Carrier
-    rs-stepOrFix    : (x : Carrier) → rs-reduction x (rs-projection x) ⊎ ((rs-projection x ≡ x) × NormalForm rs-reduction x)
-    rs-equivariance : (x y : Carrier) → rs-bisimilar x y → rs-bisimilar (rs-projection x) (rs-projection y)
-open ReductionStrategy
+    po-reduction    : Carrier → Carrier → Set
+    po-bisimilar    : Carrier → Carrier → Set
+    po-projection   : Carrier → Carrier
+    po-stepOrFix    : (x : Carrier) → po-reduction x (po-projection x) ⊎ ((po-projection x ≡ x) × NormalForm po-reduction x)
+    po-equivariance : (x y : Carrier) → po-bisimilar x y → po-bisimilar (po-projection x) (po-projection y)
+open ProjectionOperator
 
 -- R1.8.T1 (NF⊆Fix) — every normal form is a ρ_M-fixpoint (from C1).
-nf-subset-fix : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
-  → NormalForm (rs-reduction S) x → IsFixpoint (rs-projection S) x
-nf-subset-fix S {x} hnf with rs-stepOrFix S x
-... | inl hstep        = ⊥-elim (hnf (rs-projection S x , hstep))
+nf-subset-fix : {Carrier : Set} (S : ProjectionOperator Carrier) {x : Carrier}
+  → NormalForm (po-reduction S) x → IsFixpoint (po-projection S) x
+nf-subset-fix S {x} hnf with po-stepOrFix S x
+... | inl hstep        = ⊥-elim (hnf (po-projection S x , hstep))
 ... | inr (hfix , _)   = hfix
 
 -- R1.8.R3 (C3-Idem) — idempotence on fixpoints is automatic.
-c3-idempotent : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
-  → IsFixpoint (rs-projection S) x → rs-projection S (rs-projection S x) ≡ rs-projection S x
-c3-idempotent S h = cong (rs-projection S) h
+c3-idempotent : {Carrier : Set} (S : ProjectionOperator Carrier) {x : Carrier}
+  → IsFixpoint (po-projection S) x → po-projection S (po-projection S x) ≡ po-projection S x
+c3-idempotent S h = cong (po-projection S) h
 
 -- R1.8.L1 (Fix-Stab) — fixpoints are ρ_M-stable.
-fix-stable : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
-  → IsFixpoint (rs-projection S) x → (n : Nat) → iterate (rs-projection S) n x ≡ x
-fix-stable S {x} h n = iterate-fixpoint (rs-projection S) x h n
+fix-stable : {Carrier : Set} (S : ProjectionOperator Carrier) {x : Carrier}
+  → IsFixpoint (po-projection S) x → (n : Nat) → iterate (po-projection S) n x ≡ x
+fix-stable S {x} h n = iterate-fixpoint (po-projection S) x h n
 
 -- R1.8.T2 (Fix=NF) — under PA-FixNF, fixpoints coincide with normal forms.
-fix-eq-nf : {Carrier : Set} (S : ReductionStrategy Carrier)
-  → FixpointsAreNormalForms (rs-projection S) (rs-reduction S)
-  → (x : Carrier) → IsFixpoint (rs-projection S) x ↔ NormalForm (rs-reduction S) x
+fix-eq-nf : {Carrier : Set} (S : ProjectionOperator Carrier)
+  → FixpointsAreNormalForms (po-projection S) (po-reduction S)
+  → (x : Carrier) → IsFixpoint (po-projection S) x ↔ NormalForm (po-reduction S) x
 fix-eq-nf S paFixNF x = (fst (paFixNF x)) , (λ hnf → nf-subset-fix S hnf)
 
 -- R1.8.D4 (Rec-Proj) — the canonical fixpoint map CFix(ρ_M) = the R0 ReachesFixpoint at ρ_M.
-CanonicalForm : {Carrier : Set} (S : ReductionStrategy Carrier) (x f : Carrier) → Set
-CanonicalForm S x f = ReachesFixpoint (rs-projection S) x f
-canonicalForm-unique : {Carrier : Set} (S : ReductionStrategy Carrier) {x f g : Carrier}
+CanonicalForm : {Carrier : Set} (S : ProjectionOperator Carrier) (x f : Carrier) → Set
+CanonicalForm S x f = ReachesFixpoint (po-projection S) x f
+canonicalForm-unique : {Carrier : Set} (S : ProjectionOperator Carrier) {x f g : Carrier}
   → CanonicalForm S x f → CanonicalForm S x g → f ≡ g
-canonicalForm-unique S {x} {f} {g} hf hg = reaches-unique (rs-projection S) x f g hf hg
+canonicalForm-unique S {x} {f} {g} hf hg = reaches-unique (po-projection S) x f g hf hg
 
 -- R1.8 deferrals (cross-rank, not stubbed): Dead-End (T3) depth-decrement and RP=Abs (T4, Galois
 -- insertion) need d_M / ≤_ρ → R1.10; Obs-Lab (R1.1.D8) / Obs-Lab-WD (R1.1.T1) need the Observable
@@ -1459,9 +1459,9 @@ tconv-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier �
   → (x : Carrier) → Tconv projection X x → Tconv projection Y x
 tconv-mono projection h x (inl hf) = inl hf
 tconv-mono projection h x (inr hp) = inr (h _ hp)
-tpers-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
+tpepo-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
   → (x : Carrier) → Tpers projection X x → Tpers projection Y x
-tpers-mono projection h x hp = h _ hp
+tpepo-mono projection h x hp = h _ hp
 
 -- R1.9.T1 (↓-Closed) — the convergent aspect is ρ_M-closed (= R0.2 convergent-closed).
 convergentAspect-closed : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
@@ -1605,3 +1605,20 @@ normalFormFiber-disjoint projection {f} {g} {x} hf hg = reaches-unique projectio
 
 -- R1.12 deferrals (cross-rank, not stubbed): the reverse of Orb-Bic (L1) / full CNF=CR (T2) needs the
 -- PA-Conf →_ρ/ρ_M-orbit linkage; the ∞_M (topological) reading of ≃_M uses the 𝒯-limit (R1.7) / ≃∞.
+
+-- ## R1 — deferred-item registry (audit trail).
+-- Every R1 Def/Thm/Lem/Cor is formalized above or listed here as deferred-by-nature (cross-rank
+-- dependency or metatheorem, with home rank); none is stubbed.
+--   R1.1.D8/T1    Obs-Lab / Obs-Lab-WD        — Observable Contract codomain → with the instances
+--   R1.2.R1/R3/R4 WN-vs-SN, OC-2, Prod-SingleStep — non-det witness / PV step-weight → R3 / instances
+--   R1.3.Ax2/D1   PA-Reach (full ω_≈), CPer   — recurrence core done; topological face + CPer → R2.3
+--   R1.3.T2/T3/T4 Reach-Fin/Top/Decomp        — ω-limit machinery → R2.3 / R1.7 (convergence done)
+--   R1.4.T1/T2    Mode-Comp (i)(iii), Nat-CC  — convergence-mode coverage (PA-WN_top) → R1.7/R1.9
+--   R1.5.D2/D3/D4/T1  LA_M, Ax-Profile, CRPT-Inst, Prof-CC — model-correspondence bookkeeping → R4
+--   R1.6          M_Bisim, full Ax-Ind, No-Split — ≈/CFix witness → R2; independence metatheorem
+--   R1.7.R1       Top-Inst                    — 𝒯 a free substrate parameter (no obligation)
+--   R1.8.T4       RP=Abs (Galois insertion)   — order packaging; core done (canonicalForm-unique)
+--   R1.9.T7/D3    Inf-Dual, Asp-Strat lfp/gfp — tower duality → R6.9; Tarski characterization
+--   R1.10.R2      dM-Domain, n_M              — persistent reachability depth → R2.3
+--   R1.11.D2/T4   Abs-R0, Abs=RP              — abstraction / observer reading → R3.1
+--   R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M → R2.3

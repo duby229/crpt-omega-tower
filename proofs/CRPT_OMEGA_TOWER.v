@@ -282,7 +282,7 @@ Definition InvariantHorizon (projection : Carrier -> Carrier) (x : Carrier) : Pr
   StructuralHorizon projection x /\ forall z, InKernel projection x z -> SameStructuralSignature projection z x.
 
 (* R0.3.T1(a) (Horiz-Ind): H_S^π(x) ⟺ some invariant is π-unobservable at x. *)
-Lemma horizon_indicators_a : forall (projection : Carrier -> Carrier) (x : Carrier),
+Lemma horizon_indicatopo_a : forall (projection : Carrier -> Carrier) (x : Carrier),
   StructuralHorizon projection x <-> (exists (S : Type) (I : Carrier -> S) (z : Carrier), InFiber projection x z /\ I z <> I x).
 Proof. intros projection x. unfold StructuralHorizon. exact (fiber_completeness_b projection x). Qed.
 
@@ -396,7 +396,7 @@ Print Assumptions aspect_dichotomy_disjoint.
 Print Assumptions aspect_dichotomy_exactly_one.
 Print Assumptions axiom_coverage_kernel.
 Print Assumptions orbitDepth_unique.
-Print Assumptions horizon_indicators_a.
+Print Assumptions horizon_indicatopo_a.
 Print Assumptions reachesFixpoint_projection.
 Print Assumptions structuralHorizon_orbit_invariant.
 Print Assumptions orbitDepth_step.
@@ -1506,40 +1506,40 @@ Print Assumptions mInd_not_PAWNtop.
 Section R1_8.
 Context {Carrier : Type}.
 
-(* R1.8.D1 (ρ_M) — the projection operator: a deterministic projection with C1 (rs_stepOrFix) and
-   C2 (rs_equivariance). *)
-Record ReductionStrategy : Type := {
-  rs_reduction    : Carrier -> Carrier -> Prop;
-  rs_bisimilar    : Carrier -> Carrier -> Prop;
-  rs_projection   : Carrier -> Carrier;
-  rs_stepOrFix    : forall x, rs_reduction x (rs_projection x) \/ (rs_projection x = x /\ NormalForm rs_reduction x);
-  rs_equivariance : forall x y, rs_bisimilar x y -> rs_bisimilar (rs_projection x) (rs_projection y)
+(* R1.8.D1 (ρ_M) — the projection operator: a deterministic projection with C1 (po_stepOrFix) and
+   C2 (po_equivariance). *)
+Record ProjectionOperator : Type := {
+  po_reduction    : Carrier -> Carrier -> Prop;
+  po_bisimilar    : Carrier -> Carrier -> Prop;
+  po_projection   : Carrier -> Carrier;
+  po_stepOrFix    : forall x, po_reduction x (po_projection x) \/ (po_projection x = x /\ NormalForm po_reduction x);
+  po_equivariance : forall x y, po_bisimilar x y -> po_bisimilar (po_projection x) (po_projection y)
 }.
 
 (* R1.8.T1 (NF⊆Fix) — every normal form is a ρ_M-fixpoint (from C1). *)
-Lemma nf_subset_fix (S : ReductionStrategy) (x : Carrier) (hnf : NormalForm (rs_reduction S) x) :
-  IsFixpoint (rs_projection S) x.
+Lemma nf_subset_fix (S : ProjectionOperator) (x : Carrier) (hnf : NormalForm (po_reduction S) x) :
+  IsFixpoint (po_projection S) x.
 Proof.
-  destruct (rs_stepOrFix S x) as [hstep | [hfix _]].
-  - exfalso. apply hnf. exists (rs_projection S x). exact hstep.
+  destruct (po_stepOrFix S x) as [hstep | [hfix _]].
+  - exfalso. apply hnf. exists (po_projection S x). exact hstep.
   - exact hfix.
 Qed.
 
 (* R1.8.R3 (C3-Idem) — idempotence on fixpoints is automatic. *)
-Lemma c3_idempotent (S : ReductionStrategy) (x : Carrier) (h : IsFixpoint (rs_projection S) x) :
-  rs_projection S (rs_projection S x) = rs_projection S x.
-Proof. exact (f_equal (rs_projection S) h). Qed.
+Lemma c3_idempotent (S : ProjectionOperator) (x : Carrier) (h : IsFixpoint (po_projection S) x) :
+  po_projection S (po_projection S x) = po_projection S x.
+Proof. exact (f_equal (po_projection S) h). Qed.
 
 (* R1.8.L1 (Fix-Stab) — fixpoints are ρ_M-stable. *)
-Lemma fix_stable (S : ReductionStrategy) (x : Carrier) (h : IsFixpoint (rs_projection S) x) :
-  forall n, iterate (rs_projection S) n x = x.
-Proof. exact (iterate_fixpoint (rs_projection S) x h). Qed.
+Lemma fix_stable (S : ProjectionOperator) (x : Carrier) (h : IsFixpoint (po_projection S) x) :
+  forall n, iterate (po_projection S) n x = x.
+Proof. exact (iterate_fixpoint (po_projection S) x h). Qed.
 
 (* R1.8.T2 (Fix=NF) — under PA-FixNF, fixpoints coincide with normal forms (converse NF⟹Fix is the
    free C1 half; forward Fix⟹NF is the PA-FixNF commitment). *)
-Lemma fix_eq_nf (S : ReductionStrategy)
-  (paFixNF : FixpointsAreNormalForms (rs_projection S) (rs_reduction S)) (x : Carrier) :
-  IsFixpoint (rs_projection S) x <-> NormalForm (rs_reduction S) x.
+Lemma fix_eq_nf (S : ProjectionOperator)
+  (paFixNF : FixpointsAreNormalForms (po_projection S) (po_reduction S)) (x : Carrier) :
+  IsFixpoint (po_projection S) x <-> NormalForm (po_reduction S) x.
 Proof.
   split.
   - intro h. exact (proj1 (paFixNF x) h).
@@ -1547,11 +1547,11 @@ Proof.
 Qed.
 
 (* R1.8.D4 (Rec-Proj) — the canonical fixpoint map CFix(ρ_M) = the R0 ReachesFixpoint at ρ_M. *)
-Definition CanonicalForm (S : ReductionStrategy) (x f : Carrier) : Prop :=
-  ReachesFixpoint (rs_projection S) x f.
-Lemma canonicalForm_unique (S : ReductionStrategy) (x f g : Carrier)
+Definition CanonicalForm (S : ProjectionOperator) (x f : Carrier) : Prop :=
+  ReachesFixpoint (po_projection S) x f.
+Lemma canonicalForm_unique (S : ProjectionOperator) (x f g : Carrier)
   (hf : CanonicalForm S x f) (hg : CanonicalForm S x g) : f = g.
-Proof. exact (reaches_unique (rs_projection S) x f g hf hg). Qed.
+Proof. exact (reaches_unique (po_projection S) x f g hf hg). Qed.
 
 End R1_8.
 
@@ -1585,7 +1585,7 @@ Definition Tpers (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Ca
 Lemma tconv_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
   forall x, Tconv projection X x -> Tconv projection Y x.
 Proof. intros x [hf | hp]; [left; exact hf | right; exact (h _ hp)]. Qed.
-Lemma tpers_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
+Lemma tpepo_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
   forall x, Tpers projection X x -> Tpers projection Y x.
 Proof. intros x hp. exact (h _ hp). Qed.
 
@@ -1778,5 +1778,22 @@ Print Assumptions churchRosser_trans.
 Print Assumptions churchRosser_refl_of_convergent.
 Print Assumptions churchRosser_common_reduct.
 Print Assumptions normalFormFiber_disjoint.
+
+(* ## R1 — deferred-item registry (audit trail).
+   Every R1 Def/Thm/Lem/Cor is formalized above or listed here as deferred-by-nature (cross-rank
+   dependency or metatheorem, with home rank); none is stubbed.
+     R1.1.D8/T1    Obs-Lab / Obs-Lab-WD        — Observable Contract codomain -> with the instances
+     R1.2.R1/R3/R4 WN-vs-SN, OC-2, Prod-SingleStep — non-det witness / PV step-weight -> R3 / instances
+     R1.3.Ax2/D1   PA-Reach (full ω_≈), CPer   — recurrence core done; topological face + CPer -> R2.3
+     R1.3.T2/T3/T4 Reach-Fin/Top/Decomp        — ω-limit machinery -> R2.3 / R1.7 (convergence done)
+     R1.4.T1/T2    Mode-Comp (i)(iii), Nat-CC  — convergence-mode coverage (PA-WN_top) -> R1.7/R1.9
+     R1.5.D2/D3/D4/T1  LA_M, Ax-Profile, CRPT-Inst, Prof-CC — model-correspondence bookkeeping -> R4
+     R1.6          M_Bisim, full Ax-Ind, No-Split — ≈/CFix witness -> R2; independence metatheorem
+     R1.7.R1       Top-Inst                    — 𝒯 a free substrate parameter (no obligation)
+     R1.8.T4       RP=Abs (Galois insertion)   — order packaging; core done (canonicalForm_unique)
+     R1.9.T7/D3    Inf-Dual, Asp-Strat lfp/gfp — tower duality -> R6.9; Tarski characterization
+     R1.10.R2      dM-Domain, n_M              — persistent reachability depth -> R2.3
+     R1.11.D2/T4   Abs-R0, Abs=RP              — abstraction / observer reading -> R3.1
+     R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M -> R2.3 *)
 
 End CRPT.
