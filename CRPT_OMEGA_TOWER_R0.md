@@ -346,12 +346,15 @@ H_S^π(x)  :⟺  |L_π(x)| > 1
 ```
 H_S^π(x) = ⊤ iff x lies in a non-trivial fiber.
 
-**Horizon-O (Observable Fixpoint Horizon):**
+**Horizon-O (Depth Boundary Horizon):**
 ```
-H_O^π(x)  :⟺  x ∈ Fix(π)  ∧  H_S^π(x)
+H_O^π(x)  :⟺  d_π(x) = 1
 ```
-H_O^π(x) = ⊤ iff x is a canonical representative (a fixpoint) whose fiber is
-non-trivial. Such elements are the observable indices of unobservable content.
+H_O^π(x) = ⊤ iff x is exactly one π-step from its canonical form — the boundary layer
+∂Conv(π) = {x | d_π(x) = 1}. This is the third **independent** horizon dimension: H_S^π and
+H_I^π are fiber/kernel (ramification) properties, while H_O^π is the orbit-depth boundary,
+independent of ramification. Its persistent dual is the period-1 co-horizon H_O* (CPD = 1,
+R5.4.D3), under the WF/NWF duality.
 
 **Horizon-I (Invisible Ramification):**
 
@@ -382,28 +385,29 @@ vacuously ⊥ for every x; the kernel restores non-triviality because the
 kernel-siblings of a non-fixpoint share its depth (d_π(z) = d_π(π(x)) + 1), so
 sig_π can be uniform across ker_π(x).
 
-### Boundary Layer vs. H_O^π
+### H_O^π Is the Boundary Layer
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Remark** | R0.3.R1 | `BdyLayer-HO` | | **Novel** | ∅ |
-**Synopsis:** The boundary-layer predicate H_∂^π(x) := (d_π(x) = 1) is distinct from H_O^π: it marks non-fixpoints one step from canonical form, not canonical representatives with non-trivial fibers.
+**Synopsis:** The depth-boundary horizon H_O^π(x) := (d_π(x) = 1) is exactly the boundary layer ∂Conv(π) = {x | d_π(x) = 1}. It is distinct from the fixpoint-ramification region Fix(π) ∧ H_S^π — the canonical representatives with non-trivial fibers (classes E/F) — which is a combination of class coordinates (R0.4.D1), not a horizon predicate.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
 
-*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** The boundary-layer predicate H_∂^π(x) := (d_π(x) = 1) is distinct from H_O^π: it marks non-fixpoints one step from canonical form, not canonical representatives with non-trivial fibers. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
+*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** H_O^π is the boundary layer (d_π = 1); the fixpoint-ramification region Fix ∧ H_S^π is a distinct class-coordinate combination, not a third horizon. **Why it does not follow:** the stated observation is the contribution; the basis does not state it.
 
-The boundary layer predicate
-H_∂^π(x) := (d_π(x) = 1) — "x is one π-step from its canonical form" — is
-distinct from H_O^π(x). H_∂^π concerns non-fixpoints at depth 1. H_O^π
-concerns fixpoints with non-trivial fibers. They classify elements at different
-positions in 𝒰 and must not be conflated.
+The depth-boundary horizon H_O^π(x) := (d_π(x) = 1) — "x is one π-step from its canonical
+form" — is the boundary layer ∂Conv(π). It must not be conflated with the fixpoint-ramification
+region Fix(π) ∧ H_S^π(x) (canonical representatives with non-trivial fibers, the depth-0
+classes E/F): the former concerns non-fixpoints at depth 1, the latter fixpoints at depth 0.
+The fixpoint-ramification region is recovered from the class coordinates (Q1 = Fix, Q2 = H_S,
+R0.4.D1), not from a horizon predicate.
 
 ### Universal Horizon Indicators
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.3.T1 | `Horiz-Ind` | | **Novel** | ∅ |
-**Synopsis:** The Universal Horizon Indicators theorem proves that H_S^π, H_I^π, and H_O^π are the three minimal independent boolean predicates that together classify every element's position in the fiber structure of any projection system. Any finer classification would require additional non-fiber information.
+**Synopsis:** The Universal Horizon Indicators theorem proves that H_S^π, H_I^π, and H_O^π are three minimal independent boolean predicates classifying every element's position in the projection-orbit structure of any projection system — H_S^π/H_I^π the ramification (fiber/kernel) dimensions and H_O^π the orbit-depth boundary dimension, mutually independent. Any finer classification would require additional observable information.
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness).
 
@@ -414,8 +418,8 @@ positions in 𝒰 and must not be conflated.
 *(a) H_S^π(x) = ⊤ iff x lies in a non-trivial fiber, iff there exists an invariant
 π-unobservable at x (by `Fiber-Compl` R0.1.T1(b)).*
 
-*(b) H_O^π(x) = ⊤ iff x is a canonical representative standing at the threshold of
-a non-trivial fiber — the observable face of hidden structural content.*
+*(b) H_O^π(x) = ⊤ iff x is in the boundary layer (d_π(x) = 1) — exactly one π-step from
+its canonical form. This is the orbit-depth dimension, independent of ramification (H_S^π/H_I^π).*
 
 *(c) H_I^π(x) = ⊤ iff all kernel-siblings ker_π(x) are signature-indistinguishable
 from x. The canonical fiber is non-trivial but the ramification is invisible to sig_π.*
@@ -425,7 +429,7 @@ the kernel ker_π(x) has signature-distinguishable members — the projection co
 them but they differ in their observable derived properties (depth or signature).*
 
 *Proof.* (a) is [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness) by definition of H_S^π.
-(b) follows directly from H_O^π(x) := x ∈ Fix(π) ∧ H_S^π(x).
+(b) follows directly from H_O^π(x) := (d_π(x) = 1), and its independence from H_S^π / H_I^π is the depth/ramification split.
 (c) and (d) are the two exhaustive cases under H_S^π = ⊤ by definition of H_I^π. ∎
 
 ### H_I Well-Definedness — Universal Kernel Theorem

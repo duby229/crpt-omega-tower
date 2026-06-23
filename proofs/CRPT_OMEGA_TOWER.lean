@@ -282,9 +282,6 @@ variable {Carrier : Type u}
 /-- **R0.3.D1 (`H_S^π`)** — structural ramification: `|L_π(x)| > 1`. -/
 def StructuralHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ z, InFiber projection x z ∧ z ≠ x
 
-/-- **R0.3.D1 (`H_O^π`)** — observable fixpoint horizon. -/
-def ObservableFixpointHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x
-
 /-- **R0.3.D1 (`d_π`, relational)** — `n` is the orbit depth of `x`: the least
     `k` with `π^k(x) ∈ Fix(π)`.  (The Nat-valued `d_π`/`d_M` is developed at R1.10.) -/
 def IsOrbitDepth (projection : Carrier → Carrier) (x : Carrier) (n : Nat) : Prop :=
@@ -296,6 +293,11 @@ theorem orbitDepth_unique {projection : Carrier → Carrier} {x : Carrier} {n m 
   · exact absurd hn.1 (hm.2 n h)
   · exact h
   · exact absurd hm.1 (hn.2 m h)
+
+/-- **R0.3.D1 (`H_O^π`)** — depth-boundary horizon: `d_π(x) = 1`, i.e. `x` is one π-step from its
+    canonical form (the boundary layer ∂Conv(π)).  The third **independent** horizon dimension
+    (orbit-depth), distinct from the ramification dimensions `H_S^π`/`H_I^π` (R0.3.R1). -/
+def DepthHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := IsOrbitDepth projection x 1
 
 /-- **R0.3.D1 (`ker_π`)** — one-step kernel: same immediate projection-image (the rc9-
     corrected locus for `InvariantHorizon`, matching the CRPT instance R2.1.D2). -/
@@ -383,8 +385,9 @@ theorem invariantHorizon_well_defined {projection : Carrier → Carrier} {x z : 
 
 end R0_3
 
-/- R0.3.R1 (`BdyLayer-HO`, remark): H_∂^π(x) := d_π(x)=1, distinct from H_O^π.
-   R0.3.T1(b)(c)(d): definitional unfoldings of ObservableFixpointHorizon / InvariantHorizon.
+/- R0.3.R1 (`BdyLayer-HO`, remark): H_O^π(x) := d_π(x)=1 IS the boundary layer; the fixpoint-
+   ramification region Fix∧H_S^π (classes E/F) is a class-coordinate combination, not a horizon.
+   R0.3.T1(b)(c)(d): definitional unfoldings of DepthHorizon / InvariantHorizon.
    R0.3.T2 (`InvariantHorizon-WD-U`): InvariantHorizon well-defined (constant on kernels) — next increment.
    R0.3.T3(b): H_I^π orbit-non-invariant — the concrete spec counterexample
      ({a,b,c,f}, a,b↦c↦f) — next increment.

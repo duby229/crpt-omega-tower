@@ -254,9 +254,6 @@ Context {Carrier : Type}.
 (* R0.3.D1 (H_S^π): structural ramification |L_π(x)| > 1. *)
 Definition StructuralHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop := exists z, InFiber projection x z /\ z <> x.
 
-(* R0.3.D1 (H_O^π). *)
-Definition ObservableFixpointHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsFixpoint projection x /\ StructuralHorizon projection x.
-
 (* R0.3.D1 (d_π, relational): least k with π^k(x) ∈ Fix(π). *)
 Definition IsOrbitDepth (projection : Carrier -> Carrier) (x : Carrier) (n : nat) : Prop :=
   IsFixpoint projection (iterate projection n x) /\ forall m, m < n -> ~ IsFixpoint projection (iterate projection m x).
@@ -270,6 +267,10 @@ Proof.
   - exact h.
   - exfalso. exact (hnl m h hmf).
 Qed.
+
+(* R0.3.D1 (H_O^π): depth-boundary horizon d_π(x)=1 (the boundary layer ∂Conv(π)); the third
+   independent horizon (orbit-depth), distinct from the ramification dimensions H_S^π/H_I^π. *)
+Definition DepthHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsOrbitDepth projection x 1.
 
 (* R0.3.D1 (ker_π): one-step kernel (the InvariantHorizon locus, matching R2.1.D2). *)
 Definition InKernel (projection : Carrier -> Carrier) (x z : Carrier) : Prop := projection z = projection x.

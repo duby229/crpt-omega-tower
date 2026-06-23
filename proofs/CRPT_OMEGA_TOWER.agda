@@ -261,10 +261,6 @@ module R0-1 {Carrier : Set} where
   StructuralHorizon : (Carrier → Carrier) → Carrier → Set
   StructuralHorizon projection x = Σ Carrier (λ z → InFiber projection x z × ¬ (z ≡ x))
 
-  -- R0.3.D1 (H_O^π).
-  ObservableFixpointHorizon : (Carrier → Carrier) → Carrier → Set
-  ObservableFixpointHorizon projection x = IsFixpoint projection x × StructuralHorizon projection x
-
   -- R0.3.D1 (d_π, relational): least k with π^k(x) ∈ Fix(π).
   IsOrbitDepth : (Carrier → Carrier) → Carrier → Nat → Set
   IsOrbitDepth projection x n = IsFixpoint projection (iterate projection n x) × ((m : Nat) → m < n → ¬ IsFixpoint projection (iterate projection m x))
@@ -275,6 +271,11 @@ module R0-1 {Carrier : Set} where
   ... | inl n<m       = ⊥-elim (hml n n<m hnf)
   ... | inr (inl n≡m) = n≡m
   ... | inr (inr m<n) = ⊥-elim (hnl m m<n hmf)
+
+  -- R0.3.D1 (H_O^π): depth-boundary horizon d_π(x)=1 (the boundary layer ∂Conv(π)); the third
+  -- independent horizon (orbit-depth), distinct from the ramification dimensions H_S^π/H_I^π.
+  DepthHorizon : (Carrier → Carrier) → Carrier → Set
+  DepthHorizon projection x = IsOrbitDepth projection x 1
 
   -- R0.3.D1 (ker_π): one-step kernel (the H_I locus, matching R2.1.D2).
   InKernel : (Carrier → Carrier) → Carrier → Carrier → Set
