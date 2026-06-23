@@ -25,26 +25,26 @@ Module CRPT.
 
 (* ── R0.1 — Projection Systems and Fibers ──
    The universal layer: the one operation (`Min-Interp`, R1.1.R5) that every
-   rank instantiates.  Developed on a carrier [alpha] with projection [pi]. *)
+   rank instantiates.  Developed on a carrier [Carrier] with projection [projection]. *)
 
 Section R0_1.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-(* R0.1.D1 (ProjSys): iterated projection π^n. *)
-Fixpoint iter (pi : alpha -> alpha) (n : nat) (x : alpha) : alpha :=
+(* R0.1.D1 (ProjectionSystem): iterated projection π^n. *)
+Fixpoint iterate (projection : Carrier -> Carrier) (n : nat) (x : Carrier) : Carrier :=
   match n with
   | O    => x
-  | S k  => pi (iter pi k x)
+  | S k  => projection (iterate projection k x)
   end.
 
 (* R0.1.D1: x ∈ Fix(π)  ⟺  π(x) = x. *)
-Definition IsFix (pi : alpha -> alpha) (x : alpha) : Prop := pi x = x.
+Definition IsFixpoint (projection : Carrier -> Carrier) (x : Carrier) : Prop := projection x = x.
 
 (* a fixpoint absorbs all further iteration. *)
-Lemma iter_fix : forall (pi : alpha -> alpha) (x : alpha),
-  IsFix pi x -> forall n, iter pi n x = x.
+Lemma iterate_fixpoint : forall (projection : Carrier -> Carrier) (x : Carrier),
+  IsFixpoint projection x -> forall n, iterate projection n x = x.
 Proof.
-  intros pi x h n. induction n as [| k IH]; simpl.
+  intros projection x h n. induction n as [| k IH]; simpl.
   - reflexivity.
   - rewrite IH. exact h.
 Qed.
@@ -57,90 +57,90 @@ Lemma add_succ_r : forall n m : nat, n + S m = S (n + m).
 Proof. intros n m. induction n as [| k IH]; simpl; [reflexivity | rewrite IH; reflexivity]. Qed.
 
 (* additive laws of iteration (both associations; no commutativity needed). *)
-Lemma iter_add_l : forall (pi : alpha -> alpha) (n m : nat) (x : alpha),
-  iter pi (n + m) x = iter pi m (iter pi n x).
+Lemma iterate_add_l : forall (projection : Carrier -> Carrier) (n m : nat) (x : Carrier),
+  iterate projection (n + m) x = iterate projection m (iterate projection n x).
 Proof.
-  intros pi n m x. induction m as [| k IH]; simpl.
+  intros projection n m x. induction m as [| k IH]; simpl.
   - rewrite add0. reflexivity.
   - rewrite add_succ_r. simpl. rewrite IH. reflexivity.
 Qed.
 
-Lemma iter_add_r : forall (pi : alpha -> alpha) (n m : nat) (x : alpha),
-  iter pi (n + m) x = iter pi n (iter pi m x).
+Lemma iterate_add_r : forall (projection : Carrier -> Carrier) (n m : nat) (x : Carrier),
+  iterate projection (n + m) x = iterate projection n (iterate projection m x).
 Proof.
-  intros pi n m x. induction n as [| k IH]; simpl.
+  intros projection n m x. induction n as [| k IH]; simpl.
   - reflexivity.
   - rewrite IH. reflexivity.
 Qed.
 
 (* R0.1.D1 (CNF_π): the orbit of x reaches the fixpoint f (CNF_π(x) = f).
-   A relation, because CNF_π exists only on Conv(π) (R0.2). *)
-Definition ReachesFix (pi : alpha -> alpha) (x f : alpha) : Prop :=
-  IsFix pi f /\ exists n, iter pi n x = f.
+   A relation, because CNF_π exists only on IsConvergent(π) (R0.2). *)
+Definition ReachesFixpoint (projection : Carrier -> Carrier) (x f : Carrier) : Prop :=
+  IsFixpoint projection f /\ exists n, iterate projection n x = f.
 
-(* R0.2 (Conv), anticipated: x convergent ⟺ CNF_π(x) exists. *)
-Definition Conv (pi : alpha -> alpha) (x : alpha) : Prop := exists f, ReachesFix pi x f.
+(* R0.2 (IsConvergent), anticipated: x convergent ⟺ CNF_π(x) exists. *)
+Definition IsConvergent (projection : Carrier -> Carrier) (x : Carrier) : Prop := exists f, ReachesFixpoint projection x f.
 
 (* CNF_π is single-valued (π deterministic). *)
-Lemma reaches_unique : forall (pi : alpha -> alpha) (x f g : alpha),
-  ReachesFix pi x f -> ReachesFix pi x g -> f = g.
+Lemma reaches_unique : forall (projection : Carrier -> Carrier) (x f g : Carrier),
+  ReachesFixpoint projection x f -> ReachesFixpoint projection x g -> f = g.
 Proof.
-  intros pi x f g [hff [n hn]] [hgg [m hm]].
-  assert (e1 : iter pi (n + m) x = f).
-  { rewrite iter_add_l, hn. apply (iter_fix pi f hff). }
-  assert (e2 : iter pi (n + m) x = g).
-  { rewrite iter_add_r, hm. apply (iter_fix pi g hgg). }
-  transitivity (iter pi (n + m) x).
+  intros projection x f g [hff [n hn]] [hgg [m hm]].
+  assert (e1 : iterate projection (n + m) x = f).
+  { rewrite iterate_add_l, hn. apply (iterate_fixpoint projection f hff). }
+  assert (e2 : iterate projection (n + m) x = g).
+  { rewrite iterate_add_r, hm. apply (iterate_fixpoint projection g hgg). }
+  transitivity (iterate projection (n + m) x).
   - symmetry. exact e1.
   - exact e2.
 Qed.
 
 (* R0.1.D2 (≃_π): observable equivalence — both orbits reach a common fixpoint. *)
-Definition ObsEq (pi : alpha -> alpha) (x y : alpha) : Prop :=
-  exists f, ReachesFix pi x f /\ ReachesFix pi y f.
+Definition ObservableEquivalence (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  exists f, ReachesFixpoint projection x f /\ ReachesFixpoint projection y f.
 
 (* R0.1.D2 (L_π): fiber membership  z ∈ L_π(x)  ⟺  CNF_π(z) = CNF_π(x). *)
-Definition InFiber (pi : alpha -> alpha) (x z : alpha) : Prop := ObsEq pi z x.
+Definition InFiber (projection : Carrier -> Carrier) (x z : Carrier) : Prop := ObservableEquivalence projection z x.
 
-Lemma obsEq_symm : forall (pi : alpha -> alpha) (x : alpha) y, ObsEq pi x y -> ObsEq pi y x.
-Proof. intros pi x y [f [hx hy]]. exists f. split; assumption. Qed.
+Lemma observableEquivalence_symm : forall (projection : Carrier -> Carrier) (x : Carrier) y, ObservableEquivalence projection x y -> ObservableEquivalence projection y x.
+Proof. intros projection x y [f [hx hy]]. exists f. split; assumption. Qed.
 
-Lemma obsEq_trans : forall (pi : alpha -> alpha) (x : alpha) y z, ObsEq pi x y -> ObsEq pi y z -> ObsEq pi x z.
+Lemma observableEquivalence_trans : forall (projection : Carrier -> Carrier) (x : Carrier) y z, ObservableEquivalence projection x y -> ObservableEquivalence projection y z -> ObservableEquivalence projection x z.
 Proof.
-  intros pi x y z [f [hxf hyf]] [g [hyg hzg]].
-  assert (Hfg : f = g) by exact (reaches_unique pi y f g hyf hyg).
+  intros projection x y z [f [hxf hyf]] [g [hyg hzg]].
+  assert (Hfg : f = g) by exact (reaches_unique projection y f g hyf hyg).
   exists f. split.
   - exact hxf.
   - rewrite Hfg. exact hzg.
 Qed.
 
-(* R0.1.D2 (≃_π): ≃_π is reflexive *exactly on Conv(π)* — the kernel of the partial
-   map CNF_π, hence a partial equivalence relation on 𝒰, an equivalence on Conv(π). *)
-Lemma obsEq_refl_of_conv : forall (pi : alpha -> alpha) (x : alpha), Conv pi x -> ObsEq pi x x.
-Proof. intros pi x [f hf]. exists f. split; assumption. Qed.
+(* R0.1.D2 (≃_π): ≃_π is reflexive *exactly on IsConvergent(π)* — the kernel of the partial
+   map CNF_π, hence a partial equivalence relation on 𝒰, an equivalence on IsConvergent(π). *)
+Lemma observableEquivalence_refl_of_convergent : forall (projection : Carrier -> Carrier) (x : Carrier), IsConvergent projection x -> ObservableEquivalence projection x x.
+Proof. intros projection x [f hf]. exists f. split; assumption. Qed.
 
 (* R0.1.D3 (Obs_π): invariant I is π-observable at x — constant on L_π(x). *)
-Definition Observable {S : Type} (pi : alpha -> alpha) (I : alpha -> S) (x : alpha) : Prop :=
-  forall z, InFiber pi x z -> I z = I x.
+Definition Observable {S : Type} (projection : Carrier -> Carrier) (I : Carrier -> S) (x : Carrier) : Prop :=
+  forall z, InFiber projection x z -> I z = I x.
 
-(* R0.1.T1(a) (Fiber-Compl), on Conv(π) (where CNF_π, hence the fiber, is defined):
+(* R0.1.T1(a) (Fiber-Compl), on IsConvergent(π) (where CNF_π, hence the fiber, is defined):
    L_π(x) = {x}  ⟺  every invariant is π-observable at x. *)
-Lemma fiber_compl_a : forall (pi : alpha -> alpha) (x : alpha),
-  (forall z, InFiber pi x z -> z = x)
-  <-> (forall (S : Type) (I : alpha -> S), Observable pi I x).
+Lemma fiber_completeness_a : forall (projection : Carrier -> Carrier) (x : Carrier),
+  (forall z, InFiber projection x z -> z = x)
+  <-> (forall (S : Type) (I : Carrier -> S), Observable projection I x).
 Proof.
-  intros pi x. split.
+  intros projection x. split.
   - intros htriv S I z hz. rewrite (htriv z hz). reflexivity.
-  - intros hall z hz. exact (hall alpha (fun w => w) z hz).
+  - intros hall z hz. exact (hall Carrier (fun w => w) z hz).
 Qed.
 
 (* R0.1.T1(b) (Fiber-Compl): nontrivial fiber ⟺ some invariant π-unobservable.
    Forward witness = the spec's P_z(w) := (z = w). *)
-Lemma fiber_compl_b : forall (pi : alpha -> alpha) (x : alpha),
-  (exists z, InFiber pi x z /\ z <> x)
-  <-> (exists (S : Type) (I : alpha -> S) (z : alpha), InFiber pi x z /\ I z <> I x).
+Lemma fiber_completeness_b : forall (projection : Carrier -> Carrier) (x : Carrier),
+  (exists z, InFiber projection x z /\ z <> x)
+  <-> (exists (S : Type) (I : Carrier -> S) (z : Carrier), InFiber projection x z /\ I z <> I x).
 Proof.
-  intros pi x. split.
+  intros projection x. split.
   - intros [z [hz hzx]].
     exists Prop, (fun w => z = w), z. split.
     + exact hz.
@@ -153,25 +153,25 @@ Proof.
 Qed.
 
 (* R0.1.T1(c) (Fiber-Compl): π-observability ⟺ constancy on the fiber. *)
-Lemma fiber_compl_c : forall (S : Type) pi (I : alpha -> S) x,
-  Observable pi I x <-> (forall z, InFiber pi x z -> I z = I x).
+Lemma fiber_completeness_c : forall (S : Type) projection (I : Carrier -> S) x,
+  Observable projection I x <-> (forall z, InFiber projection x z -> I z = I x).
 Proof. intros. split; intro H; exact H. Qed.
 
 (* R0.1.T2 (Reify-Mono): fibers monotone under refinement.
    π₁ finer than π₂ (≃_{π₁} ⊆ ≃_{π₂})  ⟹  L_{π₁}(x) ⊆ L_{π₂}(x). *)
-Lemma reify_mono : forall (pi1 pi2 : alpha -> alpha),
-  (forall a b, ObsEq pi1 a b -> ObsEq pi2 a b) ->
+Lemma reify_monotone : forall (pi1 pi2 : Carrier -> Carrier),
+  (forall a b, ObservableEquivalence pi1 a b -> ObservableEquivalence pi2 a b) ->
   forall x z, InFiber pi1 x z -> InFiber pi2 x z.
 Proof. intros pi1 pi2 hfiner x z hz. exact (hfiner z x hz). Qed.
 
 End R0_1.
 
-(* R0.1.D1 (ProjSys): the projection system Π = (𝒰, π, →_σ) packaged. *)
-Record ProjSys : Type := {
+(* R0.1.D1 (ProjectionSystem): the projection system Π = (𝒰, π, →_σ) packaged. *)
+Record ProjectionSystem : Type := {
   Carrier  : Type;
-  proj     : Carrier -> Carrier;
-  sigma    : Carrier -> Carrier -> Prop;
-  nonempty : inhabited Carrier
+  projection : Carrier -> Carrier;
+  structural : Carrier -> Carrier -> Prop;
+  nonempty   : inhabited Carrier
 }.
 
 (* R0.1.R1 (Fiber-InfoComp, Remark): fiber = information compression (commentary).
@@ -179,365 +179,365 @@ Record ProjSys : Type := {
    block once ρ_M (R1.8) exists, as the engine defers it.  Not stubbed. *)
 
 (* ── R0.2 — Universal Orbit Fate Classification ──
-   The pre-axiomatic partition 𝒰 = Conv(π) ∐ Pers(π).  Disjointness and the
-   π-closure of Conv are constructive; *exhaustiveness is classical* (spec:
+   The pre-axiomatic partition 𝒰 = IsConvergent(π) ∐ IsPersistent(π).  Disjointness and the
+   π-closure of IsConvergent are constructive; *exhaustiveness is classical* (spec:
    "follows from excluded middle"), so it takes EM as an explicit hypothesis —
    keeping Print Assumptions at "Closed under the global context". *)
 Section R0_2.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-(* R0.2.D1 (Conv): convergent — ∃ n, π^n(x) ∈ Fix(π). *)
-Definition ConvN (pi : alpha -> alpha) (x : alpha) : Prop := exists n, IsFix pi (iter pi n x).
+(* R0.2.D1 (IsConvergent): convergent — ∃ n, π^n(x) ∈ Fix(π). *)
+Definition ConvergentInSteps (projection : Carrier -> Carrier) (x : Carrier) : Prop := exists n, IsFixpoint projection (iterate projection n x).
 
-(* R0.2.D1 (Pers): persistent — Pers(π) := 𝒰 \ Conv(π). *)
-Definition Pers (pi : alpha -> alpha) (x : alpha) : Prop := ~ ConvN pi x.
+(* R0.2.D1 (IsPersistent): persistent — IsPersistent(π) := 𝒰 \ IsConvergent(π). *)
+Definition IsPersistent (projection : Carrier -> Carrier) (x : Carrier) : Prop := ~ ConvergentInSteps projection x.
 
-(* the fate form agrees with the R0.1 reaches-a-fixpoint form Conv. *)
-Lemma convN_iff_conv : forall (pi : alpha -> alpha) (x : alpha), ConvN pi x <-> Conv pi x.
+(* the fate form agrees with the R0.1 reaches-a-fixpoint form IsConvergent. *)
+Lemma convergentInSteps_iff_convergent : forall (projection : Carrier -> Carrier) (x : Carrier), ConvergentInSteps projection x <-> IsConvergent projection x.
 Proof.
-  intros pi x. split.
-  - intros [n hn]. exists (iter pi n x). split; [ exact hn | exists n; reflexivity ].
+  intros projection x. split.
+  - intros [n hn]. exists (iterate projection n x). split; [ exact hn | exists n; reflexivity ].
   - intros [f [hf [n hn]]]. exists n. rewrite hn. exact hf.
 Qed.
 
 (* π^k(π x) = π(π^k x) — projection commutes with iteration (shift). *)
-Lemma iter_shift : forall (pi : alpha -> alpha) (k : nat) (x : alpha),
-  iter pi k (pi x) = pi (iter pi k x).
+Lemma iterate_shift : forall (projection : Carrier -> Carrier) (k : nat) (x : Carrier),
+  iterate projection k (projection x) = projection (iterate projection k x).
 Proof.
-  intros pi k x. induction k as [| j ih]; simpl; [ reflexivity | rewrite ih; reflexivity ].
+  intros projection k x. induction k as [| j ih]; simpl; [ reflexivity | rewrite ih; reflexivity ].
 Qed.
 
-(* R0.2.L1 (Conv-Closed): Conv(π) is closed under π. *)
-Lemma conv_closed : forall (pi : alpha -> alpha) (x : alpha), ConvN pi x -> ConvN pi (pi x).
+(* R0.2.L1 (IsConvergent-Closed): IsConvergent(π) is closed under π. *)
+Lemma convergent_closed : forall (projection : Carrier -> Carrier) (x : Carrier), ConvergentInSteps projection x -> ConvergentInSteps projection (projection x).
 Proof.
-  intros pi x [n hn]. exists n. unfold IsFix in *.
-  assert (hA : iter pi n (pi x) = iter pi n x) by (rewrite iter_shift; exact hn).
+  intros projection x [n hn]. exists n. unfold IsFixpoint in *.
+  assert (hA : iterate projection n (projection x) = iterate projection n x) by (rewrite iterate_shift; exact hn).
   rewrite hA. exact hn.
 Qed.
 
 (* R0.2.T1 (Aspect-Dich): disjointness (constructive). *)
-Lemma aspect_dich_disjoint : forall (pi : alpha -> alpha) (x : alpha), ~ (ConvN pi x /\ Pers pi x).
-Proof. intros pi x [hc hp]. exact (hp hc). Qed.
+Lemma aspect_dichotomy_disjoint : forall (projection : Carrier -> Carrier) (x : Carrier), ~ (ConvergentInSteps projection x /\ IsPersistent projection x).
+Proof. intros projection x [hc hp]. exact (hp hc). Qed.
 
 (* R0.2.T1 (Aspect-Dich): exhaustiveness (classical; EM explicit). *)
-Lemma aspect_dich_exhaustive :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha), ConvN pi x \/ Pers pi x.
-Proof. intros em pi x. exact (em (ConvN pi x)). Qed.
+Lemma aspect_dichotomy_exhaustive :
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (x : Carrier), ConvergentInSteps projection x \/ IsPersistent projection x.
+Proof. intros em projection x. exact (em (ConvergentInSteps projection x)). Qed.
 
-Lemma aspect_dich_exactly_one :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha),
-  (ConvN pi x \/ Pers pi x) /\ ~ (ConvN pi x /\ Pers pi x).
-Proof. intros em pi x. split; [ exact (em (ConvN pi x)) | intros [hc hp]; exact (hp hc) ]. Qed.
+Lemma aspect_dichotomy_exactly_one :
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (x : Carrier),
+  (ConvergentInSteps projection x \/ IsPersistent projection x) /\ ~ (ConvergentInSteps projection x /\ IsPersistent projection x).
+Proof. intros em projection x. split; [ exact (em (ConvergentInSteps projection x)) | intros [hc hp]; exact (hp hc) ]. Qed.
 
 (* R0.2.T2 (Ax-Cov-U): metatheorem (about axiomatizations); formalizable kernel =
-   the exhaustive dichotomy + conv_closed (π never crosses Conv→Pers, so the
+   the exhaustive dichotomy + convergent_closed (π never crosses IsConvergent→IsPersistent, so the
    interface needs →_σ).  "Three families necessary" is meta-level methodology,
    realized by R1's PA-* families (CRPT-Aspects). *)
-Lemma ax_cov_kernel :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha), ConvN pi x \/ Pers pi x.
-Proof. intros em pi x. exact (em (ConvN pi x)). Qed.
+Lemma axiom_coverage_kernel :
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (x : Carrier), ConvergentInSteps projection x \/ IsPersistent projection x.
+Proof. intros em projection x. exact (em (ConvergentInSteps projection x)). Qed.
 
 End R0_2.
 
 (* R0.2.R1 (Asp-PreAx, Remark): the dichotomy is pre-axiomatic — proofs use no
    projection-system axiom (only EM).  R0.2.T3 (CRPT-Aspects, Derived): the
-   Instance theorem π := ρ_M (Conv = ↓_M, Pers = ∞_M), authored in the R1 block
+   Instance theorem π := ρ_M (IsConvergent = ↓_M, IsPersistent = ∞_M), authored in the R1 block
    as the engine defers it.  Not stubbed. *)
 
 (* ── R0.3 — Universal Horizon Predicates ──
-   Defined for x ∈ Conv(π).  H_I is evaluated over the one-step kernel ker_π (not the
-   CNF-fiber, where it would be degenerate); H_S is orbit-INVARIANT (hs_orbit_invariant),
-   and only H_I is orbit-non-invariant. *)
+   Defined for x ∈ IsConvergent(π).  InvariantHorizon is evaluated over the one-step kernel ker_π (not the
+   CNF-fiber, where it would be degenerate); StructuralHorizon is orbit-INVARIANT (structuralHorizon_orbit_invariant),
+   and only InvariantHorizon is orbit-non-invariant. *)
 Section R0_3.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
 (* R0.3.D1 (H_S^π): structural ramification |L_π(x)| > 1. *)
-Definition H_S (pi : alpha -> alpha) (x : alpha) : Prop := exists z, InFiber pi x z /\ z <> x.
+Definition StructuralHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop := exists z, InFiber projection x z /\ z <> x.
 
 (* R0.3.D1 (H_O^π). *)
-Definition H_O (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ H_S pi x.
+Definition ObservableFixpointHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsFixpoint projection x /\ StructuralHorizon projection x.
 
 (* R0.3.D1 (d_π, relational): least k with π^k(x) ∈ Fix(π). *)
-Definition IsDepth (pi : alpha -> alpha) (x : alpha) (n : nat) : Prop :=
-  IsFix pi (iter pi n x) /\ forall m, m < n -> ~ IsFix pi (iter pi m x).
+Definition IsOrbitDepth (projection : Carrier -> Carrier) (x : Carrier) (n : nat) : Prop :=
+  IsFixpoint projection (iterate projection n x) /\ forall m, m < n -> ~ IsFixpoint projection (iterate projection m x).
 
-Lemma depth_unique : forall (pi : alpha -> alpha) (x : alpha) (n m : nat),
-  IsDepth pi x n -> IsDepth pi x m -> n = m.
+Lemma orbitDepth_unique : forall (projection : Carrier -> Carrier) (x : Carrier) (n m : nat),
+  IsOrbitDepth projection x n -> IsOrbitDepth projection x m -> n = m.
 Proof.
-  intros pi x n m [hnf hnl] [hmf hml].
+  intros projection x n m [hnf hnl] [hmf hml].
   destruct (Nat.lt_trichotomy n m) as [h | [h | h]].
   - exfalso. exact (hml n h hnf).
   - exact h.
   - exfalso. exact (hnl m h hmf).
 Qed.
 
-(* R0.3.D1 (ker_π): one-step kernel (the H_I locus, matching R2.1.D2). *)
-Definition InKer (pi : alpha -> alpha) (x z : alpha) : Prop := pi z = pi x.
+(* R0.3.D1 (ker_π): one-step kernel (the InvariantHorizon locus, matching R2.1.D2). *)
+Definition InKernel (projection : Carrier -> Carrier) (x z : Carrier) : Prop := projection z = projection x.
 
-Definition SameSig (pi : alpha -> alpha) (x z : alpha) : Prop :=
-  (H_S pi x <-> H_S pi z) /\ forall n, IsDepth pi x n <-> IsDepth pi z n.
+Definition SameStructuralSignature (projection : Carrier -> Carrier) (x z : Carrier) : Prop :=
+  (StructuralHorizon projection x <-> StructuralHorizon projection z) /\ forall n, IsOrbitDepth projection x n <-> IsOrbitDepth projection z n.
 
 (* R0.3.D1 (H_I^π) over the kernel. *)
-Definition H_I (pi : alpha -> alpha) (x : alpha) : Prop :=
-  H_S pi x /\ forall z, InKer pi x z -> SameSig pi z x.
+Definition InvariantHorizon (projection : Carrier -> Carrier) (x : Carrier) : Prop :=
+  StructuralHorizon projection x /\ forall z, InKernel projection x z -> SameStructuralSignature projection z x.
 
 (* R0.3.T1(a) (Horiz-Ind): H_S^π(x) ⟺ some invariant is π-unobservable at x. *)
-Lemma horiz_ind_a : forall (pi : alpha -> alpha) (x : alpha),
-  H_S pi x <-> (exists (S : Type) (I : alpha -> S) (z : alpha), InFiber pi x z /\ I z <> I x).
-Proof. intros pi x. unfold H_S. exact (fiber_compl_b pi x). Qed.
+Lemma horizon_indicators_a : forall (projection : Carrier -> Carrier) (x : Carrier),
+  StructuralHorizon projection x <-> (exists (S : Type) (I : Carrier -> S) (z : Carrier), InFiber projection x z /\ I z <> I x).
+Proof. intros projection x. unfold StructuralHorizon. exact (fiber_completeness_b projection x). Qed.
 
 (* an orbit and its one-step tail reach the same fixpoints. *)
-Lemma reachesFix_pi : forall (pi : alpha -> alpha) (x f : alpha),
-  ReachesFix pi x f <-> ReachesFix pi (pi x) f.
+Lemma reachesFixpoint_projection : forall (projection : Carrier -> Carrier) (x f : Carrier),
+  ReachesFixpoint projection x f <-> ReachesFixpoint projection (projection x) f.
 Proof.
-  intros pi x f. split.
+  intros projection x f. split.
   - intros [hf [n hn]]. split. exact hf. destruct n as [| k].
     + exists 0. simpl. simpl in hn. rewrite hn. exact hf.
-    + exists k. rewrite (iter_shift pi k x). simpl in hn. exact hn.
+    + exists k. rewrite (iterate_shift projection k x). simpl in hn. exact hn.
   - intros [hf [m hm]]. split. exact hf.
-    exists (S m). simpl. rewrite <- (iter_shift pi m x). exact hm.
+    exists (S m). simpl. rewrite <- (iterate_shift projection m x). exact hm.
 Qed.
 
 (* the canonical fiber is constant along an orbit. *)
-Lemma obsEq_pi : forall (pi : alpha -> alpha) (z x : alpha),
-  ObsEq pi z x <-> ObsEq pi z (pi x).
+Lemma observableEquivalence_projection : forall (projection : Carrier -> Carrier) (z x : Carrier),
+  ObservableEquivalence projection z x <-> ObservableEquivalence projection z (projection x).
 Proof.
-  intros pi z x. split.
-  - intros [f [hz hx]]. exists f. split. exact hz. exact (proj1 (reachesFix_pi pi x f) hx).
-  - intros [f [hz hx]]. exists f. split. exact hz. exact (proj2 (reachesFix_pi pi x f) hx).
+  intros projection z x. split.
+  - intros [f [hz hx]]. exists f. split. exact hz. exact (proj1 (reachesFixpoint_projection projection x f) hx).
+  - intros [f [hz hx]]. exists f. split. exact hz. exact (proj2 (reachesFixpoint_projection projection x f) hx).
 Qed.
 
-(* R0.3.T3(a) (corrected): H_S^π is ORBIT-INVARIANT for x ∈ Conv(π). *)
-Lemma hs_orbit_invariant : (forall P : Prop, P \/ ~ P) ->
-  forall (pi : alpha -> alpha) (x : alpha), Conv pi x -> (H_S pi x <-> H_S pi (pi x)).
+(* R0.3.T3(a) (corrected): H_S^π is ORBIT-INVARIANT for x ∈ IsConvergent(π). *)
+Lemma structuralHorizon_orbit_invariant : (forall P : Prop, P \/ ~ P) ->
+  forall (projection : Carrier -> Carrier) (x : Carrier), IsConvergent projection x -> (StructuralHorizon projection x <-> StructuralHorizon projection (projection x)).
 Proof.
-  intros em pi x hx.
-  assert (hxpi : InFiber pi (pi x) x).
-  { destruct hx as [f hf]. exists f. split. exact hf. exact (proj1 (reachesFix_pi pi x f) hf). }
+  intros em projection x hx.
+  assert (hxpi : InFiber projection (projection x) x).
+  { destruct hx as [f hf]. exists f. split. exact hf. exact (proj1 (reachesFixpoint_projection projection x f) hf). }
   split.
   - intros [z [hz hzx]].
-    assert (hz' : InFiber pi (pi x) z) by exact (proj1 (obsEq_pi pi z x) hz).
-    destruct (em (z = pi x)) as [hzpi | hzpi].
+    assert (hz' : InFiber projection (projection x) z) by exact (proj1 (observableEquivalence_projection projection z x) hz).
+    destruct (em (z = projection x)) as [hzpi | hzpi].
     + exists x. split. exact hxpi. intro hxeq. apply hzx. rewrite hzpi. symmetry. exact hxeq.
     + exists z. split; assumption.
   - intros [z [hz hzpix]].
-    assert (hz' : InFiber pi x z) by exact (proj2 (obsEq_pi pi z x) hz).
+    assert (hz' : InFiber projection x z) by exact (proj2 (observableEquivalence_projection projection z x) hz).
     destruct (em (z = x)) as [hzx | hzx].
-    + exists (pi x). split. exact (obsEq_symm pi x (pi x) hxpi).
+    + exists (projection x). split. exact (observableEquivalence_symm projection x (projection x) hxpi).
       intro hpixeq. apply hzpix. rewrite hzx. symmetry. exact hpixeq.
     + exists z. split; assumption.
 Qed.
 
 (* R0.3.T3(c): d_π strictly orbit-monotone — d_π(π x) = d_π(x) − 1. *)
-Lemma depth_step : forall (pi : alpha -> alpha) (x : alpha) (n : nat),
-  IsDepth pi x (S n) -> IsDepth pi (pi x) n.
+Lemma orbitDepth_step : forall (projection : Carrier -> Carrier) (x : Carrier) (n : nat),
+  IsOrbitDepth projection x (S n) -> IsOrbitDepth projection (projection x) n.
 Proof.
-  intros pi x n [hf hl]. split.
-  - rewrite (iter_shift pi n x). exact hf.
-  - intros m hm hcon. rewrite (iter_shift pi m x) in hcon.
+  intros projection x n [hf hl]. split.
+  - rewrite (iterate_shift projection n x). exact hf.
+  - intros m hm hcon. rewrite (iterate_shift projection m x) in hcon.
     exact (hl (S m) (le_n_S _ _ hm) hcon).
 Qed.
 
-(* SameSig is an equivalence relation. *)
-Lemma sameSig_symm : forall (pi : alpha -> alpha) (x z : alpha),
-  SameSig pi x z -> SameSig pi z x.
+(* SameStructuralSignature is an equivalence relation. *)
+Lemma sameStructuralSignature_symm : forall (projection : Carrier -> Carrier) (x z : Carrier),
+  SameStructuralSignature projection x z -> SameStructuralSignature projection z x.
 Proof.
-  intros pi x z [h1 h2]. split.
+  intros projection x z [h1 h2]. split.
   - split; [ exact (proj2 h1) | exact (proj1 h1) ].
   - intro n. destruct (h2 n) as [f g]. split; [ exact g | exact f ].
 Qed.
 
-Lemma sameSig_trans : forall (pi : alpha -> alpha) (x y z : alpha),
-  SameSig pi x y -> SameSig pi y z -> SameSig pi x z.
+Lemma sameStructuralSignature_trans : forall (projection : Carrier -> Carrier) (x y z : Carrier),
+  SameStructuralSignature projection x y -> SameStructuralSignature projection y z -> SameStructuralSignature projection x z.
 Proof.
-  intros pi x y z [a1 a2] [b1 b2]. split.
+  intros projection x y z [a1 a2] [b1 b2]. split.
   - split; [ intro h; exact (proj1 b1 (proj1 a1 h)) | intro h; exact (proj2 a1 (proj2 b1 h)) ].
   - intro n. destruct (a2 n) as [af ag]. destruct (b2 n) as [bf bg].
     split; [ intro h; exact (bf (af h)) | intro h; exact (ag (bg h)) ].
 Qed.
 
-(* R0.3.T2 (H_I-WD-U): H_I^π is well-defined — constant on each kernel. *)
-Lemma hi_wd : forall (pi : alpha -> alpha) (x z : alpha),
-  InKer pi x z -> (H_I pi x <-> H_I pi z).
+(* R0.3.T2 (InvariantHorizon-WD-U): H_I^π is well-defined — constant on each kernel. *)
+Lemma invariantHorizon_well_defined : forall (projection : Carrier -> Carrier) (x z : Carrier),
+  InKernel projection x z -> (InvariantHorizon projection x <-> InvariantHorizon projection z).
 Proof.
-  intros pi x z hxz.
-  assert (kzx : forall w, InKer pi z w -> InKer pi x w).
-  { intros w h. unfold InKer in *. rewrite h. exact hxz. }
-  assert (kxz : forall w, InKer pi x w -> InKer pi z w).
-  { intros w h. unfold InKer in *. rewrite h. symmetry. exact hxz. }
+  intros projection x z hxz.
+  assert (kzx : forall w, InKernel projection z w -> InKernel projection x w).
+  { intros w h. unfold InKernel in *. rewrite h. exact hxz. }
+  assert (kxz : forall w, InKernel projection x w -> InKernel projection z w).
+  { intros w h. unfold InKernel in *. rewrite h. symmetry. exact hxz. }
   split.
   - intros [hsx hall]. split.
     + exact (proj2 (proj1 (hall z hxz)) hsx).
     + intros w hw.
-      exact (sameSig_trans pi w x z (hall w (kzx w hw)) (sameSig_symm pi z x (hall z hxz))).
+      exact (sameStructuralSignature_trans projection w x z (hall w (kzx w hw)) (sameStructuralSignature_symm projection z x (hall z hxz))).
   - intros [hsz hall].
-    assert (hzx : InKer pi z x) by (unfold InKer in *; symmetry; exact hxz).
+    assert (hzx : InKernel projection z x) by (unfold InKernel in *; symmetry; exact hxz).
     split.
     + exact (proj2 (proj1 (hall x hzx)) hsz).
     + intros w hw.
-      exact (sameSig_trans pi w z x (hall w (kxz w hw)) (sameSig_symm pi x z (hall x hzx))).
+      exact (sameStructuralSignature_trans projection w z x (hall w (kxz w hw)) (sameStructuralSignature_symm projection x z (hall x hzx))).
 Qed.
 
 End R0_3.
 
-(* R0.3.R1 (BdyLayer-HO), T1(b)(c)(d), T2 (H_I-WD-U), T3(b) counterexample,
-   T4 (H_I-SOL), T5 (CRPT-Horiz instance bridge): next increment / R2 block. Not stubbed. *)
+(* R0.3.R1 (BdyLayer-HO), T1(b)(c)(d), T2 (InvariantHorizon-WD-U), T3(b) counterexample,
+   T4 (InvariantHorizon-SOL), T5 (CRPT-Horiz instance bridge): next increment / R2 block. Not stubbed. *)
 
 (* ─ Mechanical rigor audit: each must print "Closed under the global context". ─ *)
-Print Assumptions iter_fix.
+Print Assumptions iterate_fixpoint.
 Print Assumptions reaches_unique.
-Print Assumptions obsEq_trans.
-Print Assumptions fiber_compl_a.
-Print Assumptions fiber_compl_b.
-Print Assumptions reify_mono.
-Print Assumptions convN_iff_conv.
-Print Assumptions conv_closed.
-Print Assumptions aspect_dich_disjoint.
-Print Assumptions aspect_dich_exactly_one.
-Print Assumptions ax_cov_kernel.
-Print Assumptions depth_unique.
-Print Assumptions horiz_ind_a.
-Print Assumptions reachesFix_pi.
-Print Assumptions hs_orbit_invariant.
-Print Assumptions depth_step.
-Print Assumptions hi_wd.
+Print Assumptions observableEquivalence_trans.
+Print Assumptions fiber_completeness_a.
+Print Assumptions fiber_completeness_b.
+Print Assumptions reify_monotone.
+Print Assumptions convergentInSteps_iff_convergent.
+Print Assumptions convergent_closed.
+Print Assumptions aspect_dichotomy_disjoint.
+Print Assumptions aspect_dichotomy_exactly_one.
+Print Assumptions axiom_coverage_kernel.
+Print Assumptions orbitDepth_unique.
+Print Assumptions horizon_indicators_a.
+Print Assumptions reachesFixpoint_projection.
+Print Assumptions structuralHorizon_orbit_invariant.
+Print Assumptions orbitDepth_step.
+Print Assumptions invariantHorizon_well_defined.
 
 (* ── R0.3.T3(b) — concrete H_I^π orbit-non-invariance counterexample ──
    The spec witness {a,b,c,f}, a,b ↦ c ↦ f (f fixed): H_I^π(a)=⊤ (kernel {a,b},
    both depth 2) but H_I^π(π a)=H_I^π(c)=⊥ (kernel {c,f}, depths 1 and 0).  Dual to
-   hs_orbit_invariant (T3(a)): H_S^π is orbit-invariant, H_I^π is not. *)
+   structuralHorizon_orbit_invariant (T3(a)): H_S^π is orbit-invariant, H_I^π is not. *)
 Inductive Pt4 : Type := Pa | Pb | Pc | Pf.
 
-Definition pproj (x : Pt4) : Pt4 :=
+Definition pprojection (x : Pt4) : Pt4 :=
   match x with | Pa => Pc | Pb => Pc | Pc => Pf | Pf => Pf end.
 
-Lemma rf_Pa : ReachesFix pproj Pa Pf.
-Proof. split. unfold IsFix; reflexivity. exists 2; reflexivity. Qed.
-Lemma rf_Pb : ReachesFix pproj Pb Pf.
-Proof. split. unfold IsFix; reflexivity. exists 2; reflexivity. Qed.
-Lemma rf_Pc : ReachesFix pproj Pc Pf.
-Proof. split. unfold IsFix; reflexivity. exists 1; reflexivity. Qed.
+Lemma reachesFixpoint_Pa : ReachesFixpoint pprojection Pa Pf.
+Proof. split. unfold IsFixpoint; reflexivity. exists 2; reflexivity. Qed.
+Lemma reachesFixpoint_Pb : ReachesFixpoint pprojection Pb Pf.
+Proof. split. unfold IsFixpoint; reflexivity. exists 2; reflexivity. Qed.
+Lemma reachesFixpoint_Pc : ReachesFixpoint pprojection Pc Pf.
+Proof. split. unfold IsFixpoint; reflexivity. exists 1; reflexivity. Qed.
 
-Lemma hs_Pa : H_S pproj Pa.
-Proof. exists Pb. split. exists Pf. split; [exact rf_Pb | exact rf_Pa]. discriminate. Qed.
-Lemma hs_Pb : H_S pproj Pb.
-Proof. exists Pa. split. exists Pf. split; [exact rf_Pa | exact rf_Pb]. discriminate. Qed.
+Lemma structuralHorizon_Pa : StructuralHorizon pprojection Pa.
+Proof. exists Pb. split. exists Pf. split; [exact reachesFixpoint_Pb | exact reachesFixpoint_Pa]. discriminate. Qed.
+Lemma structuralHorizon_Pb : StructuralHorizon pprojection Pb.
+Proof. exists Pa. split. exists Pf. split; [exact reachesFixpoint_Pa | exact reachesFixpoint_Pb]. discriminate. Qed.
 
-Lemma dep_Pa : IsDepth pproj Pa 2.
+Lemma depth_Pa : IsOrbitDepth pprojection Pa 2.
 Proof.
   split.
-  - unfold IsFix; reflexivity.
+  - unfold IsFixpoint; reflexivity.
   - intros m hm. assert (hm2 : m = 0 \/ m = 1) by lia.
-    destruct hm2 as [e | e]; subst m; unfold IsFix; simpl; discriminate.
+    destruct hm2 as [e | e]; subst m; unfold IsFixpoint; simpl; discriminate.
 Qed.
-Lemma dep_Pb : IsDepth pproj Pb 2.
+Lemma depth_Pb : IsOrbitDepth pprojection Pb 2.
 Proof.
   split.
-  - unfold IsFix; reflexivity.
+  - unfold IsFixpoint; reflexivity.
   - intros m hm. assert (hm2 : m = 0 \/ m = 1) by lia.
-    destruct hm2 as [e | e]; subst m; unfold IsFix; simpl; discriminate.
+    destruct hm2 as [e | e]; subst m; unfold IsFixpoint; simpl; discriminate.
 Qed.
-Lemma dep_Pf0 : IsDepth pproj Pf 0.
-Proof. split. unfold IsFix; reflexivity. intros m hm. lia. Qed.
+Lemma depth_Pf0 : IsOrbitDepth pprojection Pf 0.
+Proof. split. unfold IsFixpoint; reflexivity. intros m hm. lia. Qed.
 
-Lemma dep_Pa_iff : forall n, IsDepth pproj Pa n <-> n = 2.
+Lemma depth_Pa_iff : forall n, IsOrbitDepth pprojection Pa n <-> n = 2.
 Proof.
   intros n. split.
-  - intros h. exact (depth_unique pproj Pa n 2 h dep_Pa).
-  - intros ->. exact dep_Pa.
+  - intros h. exact (orbitDepth_unique pprojection Pa n 2 h depth_Pa).
+  - intros ->. exact depth_Pa.
 Qed.
-Lemma dep_Pb_iff : forall n, IsDepth pproj Pb n <-> n = 2.
+Lemma depth_Pb_iff : forall n, IsOrbitDepth pprojection Pb n <-> n = 2.
 Proof.
   intros n. split.
-  - intros h. exact (depth_unique pproj Pb n 2 h dep_Pb).
-  - intros ->. exact dep_Pb.
+  - intros h. exact (orbitDepth_unique pprojection Pb n 2 h depth_Pb).
+  - intros ->. exact depth_Pb.
 Qed.
 
-Lemma ss_Paa : SameSig pproj Pa Pa.
+Lemma sameStructuralSignature_Paa : SameStructuralSignature pprojection Pa Pa.
 Proof. split. apply iff_refl. intros n. apply iff_refl. Qed.
-Lemma ss_Pba : SameSig pproj Pb Pa.
+Lemma sameStructuralSignature_Pba : SameStructuralSignature pprojection Pb Pa.
 Proof.
   split.
-  - split; intros _; [exact hs_Pa | exact hs_Pb].
+  - split; intros _; [exact structuralHorizon_Pa | exact structuralHorizon_Pb].
   - intros n. split; intro h.
-    + apply (proj2 (dep_Pa_iff n)). exact (proj1 (dep_Pb_iff n) h).
-    + apply (proj2 (dep_Pb_iff n)). exact (proj1 (dep_Pa_iff n) h).
+    + apply (proj2 (depth_Pa_iff n)). exact (proj1 (depth_Pb_iff n) h).
+    + apply (proj2 (depth_Pb_iff n)). exact (proj1 (depth_Pa_iff n) h).
 Qed.
 
 (* H_I^π(a)=⊤: kernel of a is {a,b}, depth-uniform. *)
-Lemma hi_Pa : H_I pproj Pa.
+Lemma invariantHorizon_Pa : InvariantHorizon pprojection Pa.
 Proof.
-  split. exact hs_Pa.
+  split. exact structuralHorizon_Pa.
   intros z hz. destruct z.
-  - exact ss_Paa.
-  - exact ss_Pba.
-  - unfold InKer in hz; simpl in hz; discriminate hz.
-  - unfold InKer in hz; simpl in hz; discriminate hz.
+  - exact sameStructuralSignature_Paa.
+  - exact sameStructuralSignature_Pba.
+  - unfold InKernel in hz; simpl in hz; discriminate hz.
+  - unfold InKernel in hz; simpl in hz; discriminate hz.
 Qed.
 
-Lemma not_dep_Pc0 : ~ IsDepth pproj Pc 0.
-Proof. intros [hfix _]. unfold IsFix in hfix; simpl in hfix; discriminate hfix. Qed.
-Lemma not_ss_Pfc : ~ SameSig pproj Pf Pc.
-Proof. intros [_ hdep]. apply not_dep_Pc0. exact (proj1 (hdep 0) dep_Pf0). Qed.
+Lemma not_depth_Pc0 : ~ IsOrbitDepth pprojection Pc 0.
+Proof. intros [hfix _]. unfold IsFixpoint in hfix; simpl in hfix; discriminate hfix. Qed.
+Lemma not_sameStructuralSignature_Pfc : ~ SameStructuralSignature pprojection Pf Pc.
+Proof. intros [_ hdep]. apply not_depth_Pc0. exact (proj1 (hdep 0) depth_Pf0). Qed.
 
 (* H_I^π(c)=⊥: kernel of c is {c,f}, depths 1 and 0 — not uniform. *)
-Lemma not_hi_Pc : ~ H_I pproj Pc.
-Proof. intros [_ hall]. apply not_ss_Pfc. apply hall. unfold InKer; reflexivity. Qed.
+Lemma not_invariantHorizon_Pc : ~ InvariantHorizon pprojection Pc.
+Proof. intros [_ hall]. apply not_sameStructuralSignature_Pfc. apply hall. unfold InKernel; reflexivity. Qed.
 
 (* R0.3.T3(b): H_I^π is NOT orbit-invariant. *)
-Lemma hi_orbit_noninvariant : H_I pproj Pa /\ ~ H_I pproj (pproj Pa).
-Proof. split. exact hi_Pa. exact not_hi_Pc. Qed.
+Lemma invariantHorizon_orbit_noninvariant : InvariantHorizon pprojection Pa /\ ~ InvariantHorizon pprojection (pprojection Pa).
+Proof. split. exact invariantHorizon_Pa. exact not_invariantHorizon_Pc. Qed.
 
 (* ── R0.4 — Universal Boolean Stratification ──
-   Q1=Fix, Q2=H_S, Q3=H_I (R0.4.D1) stratify Conv(π) into six logical classes; five
+   Q1=Fix, Q2=StructuralHorizon, Q3=InvariantHorizon (R0.4.D1) stratify IsConvergent(π) into six logical classes; five
    are inhabitable, Class F provably empty (R0.4.T1 / F=∅, instance R2.2.T2).
 
-   Class F (Fix ∧ H_S ∧ H_I) is empty in every projection system, unconditionally:
+   Class F (Fix ∧ StructuralHorizon ∧ InvariantHorizon) is empty in every projection system, unconditionally:
    H_I^π is evaluated over the one-step kernel ker_π(f), a fixpoint sits at depth 0 while
    any preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature
    is never uniform — no idempotence/C1 needed.  classF_empty below is that kernel/depth
    proof; it is the universal form of the instance-level F=∅ (R2.2.T2). *)
 Section R0_4.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
 (* A fixpoint with a non-trivial fiber has a non-fixpoint one-step preimage.  Built by
    induction on orbit length (no least-element extraction).  Kernel/depth engine of F=∅. *)
-Lemma fix_has_nonfix_pre :
+Lemma fixpoint_has_nonfixpoint_preimage :
   (forall P : Prop, P \/ ~ P) ->
-  forall (pi : alpha -> alpha) (z f : alpha) (n : nat),
-    iter pi n z = f -> z <> f -> exists w, pi w = f /\ ~ IsFix pi w.
+  forall (projection : Carrier -> Carrier) (z f : Carrier) (n : nat),
+    iterate projection n z = f -> z <> f -> exists w, projection w = f /\ ~ IsFixpoint projection w.
 Proof.
-  intros em pi z f n. induction n as [| k IH]; intros hz hzf.
+  intros em projection z f n. induction n as [| k IH]; intros hz hzf.
   - simpl in hz. contradiction.
   - simpl in hz.
-    destruct (em (IsFix pi (iter pi k z))) as [hfix | hnfix].
-    + unfold IsFix in hfix. rewrite hz in hfix.
+    destruct (em (IsFixpoint projection (iterate projection k z))) as [hfix | hnfix].
+    + unfold IsFixpoint in hfix. rewrite hz in hfix.
       apply IH. symmetry; exact hfix. exact hzf.
-    + exists (iter pi k z). split. exact hz. exact hnfix.
+    + exists (iterate projection k z). split. exact hz. exact hnfix.
 Qed.
 
 (* R0.4.D1 (Q1,Q2,Q3): the six classes as Boolean combinations. *)
-Definition ClassA (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ ~ H_S pi x.
-Definition ClassB (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ H_S pi x /\ ~ H_I pi x.
-Definition ClassC (pi : alpha -> alpha) (x : alpha) : Prop := ~ IsFix pi x /\ H_S pi x /\ H_I pi x.
-Definition ClassD (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ ~ H_S pi x.
-Definition ClassE (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ H_S pi x /\ ~ H_I pi x.
-Definition ClassF (pi : alpha -> alpha) (x : alpha) : Prop := IsFix pi x /\ H_S pi x /\ H_I pi x.
+Definition ClassA (projection : Carrier -> Carrier) (x : Carrier) : Prop := ~ IsFixpoint projection x /\ ~ StructuralHorizon projection x.
+Definition ClassB (projection : Carrier -> Carrier) (x : Carrier) : Prop := ~ IsFixpoint projection x /\ StructuralHorizon projection x /\ ~ InvariantHorizon projection x.
+Definition ClassC (projection : Carrier -> Carrier) (x : Carrier) : Prop := ~ IsFixpoint projection x /\ StructuralHorizon projection x /\ InvariantHorizon projection x.
+Definition ClassD (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsFixpoint projection x /\ ~ StructuralHorizon projection x.
+Definition ClassE (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsFixpoint projection x /\ StructuralHorizon projection x /\ ~ InvariantHorizon projection x.
+Definition ClassF (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsFixpoint projection x /\ StructuralHorizon projection x /\ InvariantHorizon projection x.
 
 (* R0.4.T1 (Bool-Strat): exhaustiveness (classical: needs em). *)
-Lemma bool_strat_exhaustive :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha),
-    ClassA pi x \/ ClassB pi x \/ ClassC pi x \/ ClassD pi x \/ ClassE pi x \/ ClassF pi x.
+Lemma boolean_stratification_exhaustive :
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (x : Carrier),
+    ClassA projection x \/ ClassB projection x \/ ClassC projection x \/ ClassD projection x \/ ClassE projection x \/ ClassF projection x.
 Proof.
-  intros em pi x.
-  destruct (em (IsFix pi x)) as [hf | hf].
-  - destruct (em (H_S pi x)) as [hs | hs].
-    + destruct (em (H_I pi x)) as [hi | hi].
+  intros em projection x.
+  destruct (em (IsFixpoint projection x)) as [hf | hf].
+  - destruct (em (StructuralHorizon projection x)) as [hs | hs].
+    + destruct (em (InvariantHorizon projection x)) as [hi | hi].
       * right; right; right; right; right. split; [exact hf | split; [exact hs | exact hi]].
       * right; right; right; right; left. split; [exact hf | split; [exact hs | exact hi]].
     + right; right; right; left. split; [exact hf | exact hs].
-  - destruct (em (H_S pi x)) as [hs | hs].
-    + destruct (em (H_I pi x)) as [hi | hi].
+  - destruct (em (StructuralHorizon projection x)) as [hs | hs].
+    + destruct (em (InvariantHorizon projection x)) as [hi | hi].
       * right; right; left. split; [exact hf | split; [exact hs | exact hi]].
       * right; left. split; [exact hf | split; [exact hs | exact hi]].
     + left. split; [exact hf | exact hs].
@@ -546,64 +546,64 @@ Qed.
 (* R0.4.T1 (Bool-Strat) / F=∅ (R2.2.T2): Class F empty in EVERY projection system —
    kernel/depth proof, no idempotence. *)
 Lemma classF_empty :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (f : alpha), ~ ClassF pi f.
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (f : Carrier), ~ ClassF projection f.
 Proof.
-  intros em pi f [hf [hs hi]].
+  intros em projection f [hf [hs hi]].
   destruct hs as [z [hz hzf]].
   destruct hz as [g [hzg hfg]].
   assert (hgf : g = f).
-  { apply (reaches_unique pi f g f hfg). split. exact hf. exists 0; reflexivity. }
+  { apply (reaches_unique projection f g f hfg). split. exact hf. exists 0; reflexivity. }
   destruct hzg as [_ [n hn]]. rewrite hgf in hn.
-  destruct (fix_has_nonfix_pre em pi z f n hn hzf) as [w [hpw hwnf]].
-  assert (hker : InKer pi f w). { unfold InKer. rewrite hpw. symmetry. exact hf. }
+  destruct (fixpoint_has_nonfixpoint_preimage em projection z f n hn hzf) as [w [hpw hwnf]].
+  assert (hker : InKernel projection f w). { unfold InKernel. rewrite hpw. symmetry. exact hf. }
   destruct hi as [_ hiall].
-  assert (hss : SameSig pi w f) by (apply hiall; exact hker).
-  assert (hiw : iter pi 1 w = f) by (simpl; exact hpw).
-  assert (hdw : IsDepth pi w 1).
+  assert (hss : SameStructuralSignature projection w f) by (apply hiall; exact hker).
+  assert (hiw : iterate projection 1 w = f) by (simpl; exact hpw).
+  assert (hdw : IsOrbitDepth projection w 1).
   { split.
-    - unfold IsFix. rewrite hiw. exact hf.
+    - unfold IsFixpoint. rewrite hiw. exact hf.
     - intros m hm. assert (hm0 : m = 0) by lia. subst m. exact hwnf. }
-  assert (hdf : IsDepth pi f 0).
+  assert (hdf : IsOrbitDepth projection f 0).
   { split. exact hf. intros m hm. lia. }
   destruct hss as [_ hdep].
-  pose proof (depth_unique pi f 0 1 hdf (proj1 (hdep 1) hdw)) as Hc.
+  pose proof (orbitDepth_unique projection f 0 1 hdf (proj1 (hdep 1) hdw)) as Hc.
   discriminate Hc.
 Qed.
 
 (* R0.4.T1 (Bool-Strat): only the five non-empty classes A–E remain. *)
 Lemma five_classes :
-  (forall P : Prop, P \/ ~ P) -> forall (pi : alpha -> alpha) (x : alpha),
-    ClassA pi x \/ ClassB pi x \/ ClassC pi x \/ ClassD pi x \/ ClassE pi x.
+  (forall P : Prop, P \/ ~ P) -> forall (projection : Carrier -> Carrier) (x : Carrier),
+    ClassA projection x \/ ClassB projection x \/ ClassC projection x \/ ClassD projection x \/ ClassE projection x.
 Proof.
-  intros em pi x.
-  destruct (bool_strat_exhaustive em pi x) as [h|[h|[h|[h|[h|h]]]]].
+  intros em projection x.
+  destruct (boolean_stratification_exhaustive em projection x) as [h|[h|[h|[h|[h|h]]]]].
   - left; exact h.
   - right; left; exact h.
   - right; right; left; exact h.
   - right; right; right; left; exact h.
   - right; right; right; right; exact h.
-  - exfalso. exact (classF_empty em pi x h).
+  - exfalso. exact (classF_empty em projection x h).
 Qed.
 
 (* R0.4.T1 (Bool-Strat): pairwise disjointness — representative clashes on each of the
-   three coordinates (IsFix, H_S, H_I); every other pair is the identical pattern. *)
-Lemma disjoint_AD : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassA pi x /\ ClassD pi x).
-Proof. intros pi x [[hAnf _] [hDf _]]. exact (hAnf hDf). Qed.
-Lemma disjoint_AB : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassA pi x /\ ClassB pi x).
-Proof. intros pi x [[_ hAns] [_ [hBs _]]]. exact (hAns hBs). Qed.
-Lemma disjoint_BC : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassB pi x /\ ClassC pi x).
-Proof. intros pi x [[_ [_ hBni]] [_ [_ hCi]]]. exact (hBni hCi). Qed.
-Lemma disjoint_EF : forall (pi : alpha -> alpha) (x : alpha), ~ (ClassE pi x /\ ClassF pi x).
-Proof. intros pi x [[_ [_ hEni]] [_ [_ hFi]]]. exact (hEni hFi). Qed.
+   three coordinates (IsFixpoint, StructuralHorizon, InvariantHorizon); every other pair is the identical pattern. *)
+Lemma disjoint_AD : forall (projection : Carrier -> Carrier) (x : Carrier), ~ (ClassA projection x /\ ClassD projection x).
+Proof. intros projection x [[hAnf _] [hDf _]]. exact (hAnf hDf). Qed.
+Lemma disjoint_AB : forall (projection : Carrier -> Carrier) (x : Carrier), ~ (ClassA projection x /\ ClassB projection x).
+Proof. intros projection x [[_ hAns] [_ [hBs _]]]. exact (hAns hBs). Qed.
+Lemma disjoint_BC : forall (projection : Carrier -> Carrier) (x : Carrier), ~ (ClassB projection x /\ ClassC projection x).
+Proof. intros projection x [[_ [_ hBni]] [_ [_ hCi]]]. exact (hBni hCi). Qed.
+Lemma disjoint_EF : forall (projection : Carrier -> Carrier) (x : Carrier), ~ (ClassE projection x /\ ClassF projection x).
+Proof. intros projection x [[_ [_ hEni]] [_ [_ hFi]]]. exact (hEni hFi). Qed.
 
 End R0_4.
 
 (* R0.4.T2 (Six-Uniq): minimality (witness instances per class) — authored with the
    concrete instances.  R0.4.T3 (CRPT-Class): π:=ρ_M bridge — R2 block.  Not stubbed. *)
 
-Print Assumptions hi_orbit_noninvariant.
-Print Assumptions fix_has_nonfix_pre.
-Print Assumptions bool_strat_exhaustive.
+Print Assumptions invariantHorizon_orbit_noninvariant.
+Print Assumptions fixpoint_has_nonfixpoint_preimage.
+Print Assumptions boolean_stratification_exhaustive.
 Print Assumptions classF_empty.
 Print Assumptions five_classes.
 Print Assumptions disjoint_BC.
@@ -636,52 +636,52 @@ Fixpoint nrep {A} (a : A) (n : nat) : NEList A :=
 Lemma ne_ncons_self {A} (a : A) (w : NEList A) : w <> NEcons a w.
 Proof. intro h. apply (f_equal nlen) in h. simpl in h. lia. Qed.
 
-Lemma iter_succ_nstrip {A} (n : nat) (x : NEList A) :
-  iter nstrip (S n) x = iter nstrip n (nstrip x).
-Proof. exact (eq_sym (iter_shift nstrip n x)). Qed.
+Lemma iterate_succ_nstrip {A} (n : nat) (x : NEList A) :
+  iterate nstrip (S n) x = iterate nstrip n (nstrip x).
+Proof. exact (eq_sym (iterate_shift nstrip n x)). Qed.
 
-Lemma iter_nstrip_cons {A} (n : nat) (a : A) (w : NEList A) :
-  iter nstrip (S n) (NEcons a w) = iter nstrip n w.
-Proof. exact (iter_succ_nstrip n (NEcons a w)). Qed.
+Lemma iterate_nstrip_cons {A} (n : nat) (a : A) (w : NEList A) :
+  iterate nstrip (S n) (NEcons a w) = iterate nstrip n w.
+Proof. exact (iterate_succ_nstrip n (NEcons a w)). Qed.
 
-Lemma nreaches_last {A} (w : NEList A) : iter nstrip (ndepth w) w = NEone (nlast w).
+Lemma nreaches_last {A} (w : NEList A) : iterate nstrip (ndepth w) w = NEone (nlast w).
 Proof.
   induction w as [a | a w IH].
   - reflexivity.
   - assert (Hd : ndepth (NEcons a w) = S (ndepth w)) by reflexivity.
-    rewrite Hd, iter_nstrip_cons, IH. reflexivity.
+    rewrite Hd, iterate_nstrip_cons, IH. reflexivity.
 Qed.
 
 (* R0.5.D1: NEone (nlast w) is the canonical form of w. *)
-Lemma nstrip_reaches {A} (w : NEList A) : ReachesFix nstrip w (NEone (nlast w)).
-Proof. split. - unfold IsFix; reflexivity. - exists (ndepth w). apply nreaches_last. Qed.
+Lemma nstrip_reaches {A} (w : NEList A) : ReachesFixpoint nstrip w (NEone (nlast w)).
+Proof. split. - unfold IsFixpoint; reflexivity. - exists (ndepth w). apply nreaches_last. Qed.
 
-Lemma nstrip_conv {A} (w : NEList A) : Conv nstrip w.
+Lemma nstrip_convergent {A} (w : NEList A) : IsConvergent nstrip w.
 Proof. exists (NEone (nlast w)). apply nstrip_reaches. Qed.
 
-Lemma not_fix_lt_ndepth {A} (w : NEList A) (m : nat) :
-  m < ndepth w -> ~ IsFix nstrip (iter nstrip m w).
+Lemma not_fixpoint_lt_ndepth {A} (w : NEList A) (m : nat) :
+  m < ndepth w -> ~ IsFixpoint nstrip (iterate nstrip m w).
 Proof.
   revert m. induction w as [a | a w IH]; intros m hm.
   - simpl in hm. exfalso. lia.
   - destruct m as [| k].
-    + unfold IsFix; simpl. exact (ne_ncons_self a w).
-    + rewrite iter_nstrip_cons. apply IH. simpl in hm. lia.
+    + unfold IsFixpoint; simpl. exact (ne_ncons_self a w).
+    + rewrite iterate_nstrip_cons. apply IH. simpl in hm. lia.
 Qed.
 
 (* R0.5.D1: d_{π'}(w) = ndepth w (= |w| - 1). *)
-Lemma nstrip_depth {A} (w : NEList A) : IsDepth nstrip w (ndepth w).
+Lemma nstrip_depth {A} (w : NEList A) : IsOrbitDepth nstrip w (ndepth w).
 Proof.
   split.
-  - rewrite nreaches_last. unfold IsFix; reflexivity.
-  - intros m hm. exact (not_fix_lt_ndepth w m hm).
+  - rewrite nreaches_last. unfold IsFixpoint; reflexivity.
+  - intros m hm. exact (not_fixpoint_lt_ndepth w m hm).
 Qed.
 
 (* R0.5.T2 (Reify-Quot-Inv): ≃_nstrip is exactly the kernel of nlast; since
    nlast (NEone a) = a, nlast is a surjection onto A whose kernel is ≃_nstrip, so the
    abstraction quotient 𝒰'/≃_{π'} ≅ A = 𝒰/≃_π is invariant under reification. *)
-Lemma nobsEq_iff_last {A} (w w' : NEList A) :
-  ObsEq nstrip w w' <-> nlast w = nlast w'.
+Lemma nobservableEquivalence_iff_last {A} (w w' : NEList A) :
+  ObservableEquivalence nstrip w w' <-> nlast w = nlast w'.
 Proof.
   split.
   - intros [f [hw hw']].
@@ -698,7 +698,7 @@ Lemma nrep_depth {A} (a : A) (n : nat) : ndepth (nrep a n) = n.
 Proof. induction n as [| k IH]. - reflexivity. - simpl. rewrite IH. reflexivity. Qed.
 
 (* R0.5.T1(a) (Inf-Dual-U): vertical depth is unbounded in Reify(Π). *)
-Lemma ninf_dual_unbounded {A} (a : A) (n : nat) : exists w : NEList A, IsDepth nstrip w n.
+Lemma ninfinite_dual_unbounded {A} (a : A) (n : nat) : exists w : NEList A, IsOrbitDepth nstrip w n.
 Proof.
   exists (nrep a n).
   pose proof (nstrip_depth (nrep a n)) as H.
@@ -707,40 +707,40 @@ Qed.
 
 Print Assumptions nstrip_reaches.
 Print Assumptions nstrip_depth.
-Print Assumptions nobsEq_iff_last.
-Print Assumptions ninf_dual_unbounded.
+Print Assumptions nobservableEquivalence_iff_last.
+Print Assumptions ninfinite_dual_unbounded.
 
 (* ── R0.6 — Universal Horizontal-Vertical Duality (static) ──
    R0.6.T1 (HV-Dual-Static): the vertical dimension is the π-orbit (observable / canonical
    form), the horizontal dimension is within-fiber structure (unobservable); orthogonal.
-   (i) the vertical coordinate CNF_π is a fiber invariant (hv_vertical_invariant);
-   (ii) horizontal differences are π-unobservable (hv_horizontal_unobservable);
+   (i) the vertical coordinate CNF_π is a fiber invariant (staticDuality_vertical_invariant);
+   (ii) horizontal differences are π-unobservable (staticDuality_horizontal_unobservable);
    horizontal is a genuine degree of freedom (Pt4 witness: a ≃ b, a <> b). *)
 Section R0_6.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-Lemma hv_vertical_invariant (pi : alpha -> alpha) (z x : alpha) :
-  ObsEq pi z x -> forall f, ReachesFix pi z f <-> ReachesFix pi x f.
+Lemma staticDuality_vertical_invariant (projection : Carrier -> Carrier) (z x : Carrier) :
+  ObservableEquivalence projection z x -> forall f, ReachesFixpoint projection z f <-> ReachesFixpoint projection x f.
 Proof.
   intros [g [hzg hxg]] f. split.
-  - intro hzf. assert (hfg : f = g) by exact (reaches_unique pi z f g hzf hzg).
+  - intro hzf. assert (hfg : f = g) by exact (reaches_unique projection z f g hzf hzg).
     rewrite hfg. exact hxg.
-  - intro hxf. assert (hfg : f = g) by exact (reaches_unique pi x f g hxf hxg).
+  - intro hxf. assert (hfg : f = g) by exact (reaches_unique projection x f g hxf hxg).
     rewrite hfg. exact hzg.
 Qed.
 
-Lemma hv_horizontal_unobservable {S : Type} (pi : alpha -> alpha) (I : alpha -> S) (z x : alpha) :
-  InFiber pi x z -> I z <> I x -> ~ Observable pi I x.
+Lemma staticDuality_horizontal_unobservable {S : Type} (projection : Carrier -> Carrier) (I : Carrier -> S) (z x : Carrier) :
+  InFiber projection x z -> I z <> I x -> ~ Observable projection I x.
 Proof. intros hz hI hobs. apply hI. apply hobs. exact hz. Qed.
 
 End R0_6.
 
-Lemma hv_independence_witness : ObsEq pproj Pa Pb /\ Pa <> Pb.
-Proof. split. - exists Pf. split; [exact rf_Pa | exact rf_Pb]. - discriminate. Qed.
+Lemma staticDuality_independence_witness : ObservableEquivalence pprojection Pa Pb /\ Pa <> Pb.
+Proof. split. - exists Pf. split; [exact reachesFixpoint_Pa | exact reachesFixpoint_Pb]. - discriminate. Qed.
 
-Print Assumptions hv_vertical_invariant.
-Print Assumptions hv_horizontal_unobservable.
-Print Assumptions hv_independence_witness.
+Print Assumptions staticDuality_vertical_invariant.
+Print Assumptions staticDuality_horizontal_unobservable.
+Print Assumptions staticDuality_independence_witness.
 
 (* ── R0.7 — Universal SOL Necessity ──
    R0.7.T1 (SOL-Nec-U), T2 (Finite-Collapse), T3 (CRPT-SOL) are metatheorems about FOL/SOL
@@ -748,26 +748,26 @@ Print Assumptions hv_independence_witness.
    closure ∉ FOL; Knaster–Tarski/Park/Milner — greatest-fixpoint bisimulation = SOL;
    Cormen/Hopcroft — finite decidability).  Recorded by object-level carriers + structural
    facts, meta-claims documented:
-     hi_false_on_fix    : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
-     conv_iff_reach     : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier (π*/closure);
-     pers_iff_forall    : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier (ω-witness). *)
+     invariantHorizon_false_on_fixpoint    : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
+     convergent_iff_reachesFixpoint     : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier (π*/closure);
+     persistent_iff_forall    : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier (ω-witness). *)
 Section R0_7.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-Lemma hi_false_on_fix (em : forall P : Prop, P \/ ~ P) (pi : alpha -> alpha) (y : alpha) :
-  IsFix pi y -> ~ H_I pi y.
-Proof. intros hy hi. exact (classF_empty em pi y (conj hy (conj (proj1 hi) hi))). Qed.
+Lemma invariantHorizon_false_on_fixpoint (em : forall P : Prop, P \/ ~ P) (projection : Carrier -> Carrier) (y : Carrier) :
+  IsFixpoint projection y -> ~ InvariantHorizon projection y.
+Proof. intros hy hi. exact (classF_empty em projection y (conj hy (conj (proj1 hi) hi))). Qed.
 
-Lemma conv_iff_reach (pi : alpha -> alpha) (x : alpha) :
-  Conv pi x <-> exists n, IsFix pi (iter pi n x).
+Lemma convergent_iff_reachesFixpoint (projection : Carrier -> Carrier) (x : Carrier) :
+  IsConvergent projection x <-> exists n, IsFixpoint projection (iterate projection n x).
 Proof.
   split.
-  - intro h. exact (proj2 (convN_iff_conv pi x) h).
-  - intro h. exact (proj1 (convN_iff_conv pi x) h).
+  - intro h. exact (proj2 (convergentInSteps_iff_convergent projection x) h).
+  - intro h. exact (proj1 (convergentInSteps_iff_convergent projection x) h).
 Qed.
 
-Lemma pers_iff_forall (pi : alpha -> alpha) (x : alpha) :
-  Pers pi x <-> forall n, ~ IsFix pi (iter pi n x).
+Lemma persistent_iff_forall (projection : Carrier -> Carrier) (x : Carrier) :
+  IsPersistent projection x <-> forall n, ~ IsFixpoint projection (iterate projection n x).
 Proof.
   split.
   - intros hp n hf. exact (hp (ex_intro _ n hf)).
@@ -776,191 +776,352 @@ Qed.
 
 End R0_7.
 
-Print Assumptions hi_false_on_fix.
-Print Assumptions conv_iff_reach.
-Print Assumptions pers_iff_forall.
+Print Assumptions invariantHorizon_false_on_fixpoint.
+Print Assumptions convergent_iff_reachesFixpoint.
+Print Assumptions persistent_iff_forall.
 
 (* ── R0.8 — Universal Stability Classification ──
    R0.8.D1 (SC-Form) / R0.8.T1 (SC-Strat-U) are topological (𝒯-limit of a persistent orbit;
    three tiers by convergence strength) — 𝒯 enters at R1.7, so the tiers are recorded there.
    Here the topology-free discrete shadow:
-     eventually_const_imp_conv : an eventually-constant orbit reaches Fix (is convergent);
-     pers_not_eventually_const : hence no persistent orbit is eventually constant (so at R0/
+     eventuallyConstant_implies_convergent : an eventually-constant orbit reaches Fix (is convergent);
+     persistent_not_eventuallyConstant : hence no persistent orbit is eventually constant (so at R0/
        discrete there is no persistent stable form — Tier 1/2/3 need the R1.7 topology);
-     asymptotically_periodic_not_SC : the period-2 map (negb) is persistent with no single-point
+     asymptotically_periodic_no_stable_canonical_form : the period-2 map (negb) is persistent with no single-point
        stable form (R0.8.T1 "asymptotically π-periodic ⇒ ∉ SC(Π)"). *)
 Section R0_8.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-Definition EventuallyConst (pi : alpha -> alpha) (x : alpha) : Prop :=
-  exists N v, forall n, N <= n -> iter pi n x = v.
+Definition EventuallyConstant (projection : Carrier -> Carrier) (x : Carrier) : Prop :=
+  exists N v, forall n, N <= n -> iterate projection n x = v.
 
-Lemma eventually_const_imp_conv (pi : alpha -> alpha) (x : alpha) :
-  EventuallyConst pi x -> Conv pi x.
+Lemma eventuallyConstant_implies_convergent (projection : Carrier -> Carrier) (x : Carrier) :
+  EventuallyConstant projection x -> IsConvergent projection x.
 Proof.
   intros [N [v hv]].
-  assert (hvN : iter pi N x = v) by (apply hv; lia).
-  assert (hvN1 : iter pi (S N) x = v) by (apply hv; lia).
-  assert (hfix : pi v = v).
-  { assert (hstep : pi (iter pi N x) = iter pi (S N) x) by reflexivity.
+  assert (hvN : iterate projection N x = v) by (apply hv; lia).
+  assert (hvN1 : iterate projection (S N) x = v) by (apply hv; lia).
+  assert (hfix : projection v = v).
+  { assert (hstep : projection (iterate projection N x) = iterate projection (S N) x) by reflexivity.
     rewrite hvN, hvN1 in hstep. exact hstep. }
   exists v. split. exact hfix. exists N. exact hvN.
 Qed.
 
-Lemma pers_not_eventually_const (pi : alpha -> alpha) (x : alpha) :
-  Pers pi x -> ~ EventuallyConst pi x.
+Lemma persistent_not_eventuallyConstant (projection : Carrier -> Carrier) (x : Carrier) :
+  IsPersistent projection x -> ~ EventuallyConstant projection x.
 Proof.
-  intros hp h. apply hp. apply (proj2 (convN_iff_conv pi x)).
-  apply eventually_const_imp_conv. exact h.
+  intros hp h. apply hp. apply (proj2 (convergentInSteps_iff_convergent projection x)).
+  apply eventuallyConstant_implies_convergent. exact h.
 Qed.
 
 End R0_8.
 
-Lemma negb_no_fix (b : bool) : ~ IsFix negb b.
+Lemma negb_no_fixpoint (b : bool) : ~ IsFixpoint negb b.
 Proof. red. destruct b; discriminate. Qed.
 
-Lemma negb_persistent : Pers negb true.
-Proof. apply (proj2 (pers_iff_forall negb true)). intro n. apply negb_no_fix. Qed.
+Lemma negb_persistent : IsPersistent negb true.
+Proof. apply (proj2 (persistent_iff_forall negb true)). intro n. apply negb_no_fixpoint. Qed.
 
-Lemma asymptotically_periodic_not_SC : Pers negb true /\ ~ EventuallyConst negb true.
-Proof. split. - exact negb_persistent. - apply pers_not_eventually_const. exact negb_persistent. Qed.
+Lemma asymptotically_periodic_no_stable_canonical_form : IsPersistent negb true /\ ~ EventuallyConstant negb true.
+Proof. split. - exact negb_persistent. - apply persistent_not_eventuallyConstant. exact negb_persistent. Qed.
 
-Print Assumptions eventually_const_imp_conv.
-Print Assumptions pers_not_eventually_const.
-Print Assumptions asymptotically_periodic_not_SC.
+Print Assumptions eventuallyConstant_implies_convergent.
+Print Assumptions persistent_not_eventuallyConstant.
+Print Assumptions asymptotically_periodic_no_stable_canonical_form.
 
 (* ── R0.9 — Universal Projection Category ──
    R0.9.D1 (ProjMor): a carrier map preserving →_σ (mR), ≃_π (mE), and π up to the reflexive
-   closure of ≃ (mpi = ObsEqR).  (Φ-L vacuous at R0.)  ObsEqR (= ∨ ≃) makes id a morphism even
-   when π(f x) is persistent (≃_π is a PER, R0.1.D2).  R0.9.T1 (ProjSys-Cat): identities
-   (projMor_id), composition (projMor_comp), category laws from function composition.  R0.9.T2
+   closure of ≃ (mpi = ReflexiveObservableEquivalence).  (Φ-L vacuous at R0.)  ReflexiveObservableEquivalence (= ∨ ≃) makes id a morphism even
+   when π(f x) is persistent (≃_π is a PER, R0.1.D2).  R0.9.T1 (ProjectionSystem-Cat): identities
+   (projectionMorphism_id), composition (projectionMorphism_composition), category laws from function composition.  R0.9.T2
    (CRPT-InstCat: Inst_CRPT a full subcategory) → R4 bridge. *)
 
-Definition ObsEqR {S : Type} (pi : S -> S) (a b : S) : Prop := a = b \/ ObsEq pi a b.
+Definition ReflexiveObservableEquivalence {S : Type} (projection : S -> S) (a b : S) : Prop := a = b \/ ObservableEquivalence projection a b.
 
-Lemma obsEqR_refl {S : Type} (pi : S -> S) (a : S) : ObsEqR pi a a.
+Lemma reflexiveObservableEquivalence_refl {S : Type} (projection : S -> S) (a : S) : ReflexiveObservableEquivalence projection a a.
 Proof. left. reflexivity. Qed.
 
-Lemma obsEqR_trans {S : Type} (pi : S -> S) (a b c : S) :
-  ObsEqR pi a b -> ObsEqR pi b c -> ObsEqR pi a c.
+Lemma reflexiveObservableEquivalence_trans {S : Type} (projection : S -> S) (a b c : S) :
+  ReflexiveObservableEquivalence projection a b -> ReflexiveObservableEquivalence projection b c -> ReflexiveObservableEquivalence projection a c.
 Proof.
   intros [-> | h1] h2.
   - exact h2.
   - destruct h2 as [-> | h2].
     + right. exact h1.
-    + right. exact (obsEq_trans pi a b c h1 h2).
+    + right. exact (observableEquivalence_trans projection a b c h1 h2).
 Qed.
 
-Record IsProjMor {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop)
+Record IsProjectionMorphism {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop)
        (pi2 : B -> B) (sig2 : B -> B -> Prop) (f : A -> B) : Prop := {
   mR  : forall x y, sig1 x y -> sig2 (f x) (f y);
-  mE  : forall x y, ObsEq pi1 x y -> ObsEq pi2 (f x) (f y);
-  mpi : forall x, ObsEqR pi2 (f (pi1 x)) (pi2 (f x))
+  mE  : forall x y, ObservableEquivalence pi1 x y -> ObservableEquivalence pi2 (f x) (f y);
+  mpi : forall x, ReflexiveObservableEquivalence pi2 (f (pi1 x)) (pi2 (f x))
 }.
 
-Definition pcomp {A B C : Type} (g : B -> C) (f : A -> B) : A -> C := fun x => g (f x).
+Definition projectionCompose {A B C : Type} (g : B -> C) (f : A -> B) : A -> C := fun x => g (f x).
 
-Lemma projMor_id {A : Type} (pi : A -> A) (sig : A -> A -> Prop) :
-  IsProjMor pi sig pi sig (fun x => x).
+Lemma projectionMorphism_id {A : Type} (projection : A -> A) (sig : A -> A -> Prop) :
+  IsProjectionMorphism projection sig projection sig (fun x => x).
 Proof.
   constructor.
   - intros x y h. exact h.
   - intros x y h. exact h.
-  - intros x. apply obsEqR_refl.
+  - intros x. apply reflexiveObservableEquivalence_refl.
 Qed.
 
-Lemma projMor_comp {A B C : Type}
+Lemma projectionMorphism_composition {A B C : Type}
   (pi1 : A -> A) (sig1 : A -> A -> Prop) (pi2 : B -> B) (sig2 : B -> B -> Prop)
   (pi3 : C -> C) (sig3 : C -> C -> Prop) (f : A -> B) (g : B -> C)
-  (hf : IsProjMor pi1 sig1 pi2 sig2 f) (hg : IsProjMor pi2 sig2 pi3 sig3 g) :
-  IsProjMor pi1 sig1 pi3 sig3 (pcomp g f).
+  (hf : IsProjectionMorphism pi1 sig1 pi2 sig2 f) (hg : IsProjectionMorphism pi2 sig2 pi3 sig3 g) :
+  IsProjectionMorphism pi1 sig1 pi3 sig3 (projectionCompose g f).
 Proof.
   destruct hf as [hfR hfE hfpi]. destruct hg as [hgR hgE hgpi].
   constructor.
   - intros x y h. exact (hgR (f x) (f y) (hfR x y h)).
   - intros x y h. exact (hgE (f x) (f y) (hfE x y h)).
   - intros x.
-    apply (obsEqR_trans pi3 (g (f (pi1 x))) (g (pi2 (f x))) (pi3 (g (f x)))).
+    apply (reflexiveObservableEquivalence_trans pi3 (g (f (pi1 x))) (g (pi2 (f x))) (pi3 (g (f x)))).
     + destruct (hfpi x) as [e | o].
       * left. rewrite e. reflexivity.
       * right. exact (hgE (f (pi1 x)) (pi2 (f x)) o).
     + exact (hgpi (f x)).
 Qed.
 
-Lemma projMor_assoc {A B C D : Type} (f : A -> B) (g : B -> C) (h : C -> D) :
-  pcomp (pcomp h g) f = pcomp h (pcomp g f).
+Lemma projectionMorphism_assoc {A B C D : Type} (f : A -> B) (g : B -> C) (h : C -> D) :
+  projectionCompose (projectionCompose h g) f = projectionCompose h (projectionCompose g f).
 Proof. reflexivity. Qed.
 
-Lemma projMor_id_left {A B : Type} (f : A -> B) : pcomp (fun x => x) f = f.
+Lemma projectionMorphism_id_left {A B : Type} (f : A -> B) : projectionCompose (fun x => x) f = f.
 Proof. reflexivity. Qed.
 
-Lemma projMor_id_right {A B : Type} (f : A -> B) : pcomp f (fun x => x) = f.
+Lemma projectionMorphism_id_right {A B : Type} (f : A -> B) : projectionCompose f (fun x => x) = f.
 Proof. reflexivity. Qed.
 
-(* R0.9.T2 (CRPT-InstCat): Inst_CRPT a full subcategory of ProjSys; the Hom conditions
+(* R0.9.T2 (CRPT-InstCat): Inst_CRPT a full subcategory of ProjectionSystem; the Hom conditions
    Φ_R/Φ_E/Φ_ρ/Φ_LA (R4.2.D1) are the ProjMor conditions — π:=ρ_M bridge in the R4 block. *)
 
-Print Assumptions obsEqR_trans.
-Print Assumptions projMor_id.
-Print Assumptions projMor_comp.
-Print Assumptions projMor_assoc.
+Print Assumptions reflexiveObservableEquivalence_trans.
+Print Assumptions projectionMorphism_id.
+Print Assumptions projectionMorphism_composition.
+Print Assumptions projectionMorphism_assoc.
 
 (* ── R0.10 — Self-Application and Meta-Consistency ──
    R0.10.T1 (HOA-Self-Cons) / T2 (CRPT-Self-Cons): metatheorems about the spec's own dependency
-   DAG (foreshadow Rω.5/Rω.7) — self-application terminates (Conv = 𝒰), unique fixpoint = the
+   DAG (foreshadow Rω.5/Rω.7) — self-application terminates (IsConvergent = 𝒰), unique fixpoint = the
    root (R0.1.D1 / R1.1.D1) = CNF of everything, Class E.  Object-level shadows:
-     cnf_eq_of_unique_fix : unique fixpoint ⇒ CNF = root;
-     selfcons_reaches_root: Conv everywhere + unique fixpoint ⇒ everything reaches the root;
+     canonicalForm_eq_of_unique_fixpoint : unique fixpoint ⇒ CNF = root;
+     selfConsistency_reaches_root: IsConvergent everywhere + unique fixpoint ⇒ everything reaches the root;
      root_classE          : the root (fixpoint with non-trivial fiber) is Class E (via F=∅). *)
 Section R0_10.
-Context {alpha : Type}.
+Context {Carrier : Type}.
 
-Lemma cnf_eq_of_unique_fix (pi : alpha -> alpha) (x r f : alpha) :
-  ReachesFix pi x f -> (forall y, IsFix pi y -> y = r) -> f = r.
+Lemma canonicalForm_eq_of_unique_fixpoint (projection : Carrier -> Carrier) (x r f : Carrier) :
+  ReachesFixpoint projection x f -> (forall y, IsFixpoint projection y -> y = r) -> f = r.
 Proof. intros hf hu. exact (hu f (proj1 hf)). Qed.
 
-Lemma selfcons_reaches_root (pi : alpha -> alpha) (r : alpha) :
-  (forall x, Conv pi x) -> (forall y, IsFix pi y -> y = r) -> forall x, ReachesFix pi x r.
+Lemma selfConsistency_reaches_root (projection : Carrier -> Carrier) (r : Carrier) :
+  (forall x, IsConvergent projection x) -> (forall y, IsFixpoint projection y -> y = r) -> forall x, ReachesFixpoint projection x r.
 Proof.
   intros hconv hu x. destruct (hconv x) as [f hf].
-  assert (hfr : f = r) by exact (cnf_eq_of_unique_fix pi x r f hf hu).
+  assert (hfr : f = r) by exact (canonicalForm_eq_of_unique_fixpoint projection x r f hf hu).
   rewrite <- hfr. exact hf.
 Qed.
 
-Lemma root_classE (em : forall P : Prop, P \/ ~ P) (pi : alpha -> alpha) (r : alpha) :
-  IsFix pi r -> H_S pi r -> ClassE pi r.
+Lemma root_classE (em : forall P : Prop, P \/ ~ P) (projection : Carrier -> Carrier) (r : Carrier) :
+  IsFixpoint projection r -> StructuralHorizon projection r -> ClassE projection r.
 Proof.
   intros hfix hs. unfold ClassE. split.
   - exact hfix.
-  - split. + exact hs. + exact (hi_false_on_fix em pi r hfix).
+  - split. + exact hs. + exact (invariantHorizon_false_on_fixpoint em projection r hfix).
 Qed.
 
 End R0_10.
 
-Print Assumptions cnf_eq_of_unique_fix.
-Print Assumptions selfcons_reaches_root.
+Print Assumptions canonicalForm_eq_of_unique_fixpoint.
+Print Assumptions selfConsistency_reaches_root.
 Print Assumptions root_classE.
 
 (* ── R0 — deferred-item registry (audit trail) ──
    Every R0 Def/Thm/Lem/Cor is either formalized above or listed here as deferred-by-nature —
-   an instance/tower bridge authored at its pi:=rho_M home rank, or a metatheorem about logic /
+   an instance/tower bridge authored at its projection:=ρ_M home rank, or a metatheorem about logic /
    the dependency DAG.  None is stubbed.
-     R0.1.T3  CRPT-Fiber      — instance bridge (pi:=rho_M) -> R1/R2
-     R0.2.T2  Ax-Cov-U        — metatheorem; object kernel ax_cov_kernel done
+     R0.1.T3  CRPT-Fiber      — instance bridge (projection:=ρ_M) -> R1/R2
+     R0.2.T2  Ax-Cov-U        — metatheorem; object kernel axiom_coverage_kernel done
      R0.2.T3  CRPT-Aspects    — instance bridge -> R1
-     R0.3.T4  H_I-SOL         — FOL/SOL metatheorem -> R0.7
+     R0.3.T4  InvariantHorizon-SOL         — FOL/SOL metatheorem -> R0.7
      R0.3.T5  CRPT-Horiz      — instance bridge -> R2
      R0.4.T2  Six-Uniq        — minimality witnesses -> authored with the instances
      R0.4.T3  CRPT-Class      — instance bridge -> R2.2
      R0.5.T3  CRPT-InfDual    — instance/tower bridge -> R6.9
      R0.6.T2  CRPT-HV-Static  — instance/tower bridge -> R6.9
-     R0.7.T1  SOL-Nec-U       — metatheorem; carriers conv_iff_reach/pers_iff_forall,
-                                detector hi_false_on_fix done
+     R0.7.T1  SOL-Nec-U       — metatheorem; carriers convergent_iff_reachesFixpoint/persistent_iff_forall,
+                                detector invariantHorizon_false_on_fixpoint done
      R0.7.T2  Finite-Collapse — finite-decidability metatheorem (imported)
      R0.7.T3  CRPT-SOL        — instance bridge -> R4
      R0.8.T2  CRPT-SC         — instance bridge -> R2/R5
      R0.9.T2  CRPT-InstCat    — instance bridge (full subcategory) -> R4
-     R0.10.T1/T2 HOA-Self-Cons & CRPT-Self-Cons — DAG metatheorems; shadows cnf_eq_of_unique_fix,
-                                selfcons_reaches_root, root_classE done; full facts -> Rω.5/7 *)
+     R0.10.T1/T2 HOA-Self-Cons & CRPT-Self-Cons — DAG metatheorems; shadows canonicalForm_eq_of_unique_fixpoint,
+                                selfConsistency_reaches_root, root_classE done; full facts -> Rω.5/7 *)
+
+(* ═══════════════════════════════════════════════════════════════════════════
+   RANK R1 — THE PROJECTION SUBSTRATE
+   ═══════════════════════════════════════════════════════════════════════════ *)
+
+(* ## R1.1 — The Substrate.
+   R1.1.D1 (Sub): substrate (U, →_ρ, →_σ, T) — a carrier with the reduction relation →_ρ,
+   the structural relation →_σ (with →_ρ subset →_σ), and the topology T (the R1.7
+   interface, deferred there).  Here: the relational core normal forms / n-step / reachability /
+   divergence (D2-D5) and the bisimulation theory (D6/D7 + L1/L2), developed over an arbitrary
+   observation labelling (all L1/L2 need).  The specific Obs-Lab (D8) + Obs-Lab-WD (T1) depend on the
+   projection operator (R1.8) and PA-Prod (R1.2), assembled there.  (The labelling/bisimilarity/
+   projection-operator dependency is a forward-reference web — a simultaneous specification — not a
+   vicious circle.)  IsBisimulation is encoded as a conjunction. *)
+Section R1_1.
+Context {Carrier ObservableCodomain : Type}.
+
+(* R1.1.D1 (Sub) — the substrate; topology T is the R1.7 interface. *)
+Record Substrate := {
+  sub_carrier    : Type;
+  sub_reduction  : sub_carrier -> sub_carrier -> Prop;
+  sub_structural : sub_carrier -> sub_carrier -> Prop;
+  sub_inclusion  : forall x y, sub_reduction x y -> sub_structural x y;
+  sub_inhab      : inhabited sub_carrier
+}.
+
+(* R1.1.D2 (NF) — a normal form has no successor under the reduction relation. *)
+Definition NormalForm (reduction : Carrier -> Carrier -> Prop) (x : Carrier) : Prop :=
+  ~ exists y, reduction x y.
+
+(* R1.1.D3 (n-Step) — reachability in exactly n steps of the reduction relation (→_ρ^n). *)
+Fixpoint ReductionInSteps (reduction : Carrier -> Carrier -> Prop) (n : nat) (x y : Carrier) : Prop :=
+  match n with
+  | 0 => x = y
+  | S k => exists z, reduction x z /\ ReductionInSteps reduction k z y
+  end.
+
+(* R1.1.D4 (RT-star) — reflexive-transitive reachability under the reduction relation →_ρ-star. *)
+Definition ReductionReachable (reduction : Carrier -> Carrier -> Prop) (x y : Carrier) : Prop :=
+  exists n, ReductionInSteps reduction n x y.
+
+(* step-indexed reachability is monotone under relation inclusion. *)
+Lemma reductionInSteps_mono (reduction structural : Carrier -> Carrier -> Prop)
+  (h : forall a b, reduction a b -> structural a b) :
+  forall n x y, ReductionInSteps reduction n x y -> ReductionInSteps structural n x y.
+Proof.
+  induction n as [|k IH]; intros x y hn; simpl in *.
+  - exact hn.
+  - destruct hn as [z [hz hzy]]. exists z. split.
+    + exact (h x z hz).
+    + exact (IH z y hzy).
+Qed.
+
+(* R1.1.D4 — the substrate inclusion →_ρ subset →_σ lifts to reachability →_ρ* subset →_σ*. *)
+Lemma reductionReachable_mono (reduction structural : Carrier -> Carrier -> Prop)
+  (h : forall a b, reduction a b -> structural a b) :
+  forall x y, ReductionReachable reduction x y -> ReductionReachable structural x y.
+Proof. intros x y [n hn]. exists n. exact (reductionInSteps_mono reduction structural h n x y hn). Qed.
+
+(* R1.1.D5 (Div) — x diverges: an infinite reduction sequence issues from x. *)
+Definition Diverges (reduction : Carrier -> Carrier -> Prop) (x : Carrier) : Prop :=
+  exists s : nat -> Carrier, s 0 = x /\ forall n, reduction (s n) (s (S n)).
+
+(* R1.1.D6 (Bisim) — R is a bisimulation on the labelled system (U, →_ρ, obs):
+   observation-respecting, with forward and backward transfer along the reduction relation.
+   (The normal-form anchoring is a property of the specific Obs-Lab, R1.1.T1, not needed for L1/L2.) *)
+Definition IsBisimulation (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain)
+  (R : Carrier -> Carrier -> Prop) : Prop :=
+  (forall x y, R x y -> observation x = observation y)
+  /\ (forall x y x', R x y -> reduction x x' -> exists y', reduction y y' /\ R x' y')
+  /\ (forall x y y', R x y -> reduction y y' -> exists x', reduction x x' /\ R x' y').
+
+(* R1.1.D7 (Bisim~) — bisimilarity ~ is the union of all bisimulations. *)
+Definition Bisimilar (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain)
+  (x y : Carrier) : Prop :=
+  exists R, IsBisimulation reduction observation R /\ R x y.
+
+(* R1.1.L1 (Bisim-Union) — bisimilarity is itself a bisimulation (the largest one). *)
+Lemma bisimilarity_is_bisimulation (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain) :
+  IsBisimulation reduction observation (Bisimilar reduction observation).
+Proof.
+  unfold IsBisimulation. split; [| split].
+  - intros x y [R [hR hxy]]. exact (proj1 hR x y hxy).
+  - intros x y x' [R [hR hxy]] hxx'.
+    destruct (proj1 (proj2 hR) x y x' hxy hxx') as [y' [hyy' hR']].
+    exists y'. split; [exact hyy' | exists R; split; [exact hR | exact hR']].
+  - intros x y y' [R [hR hxy]] hyy'.
+    destruct (proj2 (proj2 hR) x y y' hxy hyy') as [x' [hxx' hR']].
+    exists x'. split; [exact hxx' | exists R; split; [exact hR | exact hR']].
+Qed.
+
+(* the identity relation is a bisimulation (reflexivity witness). *)
+Lemma id_is_bisimulation (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain) :
+  IsBisimulation reduction observation (fun a b => a = b).
+Proof.
+  unfold IsBisimulation. split; [| split].
+  - intros x y h. rewrite h. reflexivity.
+  - intros x y x' h hxx'. subst y. exists x'. split; [exact hxx' | reflexivity].
+  - intros x y y' h hyy'. subst y. exists y'. split; [exact hyy' | reflexivity].
+Qed.
+
+(* the inverse of a bisimulation is a bisimulation (symmetry witness). *)
+Lemma inverse_is_bisimulation (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain)
+  (R : Carrier -> Carrier -> Prop)
+  (hR : IsBisimulation reduction observation R) : IsBisimulation reduction observation (fun a b => R b a).
+Proof.
+  destruct hR as [hlab [hfwd hbwd]]. unfold IsBisimulation. split; [| split].
+  - intros x y h. symmetry. exact (hlab y x h).
+  - intros x y x' h hxx'. exact (hbwd y x x' h hxx').
+  - intros x y y' h hyy'. exact (hfwd y x y' h hyy').
+Qed.
+
+(* the composition of two bisimulations is a bisimulation (transitivity witness). *)
+Lemma composition_is_bisimulation (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain)
+  (R1 R2 : Carrier -> Carrier -> Prop)
+  (h1 : IsBisimulation reduction observation R1) (h2 : IsBisimulation reduction observation R2) :
+  IsBisimulation reduction observation (fun a c => exists b, R1 a b /\ R2 b c).
+Proof.
+  destruct h1 as [l1 [f1 b1]]. destruct h2 as [l2 [f2 b2]]. unfold IsBisimulation. split; [| split].
+  - intros x z [b [hab hbc]]. transitivity (observation b); [exact (l1 x b hab) | exact (l2 b z hbc)].
+  - intros x z x' [b [hab hbc]] hxx'.
+    destruct (f1 x b x' hab hxx') as [b' [hbb' hR1']].
+    destruct (f2 b z b' hbc hbb') as [z' [hzz' hR2']].
+    exists z'. split; [exact hzz' | exists b'; split; [exact hR1' | exact hR2']].
+  - intros x z z' [b [hab hbc]] hzz'.
+    destruct (b2 b z z' hbc hzz') as [b' [hbb' hR2']].
+    destruct (b1 x b b' hab hbb') as [x' [hxx' hR1']].
+    exists x'. split; [exact hxx' | exists b'; split; [exact hR1' | exact hR2']].
+Qed.
+
+(* R1.1.L2 (~-Eq) — bisimilarity is reflexive, symmetric, transitive. *)
+Lemma bisimilar_refl (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain) (x : Carrier) :
+  Bisimilar reduction observation x x.
+Proof. exists (fun a b => a = b). split; [exact (id_is_bisimulation reduction observation) | reflexivity]. Qed.
+
+Lemma bisimilar_symm (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain) (x y : Carrier) :
+  Bisimilar reduction observation x y -> Bisimilar reduction observation y x.
+Proof.
+  intros [R [hR hxy]]. exists (fun a b => R b a).
+  split; [exact (inverse_is_bisimulation reduction observation R hR) | exact hxy].
+Qed.
+
+Lemma bisimilar_trans (reduction : Carrier -> Carrier -> Prop) (observation : Carrier -> ObservableCodomain) (x y z : Carrier) :
+  Bisimilar reduction observation x y -> Bisimilar reduction observation y z -> Bisimilar reduction observation x z.
+Proof.
+  intros [R1 [h1 h1xy]] [R2 [h2 h2yz]]. exists (fun a c => exists b, R1 a b /\ R2 b c).
+  split; [exact (composition_is_bisimulation reduction observation R1 R2 h1 h2) | exists y; split; [exact h1xy | exact h2yz]].
+Qed.
+
+End R1_1.
+
+(* R1.1.D8 (Obs-Lab) + R1.1.T1 (Obs-Lab-WD): the specific observation labelling obs(x)=x on the
+   fixpoints of the projection operator, Observable(ρ_M x) off them — depends on the projection
+   operator (R1.8) + the Observable Contract of PA-Prod (R1.2); assembled there.  R1.1.R1-R5 are
+   remarks (Two-Rel, Div-NotDet, Bisim-NotEq, Disc-Bisim, Min-Interp), no separate formal content. *)
+
+Print Assumptions reductionReachable_mono.
+Print Assumptions bisimilarity_is_bisimulation.
+Print Assumptions bisimilar_refl.
+Print Assumptions bisimilar_symm.
+Print Assumptions bisimilar_trans.
 
 End CRPT.

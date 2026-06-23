@@ -31,98 +31,98 @@ universe u
 
 The universal layer.  Everything in CRPT is an instance or composite of the one
 operation defined here (`Min-Interp`, R1.1.R5: recursive projection onto
-discernible content).  We develop the operations on a bare carrier `α` with a
-projection map `π : α → α`, then package them as the `ProjSys` object (R0.1.D1).
+discernible content).  We develop the operations on a bare carrier `Carrier` with a
+projection map `projection : Carrier → Carrier`, then package them as the `ProjectionSystem` object (R0.1.D1).
 -/
 
 section R0_1
-variable {α : Type u}
+variable {Carrier : Type u}
 
-/-- **R0.1.D1 (`ProjSys`)** — iterated projection `πⁿ`:  `π⁰(x) = x`,
+/-- **R0.1.D1 (`ProjectionSystem`)** — iterated projection `πⁿ`:  `projection⁰(x) = x`,
     `π^{n+1}(x) = π(πⁿ(x))`. -/
-def iter (π : α → α) : Nat → α → α
+def iterate (projection : Carrier → Carrier) : Nat → Carrier → Carrier
   | 0,     x => x
-  | n + 1, x => π (iter π n x)
+  | n + 1, x => projection (iterate projection n x)
 
 /-- **R0.1.D1** — `x ∈ Fix(π)  ⟺  π(x) = x`. -/
-def IsFix (π : α → α) (x : α) : Prop := π x = x
+def IsFixpoint (projection : Carrier → Carrier) (x : Carrier) : Prop := projection x = x
 
 /-- A fixpoint absorbs all further iteration:  `x ∈ Fix(π) → πⁿ(x) = x`. -/
-theorem iter_fix {π : α → α} {x : α} (h : IsFix π x) : ∀ n, iter π n x = x := by
+theorem iterate_fixpoint {projection : Carrier → Carrier} {x : Carrier} (h : IsFixpoint projection x) : ∀ n, iterate projection n x = x := by
   intro n
   induction n with
   | zero => rfl
-  | succ k ih => simp only [iter, ih]; exact h
+  | succ k ih => simp only [iterate, ih]; exact h
 
 /-- `π^{n+m}(x) = π^m(π^n(x))` — the additive law of iteration. -/
-theorem iter_add (π : α → α) (n m : Nat) (x : α) :
-    iter π (n + m) x = iter π m (iter π n x) := by
+theorem iterate_add (projection : Carrier → Carrier) (n m : Nat) (x : Carrier) :
+    iterate projection (n + m) x = iterate projection m (iterate projection n x) := by
   induction m with
   | zero => rfl
-  | succ k ih => rw [Nat.add_succ]; exact congrArg π ih
+  | succ k ih => rw [Nat.add_succ]; exact congrArg projection ih
 
 /-- **R0.1.D1 (`CNF_π`)** — the orbit of `x` *reaches the fixpoint* `f`:
     `f ∈ Fix(π)` and some iterate of `x` equals `f`.  This is `CNF_π(x) = f`,
     modelled as a relation because (per the spec) existence of `CNF_π(x)` is NOT
-    universal — it holds only on `Conv(π)` (R0.2). -/
-def ReachesFix (π : α → α) (x f : α) : Prop := IsFix π f ∧ ∃ n, iter π n x = f
+    universal — it holds only on `IsConvergent(projection)` (R0.2). -/
+def ReachesFixpoint (projection : Carrier → Carrier) (x f : Carrier) : Prop := IsFixpoint projection f ∧ ∃ n, iterate projection n x = f
 
-/-- **R0.2 (`Conv`)**, anticipated — `x` is *convergent*:  `CNF_π(x)` exists. -/
-def Conv (π : α → α) (x : α) : Prop := ∃ f, ReachesFix π x f
+/-- **R0.2 (`IsConvergent`)**, anticipated — `x` is *convergent*:  `CNF_π(x)` exists. -/
+def IsConvergent (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ f, ReachesFixpoint projection x f
 
 /-- `CNF_π` is single-valued:  the projection map is deterministic, so the
     fixpoint an orbit reaches is unique.  (This is what licenses writing
     `CNF_π(x)` as a value.) -/
-theorem reaches_unique {π : α → α} {x f g : α}
-    (hf : ReachesFix π x f) (hg : ReachesFix π x g) : f = g := by
+theorem reaches_unique {projection : Carrier → Carrier} {x f g : Carrier}
+    (hf : ReachesFixpoint projection x f) (hg : ReachesFixpoint projection x g) : f = g := by
   obtain ⟨hff, n, hn⟩ := hf
   obtain ⟨hgg, m, hm⟩ := hg
-  have e1 : iter π (n + m) x = f := by
-    rw [iter_add, hn]; exact iter_fix hff m
-  have e2 : iter π (n + m) x = g := by
-    rw [Nat.add_comm, iter_add, hm]; exact iter_fix hgg n
+  have e1 : iterate projection (n + m) x = f := by
+    rw [iterate_add, hn]; exact iterate_fixpoint hff m
+  have e2 : iterate projection (n + m) x = g := by
+    rw [Nat.add_comm, iterate_add, hm]; exact iterate_fixpoint hgg n
   rw [← e1, e2]
 
 /-- **R0.1.D2 (`≃_π`)** — observable equivalence:
     `x ≃_π y  ⟺  CNF_π(x) = CNF_π(y)`, i.e. both orbits reach a common fixpoint. -/
-def ObsEq (π : α → α) (x y : α) : Prop := ∃ f, ReachesFix π x f ∧ ReachesFix π y f
+def ObservableEquivalence (projection : Carrier → Carrier) (x y : Carrier) : Prop := ∃ f, ReachesFixpoint projection x f ∧ ReachesFixpoint projection y f
 
 /-- **R0.1.D2 (`L_π`)** — fiber membership:  `z ∈ L_π(x)  ⟺  CNF_π(z) = CNF_π(x)`. -/
-def InFiber (π : α → α) (x z : α) : Prop := ObsEq π z x
+def InFiber (projection : Carrier → Carrier) (x z : Carrier) : Prop := ObservableEquivalence projection z x
 
-theorem obsEq_symm {π : α → α} {x y : α} (h : ObsEq π x y) : ObsEq π y x := by
+theorem observableEquivalence_symm {projection : Carrier → Carrier} {x y : Carrier} (h : ObservableEquivalence projection x y) : ObservableEquivalence projection y x := by
   obtain ⟨f, hx, hy⟩ := h; exact ⟨f, hy, hx⟩
 
-theorem obsEq_trans {π : α → α} {x y z : α}
-    (hxy : ObsEq π x y) (hyz : ObsEq π y z) : ObsEq π x z := by
+theorem observableEquivalence_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (hxy : ObservableEquivalence projection x y) (hyz : ObservableEquivalence projection y z) : ObservableEquivalence projection x z := by
   obtain ⟨f, hxf, hyf⟩ := hxy
   obtain ⟨g, hyg, hzg⟩ := hyz
   have : f = g := reaches_unique hyf hyg
   exact ⟨f, hxf, this ▸ hzg⟩
 
-/-- **R0.1.D2 (`≃_π`)** — `≃_π` is reflexive **exactly on `Conv(π)`**.  It is the kernel of
+/-- **R0.1.D2 (`≃_π`)** — `≃_π` is reflexive **exactly on `IsConvergent(projection)`**.  It is the kernel of
     the partial map `CNF_π`: reflexivity `x ≃_π x` requires `CNF_π(x)` to exist, i.e.
-    `x ∈ Conv(π)`; on `Pers(π)`, `CNF_π(x)` is undefined, `x ≃_π x` fails, and `L_π(x) = ∅`.
+    `x ∈ IsConvergent(projection)`; on `IsPersistent(projection)`, `CNF_π(x)` is undefined, `x ≃_π x` fails, and `L_π(x) = ∅`.
     So `≃_π` is a partial equivalence relation (PER) on `𝒰`, and an equivalence relation
-    exactly on `Conv(π)`. -/
-theorem obsEq_refl_of_conv {π : α → α} {x : α} (h : Conv π x) : ObsEq π x x := by
+    exactly on `IsConvergent(projection)`. -/
+theorem observableEquivalence_refl_of_convergent {projection : Carrier → Carrier} {x : Carrier} (h : IsConvergent projection x) : ObservableEquivalence projection x x := by
   obtain ⟨f, hf⟩ := h; exact ⟨f, hf, hf⟩
 
-/-- **R0.1.D3 (`Obs_π`)** — invariant `I` is π-observable at `x`:
+/-- **R0.1.D3 (`Obs_π`)** — invariant `I` is projection-observable at `x`:
     constant on the fiber, `∀ z ∈ L_π(x), I(z) = I(x)`. -/
-def Observable {S : Type u} (π : α → α) (I : α → S) (x : α) : Prop :=
-  ∀ z, InFiber π x z → I z = I x
+def Observable {S : Type u} (projection : Carrier → Carrier) (I : Carrier → S) (x : Carrier) : Prop :=
+  ∀ z, InFiber projection x z → I z = I x
 
-/-- **R0.1.T1(a) (`Fiber-Compl`)** — trivial-fiber observability, scoped to `Conv(π)`.
+/-- **R0.1.T1(a) (`Fiber-Compl`)** — trivial-fiber observability, scoped to `IsConvergent(projection)`.
 
-    `L_π(x) = {x}  ⟺  every invariant is π-observable at x`.  (We read `|L_π(x)| = 1`
-    as `x ∈ L_π(x) ∧ L_π(x) ⊆ {x}`; on `Conv(π)`, `x ∈ L_π(x)` holds by
-    `obsEq_refl_of_conv`, so this is exactly cardinality one.)
+    `L_π(x) = {x}  ⟺  every invariant is projection-observable at x`.  (We read `|L_π(x)| = 1`
+    as `x ∈ L_π(x) ∧ L_π(x) ⊆ {x}`; on `IsConvergent(projection)`, `x ∈ L_π(x)` holds by
+    `observableEquivalence_refl_of_convergent`, so this is exactly cardinality one.)
 
-    The scope is `Conv(π)`, where `CNF_π` — hence the fiber — is defined: for persistent
-    `x` (`¬ Conv`), `L_π(x) = ∅`, so the trivial-fiber equivalence is read on `Conv(π)`. -/
-theorem fiber_compl_a {π : α → α} {x : α} :
-    (∀ z, InFiber π x z → z = x) ↔ (∀ {S : Type u} (I : α → S), Observable π I x) := by
+    The scope is `IsConvergent(projection)`, where `CNF_π` — hence the fiber — is defined: for persistent
+    `x` (`¬ IsConvergent`), `L_π(x) = ∅`, so the trivial-fiber equivalence is read on `IsConvergent(projection)`. -/
+theorem fiber_completeness_a {projection : Carrier → Carrier} {x : Carrier} :
+    (∀ z, InFiber projection x z → z = x) ↔ (∀ {S : Type u} (I : Carrier → S), Observable projection I x) := by
   constructor
   · intro htriv S I z hz
     rw [htriv z hz]
@@ -130,11 +130,11 @@ theorem fiber_compl_a {π : α → α} {x : α} :
     exact hall (id) z hz
 
 /-- **R0.1.T1(b) (`Fiber-Compl`)** — non-trivial-fiber existence.
-    `(∃ z ∈ L_π(x), z ≠ x)  ⟺  some invariant is π-unobservable at x`.
-    The forward witness is the spec's `P_z(w) := (z = w)` (here `α → Prop`). -/
-theorem fiber_compl_b {π : α → α} {x : α} :
-    (∃ z, InFiber π x z ∧ z ≠ x)
-      ↔ (∃ (S : Type u) (I : α → S) (z : α), InFiber π x z ∧ I z ≠ I x) := by
+    `(∃ z ∈ L_π(x), z ≠ x)  ⟺  some invariant is projection-unobservable at x`.
+    The forward witness is the spec's `P_z(w) := (z = w)` (here `Carrier → Prop`). -/
+theorem fiber_completeness_b {projection : Carrier → Carrier} {x : Carrier} :
+    (∃ z, InFiber projection x z ∧ z ≠ x)
+      ↔ (∃ (S : Type u) (I : Carrier → S) (z : Carrier), InFiber projection x z ∧ I z ≠ I x) := by
   constructor
   · rintro ⟨z, hz, hzx⟩
     -- witness invariant: P_z(w) := (z = w) : Prop  (constant-failure certificate)
@@ -146,267 +146,267 @@ theorem fiber_compl_b {π : α → α} {x : α} :
   · rintro ⟨S, I, z, hz, hIzx⟩
     exact ⟨z, hz, fun h => hIzx (by rw [h])⟩
 
-/-- **R0.1.T1(c) (`Fiber-Compl`)** — completeness: π-observability at `x` is
+/-- **R0.1.T1(c) (`Fiber-Compl`)** — completeness: projection-observability at `x` is
     exactly constancy on the fiber `L_π(x)` (definitional; the "factors through
     `𝒰/≃_π`" reading is the same statement via the quotient). -/
-theorem fiber_compl_c {S : Type u} {π : α → α} {I : α → S} {x : α} :
-    Observable π I x ↔ (∀ z, InFiber π x z → I z = I x) := Iff.rfl
+theorem fiber_completeness_c {S : Type u} {projection : Carrier → Carrier} {I : Carrier → S} {x : Carrier} :
+    Observable projection I x ↔ (∀ z, InFiber projection x z → I z = I x) := Iff.rfl
 
 /-- **R0.1.T2 (`Reify-Mono`)** — fibers are monotone under refinement.
-    If `π₁` is finer than `π₂` (`≃_{π₁} ⊆ ≃_{π₂}`), then `L_{π₁}(x) ⊆ L_{π₂}(x)`. -/
-theorem reify_mono {π₁ π₂ : α → α}
-    (hfiner : ∀ a b, ObsEq π₁ a b → ObsEq π₂ a b) (x : α) :
-    ∀ z, InFiber π₁ x z → InFiber π₂ x z :=
+    If `projection₁` is finer than `projection₂` (`≃_{projection₁} ⊆ ≃_{projection₂}`), then `L_{projection₁}(x) ⊆ L_{projection₂}(x)`. -/
+theorem reify_monotone {projection₁ projection₂ : Carrier → Carrier}
+    (hfiner : ∀ a b, ObservableEquivalence projection₁ a b → ObservableEquivalence projection₂ a b) (x : Carrier) :
+    ∀ z, InFiber projection₁ x z → InFiber projection₂ x z :=
   fun z hz => hfiner z x hz
 
 end R0_1
 
-/-- **R0.1.D1 (`ProjSys`)** — the projection system `Π = (𝒰, π, →_σ)` packaged:
+/-- **R0.1.D1 (`ProjectionSystem`)** — the projection system `Π = (𝒰, projection, →_σ)` packaged:
     a non-empty universe, the projection map, and the structural relation.  The
-    operations above are `Π.pi`'s; the bundle is the object R0 quantifies over. -/
-structure ProjSys where
+    operations above are `Π.projection`'s; the bundle is the object R0 quantifies over. -/
+structure ProjectionSystem where
   Carrier  : Type u
-  pi       : Carrier → Carrier
-  sigma    : Carrier → Carrier → Prop
-  nonempty : Nonempty Carrier
+  projection : Carrier → Carrier
+  structural : Carrier → Carrier → Prop
+  nonempty   : Nonempty Carrier
 
 /-
   R0.1.R1 (`Fiber-InfoComp`, Remark): the fiber `L_π(x)` measures information
   compression — larger fibers ⇒ coarser projection.  A remark (commentary on
   D2), carried as documentation, not a theorem.
 
-  R0.1.T3 (`CRPT-Fiber`, Derived ≅∘): the designated Instance theorem (π := ρ_M).
+  R0.1.T3 (`CRPT-Fiber`, Derived ≅∘): the designated Instance theorem (projection := ρ_M).
   Like the engine, it is authored once R1 exists (ρ_M R1.8.D1, NFC R1.12): it is
-  the `ProjSys`/operations above instantiated at `ρ_M`.  Deferred to the R1 block
+  the `ProjectionSystem`/operations above instantiated at `ρ_M`.  Deferred to the R1 block
   below — NOT stubbed.
 -/
 
 /- Mechanical rigor check for R0.1: each theorem depends only on Lean's trusted
    core (propext / Quot.sound / Classical.choice) — no `sorry`, no added axiom. -/
 section R0_1_axiom_audit
-#print axioms iter_fix
+#print axioms iterate_fixpoint
 #print axioms reaches_unique
-#print axioms obsEq_trans
-#print axioms fiber_compl_a
-#print axioms fiber_compl_b
-#print axioms reify_mono
+#print axioms observableEquivalence_trans
+#print axioms fiber_completeness_a
+#print axioms fiber_completeness_b
+#print axioms reify_monotone
 end R0_1_axiom_audit
 
 /-! ## R0.2 — Universal Orbit Fate Classification
 
-The pre-axiomatic partition `𝒰 = Conv(π) ∐ Pers(π)`.  Disjointness and the
-closure of `Conv` under `π` are constructive; **exhaustiveness is classical**
+The pre-axiomatic partition `𝒰 = IsConvergent(projection) ∐ IsPersistent(projection)`.  Disjointness and the
+closure of `IsConvergent` under `projection` are constructive; **exhaustiveness is classical**
 (the spec: "follows from excluded middle"), so it takes the law of excluded
 middle as an explicit hypothesis `em` — keeping the axiom audit pristine and
 making the classical dependency visible. -/
 section R0_2
-variable {α : Type u}
+variable {Carrier : Type u}
 
-/-- **R0.2.D1 (`Conv`)** — convergent: the orbit reaches a fixpoint in finitely
+/-- **R0.2.D1 (`IsConvergent`)** — convergent: the orbit reaches a fixpoint in finitely
     many steps (the spec form `∃ n, π^n(x) ∈ Fix(π)`). -/
-def ConvN (π : α → α) (x : α) : Prop := ∃ n, IsFix π (iter π n x)
+def ConvergentInSteps (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ n, IsFixpoint projection (iterate projection n x)
 
-/-- **R0.2.D1 (`Pers`)** — persistent: `Pers(π) := 𝒰 \ Conv(π)`. -/
-def Pers (π : α → α) (x : α) : Prop := ¬ ConvN π x
+/-- **R0.2.D1 (`IsPersistent`)** — persistent: `IsPersistent(projection) := 𝒰 \ IsConvergent(projection)`. -/
+def IsPersistent (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ ConvergentInSteps projection x
 
-/-- The R0.2.D1 fate form agrees with the R0.1 reaches-a-fixpoint form `Conv`. -/
-theorem convN_iff_conv {π : α → α} {x : α} : ConvN π x ↔ Conv π x := by
+/-- The R0.2.D1 fate form agrees with the R0.1 reaches-a-fixpoint form `IsConvergent`. -/
+theorem convergentInSteps_iff_convergent {projection : Carrier → Carrier} {x : Carrier} : ConvergentInSteps projection x ↔ IsConvergent projection x := by
   constructor
-  · rintro ⟨n, hn⟩; exact ⟨iter π n x, hn, n, rfl⟩
+  · rintro ⟨n, hn⟩; exact ⟨iterate projection n x, hn, n, rfl⟩
   · rintro ⟨f, hf, n, hn⟩; exact ⟨n, by rw [hn]; exact hf⟩
 
-/-- `π^k(π x) = π(π^k x)` — projection commutes with iteration (shift). -/
-theorem iter_shift (π : α → α) (k : Nat) (x : α) : iter π k (π x) = π (iter π k x) := by
+/-- `π^k(projection x) = π(π^k x)` — projection commutes with iteration (shift). -/
+theorem iterate_shift (projection : Carrier → Carrier) (k : Nat) (x : Carrier) : iterate projection k (projection x) = projection (iterate projection k x) := by
   induction k with
   | zero => rfl
-  | succ j ih => simp only [iter, ih]
+  | succ j ih => simp only [iterate, ih]
 
-/-- **R0.2.L1 (`Conv-Closed`)** — `Conv(π)` is closed under `π`. -/
-theorem conv_closed {π : α → α} {x : α} (h : ConvN π x) : ConvN π (π x) := by
+/-- **R0.2.L1 (`IsConvergent-Closed`)** — `IsConvergent(projection)` is closed under `projection`. -/
+theorem convergent_closed {projection : Carrier → Carrier} {x : Carrier} (h : ConvergentInSteps projection x) : ConvergentInSteps projection (projection x) := by
   obtain ⟨n, hn⟩ := h
   refine ⟨n, ?_⟩
-  have hA : iter π n (π x) = iter π n x := by rw [iter_shift]; exact hn
-  show π (iter π n (π x)) = iter π n (π x)
+  have hA : iterate projection n (projection x) = iterate projection n x := by rw [iterate_shift]; exact hn
+  show projection (iterate projection n (projection x)) = iterate projection n (projection x)
   rw [hA]; exact hn
 
 /-- **R0.2.T1 (`Aspect-Dich`)** — disjointness (constructive). -/
-theorem aspect_dich_disjoint {π : α → α} {x : α} : ¬ (ConvN π x ∧ Pers π x) :=
+theorem aspect_dichotomy_disjoint {projection : Carrier → Carrier} {x : Carrier} : ¬ (ConvergentInSteps projection x ∧ IsPersistent projection x) :=
   fun h => h.2 h.1
 
-/-- **R0.2.T1 (`Aspect-Dich`)** — exhaustiveness `Conv(π) ∪ Pers(π) = 𝒰`
+/-- **R0.2.T1 (`Aspect-Dich`)** — exhaustiveness `IsConvergent(projection) ∪ IsPersistent(projection) = 𝒰`
     (classical: derived from excluded middle, taken here as the hypothesis `em`). -/
-theorem aspect_dich_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {x : α} :
-    ConvN π x ∨ Pers π x := em (ConvN π x)
+theorem aspect_dichotomy_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {x : Carrier} :
+    ConvergentInSteps projection x ∨ IsPersistent projection x := em (ConvergentInSteps projection x)
 
 /-- **R0.2.T1 (`Aspect-Dich`)** — every `x` is in exactly one aspect. -/
-theorem aspect_dich_exactly_one (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {x : α} :
-    (ConvN π x ∨ Pers π x) ∧ ¬ (ConvN π x ∧ Pers π x) :=
-  ⟨aspect_dich_exhaustive em, aspect_dich_disjoint⟩
+theorem aspect_dichotomy_exactly_one (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {x : Carrier} :
+    (ConvergentInSteps projection x ∨ IsPersistent projection x) ∧ ¬ (ConvergentInSteps projection x ∧ IsPersistent projection x) :=
+  ⟨aspect_dichotomy_exhaustive em, aspect_dichotomy_disjoint⟩
 
 /-- **R0.2.T2 (`Ax-Cov-U`)** — *metatheorem* about axiomatizations (not an
     object-level proposition): a complete theory of Π needs three axiom families
     — convergent / persistent / interface.  Formalizable kernel: every property
-    concerns a `Conv` or `Pers` element (the dichotomy), and `π` is `Conv`-closed
-    (`conv_closed`) so it never crosses `Conv → Pers` — the interface is reachable
+    concerns a `IsConvergent` or `IsPersistent` element (the dichotomy), and `projection` is `IsConvergent`-closed
+    (`convergent_closed`) so it never crosses `IsConvergent → IsPersistent` — the interface is reachable
     only via `→_σ`, forcing the third family.  The necessity-of-three is meta-level
     methodology (documented), realized by R1's PA-* families (`CRPT-Aspects`). -/
-theorem ax_cov_kernel (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
-    ConvN π x ∨ Pers π x := aspect_dich_exhaustive em
+theorem axiom_coverage_kernel (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} (x : Carrier) :
+    ConvergentInSteps projection x ∨ IsPersistent projection x := aspect_dichotomy_exhaustive em
 
 end R0_2
 
 /- **R0.2.R1 (`Asp-PreAx`, Remark)**: the dichotomy is pre-axiomatic — its proofs
    use no projection-system axiom (only `em`).  **R0.2.T3 (`CRPT-Aspects`,
-   Derived)**: the Instance theorem π := ρ_M (Conv = ↓_M, Pers = ∞_M), authored in
+   Derived)**: the Instance theorem projection := ρ_M (IsConvergent = ↓_M, IsPersistent = ∞_M), authored in
    the R1 block as the engine defers it.  Not stubbed. -/
 
 section R0_2_axiom_audit
-#print axioms convN_iff_conv
-#print axioms conv_closed
-#print axioms aspect_dich_disjoint
-#print axioms aspect_dich_exactly_one
-#print axioms ax_cov_kernel
+#print axioms convergentInSteps_iff_convergent
+#print axioms convergent_closed
+#print axioms aspect_dichotomy_disjoint
+#print axioms aspect_dichotomy_exactly_one
+#print axioms axiom_coverage_kernel
 end R0_2_axiom_audit
 
 /-! ## R0.3 — Universal Horizon Predicates
 
-The horizon predicates are defined for `x ∈ Conv(π)` (R0.3.D1).  Two structural facts
+The horizon predicates are defined for `x ∈ IsConvergent(projection)` (R0.3.D1).  Two structural facts
 shape this section:
-  • `H_I^π` is evaluated over the **one-step kernel** `ker_π(x) = {z | π z = π x}`, not the
+  • `H_I^π` is evaluated over the **one-step kernel** `ker_π(x) = {z | projection z = projection x}`, not the
     canonical fiber `L_π(x)` (over `L_π` it would be degenerate — always ⊥);
-  • `H_S^π` is **orbit-invariant** (`hs_orbit_invariant`); only `H_I^π` is
+  • `H_S^π` is **orbit-invariant** (`structuralHorizon_orbit_invariant`); only `H_I^π` is
     orbit-non-invariant. -/
 section R0_3
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- **R0.3.D1 (`H_S^π`)** — structural ramification: `|L_π(x)| > 1`. -/
-def H_S (π : α → α) (x : α) : Prop := ∃ z, InFiber π x z ∧ z ≠ x
+def StructuralHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ z, InFiber projection x z ∧ z ≠ x
 
 /-- **R0.3.D1 (`H_O^π`)** — observable fixpoint horizon. -/
-def H_O (π : α → α) (x : α) : Prop := IsFix π x ∧ H_S π x
+def ObservableFixpointHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x
 
 /-- **R0.3.D1 (`d_π`, relational)** — `n` is the orbit depth of `x`: the least
     `k` with `π^k(x) ∈ Fix(π)`.  (The Nat-valued `d_π`/`d_M` is developed at R1.10.) -/
-def IsDepth (π : α → α) (x : α) (n : Nat) : Prop :=
-  IsFix π (iter π n x) ∧ ∀ m, m < n → ¬ IsFix π (iter π m x)
+def IsOrbitDepth (projection : Carrier → Carrier) (x : Carrier) (n : Nat) : Prop :=
+  IsFixpoint projection (iterate projection n x) ∧ ∀ m, m < n → ¬ IsFixpoint projection (iterate projection m x)
 
-theorem depth_unique {π : α → α} {x : α} {n m : Nat}
-    (hn : IsDepth π x n) (hm : IsDepth π x m) : n = m := by
+theorem orbitDepth_unique {projection : Carrier → Carrier} {x : Carrier} {n m : Nat}
+    (hn : IsOrbitDepth projection x n) (hm : IsOrbitDepth projection x m) : n = m := by
   rcases Nat.lt_trichotomy n m with h | h | h
   · exact absurd hn.1 (hm.2 n h)
   · exact h
   · exact absurd hm.1 (hn.2 m h)
 
-/-- **R0.3.D1 (`ker_π`)** — one-step kernel: same immediate π-image (the rc9-
-    corrected locus for `H_I`, matching the CRPT instance R2.1.D2). -/
-def InKer (π : α → α) (x z : α) : Prop := π z = π x
+/-- **R0.3.D1 (`ker_π`)** — one-step kernel: same immediate projection-image (the rc9-
+    corrected locus for `InvariantHorizon`, matching the CRPT instance R2.1.D2). -/
+def InKernel (projection : Carrier → Carrier) (x z : Carrier) : Prop := projection z = projection x
 
-/-- structural-signature equality: same `H_S` and same depth. -/
-def SameSig (π : α → α) (x z : α) : Prop :=
-  (H_S π x ↔ H_S π z) ∧ ∀ n, IsDepth π x n ↔ IsDepth π z n
+/-- structural-signature equality: same `StructuralHorizon` and same depth. -/
+def SameStructuralSignature (projection : Carrier → Carrier) (x z : Carrier) : Prop :=
+  (StructuralHorizon projection x ↔ StructuralHorizon projection z) ∧ ∀ n, IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n
 
 /-- **R0.3.D1 (`H_I^π`)** — invisible ramification, over the kernel `ker_π(x)`. -/
-def H_I (π : α → α) (x : α) : Prop := H_S π x ∧ ∀ z, InKer π x z → SameSig π z x
+def InvariantHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := StructuralHorizon projection x ∧ ∀ z, InKernel projection x z → SameStructuralSignature projection z x
 
-/-- **R0.3.T1(a) (`Horiz-Ind`)** — `H_S^π(x)` ⟺ some invariant is π-unobservable at x. -/
-theorem horiz_ind_a {π : α → α} {x : α} :
-    H_S π x ↔ ∃ (S : Type u) (I : α → S) (z : α), InFiber π x z ∧ I z ≠ I x :=
-  fiber_compl_b
+/-- **R0.3.T1(a) (`Horiz-Ind`)** — `H_S^π(x)` ⟺ some invariant is projection-unobservable at x. -/
+theorem horizon_indicators_a {projection : Carrier → Carrier} {x : Carrier} :
+    StructuralHorizon projection x ↔ ∃ (S : Type u) (I : Carrier → S) (z : Carrier), InFiber projection x z ∧ I z ≠ I x :=
+  fiber_completeness_b
 
 /-- helper: an orbit and its one-step tail reach the same fixpoints. -/
-theorem reachesFix_pi {π : α → α} {x f : α} : ReachesFix π x f ↔ ReachesFix π (π x) f := by
+theorem reachesFixpoint_projection {projection : Carrier → Carrier} {x f : Carrier} : ReachesFixpoint projection x f ↔ ReachesFixpoint projection (projection x) f := by
   constructor
   · rintro ⟨hf, n, hn⟩
     refine ⟨hf, ?_⟩
     cases n with
-    | zero => exact ⟨0, by simp only [iter] at hn ⊢; rw [hn]; exact hf⟩
-    | succ k => exact ⟨k, by rw [iter_shift]; exact hn⟩
+    | zero => exact ⟨0, by simp only [iterate] at hn ⊢; rw [hn]; exact hf⟩
+    | succ k => exact ⟨k, by rw [iterate_shift]; exact hn⟩
   · rintro ⟨hf, m, hm⟩
-    exact ⟨hf, m + 1, by show π (iter π m x) = f; rw [← iter_shift π m x]; exact hm⟩
+    exact ⟨hf, m + 1, by show projection (iterate projection m x) = f; rw [← iterate_shift projection m x]; exact hm⟩
 
-/-- the fiber is constant along an orbit: `z ≃_π x ⟺ z ≃_π (π x)`. -/
-theorem obsEq_pi {π : α → α} {z x : α} : ObsEq π z x ↔ ObsEq π z (π x) := by
+/-- the fiber is constant along an orbit: `z ≃_π x ⟺ z ≃_π (projection x)`. -/
+theorem observableEquivalence_projection {projection : Carrier → Carrier} {z x : Carrier} : ObservableEquivalence projection z x ↔ ObservableEquivalence projection z (projection x) := by
   constructor
-  · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFix_pi.mp hx⟩
-  · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFix_pi.mpr hx⟩
+  · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFixpoint_projection.mp hx⟩
+  · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFixpoint_projection.mpr hx⟩
 
-/-- **R0.3.T3(a) (`H-Orbit-NonInv`)** — `H_S^π` is **orbit-invariant**: for `x ∈ Conv(π)`,
-    `H_S^π(x) ⟺ H_S^π(π x)` (the proof shows `L_π(π x) = L_π(x)`); only `H_I^π` is
+/-- **R0.3.T3(a) (`H-Orbit-NonInv`)** — `H_S^π` is **orbit-invariant**: for `x ∈ IsConvergent(projection)`,
+    `H_S^π(x) ⟺ H_S^π(projection x)` (the proof shows `L_π(projection x) = L_π(x)`); only `H_I^π` is
     orbit-non-invariant (R0.3.T3(b)). -/
-theorem hs_orbit_invariant (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {x : α}
-    (hx : Conv π x) : H_S π x ↔ H_S π (π x) := by
-  have hxpi : InFiber π (π x) x := by
-    obtain ⟨f, hf⟩ := hx; exact ⟨f, hf, reachesFix_pi.mp hf⟩
+theorem structuralHorizon_orbit_invariant (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {x : Carrier}
+    (hx : IsConvergent projection x) : StructuralHorizon projection x ↔ StructuralHorizon projection (projection x) := by
+  have hxpi : InFiber projection (projection x) x := by
+    obtain ⟨f, hf⟩ := hx; exact ⟨f, hf, reachesFixpoint_projection.mp hf⟩
   constructor
   · rintro ⟨z, hz, hzx⟩
-    have hz' : InFiber π (π x) z := obsEq_pi.mp hz
-    rcases em (z = π x) with hzpi | hzpi
+    have hz' : InFiber projection (projection x) z := observableEquivalence_projection.mp hz
+    rcases em (z = projection x) with hzpi | hzpi
     · exact ⟨x, hxpi, fun hxeq => hzx (hzpi.trans hxeq.symm)⟩
     · exact ⟨z, hz', hzpi⟩
   · rintro ⟨z, hz, hzpix⟩
-    have hz' : InFiber π x z := obsEq_pi.mpr hz
+    have hz' : InFiber projection x z := observableEquivalence_projection.mpr hz
     rcases em (z = x) with hzx | hzx
-    · exact ⟨π x, obsEq_symm hxpi, fun hpixeq => hzpix (hzx.trans hpixeq.symm)⟩
+    · exact ⟨projection x, observableEquivalence_symm hxpi, fun hpixeq => hzpix (hzx.trans hpixeq.symm)⟩
     · exact ⟨z, hz', hzx⟩
 
 /-- **R0.3.T3(c) (`H-Orbit-NonInv`)** — `d_π` is strictly orbit-monotone:
-    `d_π(π x) = d_π(x) − 1`, i.e. `IsDepth π x (n+1) → IsDepth π (π x) n`. -/
-theorem depth_step {π : α → α} {x : α} {n : Nat} (h : IsDepth π x (n + 1)) :
-    IsDepth π (π x) n := by
+    `d_π(projection x) = d_π(x) − 1`, i.e. `IsOrbitDepth projection x (n+1) → IsOrbitDepth projection (projection x) n`. -/
+theorem orbitDepth_step {projection : Carrier → Carrier} {x : Carrier} {n : Nat} (h : IsOrbitDepth projection x (n + 1)) :
+    IsOrbitDepth projection (projection x) n := by
   obtain ⟨hf, hl⟩ := h
-  refine ⟨by rw [iter_shift]; exact hf, ?_⟩
+  refine ⟨by rw [iterate_shift]; exact hf, ?_⟩
   intro m hm hcon
-  rw [iter_shift] at hcon
+  rw [iterate_shift] at hcon
   exact hl (m + 1) (Nat.succ_lt_succ hm) hcon
 
-/-- `SameSig` is an equivalence relation (a conjunction of `Iff`s). -/
-theorem sameSig_symm {π : α → α} {x z : α} (h : SameSig π x z) : SameSig π z x :=
+/-- `SameStructuralSignature` is an equivalence relation (a conjunction of `Iff`s). -/
+theorem sameStructuralSignature_symm {projection : Carrier → Carrier} {x z : Carrier} (h : SameStructuralSignature projection x z) : SameStructuralSignature projection z x :=
   ⟨h.1.symm, fun n => (h.2 n).symm⟩
-theorem sameSig_trans {π : α → α} {x y z : α}
-    (h₁ : SameSig π x y) (h₂ : SameSig π y z) : SameSig π x z :=
+theorem sameStructuralSignature_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (h₁ : SameStructuralSignature projection x y) (h₂ : SameStructuralSignature projection y z) : SameStructuralSignature projection x z :=
   ⟨h₁.1.trans h₂.1, fun n => (h₁.2 n).trans (h₂.2 n)⟩
 
-/-- **R0.3.T2 (`H_I-WD-U`)** — `H_I^π` is well-defined: **constant on each kernel**
+/-- **R0.3.T2 (`InvariantHorizon-WD-U`)** — `H_I^π` is well-defined: **constant on each kernel**
     (its value is independent of the representative).  Provable without EM because
-    `SameSig` is an equivalence relation. -/
-theorem hi_wd {π : α → α} {x z : α} (hxz : InKer π x z) : H_I π x ↔ H_I π z := by
-  have kzx : ∀ w, InKer π z w → InKer π x w := fun w h => h.trans hxz
-  have kxz : ∀ w, InKer π x w → InKer π z w := fun w h => h.trans hxz.symm
+    `SameStructuralSignature` is an equivalence relation. -/
+theorem invariantHorizon_well_defined {projection : Carrier → Carrier} {x z : Carrier} (hxz : InKernel projection x z) : InvariantHorizon projection x ↔ InvariantHorizon projection z := by
+  have kzx : ∀ w, InKernel projection z w → InKernel projection x w := fun w h => h.trans hxz
+  have kxz : ∀ w, InKernel projection x w → InKernel projection z w := fun w h => h.trans hxz.symm
   constructor
   · rintro ⟨hsx, hall⟩
     exact ⟨(hall z hxz).1.mpr hsx,
-      fun w hw => sameSig_trans (hall w (kzx w hw)) (sameSig_symm (hall z hxz))⟩
+      fun w hw => sameStructuralSignature_trans (hall w (kzx w hw)) (sameStructuralSignature_symm (hall z hxz))⟩
   · rintro ⟨hsz, hall⟩
-    have hzx : InKer π z x := hxz.symm
+    have hzx : InKernel projection z x := hxz.symm
     exact ⟨(hall x hzx).1.mpr hsz,
-      fun w hw => sameSig_trans (hall w (kxz w hw)) (sameSig_symm (hall x hzx))⟩
+      fun w hw => sameStructuralSignature_trans (hall w (kxz w hw)) (sameStructuralSignature_symm (hall x hzx))⟩
 
 end R0_3
 
 /- R0.3.R1 (`BdyLayer-HO`, remark): H_∂^π(x) := d_π(x)=1, distinct from H_O^π.
-   R0.3.T1(b)(c)(d): definitional unfoldings of H_O / H_I.
-   R0.3.T2 (`H_I-WD-U`): H_I well-defined (constant on kernels) — next increment.
+   R0.3.T1(b)(c)(d): definitional unfoldings of ObservableFixpointHorizon / InvariantHorizon.
+   R0.3.T2 (`InvariantHorizon-WD-U`): InvariantHorizon well-defined (constant on kernels) — next increment.
    R0.3.T3(b): H_I^π orbit-non-invariant — the concrete spec counterexample
      ({a,b,c,f}, a,b↦c↦f) — next increment.
-   R0.3.T4 (`H_I-SOL`): metatheorem (FOL/SOL expressiveness) — kernel + doc, with R0.7.
-   R0.3.T5 (`CRPT-Horiz`): the π:=ρ_M instance bridge — authored in the R2 block.
+   R0.3.T4 (`InvariantHorizon-SOL`): metatheorem (FOL/SOL expressiveness) — kernel + doc, with R0.7.
+   R0.3.T5 (`CRPT-Horiz`): the projection:=ρ_M instance bridge — authored in the R2 block.
    None stubbed. -/
 
 section R0_3_axiom_audit
-#print axioms depth_unique
-#print axioms horiz_ind_a
-#print axioms reachesFix_pi
-#print axioms hs_orbit_invariant
-#print axioms depth_step
-#print axioms hi_wd
+#print axioms orbitDepth_unique
+#print axioms horizon_indicators_a
+#print axioms reachesFixpoint_projection
+#print axioms structuralHorizon_orbit_invariant
+#print axioms orbitDepth_step
+#print axioms invariantHorizon_well_defined
 end R0_3_axiom_audit
 
 /-! ## R0.3.T3(b) — Concrete `H_I^π` orbit-non-invariance counterexample
 
 The spec's `H-Orbit-NonInv` (R0.3.T3) gives the explicit witness `{a,b,c,f}` with
 `a,b ↦ c ↦ f` (`f` fixed): `H_I^π(a) = ⊤` (its kernel `{a,b}` is depth-uniform, both
-depth 2) but `H_I^π(π a) = H_I^π(c) = ⊥` (kernel `{c,f}` mixes depths 1 and 0).  This
-is the dual to `hs_orbit_invariant` (R0.3.T3(a)): `H_S^π` is orbit-invariant, `H_I^π`
+depth 2) but `H_I^π(projection a) = H_I^π(c) = ⊥` (kernel `{c,f}` mixes depths 1 and 0).  This
+is the dual to `structuralHorizon_orbit_invariant` (R0.3.T3(a)): `H_S^π` is orbit-invariant, `H_I^π`
 is not. -/
 section R0_3b
 
@@ -419,117 +419,117 @@ namespace Pt4
 def proj : Pt4 → Pt4
   | a => c | b => c | c => f | f => f
 
-theorem rf_a : ReachesFix proj a f := ⟨by unfold IsFix; decide, 2, by decide⟩
-theorem rf_b : ReachesFix proj b f := ⟨by unfold IsFix; decide, 2, by decide⟩
-theorem rf_c : ReachesFix proj c f := ⟨by unfold IsFix; decide, 1, by decide⟩
-theorem rf_f : ReachesFix proj f f := ⟨by unfold IsFix; decide, 0, by decide⟩
+theorem reachesFixpoint_a : ReachesFixpoint proj a f := ⟨by unfold IsFixpoint; decide, 2, by decide⟩
+theorem reachesFixpoint_b : ReachesFixpoint proj b f := ⟨by unfold IsFixpoint; decide, 2, by decide⟩
+theorem reachesFixpoint_c : ReachesFixpoint proj c f := ⟨by unfold IsFixpoint; decide, 1, by decide⟩
+theorem reachesFixpoint_f : ReachesFixpoint proj f f := ⟨by unfold IsFixpoint; decide, 0, by decide⟩
 
-theorem hs_a : H_S proj a := ⟨b, ⟨f, rf_b, rf_a⟩, by decide⟩
-theorem hs_b : H_S proj b := ⟨a, ⟨f, rf_a, rf_b⟩, by decide⟩
-theorem hs_c : H_S proj c := ⟨a, ⟨f, rf_a, rf_c⟩, by decide⟩
+theorem structuralHorizon_a : StructuralHorizon proj a := ⟨b, ⟨f, reachesFixpoint_b, reachesFixpoint_a⟩, by decide⟩
+theorem structuralHorizon_b : StructuralHorizon proj b := ⟨a, ⟨f, reachesFixpoint_a, reachesFixpoint_b⟩, by decide⟩
+theorem structuralHorizon_c : StructuralHorizon proj c := ⟨a, ⟨f, reachesFixpoint_a, reachesFixpoint_c⟩, by decide⟩
 
-theorem dep_a : IsDepth proj a 2 := by
-  refine ⟨by unfold IsFix; decide, ?_⟩
+theorem depth_a : IsOrbitDepth proj a 2 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
   intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
   rcases h2 with h | h
-  · subst h; unfold IsFix; decide
-  · subst h; unfold IsFix; decide
-theorem dep_b : IsDepth proj b 2 := by
-  refine ⟨by unfold IsFix; decide, ?_⟩
+  · subst h; unfold IsFixpoint; decide
+  · subst h; unfold IsFixpoint; decide
+theorem depth_b : IsOrbitDepth proj b 2 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
   intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
   rcases h2 with h | h
-  · subst h; unfold IsFix; decide
-  · subst h; unfold IsFix; decide
-theorem dep_f0 : IsDepth proj f 0 :=
-  ⟨by unfold IsFix; decide, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
+  · subst h; unfold IsFixpoint; decide
+  · subst h; unfold IsFixpoint; decide
+theorem depth_f0 : IsOrbitDepth proj f 0 :=
+  ⟨by unfold IsFixpoint; decide, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
 
-theorem dep_a_iff (n : Nat) : IsDepth proj a n ↔ n = 2 :=
-  ⟨fun h => depth_unique h dep_a, fun h => h ▸ dep_a⟩
-theorem dep_b_iff (n : Nat) : IsDepth proj b n ↔ n = 2 :=
-  ⟨fun h => depth_unique h dep_b, fun h => h ▸ dep_b⟩
+theorem depth_a_iff (n : Nat) : IsOrbitDepth proj a n ↔ n = 2 :=
+  ⟨fun h => orbitDepth_unique h depth_a, fun h => h ▸ depth_a⟩
+theorem depth_b_iff (n : Nat) : IsOrbitDepth proj b n ↔ n = 2 :=
+  ⟨fun h => orbitDepth_unique h depth_b, fun h => h ▸ depth_b⟩
 
-theorem ss_aa : SameSig proj a a := ⟨Iff.rfl, fun _ => Iff.rfl⟩
-theorem ss_ba : SameSig proj b a :=
-  ⟨⟨fun _ => hs_a, fun _ => hs_b⟩, fun n => (dep_b_iff n).trans (dep_a_iff n).symm⟩
+theorem sameStructuralSignature_aa : SameStructuralSignature proj a a := ⟨Iff.rfl, fun _ => Iff.rfl⟩
+theorem sameStructuralSignature_ba : SameStructuralSignature proj b a :=
+  ⟨⟨fun _ => structuralHorizon_a, fun _ => structuralHorizon_b⟩, fun n => (depth_b_iff n).trans (depth_a_iff n).symm⟩
 
 /-- `H_I^π(a) = ⊤`: the one-step kernel of `a` is `{a,b}`, depth-uniform (both depth 2). -/
-theorem hi_a : H_I proj a := by
-  refine ⟨hs_a, ?_⟩
+theorem invariantHorizon_a : InvariantHorizon proj a := by
+  refine ⟨structuralHorizon_a, ?_⟩
   intro z hz
   cases z with
-  | a => exact ss_aa
-  | b => exact ss_ba
-  | c => exact absurd hz (by unfold InKer; decide)
-  | f => exact absurd hz (by unfold InKer; decide)
+  | a => exact sameStructuralSignature_aa
+  | b => exact sameStructuralSignature_ba
+  | c => exact absurd hz (by unfold InKernel; decide)
+  | f => exact absurd hz (by unfold InKernel; decide)
 
-theorem not_dep_c0 : ¬ IsDepth proj c 0 :=
-  fun h => (by unfold IsFix; decide : ¬ IsFix proj c) h.1
-theorem not_ss_fc : ¬ SameSig proj f c := fun h => not_dep_c0 ((h.2 0).mp dep_f0)
+theorem not_depth_c0 : ¬ IsOrbitDepth proj c 0 :=
+  fun h => (by unfold IsFixpoint; decide : ¬ IsFixpoint proj c) h.1
+theorem not_sameStructuralSignature_fc : ¬ SameStructuralSignature proj f c := fun h => not_depth_c0 ((h.2 0).mp depth_f0)
 
 /-- `H_I^π(c) = ⊥`: the kernel of `c` is `{c,f}`, NOT depth-uniform (depths 1 and 0),
     so `f ∈ ker_π(c)` breaks signature-uniformity. -/
-theorem not_hi_c : ¬ H_I proj c := fun h => not_ss_fc (h.2 f (by unfold InKer; decide))
+theorem not_invariantHorizon_c : ¬ InvariantHorizon proj c := fun h => not_sameStructuralSignature_fc (h.2 f (by unfold InKernel; decide))
 
 /-- **R0.3.T3(b) (`H-Orbit-NonInv`)** — `H_I^π` is NOT orbit-invariant:
-    `H_I^π(a) = ⊤` while `H_I^π(π a) = H_I^π(c) = ⊥`. -/
-theorem hi_orbit_noninvariant : H_I proj a ∧ ¬ H_I proj (proj a) := by
-  refine ⟨hi_a, ?_⟩; show ¬ H_I proj c; exact not_hi_c
+    `H_I^π(a) = ⊤` while `H_I^π(projection a) = H_I^π(c) = ⊥`. -/
+theorem invariantHorizon_orbit_noninvariant : InvariantHorizon proj a ∧ ¬ InvariantHorizon proj (proj a) := by
+  refine ⟨invariantHorizon_a, ?_⟩; show ¬ InvariantHorizon proj c; exact not_invariantHorizon_c
 
 end Pt4
 end R0_3b
 
 /-! ## R0.4 — Universal Boolean Stratification
 
-The three classification predicates `Q1 = Fix`, `Q2 = H_S`, `Q3 = H_I` (R0.4.D1)
-stratify `Conv(π)` into six logical classes; exactly five are inhabitable, Class F
-(`Fix ∧ H_S ∧ H_I`) being provably empty (R0.4.T1 / the `F=∅` clause, instance R2.2.T2).
+The three classification predicates `Q1 = Fix`, `Q2 = StructuralHorizon`, `Q3 = InvariantHorizon` (R0.4.D1)
+stratify `IsConvergent(projection)` into six logical classes; exactly five are inhabitable, Class F
+(`Fix ∧ StructuralHorizon ∧ InvariantHorizon`) being provably empty (R0.4.T1 / the `F=∅` clause, instance R2.2.T2).
 
-Class F (`Fix ∧ H_S ∧ H_I`) is empty in every projection system, unconditionally: `H_I^π`
+Class F (`Fix ∧ StructuralHorizon ∧ InvariantHorizon`) is empty in every projection system, unconditionally: `H_I^π`
 is evaluated over the one-step kernel `ker_π(f)`, a fixpoint sits at depth 0 while any
 preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature is never
 uniform — no idempotence/C1 needed.  `classF_empty` below is that kernel/depth proof; it is
 the universal form of the instance-level `F=∅` (R2.2.T2). -/
 section R0_4
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- A fixpoint has a **non-fixpoint one-step preimage** whenever it sits in a non-trivial
     fiber.  Built by induction on the orbit length (no least-element extraction needed):
     the predecessor of `f` on the orbit of a fiber-sibling `z ≠ f` is a non-fixpoint
     mapping to `f`.  This is the kernel/depth engine of `classF_empty`. -/
-theorem fix_has_nonfix_pre {π : α → α} (em : ∀ P : Prop, P ∨ ¬ P) {z f : α}
-    (_hf : IsFix π f) : ∀ n, iter π n z = f → z ≠ f → ∃ w, π w = f ∧ ¬ IsFix π w := by
+theorem fixpoint_has_nonfixpoint_preimage {projection : Carrier → Carrier} (em : ∀ P : Prop, P ∨ ¬ P) {z f : Carrier}
+    (_hf : IsFixpoint projection f) : ∀ n, iterate projection n z = f → z ≠ f → ∃ w, projection w = f ∧ ¬ IsFixpoint projection w := by
   intro n
   induction n with
-  | zero => intro hz hzf; simp only [iter] at hz; exact absurd hz hzf
+  | zero => intro hz hzf; simp only [iterate] at hz; exact absurd hz hzf
   | succ k ih =>
     intro hz hzf
-    simp only [iter] at hz
-    rcases em (IsFix π (iter π k z)) with hfix | hnfix
-    · have h : π (iter π k z) = iter π k z := hfix
+    simp only [iterate] at hz
+    rcases em (IsFixpoint projection (iterate projection k z)) with hfix | hnfix
+    · have h : projection (iterate projection k z) = iterate projection k z := hfix
       rw [hz] at h
       exact ih h.symm hzf
-    · exact ⟨iter π k z, hz, hnfix⟩
+    · exact ⟨iterate projection k z, hz, hnfix⟩
 
 /-- **R0.4.D1 (`Q1`,`Q2`,`Q3`)** — the six classes as Boolean combinations. -/
-def ClassA (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ ¬ H_S π x
-def ClassB (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ H_S π x ∧ ¬ H_I π x
-def ClassC (π : α → α) (x : α) : Prop := ¬ IsFix π x ∧ H_S π x ∧ H_I π x
-def ClassD (π : α → α) (x : α) : Prop := IsFix π x ∧ ¬ H_S π x
-def ClassE (π : α → α) (x : α) : Prop := IsFix π x ∧ H_S π x ∧ ¬ H_I π x
-def ClassF (π : α → α) (x : α) : Prop := IsFix π x ∧ H_S π x ∧ H_I π x
+def ClassA (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ ¬ StructuralHorizon projection x
+def ClassB (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ StructuralHorizon projection x ∧ ¬ InvariantHorizon projection x
+def ClassC (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ StructuralHorizon projection x ∧ InvariantHorizon projection x
+def ClassD (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ ¬ StructuralHorizon projection x
+def ClassE (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x ∧ ¬ InvariantHorizon projection x
+def ClassF (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x ∧ InvariantHorizon projection x
 
 /-- **R0.4.T1 (`Bool-Strat`)** — exhaustiveness: every element lands in one of the six
     classes.  (Classical: needs `em` to decide the three predicates.) -/
-theorem bool_strat_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
-    ClassA π x ∨ ClassB π x ∨ ClassC π x ∨ ClassD π x ∨ ClassE π x ∨ ClassF π x := by
-  rcases em (IsFix π x) with hf | hf
-  · rcases em (H_S π x) with hs | hs
-    · rcases em (H_I π x) with hi | hi
+theorem boolean_stratification_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} (x : Carrier) :
+    ClassA projection x ∨ ClassB projection x ∨ ClassC projection x ∨ ClassD projection x ∨ ClassE projection x ∨ ClassF projection x := by
+  rcases em (IsFixpoint projection x) with hf | hf
+  · rcases em (StructuralHorizon projection x) with hs | hs
+    · rcases em (InvariantHorizon projection x) with hi | hi
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf, hs, hi⟩))))
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))))
     · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs⟩)))
-  · rcases em (H_S π x) with hs | hs
-    · rcases em (H_I π x) with hi | hi
+  · rcases em (StructuralHorizon projection x) with hs | hs
+    · rcases em (InvariantHorizon projection x) with hi | hi
       · exact Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))
       · exact Or.inr (Or.inl ⟨hf, hs, hi⟩)
     · exact Or.inl ⟨hf, hs⟩
@@ -538,30 +538,30 @@ theorem bool_strat_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (
     projection system: a fixpoint `f` has depth 0, but `H_S^π(f)` supplies a non-fixpoint
     `w ∈ ker_π(f)` of depth 1, so `H_I^π(f)` (kernel signature-uniformity) is false.
     Kernel/depth proof — no idempotence/C1 hypothesis. -/
-theorem classF_empty (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {f : α} :
-    ¬ ClassF π f := by
+theorem classF_empty (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {f : Carrier} :
+    ¬ ClassF projection f := by
   rintro ⟨hf, _hs, hi⟩
   obtain ⟨z, hz, hzf⟩ := hi.1
   obtain ⟨g, hzg, hfg⟩ := hz
   have hgf : g = f := reaches_unique hfg ⟨hf, 0, rfl⟩
   obtain ⟨_, n, hn⟩ := hzg
   rw [hgf] at hn
-  obtain ⟨w, hpw, hwnf⟩ := fix_has_nonfix_pre em hf n hn hzf
-  have hker : InKer π f w := by show π w = π f; rw [hpw, hf]
-  have hss : SameSig π w f := hi.2 w hker
-  have hiw : iter π 1 w = f := by simp only [iter]; exact hpw
-  have hdw : IsDepth π w 1 := by
+  obtain ⟨w, hpw, hwnf⟩ := fixpoint_has_nonfixpoint_preimage em hf n hn hzf
+  have hker : InKernel projection f w := by show projection w = projection f; rw [hpw, hf]
+  have hss : SameStructuralSignature projection w f := hi.2 w hker
+  have hiw : iterate projection 1 w = f := by simp only [iterate]; exact hpw
+  have hdw : IsOrbitDepth projection w 1 := by
     refine ⟨by rw [hiw]; exact hf, ?_⟩
     intro m hm; have : m = 0 := by omega
-    subst this; simp only [iter]; exact hwnf
-  have hdf : IsDepth π f 0 :=
+    subst this; simp only [iterate]; exact hwnf
+  have hdf : IsOrbitDepth projection f 0 :=
     ⟨hf, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
-  exact absurd (depth_unique hdf ((hss.2 1).mp hdw)) (by decide)
+  exact absurd (orbitDepth_unique hdf ((hss.2 1).mp hdw)) (by decide)
 
 /-- **R0.4.T1 (`Bool-Strat`)** — only the five non-empty classes A–E remain. -/
-theorem five_classes (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
-    ClassA π x ∨ ClassB π x ∨ ClassC π x ∨ ClassD π x ∨ ClassE π x := by
-  rcases bool_strat_exhaustive em x with h | h | h | h | h | h
+theorem five_classes (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} (x : Carrier) :
+    ClassA projection x ∨ ClassB projection x ∨ ClassC projection x ∨ ClassD projection x ∨ ClassE projection x := by
+  rcases boolean_stratification_exhaustive em x with h | h | h | h | h | h
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr (Or.inl h))
@@ -570,29 +570,29 @@ theorem five_classes (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} (x : α) :
   · exact absurd h (classF_empty em)
 
 /-- **R0.4.T1 (`Bool-Strat`)** — pairwise disjointness.  Each pair of distinct classes
-    disagrees on a definite coordinate (`IsFix`, `H_S`, or `H_I`); representative clashes
+    disagrees on a definite coordinate (`IsFixpoint`, `StructuralHorizon`, or `InvariantHorizon`); representative clashes
     on all three coordinates are shown — every other pair is the identical pattern. -/
-theorem disjoint_AD {π : α → α} {x : α} : ¬ (ClassA π x ∧ ClassD π x) :=
-  fun ⟨hA, hD⟩ => hA.1 hD.1            -- IsFix coordinate
-theorem disjoint_AB {π : α → α} {x : α} : ¬ (ClassA π x ∧ ClassB π x) :=
-  fun ⟨hA, hB⟩ => hA.2 hB.2.1          -- H_S coordinate
-theorem disjoint_BC {π : α → α} {x : α} : ¬ (ClassB π x ∧ ClassC π x) :=
-  fun ⟨hB, hC⟩ => hB.2.2 hC.2.2        -- H_I coordinate
-theorem disjoint_EF {π : α → α} {x : α} : ¬ (ClassE π x ∧ ClassF π x) :=
-  fun ⟨hE, hF⟩ => hE.2.2 hF.2.2        -- H_I coordinate (fixpoint side)
+theorem disjoint_AD {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassA projection x ∧ ClassD projection x) :=
+  fun ⟨hA, hD⟩ => hA.1 hD.1            -- IsFixpoint coordinate
+theorem disjoint_AB {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassA projection x ∧ ClassB projection x) :=
+  fun ⟨hA, hB⟩ => hA.2 hB.2.1          -- StructuralHorizon coordinate
+theorem disjoint_BC {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassB projection x ∧ ClassC projection x) :=
+  fun ⟨hB, hC⟩ => hB.2.2 hC.2.2        -- InvariantHorizon coordinate
+theorem disjoint_EF {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassE projection x ∧ ClassF projection x) :=
+  fun ⟨hE, hF⟩ => hE.2.2 hF.2.2        -- InvariantHorizon coordinate (fixpoint side)
 
 end R0_4
 
 /- R0.4.T2 (`Six-Uniq`): minimality — each of the five classes has a witness instance, so
    no coarser scheme separates all structural roles.  A metatheorem about *distinct*
    instances (cf. the engine's witness catalogue); the inhabitation witnesses are authored
-   alongside the concrete instances.  R0.4.T3 (`CRPT-Class`): the π:=ρ_M instance bridge to
+   alongside the concrete instances.  R0.4.T3 (`CRPT-Class`): the projection:=ρ_M instance bridge to
    the R2.2 six-class partition — authored in the R2 block.  Neither stubbed. -/
 
 section R0_4_axiom_audit
-#print axioms Pt4.hi_orbit_noninvariant
-#print axioms fix_has_nonfix_pre
-#print axioms bool_strat_exhaustive
+#print axioms Pt4.invariantHorizon_orbit_noninvariant
+#print axioms fixpoint_has_nonfixpoint_preimage
+#print axioms boolean_stratification_exhaustive
 #print axioms classF_empty
 #print axioms five_classes
 #print axioms disjoint_BC
@@ -603,7 +603,7 @@ end R0_4_axiom_audit
 **R0.5.D1 (`TowerReify`)** — the tower reification Reify(Π) on the free monoid of non-empty
 words over the fiber representatives `A = 𝒰/≃_π`, with the **left-strip** projection π'
 (drop the first atom; single atoms are fixpoints).  We model the words by `NEList A` and π'
-by `strip`.  The construction instantiates the R0.1 framework at π := `strip`: the fixpoints
+by `strip`.  The construction instantiates the R0.1 framework at projection := `strip`: the fixpoints
 are exactly the atoms, every word converges, and the orbit depth is `|w| − 1` (`depth`).
 **R0.5.T2 (`Reify-Quot-Inv`)** — the abstraction quotient is invariant: `≃_strip` is the
 kernel of `last`, which is a bijection onto `A`.  **R0.5.T1(a) (`Inf-Dual-U`)** — vertical
@@ -612,69 +612,69 @@ depth is unbounded: words of every depth exist.  (R0.5.T1(b) is the persistence�
 tower/instance bridges to R6.9 — developed there.) -/
 section R0_5
 universe v
-variable {A : Type v}
+variable {Atom : Type v}
 
-/-- **R0.5.D1 (`TowerReify`)** — non-empty words over the fiber representatives `A`. -/
-inductive NEList (A : Type v) where
-  | one  : A → NEList A
-  | cons : A → NEList A → NEList A
+/-- **R0.5.D1 (`TowerReify`)** — non-empty words over the fiber representatives `Atom`. -/
+inductive NEList (Atom : Type v) where
+  | one  : Atom → NEList Atom
+  | cons : Atom → NEList Atom → NEList Atom
 
 namespace NEList
 
 /-- the last atom — the canonical-form atom reached by left-strip. -/
-def last : NEList A → A
+def last : NEList Atom → Atom
   | one a    => a
   | cons _ w => last w
 
 /-- word length. -/
-def len : NEList A → Nat
+def len : NEList Atom → Nat
   | one _    => 1
   | cons _ w => len w + 1
 
 /-- **R0.5.D1** — the left-strip projection π': drop the first atom; atoms are fixpoints. -/
-def strip : NEList A → NEList A
+def strip : NEList Atom → NEList Atom
   | one a    => one a
   | cons _ w => w
 
 /-- orbit depth `d_{π'}(w) = |w| − 1`. -/
-def depth : NEList A → Nat
+def depth : NEList Atom → Nat
   | one _    => 0
   | cons _ w => depth w + 1
 
 /-- `len` strictly grows under `cons`, so no word equals its own extension. -/
-theorem ne_cons_self (a : A) (w : NEList A) : ¬ (w = cons a w) := by
+theorem ne_cons_self (a : Atom) (w : NEList Atom) : ¬ (w = cons a w) := by
   intro h; have h2 := congrArg len h; simp only [len] at h2; omega
 
 /-- atoms are π'-fixpoints. -/
-theorem isFix_one (a : A) : IsFix strip (one a) := rfl
+theorem isFixpoint_one (a : Atom) : IsFixpoint strip (one a) := rfl
 
-/-- `iter strip (n+1) x = iter strip n (strip x)` — peel one atom (via the shift law). -/
-theorem iter_succ_strip (n : Nat) (x : NEList A) :
-    iter strip (n+1) x = iter strip n (strip x) := (iter_shift strip n x).symm
+/-- `iterate strip (n+1) x = iterate strip n (strip x)` — peel one atom (via the shift law). -/
+theorem iterate_succ_strip (n : Nat) (x : NEList Atom) :
+    iterate strip (n+1) x = iterate strip n (strip x) := (iterate_shift strip n x).symm
 
 /-- one left-strip on a `cons`. -/
-theorem iter_strip_cons (n : Nat) (a : A) (w : NEList A) :
-    iter strip (n+1) (cons a w) = iter strip n w := iter_succ_strip n (cons a w)
+theorem iterate_strip_cons (n : Nat) (a : Atom) (w : NEList Atom) :
+    iterate strip (n+1) (cons a w) = iterate strip n w := iterate_succ_strip n (cons a w)
 
 /-- the orbit reaches the singleton of the last atom in exactly `depth w` steps. -/
-theorem reaches_last : ∀ w : NEList A, iter strip (depth w) w = one (last w)
+theorem reaches_last : ∀ w : NEList Atom, iterate strip (depth w) w = one (last w)
   | one _    => rfl
   | cons a w => by
-      calc iter strip (depth (cons a w)) (cons a w)
-          = iter strip (depth w) w := iter_strip_cons (depth w) a w
+      calc iterate strip (depth (cons a w)) (cons a w)
+          = iterate strip (depth w) w := iterate_strip_cons (depth w) a w
         _ = one (last w)           := reaches_last w
         _ = one (last (cons a w))  := rfl
 
 /-- **R0.5.D1** — `one (last w)` is the canonical form of `w` (a `strip`-fixpoint reached). -/
-theorem strip_reaches (w : NEList A) : ReachesFix strip w (one (last w)) :=
+theorem strip_reaches (w : NEList Atom) : ReachesFixpoint strip w (one (last w)) :=
   ⟨rfl, depth w, reaches_last w⟩
 
 /-- every word converges (the reified instance is pure-WF). -/
-theorem strip_conv (w : NEList A) : Conv strip w := ⟨one (last w), strip_reaches w⟩
+theorem strip_convergent (w : NEList Atom) : IsConvergent strip w := ⟨one (last w), strip_reaches w⟩
 
 /-- no iterate before `depth w` is a fixpoint (minimality of the depth). -/
-theorem not_fix_lt_depth :
-    ∀ (w : NEList A) (m : Nat), m < depth w → ¬ IsFix strip (iter strip m w)
+theorem not_fixpoint_lt_depth :
+    ∀ (w : NEList Atom) (m : Nat), m < depth w → ¬ IsFixpoint strip (iterate strip m w)
   | one _,    m, hm => absurd hm (Nat.not_lt_zero m)
   | cons a w, m, hm => by
       cases m with
@@ -682,17 +682,17 @@ theorem not_fix_lt_depth :
       | succ k    =>
           have hm' : k + 1 < depth w + 1 := hm
           have hk : k < depth w := by omega
-          rw [iter_strip_cons]; exact not_fix_lt_depth w k hk
+          rw [iterate_strip_cons]; exact not_fixpoint_lt_depth w k hk
 
 /-- **R0.5.D1** — `d_{π'}(w) = depth w` (= `|w| − 1`): the orbit depth is the word length minus one. -/
-theorem strip_depth (w : NEList A) : IsDepth strip w (depth w) :=
-  ⟨by rw [reaches_last w]; exact isFix_one (last w), fun m hm => not_fix_lt_depth w m hm⟩
+theorem strip_depth (w : NEList Atom) : IsOrbitDepth strip w (depth w) :=
+  ⟨by rw [reaches_last w]; exact isFixpoint_one (last w), fun m hm => not_fixpoint_lt_depth w m hm⟩
 
 /-- **R0.5.T2 (`Reify-Quot-Inv`)** — `≃_strip` is exactly the kernel of `last`:
     two words are observably equivalent iff they share their last atom.  Since
-    `last (one a) = a`, `last` is a surjection onto `A` whose kernel is `≃_strip`,
-    so the abstraction quotient `𝒰'/≃_{π'} ≅ A = 𝒰/≃_π` is invariant under reification. -/
-theorem obsEq_iff_last (w w' : NEList A) : ObsEq strip w w' ↔ last w = last w' := by
+    `last (one a) = a`, `last` is a surjection onto `Atom` whose kernel is `≃_strip`,
+    so the abstraction quotient `𝒰'/≃_{π'} ≅ Atom = 𝒰/≃_π` is invariant under reification. -/
+theorem observableEquivalence_iff_last (w w' : NEList Atom) : ObservableEquivalence strip w w' ↔ last w = last w' := by
   constructor
   · rintro ⟨f, hw, hw'⟩
     have e1 : f = one (last w)  := reaches_unique hw  (strip_reaches w)
@@ -702,21 +702,21 @@ theorem obsEq_iff_last (w w' : NEList A) : ObsEq strip w w' ↔ last w = last w'
   · intro h
     exact ⟨one (last w), strip_reaches w, h.symm ▸ strip_reaches w'⟩
 
-/-- `last` is a section's retraction: `last (one a) = a` (so `last` is onto `A`). -/
-theorem last_one (a : A) : last (one a) = a := rfl
+/-- `last` is a section's retraction: `last (one a) = a` (so `last` is onto `Atom`). -/
+theorem last_one (a : Atom) : last (one a) = a := rfl
 
 /-- a word of every depth: `rep a n` has `depth = n`. -/
-def rep (a : A) : Nat → NEList A
+def rep (a : Atom) : Nat → NEList Atom
   | 0     => one a
   | n + 1 => cons a (rep a n)
 
-theorem rep_depth (a : A) : ∀ n, depth (rep a n) = n
+theorem rep_depth (a : Atom) : ∀ n, depth (rep a n) = n
   | 0     => rfl
   | n + 1 => by show depth (cons a (rep a n)) = n + 1; rw [show depth (cons a (rep a n)) = depth (rep a n) + 1 from rfl, rep_depth a n]
 
 /-- **R0.5.T1(a) (`Inf-Dual-U`)** — vertical depth is unbounded in Reify(Π): for every
     `n` there is a word of orbit-depth exactly `n` (any atom seeds the tower). -/
-theorem inf_dual_unbounded (a : A) (n : Nat) : ∃ w : NEList A, IsDepth strip w n := by
+theorem infinite_dual_unbounded (a : Atom) (n : Nat) : ∃ w : NEList Atom, IsOrbitDepth strip w n := by
   refine ⟨rep a n, ?_⟩
   have h := strip_depth (rep a n)
   rw [rep_depth a n] at h
@@ -728,39 +728,39 @@ end R0_5
 section R0_5_axiom_audit
 #print axioms NEList.strip_reaches
 #print axioms NEList.strip_depth
-#print axioms NEList.obsEq_iff_last
-#print axioms NEList.inf_dual_unbounded
+#print axioms NEList.observableEquivalence_iff_last
+#print axioms NEList.infinite_dual_unbounded
 end R0_5_axiom_audit
 
 /-! ## R0.6 — Universal Horizontal-Vertical Duality (static)
 
 **R0.6.T1 (`HV-Dual-Static`)** — in any projection system the **vertical** dimension is the
-π-orbit (the observable / canonical-form direction) and the **horizontal** dimension is the
+projection-orbit (the observable / canonical-form direction) and the **horizontal** dimension is the
 within-fiber structure (the unobservable direction); the two are orthogonal.  Crisp content:
 (i) the vertical coordinate `CNF_π` is constant on each fiber — invariant under horizontal
-(≃_π) moves (`hv_vertical_invariant`); (ii) horizontal differences are π-unobservable — any
-invariant separating two fiber-siblings is not π-observable (`hv_horizontal_unobservable`,
+(≃_π) moves (`staticDuality_vertical_invariant`); (ii) horizontal differences are projection-unobservable — any
+invariant separating two fiber-siblings is not projection-observable (`staticDuality_horizontal_unobservable`,
 the Fiber-Compl direction); and the horizontal dimension is a genuine degree of freedom,
 witnessed by the Pt4 instance (`a ≃ b`, `a ≠ b`).  (R0.6.R1 relates this static duality to
-the dynamic `Inf-Dual` R0.5; R0.6.T2 `CRPT-HV-Static` is the π:=ρ_M tower bridge to R6.9.) -/
+the dynamic `Inf-Dual` R0.5; R0.6.T2 `CRPT-HV-Static` is the projection:=ρ_M tower bridge to R6.9.) -/
 section R0_6
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- **R0.6.T1 (`HV-Dual-Static`)**, vertical half — the canonical form is a **fiber
     invariant**: observably-equivalent elements reach exactly the same fixpoints, so the
     vertical (orbit-limit) coordinate is unchanged by horizontal (≃_π) moves. -/
-theorem hv_vertical_invariant {π : α → α} {z x : α} (h : ObsEq π z x) (f : α) :
-    ReachesFix π z f ↔ ReachesFix π x f := by
+theorem staticDuality_vertical_invariant {projection : Carrier → Carrier} {z x : Carrier} (h : ObservableEquivalence projection z x) (f : Carrier) :
+    ReachesFixpoint projection z f ↔ ReachesFixpoint projection x f := by
   obtain ⟨g, hzg, hxg⟩ := h
   constructor
   · intro hzf; have hfg : f = g := reaches_unique hzf hzg; rw [hfg]; exact hxg
   · intro hxf; have hfg : f = g := reaches_unique hxf hxg; rw [hfg]; exact hzg
 
 /-- **R0.6.T1 (`HV-Dual-Static`)**, horizontal half — horizontal differences are
-    π-**unobservable**: any invariant `I` separating a fiber-sibling `z ∈ L_π(x)` from `x`
-    fails to be π-observable at `x`.  The vertical coordinate cannot see within-fiber motion. -/
-theorem hv_horizontal_unobservable {S : Type u} {π : α → α} {I : α → S} {z x : α}
-    (hz : InFiber π x z) (hI : I z ≠ I x) : ¬ Observable π I x :=
+    projection-**unobservable**: any invariant `I` separating a fiber-sibling `z ∈ L_π(x)` from `x`
+    fails to be projection-observable at `x`.  The vertical coordinate cannot see within-fiber motion. -/
+theorem staticDuality_horizontal_unobservable {S : Type u} {projection : Carrier → Carrier} {I : Carrier → S} {z x : Carrier}
+    (hz : InFiber projection x z) (hI : I z ≠ I x) : ¬ Observable projection I x :=
   fun hobs => hI (hobs z hz)
 
 end R0_6
@@ -768,14 +768,14 @@ end R0_6
 /-- **R0.6.T1 (`HV-Dual-Static`)**, orthogonality witness — the horizontal dimension is a
     genuine degree of freedom: in the Pt4 instance `a` and `b` share the vertical coordinate
     (both reach `f`, so `a ≃ b`) yet are distinct horizontal positions (`a ≠ b`). -/
-theorem hv_independence_witness :
-    ObsEq Pt4.proj Pt4.a Pt4.b ∧ Pt4.a ≠ Pt4.b :=
-  ⟨⟨Pt4.f, Pt4.rf_a, Pt4.rf_b⟩, by decide⟩
+theorem staticDuality_independence_witness :
+    ObservableEquivalence Pt4.proj Pt4.a Pt4.b ∧ Pt4.a ≠ Pt4.b :=
+  ⟨⟨Pt4.f, Pt4.reachesFixpoint_a, Pt4.reachesFixpoint_b⟩, by decide⟩
 
 section R0_6_axiom_audit
-#print axioms hv_vertical_invariant
-#print axioms hv_horizontal_unobservable
-#print axioms hv_independence_witness
+#print axioms staticDuality_vertical_invariant
+#print axioms staticDuality_horizontal_unobservable
+#print axioms staticDuality_independence_witness
 end R0_6_axiom_audit
 
 /-! ## R0.7 — Universal SOL Necessity
@@ -789,34 +789,34 @@ decidability).  They are not object-level propositions of a single projection sy
 are recorded by their object-level *carriers* and *structural facts*, the meta-claims documented:
 
   • the two SOL sources are carried by the **reach** relation (Σ⁰₁: `∃ n, π^n x ∈ Fix`) and its
-    **ω-quantified dual** (Π⁰₁: `∀ n, π^n x ∉ Fix`) — `conv_iff_reach`, `pers_iff_forall`
-    (Source 1 = the closure π*/`Pers`; Source 2 = the ω-witness and the greatest-fixpoint
+    **ω-quantified dual** (Π⁰₁: `∀ n, π^n x ∉ Fix`) — `convergent_iff_reachesFixpoint`, `persistent_iff_forall`
+    (Source 1 = the closure projection*/`IsPersistent`; Source 2 = the ω-witness and the greatest-fixpoint
     bisimulation);
-  • the SOL detector H_I^π is positive only at **non-fixpoints** (Class C) — `hi_false_on_fix`
-    proves H_I^π is ⊥ on Fix(π), matching R0.3.T4 (`H_I-SOL`) and the corrected R0.7.T1 trigger;
+  • the SOL detector H_I^π is positive only at **non-fixpoints** (Class C) — `invariantHorizon_false_on_fixpoint`
+    proves H_I^π is ⊥ on Fix(π), matching R0.3.T4 (`InvariantHorizon-SOL`) and the corrected R0.7.T1 trigger;
   • R0.7.T2 (Finite-Collapse): on a finite instance the reach `∃ n` is a bounded search
     (pigeonhole), so the SOL constructs are decidable (imported BFS/partition refinement);
     R0.7.T3 (CRPT-SOL): the T_CRPT SOL-assumption census → R4 bridge. -/
 section R0_7
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- **R0.7 (structural fact behind `SOL-Nec-U`)** — the SOL detector `H_I^π` is **⊥ on
     fixpoints**: no fixpoint is `H_I^π`-positive (its one-step kernel is never d_π-uniform).
     This is what makes `SOL-Nec-U` (R0.7.T1) trigger only at non-fixpoints (Class C); it is the
     `F=∅` content (`classF_empty`). -/
-theorem hi_false_on_fix (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {y : α}
-    (hy : IsFix π y) : ¬ H_I π y :=
+theorem invariantHorizon_false_on_fixpoint (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {y : Carrier}
+    (hy : IsFixpoint projection y) : ¬ InvariantHorizon projection y :=
   fun hi => classF_empty em ⟨hy, hi.1, hi⟩
 
-/-- **R0.7 Source 1 carrier** — reach (the π*-closure datum): `x` converges iff some iterate
+/-- **R0.7 Source 1 carrier** — reach (the projection*-closure datum): `x` converges iff some iterate
     is a fixpoint (the Σ⁰₁ shape whose FOL-inexpressibility over infinite instances is Source 1). -/
-theorem conv_iff_reach {π : α → α} {x : α} :
-    Conv π x ↔ ∃ n, IsFix π (iter π n x) := convN_iff_conv.symm
+theorem convergent_iff_reachesFixpoint {projection : Carrier → Carrier} {x : Carrier} :
+    IsConvergent projection x ↔ ∃ n, IsFixpoint projection (iterate projection n x) := convergentInSteps_iff_convergent.symm
 
 /-- **R0.7 Source 2 carrier** — persistence as the ω-quantified dual of reach (the Π⁰₁ shape
     whose witness `∃ σ : ℕ → 𝒰` is Source 2): `x` is persistent iff no iterate is a fixpoint. -/
-theorem pers_iff_forall {π : α → α} {x : α} :
-    Pers π x ↔ ∀ n, ¬ IsFix π (iter π n x) := by
+theorem persistent_iff_forall {projection : Carrier → Carrier} {x : Carrier} :
+    IsPersistent projection x ↔ ∀ n, ¬ IsFixpoint projection (iterate projection n x) := by
   constructor
   · intro hp n hf; exact hp ⟨n, hf⟩
   · intro h hc; obtain ⟨n, hn⟩ := hc; exact h n hn
@@ -824,228 +824,376 @@ theorem pers_iff_forall {π : α → α} {x : α} :
 end R0_7
 
 section R0_7_axiom_audit
-#print axioms hi_false_on_fix
-#print axioms conv_iff_reach
-#print axioms pers_iff_forall
+#print axioms invariantHorizon_false_on_fixpoint
+#print axioms convergent_iff_reachesFixpoint
+#print axioms persistent_iff_forall
 end R0_7_axiom_audit
 
 /-! ## R0.8 — Universal Stability Classification
 
 R0.8.D1 (`SC-Form`) and R0.8.T1 (`SC-Strat-U`) are **topological**: a stable canonical form is
 the 𝒯-limit `lim_n π^n(x)` of a persistent orbit, and the three tiers (Tier 1 converges to a
-π-fixpoint limit; Tier 2 Cauchy; Tier 3 needs a completeness/compactness axiom) are graded by
+projection-fixpoint limit; Tier 2 Cauchy; Tier 3 needs a completeness/compactness axiom) are graded by
 topological convergence strength.  The R0 carrier model has no topology (𝒯 enters at the R1.7
 interface, PA-WN_top), so the tiers are recorded there; here we formalize the **topology-free
 combinatorial shadow** — the discrete reading, where a "stable form" is an *eventually-constant*
 orbit:
 
-  • `eventually_const_imp_conv`: an eventually-constant orbit reaches a fixpoint, i.e. is
+  • `eventuallyConstant_implies_convergent`: an eventually-constant orbit reaches a fixpoint, i.e. is
     **convergent** — so a *discrete* stable form is exactly reaching Fix;
-  • `pers_not_eventually_const`: hence **no persistent orbit is eventually constant** — at R0
+  • `persistent_not_eventuallyConstant`: hence **no persistent orbit is eventually constant** — at R0
     (discrete) there is no persistent stable form, which is precisely why Tier 1/2/3 require the
     genuine topology of R1.7 (this is also why the R0.8.T1 Tier-1 paraphrase is "converges to a
-    π-fixpoint limit", never "eventually constant", for persistent x);
-  • `asymptotically_periodic_not_SC`: the period-2 map on `Bool` is persistent with no
-    single-point stable form — the object-level witness of R0.8.T1's "asymptotically π-periodic
+    projection-fixpoint limit", never "eventually constant", for persistent x);
+  • `asymptotically_periodic_no_stable_canonical_form`: the period-2 map on `Bool` is persistent with no
+    single-point stable form — the object-level witness of R0.8.T1's "asymptotically projection-periodic
     ⇒ ∉ SC(Π)" (no shift-invariant single limit for a ≥2-cycle).
 
-R0.8.T2 (`CRPT-SC`) is the π:=ρ_M bridge to the CNF∞ / SC-1..4 / 3-Tier theory of R2/R5. -/
+R0.8.T2 (`CRPT-SC`) is the projection:=ρ_M bridge to the CNF∞ / SC-1..4 / 3-Tier theory of R2/R5. -/
 section R0_8
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- the **discrete** stable canonical form: the orbit is eventually constant. -/
-def EventuallyConst (π : α → α) (x : α) : Prop := ∃ N v, ∀ n, N ≤ n → iter π n x = v
+def EventuallyConstant (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ N v, ∀ n, N ≤ n → iterate projection n x = v
 
 /-- **R0.8 (discrete shadow)** — an eventually-constant orbit reaches a fixpoint, hence is
     convergent: a *discrete* stable form is exactly reaching `Fix(π)`. -/
-theorem eventually_const_imp_conv {π : α → α} {x : α} (h : EventuallyConst π x) : Conv π x := by
+theorem eventuallyConstant_implies_convergent {projection : Carrier → Carrier} {x : Carrier} (h : EventuallyConstant projection x) : IsConvergent projection x := by
   obtain ⟨N, v, hv⟩ := h
-  have hvN  : iter π N x = v := hv N (Nat.le_refl N)
-  have hvN1 : iter π (N + 1) x = v := hv (N + 1) (Nat.le_succ N)
-  have hfix : π v = v := by
-    have hstep : π (iter π N x) = iter π (N + 1) x := rfl
+  have hvN  : iterate projection N x = v := hv N (Nat.le_refl N)
+  have hvN1 : iterate projection (N + 1) x = v := hv (N + 1) (Nat.le_succ N)
+  have hfix : projection v = v := by
+    have hstep : projection (iterate projection N x) = iterate projection (N + 1) x := rfl
     rw [hvN, hvN1] at hstep; exact hstep
   exact ⟨v, hfix, N, hvN⟩
 
 /-- **R0.8 (discrete shadow)** — no **persistent** orbit is eventually constant: at R0 (the
     discrete reading) there is no persistent stable form, which is exactly why R0.8.T1's tiers
-    require the genuine topology of R1.7 (and why Tier 1 is "converges to a π-fixpoint limit",
+    require the genuine topology of R1.7 (and why Tier 1 is "converges to a projection-fixpoint limit",
     never "eventually constant", for persistent x). -/
-theorem pers_not_eventually_const {π : α → α} {x : α} (hp : Pers π x) : ¬ EventuallyConst π x :=
-  fun h => hp (convN_iff_conv.mpr (eventually_const_imp_conv h))
+theorem persistent_not_eventuallyConstant {projection : Carrier → Carrier} {x : Carrier} (hp : IsPersistent projection x) : ¬ EventuallyConstant projection x :=
+  fun h => hp (convergentInSteps_iff_convergent.mpr (eventuallyConstant_implies_convergent h))
 
 end R0_8
 
 /-- the two-element period-2 map (`Bool.not`) has no fixpoint. -/
-theorem not_no_fix (b : Bool) : ¬ IsFix Bool.not b := by
+theorem not_no_fixpoint (b : Bool) : ¬ IsFixpoint Bool.not b := by
   cases b <;> intro h <;> exact Bool.noConfusion h
 
 /-- the period-2 orbit is persistent (it never reaches a fixpoint). -/
-theorem swap_persistent : Pers Bool.not true :=
-  pers_iff_forall.mpr (fun n => not_no_fix (iter Bool.not n true))
+theorem swap_persistent : IsPersistent Bool.not true :=
+  persistent_iff_forall.mpr (fun n => not_no_fixpoint (iterate Bool.not n true))
 
 /-- **R0.8.T1 (`SC-Strat-U`), asymptotically-periodic witness** — the period-2 map on `Bool`
     is persistent yet has no single-point (discrete) stable form: the object-level instance of
-    "asymptotically π-periodic ⇒ ∉ SC(Π)" (a ≥2-cycle admits no shift-invariant single limit). -/
-theorem asymptotically_periodic_not_SC :
-    Pers Bool.not true ∧ ¬ EventuallyConst Bool.not true :=
-  ⟨swap_persistent, pers_not_eventually_const swap_persistent⟩
+    "asymptotically projection-periodic ⇒ ∉ SC(Π)" (a ≥2-cycle admits no shift-invariant single limit). -/
+theorem asymptotically_periodic_no_stable_canonical_form :
+    IsPersistent Bool.not true ∧ ¬ EventuallyConstant Bool.not true :=
+  ⟨swap_persistent, persistent_not_eventuallyConstant swap_persistent⟩
 
 section R0_8_axiom_audit
-#print axioms eventually_const_imp_conv
-#print axioms pers_not_eventually_const
-#print axioms asymptotically_periodic_not_SC
+#print axioms eventuallyConstant_implies_convergent
+#print axioms persistent_not_eventuallyConstant
+#print axioms asymptotically_periodic_no_stable_canonical_form
 end R0_8_axiom_audit
 
 /-! ## R0.9 — Universal Projection Category
 
 R0.9.D1 (`ProjMor`): a morphism Φ : Π₁ → Π₂ is a carrier map preserving the structural relation
-→_σ (Φ-R), observable equivalence ≃_π (Φ-≃), and the projection up to ≃ (Φ-π).  The local-axiom
-condition (Φ-L) is vacuous at R0 — a ProjSys (𝒰, π, →_σ) carries no local axioms (those are
-R1.5).  (Φ-π) is the **reflexive closure** of ≃_π₂ (`ObsEqR` = `= ∨ ≃`): since ≃_π is a PER
+→_σ (Φ-R), observable equivalence ≃_π (Φ-≃), and the projection up to ≃ (Φ-projection).  The local-axiom
+condition (Φ-L) is vacuous at R0 — a ProjectionSystem (𝒰, projection, →_σ) carries no local axioms (those are
+R1.5).  (Φ-projection) is the **reflexive closure** of ≃_π₂ (`ReflexiveObservableEquivalence` = `= ∨ ≃`): since ≃_π is a PER
 (R0.1.D2), the equality disjunct is exactly what makes the identity a morphism on systems with
-persistent π-images.  R0.9.T1 (`ProjSys-Cat`): identities exist (`projMor_id`), composition
-closes (`projMor_comp`), and the category laws are those of function composition
-(`projMor_assoc`, `projMor_id_left`, `projMor_id_right`).  R0.9.T2 (`CRPT-InstCat`: Inst_CRPT a
+persistent projection-images.  R0.9.T1 (`ProjectionSystem-Cat`): identities exist (`projectionMorphism_id`), composition
+closes (`projectionMorphism_composition`), and the category laws are those of function composition
+(`projectionMorphism_assoc`, `projectionMorphism_id_left`, `projectionMorphism_id_right`).  R0.9.T2 (`CRPT-InstCat`: Inst_CRPT a
 full subcategory) is the bridge → R4. -/
 section R0_9
-variable {α β γ δ : Type u}
+variable {Carrier₁ Carrier₂ Carrier₃ Carrier₄ : Type u}
 
-/-- the reflexive closure of `ObsEq` (`= ∨ ≃`) — the relation `(Φ-π)` commutes up to. -/
-def ObsEqR {S : Type u} (π : S → S) (a b : S) : Prop := a = b ∨ ObsEq π a b
+/-- the reflexive closure of `ObservableEquivalence` (`= ∨ ≃`) — the relation `(Φ-projection)` commutes up to. -/
+def ReflexiveObservableEquivalence {Carrier : Type u} (projection : Carrier → Carrier) (a b : Carrier) : Prop := a = b ∨ ObservableEquivalence projection a b
 
-theorem obsEqR_refl {S : Type u} (π : S → S) (a : S) : ObsEqR π a a := Or.inl rfl
+theorem reflexiveObservableEquivalence_refl {Carrier : Type u} (projection : Carrier → Carrier) (a : Carrier) : ReflexiveObservableEquivalence projection a a := Or.inl rfl
 
-theorem obsEqR_trans {S : Type u} {π : S → S} {a b c : S}
-    (h₁ : ObsEqR π a b) (h₂ : ObsEqR π b c) : ObsEqR π a c := by
+theorem reflexiveObservableEquivalence_trans {Carrier : Type u} {projection : Carrier → Carrier} {a b c : Carrier}
+    (h₁ : ReflexiveObservableEquivalence projection a b) (h₂ : ReflexiveObservableEquivalence projection b c) : ReflexiveObservableEquivalence projection a c := by
   rcases h₁ with rfl | h₁
   · exact h₂
   · rcases h₂ with rfl | h₂
     · exact Or.inr h₁
-    · exact Or.inr (obsEq_trans h₁ h₂)
+    · exact Or.inr (observableEquivalence_trans h₁ h₂)
 
 /-- **R0.9.D1 (`ProjMor`)** — a morphism of projection systems: a carrier map preserving →_σ
-    (Φ-R), ≃_π (Φ-≃), and π up to the reflexive closure of ≃ (Φ-π).  (Φ-L vacuous at R0.) -/
-structure IsProjMor (π₁ : α → α) (σ₁ : α → α → Prop) (π₂ : β → β) (σ₂ : β → β → Prop)
-    (f : α → β) : Prop where
-  mR : ∀ x y, σ₁ x y → σ₂ (f x) (f y)
-  mE : ∀ x y, ObsEq π₁ x y → ObsEq π₂ (f x) (f y)
-  mπ : ∀ x, ObsEqR π₂ (f (π₁ x)) (π₂ (f x))
+    (Φ-R), ≃_π (Φ-≃), and projection up to the reflexive closure of ≃ (Φ-projection).  (Φ-L vacuous at R0.) -/
+structure IsProjectionMorphism (projection₁ : Carrier₁ → Carrier₁) (structural₁ : Carrier₁ → Carrier₁ → Prop) (projection₂ : Carrier₂ → Carrier₂) (structural₂ : Carrier₂ → Carrier₂ → Prop)
+    (f : Carrier₁ → Carrier₂) : Prop where
+  mR : ∀ x y, structural₁ x y → structural₂ (f x) (f y)
+  mE : ∀ x y, ObservableEquivalence projection₁ x y → ObservableEquivalence projection₂ (f x) (f y)
+  mprojection : ∀ x, ReflexiveObservableEquivalence projection₂ (f (projection₁ x)) (projection₂ (f x))
 
-/-- **R0.9.T1 (`ProjSys-Cat`)**, identity — `id` is a morphism; (Φ-π) holds by the equality
-    disjunct (id(π x) = π(id x) literally). -/
-theorem projMor_id (π : α → α) (σ : α → α → Prop) : IsProjMor π σ π σ id :=
-  ⟨fun _ _ h => h, fun _ _ h => h, fun _ => obsEqR_refl π _⟩
+/-- **R0.9.T1 (`ProjectionSystem-Cat`)**, identity — `id` is a morphism; (Φ-projection) holds by the equality
+    disjunct (id(projection x) = π(id x) literally). -/
+theorem projectionMorphism_id (projection : Carrier₁ → Carrier₁) (structural : Carrier₁ → Carrier₁ → Prop) : IsProjectionMorphism projection structural projection structural id :=
+  ⟨fun _ _ h => h, fun _ _ h => h, fun _ => reflexiveObservableEquivalence_refl projection _⟩
 
 /-- a `ProjMor` carries the reflexive closure of ≃ forward (equality by congruence, ≃ by Φ-≃). -/
-theorem projMor_obsEqR {π₁ : α → α} {σ₁ : α → α → Prop} {π₂ : β → β} {σ₂ : β → β → Prop}
-    {f : α → β} (hf : IsProjMor π₁ σ₁ π₂ σ₂ f) {a b : α} (h : ObsEqR π₁ a b) :
-    ObsEqR π₂ (f a) (f b) := by
+theorem projectionMorphism_reflexiveObservableEquivalence {projection₁ : Carrier₁ → Carrier₁} {structural₁ : Carrier₁ → Carrier₁ → Prop} {projection₂ : Carrier₂ → Carrier₂} {structural₂ : Carrier₂ → Carrier₂ → Prop}
+    {f : Carrier₁ → Carrier₂} (hf : IsProjectionMorphism projection₁ structural₁ projection₂ structural₂ f) {a b : Carrier₁} (h : ReflexiveObservableEquivalence projection₁ a b) :
+    ReflexiveObservableEquivalence projection₂ (f a) (f b) := by
   rcases h with rfl | h
   · exact Or.inl rfl
   · exact Or.inr (hf.mE a b h)
 
-/-- **R0.9.T1 (`ProjSys-Cat`)**, composition — morphisms compose (all conditions close). -/
-theorem projMor_comp {π₁ : α → α} {σ₁ : α → α → Prop} {π₂ : β → β} {σ₂ : β → β → Prop}
-    {π₃ : γ → γ} {σ₃ : γ → γ → Prop} {f : α → β} {g : β → γ}
-    (hf : IsProjMor π₁ σ₁ π₂ σ₂ f) (hg : IsProjMor π₂ σ₂ π₃ σ₃ g) :
-    IsProjMor π₁ σ₁ π₃ σ₃ (g ∘ f) :=
+/-- **R0.9.T1 (`ProjectionSystem-Cat`)**, composition — morphisms compose (all conditions close). -/
+theorem projectionMorphism_composition {projection₁ : Carrier₁ → Carrier₁} {structural₁ : Carrier₁ → Carrier₁ → Prop} {projection₂ : Carrier₂ → Carrier₂} {structural₂ : Carrier₂ → Carrier₂ → Prop}
+    {projection₃ : Carrier₃ → Carrier₃} {structural₃ : Carrier₃ → Carrier₃ → Prop} {f : Carrier₁ → Carrier₂} {g : Carrier₂ → Carrier₃}
+    (hf : IsProjectionMorphism projection₁ structural₁ projection₂ structural₂ f) (hg : IsProjectionMorphism projection₂ structural₂ projection₃ structural₃ g) :
+    IsProjectionMorphism projection₁ structural₁ projection₃ structural₃ (g ∘ f) :=
   ⟨fun x y h => hg.mR (f x) (f y) (hf.mR x y h),
    fun x y h => hg.mE (f x) (f y) (hf.mE x y h),
-   fun x => obsEqR_trans (projMor_obsEqR hg (hf.mπ x)) (hg.mπ (f x))⟩
+   fun x => reflexiveObservableEquivalence_trans (projectionMorphism_reflexiveObservableEquivalence hg (hf.mprojection x)) (hg.mprojection (f x))⟩
 
-/-- **R0.9.T1 (`ProjSys-Cat`)**, category laws — inherited from function composition. -/
-theorem projMor_id_left  {f : α → β} : id ∘ f = f := rfl
-theorem projMor_id_right {f : α → β} : f ∘ id = f := rfl
-theorem projMor_assoc {f : α → β} {g : β → γ} {h : γ → δ} :
+/-- **R0.9.T1 (`ProjectionSystem-Cat`)**, category laws — inherited from function composition. -/
+theorem projectionMorphism_id_left  {f : Carrier₁ → Carrier₂} : id ∘ f = f := rfl
+theorem projectionMorphism_id_right {f : Carrier₁ → Carrier₂} : f ∘ id = f := rfl
+theorem projectionMorphism_assoc {f : Carrier₁ → Carrier₂} {g : Carrier₂ → Carrier₃} {h : Carrier₃ → Carrier₄} :
     (h ∘ g) ∘ f = h ∘ (g ∘ f) := rfl
 
 end R0_9
 
-/- R0.9.T2 (`CRPT-InstCat`): Inst_CRPT is the full subcategory of ProjSys on instances satisfying
+/- R0.9.T2 (`CRPT-InstCat`): Inst_CRPT is the full subcategory of ProjectionSystem on instances satisfying
    the PA-* system; the CRPT Hom conditions Φ_R/Φ_E/Φ_ρ/Φ_LA (R4.2.D1) are the ProjMor conditions.
-   The π:=ρ_M instance bridge — authored in the R4 block.  Not stubbed. -/
+   The projection:=ρ_M instance bridge — authored in the R4 block.  Not stubbed. -/
 
 section R0_9_axiom_audit
-#print axioms obsEqR_trans
-#print axioms projMor_id
-#print axioms projMor_comp
-#print axioms projMor_assoc
+#print axioms reflexiveObservableEquivalence_trans
+#print axioms projectionMorphism_id
+#print axioms projectionMorphism_composition
+#print axioms projectionMorphism_assoc
 end R0_9_axiom_audit
 
 /-! ## R0.10 — Self-Application and Meta-Consistency
 
 R0.10.T1 (`HOA-Self-Cons`) and R0.10.T2 (`CRPT-Self-Cons`) are **metatheorems about the spec's
 own dependency DAG** (the HOA / ω-tower under "X depends on Y", foreshadowing Rω.5/Rω.7): the
-self-application terminates (`Conv = 𝒰`), the dependency relation is well-founded/acyclic, and
+self-application terminates (`IsConvergent = 𝒰`), the dependency relation is well-founded/acyclic, and
 the unique fixpoint — the root (R0.1.D1 for the HOA, R1.1.D1 for the tower) — is the canonical
 form of everything, classified as **Class E**.  Those are facts about the concrete document
 graph; here we record the object-level shadows that make them go through for *any* projection
 system with a unique fixpoint and total convergence:
 
-  • `cnf_eq_of_unique_fix`: with a unique fixpoint `r`, every convergent element's CNF is `r`;
-  • `selfcons_reaches_root`: if every element converges and `r` is the only fixpoint, then every
+  • `canonicalForm_eq_of_unique_fixpoint`: with a unique fixpoint `r`, every convergent element's CNF is `r`;
+  • `selfConsistency_reaches_root`: if every element converges and `r` is the only fixpoint, then every
     element reaches `r` (the self-application's "CNF(𝒰) = the root");
   • `root_classE`: the root — a fixpoint with a non-trivial fiber — is **Class E** (never F),
-    via `hi_false_on_fix`; this is exactly R0.10.T1's classification, backed by `F=∅`.
+    via `invariantHorizon_false_on_fixpoint`; this is exactly R0.10.T1's classification, backed by `F=∅`.
 
 This completes R0: the universal projection framework is formalized R0.1–R0.10. -/
 section R0_10
-variable {α : Type u}
+variable {Carrier : Type u}
 
 /-- **R0.10 (shadow)** — with a unique fixpoint `r`, the CNF of any convergent element is `r`. -/
-theorem cnf_eq_of_unique_fix {π : α → α} {x r f : α}
-    (hf : ReachesFix π x f) (hu : ∀ y, IsFix π y → y = r) : f = r :=
+theorem canonicalForm_eq_of_unique_fixpoint {projection : Carrier → Carrier} {x r f : Carrier}
+    (hf : ReachesFixpoint projection x f) (hu : ∀ y, IsFixpoint projection y → y = r) : f = r :=
   hu f hf.1
 
 /-- **R0.10 (`HOA-Self-Cons`/`CRPT-Self-Cons` shadow)** — if every element converges and `r` is
     the only fixpoint, then every element reaches `r`: the self-application collapses the whole
     universe to the single root (CNF(𝒰) = R1.1.D1). -/
-theorem selfcons_reaches_root {π : α → α} {r : α}
-    (hconv : ∀ x, Conv π x) (hu : ∀ y, IsFix π y → y = r) :
-    ∀ x, ReachesFix π x r := by
+theorem selfConsistency_reaches_root {projection : Carrier → Carrier} {r : Carrier}
+    (hconv : ∀ x, IsConvergent projection x) (hu : ∀ y, IsFixpoint projection y → y = r) :
+    ∀ x, ReachesFixpoint projection x r := by
   intro x
   obtain ⟨f, hf⟩ := hconv x
-  have hfr : f = r := cnf_eq_of_unique_fix hf hu
+  have hfr : f = r := canonicalForm_eq_of_unique_fixpoint hf hu
   subst hfr; exact hf
 
 /-- **R0.10.T1 (`HOA-Self-Cons`)**, root classification — the root, a fixpoint with a non-trivial
-    fiber, is **Class E** (it cannot be Class F: a fixpoint is never H_I-positive, `F=∅`). -/
-theorem root_classE (em : ∀ P : Prop, P ∨ ¬ P) {π : α → α} {r : α}
-    (hfix : IsFix π r) (hs : H_S π r) : ClassE π r :=
-  ⟨hfix, hs, hi_false_on_fix em hfix⟩
+    fiber, is **Class E** (it cannot be Class F: a fixpoint is never InvariantHorizon-positive, `F=∅`). -/
+theorem root_classE (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {r : Carrier}
+    (hfix : IsFixpoint projection r) (hs : StructuralHorizon projection r) : ClassE projection r :=
+  ⟨hfix, hs, invariantHorizon_false_on_fixpoint em hfix⟩
 
 end R0_10
 
 section R0_10_axiom_audit
-#print axioms cnf_eq_of_unique_fix
-#print axioms selfcons_reaches_root
+#print axioms canonicalForm_eq_of_unique_fixpoint
+#print axioms selfConsistency_reaches_root
 #print axioms root_classE
 end R0_10_axiom_audit
 
 /- ## R0 — deferred-item registry (audit trail)
 
 Every R0 Def/Thm/Lem/Cor is either formalized above or listed here as deferred-by-nature —
-an instance/tower bridge authored at its π:=ρ_M home rank, or a metatheorem about logic / the
+an instance/tower bridge authored at its projection:=ρ_M home rank, or a metatheorem about logic / the
 dependency DAG.  None is stubbed.
 
-  R0.1.T3  CRPT-Fiber      — instance bridge (π:=ρ_M) → R1/R2
-  R0.2.T2  Ax-Cov-U        — metatheorem; object kernel `ax_cov_kernel` done
+  R0.1.T3  CRPT-Fiber      — instance bridge (projection:=ρ_M) → R1/R2
+  R0.2.T2  Ax-Cov-U        — metatheorem; object kernel `axiom_coverage_kernel` done
   R0.2.T3  CRPT-Aspects    — instance bridge → R1
-  R0.3.T4  H_I-SOL         — FOL/SOL metatheorem → R0.7
+  R0.3.T4  InvariantHorizon-SOL         — FOL/SOL metatheorem → R0.7
   R0.3.T5  CRPT-Horiz      — instance bridge → R2
   R0.4.T2  Six-Uniq        — minimality witnesses → authored with the instances
   R0.4.T3  CRPT-Class      — instance bridge → R2.2
   R0.5.T3  CRPT-InfDual    — instance/tower bridge → R6.9
   R0.6.T2  CRPT-HV-Static  — instance/tower bridge → R6.9
-  R0.7.T1  SOL-Nec-U       — metatheorem; carriers `conv_iff_reach`/`pers_iff_forall`,
-                             detector `hi_false_on_fix` done
+  R0.7.T1  SOL-Nec-U       — metatheorem; carriers `convergent_iff_reachesFixpoint`/`persistent_iff_forall`,
+                             detector `invariantHorizon_false_on_fixpoint` done
   R0.7.T2  Finite-Collapse — finite-decidability metatheorem (imported)
   R0.7.T3  CRPT-SOL        — instance bridge → R4
   R0.8.T2  CRPT-SC         — instance bridge → R2/R5
   R0.9.T2  CRPT-InstCat    — instance bridge (full subcategory) → R4
-  R0.10.T1/T2 HOA-Self-Cons & CRPT-Self-Cons — DAG metatheorems; shadows `cnf_eq_of_unique_fix`,
-                             `selfcons_reaches_root`, `root_classE` done; full facts → Rω.5/7
+  R0.10.T1/T2 HOA-Self-Cons & CRPT-Self-Cons — DAG metatheorems; shadows `canonicalForm_eq_of_unique_fixpoint`,
+                             `selfConsistency_reaches_root`, `root_classE` done; full facts → Rω.5/7
 -/
+
+/-! ═══════════════════════════════════════════════════════════════════════════
+    RANK R1 — THE PROJECTION SUBSTRATE
+    ═══════════════════════════════════════════════════════════════════════════ -/
+
+/-! ## R1.1 — The Substrate
+
+R1.1.D1 (`Sub`): a substrate is (𝒰, →_ρ, →_σ, 𝒯) — a carrier with the **reduction relation** →_ρ,
+the **structural relation** →_σ (with →_ρ ⊆ →_σ), and the topology 𝒯 (the R1.7 interface, deferred
+there).  Here: the relational core — normal forms, n-step / reflexive-transitive reachability,
+divergence (D2–D5) — and the bisimulation theory (D6/D7 + L1/L2).  The observation labelling (the
+spec's `obs`, D8) and its well-definedness (T1) depend on the projection operator (R1.8) and the
+Observable Contract of PA-Prod (R1.2), so bisimulation is developed over an arbitrary observation
+labelling (all L1/L2 need); the specific `Obs-Lab` is assembled at R1.8/R1.2.  (The
+labelling/bisimilarity/projection-operator mutual dependency is a forward-reference web — a
+simultaneous specification discharged by the instance bundle — not a vicious circle.) -/
+section R1_1
+variable {Carrier ObservableCodomain : Type u}
+
+/-- **R1.1.D1 (`Sub`)** — a substrate: a carrier with the reduction relation →_ρ and the structural
+    relation →_σ, the structural relation including the reduction relation (the topology 𝒯 is the
+    R1.7 interface).  Operational notions below take the relations explicitly. -/
+structure Substrate where
+  carrier    : Type u
+  reduction  : carrier → carrier → Prop
+  structural : carrier → carrier → Prop
+  inclusion  : ∀ x y, reduction x y → structural x y
+  nonempty   : Nonempty carrier
+
+/-- **R1.1.D2 (`NF`)** — a normal form has no successor under the reduction relation. -/
+def NormalForm (reduction : Carrier → Carrier → Prop) (x : Carrier) : Prop := ¬ ∃ y, reduction x y
+
+/-- **R1.1.D3 (`n-Step`)** — reachability in exactly `n` steps of the reduction relation (→_ρ^n). -/
+def ReductionInSteps (reduction : Carrier → Carrier → Prop) : Nat → Carrier → Carrier → Prop
+  | 0,     x, y => x = y
+  | n + 1, x, y => ∃ z, reduction x z ∧ ReductionInSteps reduction n z y
+
+/-- **R1.1.D4 (`RT*`)** — reflexive-transitive reachability under the reduction relation (→_ρ*). -/
+def ReductionReachable (reduction : Carrier → Carrier → Prop) (x y : Carrier) : Prop :=
+  ∃ n, ReductionInSteps reduction n x y
+
+/-- step-indexed reachability is monotone under relation inclusion. -/
+theorem reductionInSteps_mono {reduction structural : Carrier → Carrier → Prop}
+    (h : ∀ a b, reduction a b → structural a b) :
+    ∀ n x y, ReductionInSteps reduction n x y → ReductionInSteps structural n x y
+  | 0,     _, _, hn => hn
+  | n + 1, x, y, hn => by
+      obtain ⟨z, hz, hzy⟩ := hn
+      exact ⟨z, h x z hz, reductionInSteps_mono h n z y hzy⟩
+
+/-- **R1.1.D4** — the substrate inclusion →_ρ ⊆ →_σ lifts to reachability: →_ρ* ⊆ →_σ*. -/
+theorem reductionReachable_mono {reduction structural : Carrier → Carrier → Prop}
+    (h : ∀ a b, reduction a b → structural a b)
+    (x y : Carrier) (hxy : ReductionReachable reduction x y) : ReductionReachable structural x y :=
+  let ⟨n, hn⟩ := hxy; ⟨n, reductionInSteps_mono h n x y hn⟩
+
+/-- **R1.1.D5 (`Div`)** — `x` diverges: an infinite reduction sequence issues from `x`. -/
+def Diverges (reduction : Carrier → Carrier → Prop) (x : Carrier) : Prop :=
+  ∃ s : Nat → Carrier, s 0 = x ∧ ∀ n, reduction (s n) (s (n + 1))
+
+/-- **R1.1.D6 (`Bisim`)** — `R` is a bisimulation on the labelled system (𝒰, →_ρ, obs):
+    observation-respecting, with forward and backward transfer along the reduction relation.
+    (The normal-form anchoring — observations agree ∧ both normal forms ⟹ equal — is a property of
+    the specific `Obs-Lab`, R1.1.T1, not needed for L1/L2.) -/
+structure IsBisimulation (reduction : Carrier → Carrier → Prop) (observation : Carrier → ObservableCodomain)
+    (R : Carrier → Carrier → Prop) : Prop where
+  respectsObservableCodomain : ∀ x y, R x y → observation x = observation y
+  forward  : ∀ x y x', R x y → reduction x x' → ∃ y', reduction y y' ∧ R x' y'
+  backward : ∀ x y y', R x y → reduction y y' → ∃ x', reduction x x' ∧ R x' y'
+
+/-- **R1.1.D7 (`Bisim~`)** — bisimilarity (≈) is the union of all bisimulations. -/
+def Bisimilar (reduction : Carrier → Carrier → Prop) (observation : Carrier → ObservableCodomain) (x y : Carrier) : Prop :=
+  ∃ R, IsBisimulation reduction observation R ∧ R x y
+
+/-- **R1.1.L1 (`Bisim-Union`)** — bisimilarity is itself a bisimulation (the largest one). -/
+theorem bisimilarity_is_bisimulation (reduction : Carrier → Carrier → Prop) (observation : Carrier → ObservableCodomain) :
+    IsBisimulation reduction observation (Bisimilar reduction observation) :=
+  ⟨ fun _ _ h => let ⟨_, hR, hxy⟩ := h; hR.respectsObservableCodomain _ _ hxy,
+    fun x y x' h hxx' =>
+      let ⟨R, hR, hxy⟩ := h
+      let ⟨y', hyy', hR'⟩ := hR.forward x y x' hxy hxx'
+      ⟨y', hyy', R, hR, hR'⟩,
+    fun x y y' h hyy' =>
+      let ⟨R, hR, hxy⟩ := h
+      let ⟨x', hxx', hR'⟩ := hR.backward x y y' hxy hyy'
+      ⟨x', hxx', R, hR, hR'⟩ ⟩
+
+/-- the identity relation is a bisimulation (reflexivity witness). -/
+theorem id_is_bisimulation (reduction : Carrier → Carrier → Prop) (observation : Carrier → ObservableCodomain) :
+    IsBisimulation reduction observation (fun a b => a = b) :=
+  ⟨ fun _ _ h => by rw [h],
+    fun _ _ x' h hxx' => ⟨x', h ▸ hxx', rfl⟩,
+    fun _ _ y' h hyy' => ⟨y', h ▸ hyy', rfl⟩ ⟩
+
+/-- the inverse of a bisimulation is a bisimulation (symmetry witness). -/
+theorem inverse_is_bisimulation {reduction : Carrier → Carrier → Prop} {observation : Carrier → ObservableCodomain}
+    {R : Carrier → Carrier → Prop} (hR : IsBisimulation reduction observation R) :
+    IsBisimulation reduction observation (fun a b => R b a) :=
+  ⟨ fun x y h => (hR.respectsObservableCodomain y x h).symm,
+    fun x y x' h hxx' => hR.backward y x x' h hxx',
+    fun x y y' h hyy' => hR.forward y x y' h hyy' ⟩
+
+/-- the composition of two bisimulations is a bisimulation (transitivity witness). -/
+theorem composition_is_bisimulation {reduction : Carrier → Carrier → Prop} {observation : Carrier → ObservableCodomain}
+    {R₁ R₂ : Carrier → Carrier → Prop} (h₁ : IsBisimulation reduction observation R₁)
+    (h₂ : IsBisimulation reduction observation R₂) :
+    IsBisimulation reduction observation (fun a c => ∃ b, R₁ a b ∧ R₂ b c) :=
+  ⟨ fun _ _ ⟨b, hab, hbc⟩ =>
+      (h₁.respectsObservableCodomain _ b hab).trans (h₂.respectsObservableCodomain b _ hbc),
+    fun x z x' ⟨b, hab, hbc⟩ hxx' =>
+      let ⟨b', hbb', hR₁'⟩ := h₁.forward x b x' hab hxx'
+      let ⟨z', hzz', hR₂'⟩ := h₂.forward b z b' hbc hbb'
+      ⟨z', hzz', b', hR₁', hR₂'⟩,
+    fun x z z' ⟨b, hab, hbc⟩ hzz' =>
+      let ⟨b', hbb', hR₂'⟩ := h₂.backward b z z' hbc hzz'
+      let ⟨x', hxx', hR₁'⟩ := h₁.backward x b b' hab hbb'
+      ⟨x', hxx', b', hR₁', hR₂'⟩ ⟩
+
+/-- **R1.1.L2 (`≈-Eq`)** — bisimilarity is reflexive, symmetric, transitive. -/
+theorem bisimilar_refl (reduction : Carrier → Carrier → Prop) (observation : Carrier → ObservableCodomain) (x : Carrier) :
+    Bisimilar reduction observation x x := ⟨_, id_is_bisimulation reduction observation, rfl⟩
+
+theorem bisimilar_symm {reduction : Carrier → Carrier → Prop} {observation : Carrier → ObservableCodomain} {x y : Carrier}
+    (h : Bisimilar reduction observation x y) : Bisimilar reduction observation y x :=
+  let ⟨_, hR, hxy⟩ := h; ⟨_, inverse_is_bisimulation hR, hxy⟩
+
+theorem bisimilar_trans {reduction : Carrier → Carrier → Prop} {observation : Carrier → ObservableCodomain} {x y z : Carrier}
+    (hxy : Bisimilar reduction observation x y) (hyz : Bisimilar reduction observation y z) :
+    Bisimilar reduction observation x z :=
+  let ⟨_, h₁, h₁xy⟩ := hxy
+  let ⟨_, h₂, h₂yz⟩ := hyz
+  ⟨_, composition_is_bisimulation h₁ h₂, y, h₁xy, h₂yz⟩
+
+end R1_1
+
+/- R1.1.D8 (`Obs-Lab`) and R1.1.T1 (`Obs-Lab-WD`): the specific observation labelling — `obs(x) = x`
+   on the fixpoints of the projection operator, `Observable(ρ_M x)` off them — depends on the
+   projection operator (R1.8) and the Observable Contract of PA-Prod (R1.2); assembled there.
+   R1.1.R1–R5 are remarks (Two-Rel, Div-NotDet, Bisim-NotEq, Disc-Bisim, Min-Interp), no separate
+   formal content.  Not stubbed. -/
+
+section R1_1_axiom_audit
+#print axioms reductionReachable_mono
+#print axioms bisimilarity_is_bisimulation
+#print axioms bisimilar_refl
+#print axioms bisimilar_symm
+#print axioms bisimilar_trans
+end R1_1_axiom_audit
 
 end CRPT
