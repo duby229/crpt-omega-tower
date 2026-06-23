@@ -1497,4 +1497,71 @@ Qed.
 Print Assumptions limit_unique.
 Print Assumptions mInd_not_PAWNtop.
 
+(* ## R1.8 — The Reduction Strategy ρ_M.
+   The keystone: the projection operator packaged by its conditions over a substrate.  ρ_M (D1) has
+   C1 (Step-or-Fix) and C2 (bisimulation equivariance); C3 (idempotence on fixpoints) is automatic.
+   Proven: NF⊆Fix (T1, from C1), Fix=NF (T2, T1 + PA-FixNF), Fix-Stab (L1, = iterate_fixpoint),
+   C3-idem.  Rec-Proj (D4, CFix) = the R0 ReachesFixpoint map (uniqueness = reaches_unique).  The
+   depth-decrement of Dead-End (T3) and RP=Abs (T4, the Galois insertion) need d_M / ≤_ρ → R1.10. *)
+Section R1_8.
+Context {Carrier : Type}.
+
+(* R1.8.D1 (ρ_M) — the projection operator: a deterministic projection with C1 (rs_stepOrFix) and
+   C2 (rs_equivariance). *)
+Record ReductionStrategy : Type := {
+  rs_reduction    : Carrier -> Carrier -> Prop;
+  rs_bisimilar    : Carrier -> Carrier -> Prop;
+  rs_projection   : Carrier -> Carrier;
+  rs_stepOrFix    : forall x, rs_reduction x (rs_projection x) \/ (rs_projection x = x /\ NormalForm rs_reduction x);
+  rs_equivariance : forall x y, rs_bisimilar x y -> rs_bisimilar (rs_projection x) (rs_projection y)
+}.
+
+(* R1.8.T1 (NF⊆Fix) — every normal form is a ρ_M-fixpoint (from C1). *)
+Lemma nf_subset_fix (S : ReductionStrategy) (x : Carrier) (hnf : NormalForm (rs_reduction S) x) :
+  IsFixpoint (rs_projection S) x.
+Proof.
+  destruct (rs_stepOrFix S x) as [hstep | [hfix _]].
+  - exfalso. apply hnf. exists (rs_projection S x). exact hstep.
+  - exact hfix.
+Qed.
+
+(* R1.8.R3 (C3-Idem) — idempotence on fixpoints is automatic. *)
+Lemma c3_idempotent (S : ReductionStrategy) (x : Carrier) (h : IsFixpoint (rs_projection S) x) :
+  rs_projection S (rs_projection S x) = rs_projection S x.
+Proof. exact (f_equal (rs_projection S) h). Qed.
+
+(* R1.8.L1 (Fix-Stab) — fixpoints are ρ_M-stable. *)
+Lemma fix_stable (S : ReductionStrategy) (x : Carrier) (h : IsFixpoint (rs_projection S) x) :
+  forall n, iterate (rs_projection S) n x = x.
+Proof. exact (iterate_fixpoint (rs_projection S) x h). Qed.
+
+(* R1.8.T2 (Fix=NF) — under PA-FixNF, fixpoints coincide with normal forms (converse NF⟹Fix is the
+   free C1 half; forward Fix⟹NF is the PA-FixNF commitment). *)
+Lemma fix_eq_nf (S : ReductionStrategy)
+  (paFixNF : FixpointsAreNormalForms (rs_projection S) (rs_reduction S)) (x : Carrier) :
+  IsFixpoint (rs_projection S) x <-> NormalForm (rs_reduction S) x.
+Proof.
+  split.
+  - intro h. exact (proj1 (paFixNF x) h).
+  - intro hnf. exact (nf_subset_fix S x hnf).
+Qed.
+
+(* R1.8.D4 (Rec-Proj) — the canonical fixpoint map CFix(ρ_M) = the R0 ReachesFixpoint at ρ_M. *)
+Definition CanonicalForm (S : ReductionStrategy) (x f : Carrier) : Prop :=
+  ReachesFixpoint (rs_projection S) x f.
+Lemma canonicalForm_unique (S : ReductionStrategy) (x f g : Carrier)
+  (hf : CanonicalForm S x f) (hg : CanonicalForm S x g) : f = g.
+Proof. exact (reaches_unique (rs_projection S) x f g hf hg). Qed.
+
+End R1_8.
+
+(* R1.8 deferrals (cross-rank, not stubbed): Dead-End (T3) depth-decrement d_M(ρ_M x)=d_M(x)-1 and
+   RP=Abs (T4, CFix as the abstraction of a Galois insertion) need d_M / ≤_ρ → R1.10; Obs-Lab (R1.1.D8)
+   / Obs-Lab-WD (R1.1.T1) need the Observable Contract codomain → assembled with the instances. *)
+
+Print Assumptions nf_subset_fix.
+Print Assumptions fix_eq_nf.
+Print Assumptions fix_stable.
+Print Assumptions canonicalForm_unique.
+
 End CRPT.

@@ -1386,3 +1386,54 @@ mInd-not-PAWNtop h with h 0 mReach-persistent
 
 -- R1.7 deferrals (not stubbed): the topology 𝒯 is a free substrate parameter (Top-Inst R1.7.R1); the
 -- convergence-mode realization on ∞_M (Reach-Top R1.3.T3, CFix as 𝒯-limit) lands at R1.8/R2.
+
+-- ## R1.8 — The Reduction Strategy ρ_M.
+-- The keystone: the projection operator packaged by its conditions over a substrate.  ρ_M (D1) has
+-- C1 (Step-or-Fix) and C2 (bisimulation equivariance); C3 (idempotence on fixpoints) is automatic.
+-- Proven: NF⊆Fix (T1, from C1), Fix=NF (T2, T1 + PA-FixNF), Fix-Stab (L1, = iterate-fixpoint),
+-- C3-idem.  Rec-Proj (D4, CFix) = the R0 ReachesFixpoint map (uniqueness = reaches-unique).  The
+-- depth-decrement of Dead-End (T3) and RP=Abs (T4, the Galois insertion) need d_M / ≤_ρ → R1.10.
+
+-- R1.8.D1 (ρ_M) — the projection operator: a deterministic projection with C1 and C2.
+record ReductionStrategy (Carrier : Set) : Set₁ where
+  field
+    rs-reduction    : Carrier → Carrier → Set
+    rs-bisimilar    : Carrier → Carrier → Set
+    rs-projection   : Carrier → Carrier
+    rs-stepOrFix    : (x : Carrier) → rs-reduction x (rs-projection x) ⊎ ((rs-projection x ≡ x) × NormalForm rs-reduction x)
+    rs-equivariance : (x y : Carrier) → rs-bisimilar x y → rs-bisimilar (rs-projection x) (rs-projection y)
+open ReductionStrategy
+
+-- R1.8.T1 (NF⊆Fix) — every normal form is a ρ_M-fixpoint (from C1).
+nf-subset-fix : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
+  → NormalForm (rs-reduction S) x → IsFixpoint (rs-projection S) x
+nf-subset-fix S {x} hnf with rs-stepOrFix S x
+... | inl hstep        = ⊥-elim (hnf (rs-projection S x , hstep))
+... | inr (hfix , _)   = hfix
+
+-- R1.8.R3 (C3-Idem) — idempotence on fixpoints is automatic.
+c3-idempotent : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
+  → IsFixpoint (rs-projection S) x → rs-projection S (rs-projection S x) ≡ rs-projection S x
+c3-idempotent S h = cong (rs-projection S) h
+
+-- R1.8.L1 (Fix-Stab) — fixpoints are ρ_M-stable.
+fix-stable : {Carrier : Set} (S : ReductionStrategy Carrier) {x : Carrier}
+  → IsFixpoint (rs-projection S) x → (n : Nat) → iterate (rs-projection S) n x ≡ x
+fix-stable S {x} h n = iterate-fixpoint (rs-projection S) x h n
+
+-- R1.8.T2 (Fix=NF) — under PA-FixNF, fixpoints coincide with normal forms.
+fix-eq-nf : {Carrier : Set} (S : ReductionStrategy Carrier)
+  → FixpointsAreNormalForms (rs-projection S) (rs-reduction S)
+  → (x : Carrier) → IsFixpoint (rs-projection S) x ↔ NormalForm (rs-reduction S) x
+fix-eq-nf S paFixNF x = (fst (paFixNF x)) , (λ hnf → nf-subset-fix S hnf)
+
+-- R1.8.D4 (Rec-Proj) — the canonical fixpoint map CFix(ρ_M) = the R0 ReachesFixpoint at ρ_M.
+CanonicalForm : {Carrier : Set} (S : ReductionStrategy Carrier) (x f : Carrier) → Set
+CanonicalForm S x f = ReachesFixpoint (rs-projection S) x f
+canonicalForm-unique : {Carrier : Set} (S : ReductionStrategy Carrier) {x f g : Carrier}
+  → CanonicalForm S x f → CanonicalForm S x g → f ≡ g
+canonicalForm-unique S {x} {f} {g} hf hg = reaches-unique (rs-projection S) x f g hf hg
+
+-- R1.8 deferrals (cross-rank, not stubbed): Dead-End (T3) depth-decrement and RP=Abs (T4, Galois
+-- insertion) need d_M / ≤_ρ → R1.10; Obs-Lab (R1.1.D8) / Obs-Lab-WD (R1.1.T1) need the Observable
+-- Contract codomain → assembled with the instances.

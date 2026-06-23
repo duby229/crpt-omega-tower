@@ -1635,4 +1635,75 @@ end R1_7_axiom_audit
    the convergence-mode realization on ∞_M (`Reach-Top` R1.3.T3, CFix as 𝒯-limit) lands at R1.8/R2
    where ρ_M and CFix exist. -/
 
+/-! ## R1.8 — The Reduction Strategy ρ_M
+
+The keystone: the projection operator ρ_M, packaged by its conditions over a substrate.  `ρ_M` (D1)
+is the deterministic strategy with **C1 (Step-or-Fix)** — `x →_ρ ρ_M(x)` or `x` is a normal form ρ_M
+fixes — and **C2 (bisimulation equivariance)** — `x ≈ y ⟹ ρ_M(x) ≈ ρ_M(y)`; **C3 (idempotence on
+fixpoints)** is automatic.  Proven: `NF⊆Fix` (T1, from C1), `Fix=NF` (T2, T1 + PA-FixNF), `Fix-Stab`
+(L1, = `iterate_fixpoint`), C3-idem.  `Rec-Proj` (D4, CFix) = the R0 `ReachesFixpoint` map (uniqueness
+= `reaches_unique`).  The depth-decrement of `Dead-End` (T3) and `RP=Abs` (T4, the Galois insertion)
+need the rank function d_M / order ≤_ρ → R1.10. -/
+section R1_8
+variable {Carrier : Type u}
+
+/-- **R1.8.D1 (`ρ_M`)** — the projection operator, packaged over a substrate: a deterministic
+    `projection` on the carrier with **C1 (Step-or-Fix)** `stepOrFix` and **C2 (bisimulation
+    equivariance)** `equivariance`.  (C3, idempotence on fixpoints, is automatic — `c3_idempotent`.) -/
+structure ReductionStrategy (Carrier : Type u) where
+  reduction    : Carrier → Carrier → Prop
+  bisimilar    : Carrier → Carrier → Prop
+  projection   : Carrier → Carrier
+  stepOrFix    : ∀ x, reduction x (projection x) ∨ (projection x = x ∧ NormalForm reduction x)
+  equivariance : ∀ x y, bisimilar x y → bisimilar (projection x) (projection y)
+
+/-- **R1.8.T1 (`NF⊆Fix`)** — every normal form is a ρ_M-fixpoint (from C1: a normal form has no
+    →_ρ-step, so ρ_M must fix it). -/
+theorem nf_subset_fix (S : ReductionStrategy Carrier) {x : Carrier}
+    (hnf : NormalForm S.reduction x) : IsFixpoint S.projection x := by
+  rcases S.stepOrFix x with hstep | ⟨hfix, _⟩
+  · exact absurd ⟨S.projection x, hstep⟩ hnf
+  · exact hfix
+
+/-- **R1.8.R3 (`C3-Idem`)** — idempotence on fixpoints is automatic: `ρ_M(ρ_M x) = ρ_M x` for a
+    fixpoint `x`. -/
+theorem c3_idempotent (S : ReductionStrategy Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
+    S.projection (S.projection x) = S.projection x := congrArg S.projection h
+
+/-- **R1.8.L1 (`Fix-Stab`)** — fixpoints are ρ_M-stable: every iterate of a fixpoint is itself. -/
+theorem fix_stable (S : ReductionStrategy Carrier) {x : Carrier} (h : IsFixpoint S.projection x) :
+    ∀ n, iterate S.projection n x = x := iterate_fixpoint h
+
+/-- **R1.8.T2 (`Fix=NF`)** — under PA-FixNF, fixpoints coincide with normal forms.  The converse
+    (NF ⟹ Fix) is the unconditional C1 half (`nf_subset_fix`); the forward (Fix ⟹ NF) is exactly the
+    PA-FixNF commitment. -/
+theorem fix_eq_nf (S : ReductionStrategy Carrier)
+    (paFixNF : FixpointsAreNormalForms S.projection S.reduction) (x : Carrier) :
+    IsFixpoint S.projection x ↔ NormalForm S.reduction x :=
+  ⟨(paFixNF x).mp, fun hnf => nf_subset_fix S hnf⟩
+
+/-- **R1.8.D4 (`Rec-Proj`)** — the canonical fixpoint map CFix(ρ_M): `x` reaches the fixpoint `f`
+    (the R0 `ReachesFixpoint` at ρ_M).  On convergent elements it is the canonical form; uniqueness is
+    `reaches_unique`. -/
+def CanonicalForm (S : ReductionStrategy Carrier) (x f : Carrier) : Prop :=
+  ReachesFixpoint S.projection x f
+
+theorem canonicalForm_unique (S : ReductionStrategy Carrier) {x f g : Carrier}
+    (hf : CanonicalForm S x f) (hg : CanonicalForm S x g) : f = g :=
+  reaches_unique hf hg
+
+end R1_8
+
+/- R1.8 deferrals (cross-rank, not stubbed): `Dead-End` (T3) depth-decrement `d_M(ρ_M x) = d_M(x)−1`
+   and `RP=Abs` (T4, CFix as the abstraction of a Galois insertion (↓_M,≤_ρ) ⇄ (Fix,=)) need the rank
+   function d_M / the order ≤_ρ → R1.10; `Obs-Lab` (R1.1.D8) / `Obs-Lab-WD` (R1.1.T1) need the
+   Observable Contract codomain → assembled with the instances. -/
+
+section R1_8_axiom_audit
+#print axioms nf_subset_fix
+#print axioms fix_eq_nf
+#print axioms fix_stable
+#print axioms canonicalForm_unique
+end R1_8_axiom_audit
+
 end CRPT
