@@ -1196,4 +1196,86 @@ section R1_1_axiom_audit
 #print axioms bisimilar_trans
 end R1_1_axiom_audit
 
+/-! ## R1.2 — The Axiom System
+
+The six aspect-local projection axioms, modeled as **profile predicates** (an instance declares
+which it satisfies, and at what scope — R1.5; they are not global truths).  PA-WN/Conf/FixNF/NWF/Prod
+are commitments (predicates); PA-CoInd (Park's lemma) is the greatest-fixpoint coinduction principle,
+**proven** here as a lattice fact (R1.2.Ax5 notes it is derivable in full second-order logic).  They
+are stated over the projection operator ρ_M (`projection`, R1.8) and the reduction relation →_ρ.  The
+aspect-universal axioms PA-Bisim/PA-Reach are R1.3; the topology-interface axiom PA-WN_top is R1.7. -/
+section R1_2
+variable {Carrier : Type u}
+
+/-- **R1.2.Ax1 (`PA-WN`)** — weak normalisation: every element has a terminating →_ρ-path to a
+    normal form (`∀x, ∃y, x →_ρ* y ∧ NF(y)`). -/
+def WeakNormalization (reduction : Carrier → Carrier → Prop) : Prop :=
+  ∀ x, ∃ y, ReductionReachable reduction x y ∧ NormalForm reduction y
+
+/-- **R1.2.Ax2 (`PA-Conf`)** — confluence (Church–Rosser): all →_ρ-paths from an element converge. -/
+def Confluence (reduction : Carrier → Carrier → Prop) : Prop :=
+  ∀ x y₁ y₂, ReductionReachable reduction x y₁ → ReductionReachable reduction x y₂ →
+    ∃ z, ReductionReachable reduction y₁ z ∧ ReductionReachable reduction y₂ z
+
+/-- **R1.2.Ax3 (`PA-FixNF`)** — fixpoints are normal forms: `ρ_M(x) = x ↔ NF(x)`.  The forward
+    direction (`NF ⟹ Fix`) is unconditional (C1, R1.8.T1); this axiom adds the converse (no non-normal
+    self-loop).  When absent from the profile, only `NF ⊆ Fix(ρ_M)` holds. -/
+def FixpointsAreNormalForms (projection : Carrier → Carrier)
+    (reduction : Carrier → Carrier → Prop) : Prop :=
+  ∀ x, IsFixpoint projection x ↔ NormalForm reduction x
+
+/-- **R1.2.Ax4 (`PA-NWF`)** — non-well-foundedness: some element's ρ_M-orbit never reaches a
+    fixpoint (the persistent aspect ∞_M is non-empty). -/
+def NonWellFounded (projection : Carrier → Carrier) : Prop :=
+  ∃ x, IsPersistent projection x
+
+/-- **R1.2.Ax6 (`PA-Prod`)** — productivity: every non-fixpoint emits observable content at its
+    ρ_M-successor (`x ∉ Fix(ρ_M) ⟹ Observable(ρ_M x) ≠ 0`), over the pointed observable codomain
+    `(O_M, 0)` of the Observable Contract. -/
+def Productivity {Observable : Type v} (projection : Carrier → Carrier)
+    (observable : Carrier → Observable) (noContent : Observable) : Prop :=
+  ∀ x, ¬ IsFixpoint projection x → observable (projection x) ≠ noContent
+
+/-- **R1.2.R3 (`Obs-Contract`)**, OC-1 — the Observable Contract's first condition: every
+    non-fixpoint is observable (`y ∉ Fix(ρ_M) ⟹ Observable(y) ≠ 0`).  OC-2 (non-zero trajectory
+    weight) ties to the PV component of the observable triple → R3. -/
+def ObservableContractOC1 {Observable : Type v} (projection : Carrier → Carrier)
+    (observable : Carrier → Observable) (noContent : Observable) : Prop :=
+  ∀ y, ¬ IsFixpoint projection y → observable y ≠ noContent
+
+/-- a monotone operator on predicates over the carrier (R1.2.Ax5 setting). -/
+def MonotoneOp (Φ : (Carrier → Prop) → (Carrier → Prop)) : Prop :=
+  ∀ P Q, (∀ x, P x → Q x) → ∀ x, Φ P x → Φ Q x
+
+/-- the greatest fixpoint of `Φ` — the union of all `Φ`-post-fixpoints (Knaster–Tarski / Park). -/
+def GreatestFixpoint (Φ : (Carrier → Prop) → (Carrier → Prop)) (x : Carrier) : Prop :=
+  ∃ P : Carrier → Prop, (∀ y, P y → Φ P y) ∧ P x
+
+/-- **R1.2.Ax5 (`PA-CoInd`)**, Park's lemma — every `Φ`-post-fixpoint is below the greatest
+    fixpoint (`P ⊆ Φ(P) ⟹ P ⊆ νΦ`).  Proven: the coinduction principle holds (R1.2.Ax5 is
+    derivable in full second-order logic). -/
+theorem park_coinduction (Φ : (Carrier → Prop) → (Carrier → Prop)) (P : Carrier → Prop)
+    (hP : ∀ x, P x → Φ P x) : ∀ x, P x → GreatestFixpoint Φ x :=
+  fun x hx => ⟨P, hP, hx⟩
+
+/-- the greatest fixpoint is itself `Φ`-closed (a post-fixpoint), for monotone `Φ` — so `νΦ` is the
+    largest fixpoint the coinduction principle reasons about. -/
+theorem greatestFixpoint_postfixed (Φ : (Carrier → Prop) → (Carrier → Prop)) (hΦ : MonotoneOp Φ) :
+    ∀ x, GreatestFixpoint Φ x → Φ (GreatestFixpoint Φ) x := by
+  rintro x ⟨P, hP, hPx⟩
+  exact hΦ P (GreatestFixpoint Φ) (fun y hy => ⟨P, hP, hy⟩) x (hP x hPx)
+
+end R1_2
+
+/- R1.2.R1 (`WN-vs-SN`): PA-WN is weak (∃ terminating path), not strong (∀ paths terminate) — aspect
+   and derivation height are read off the ρ_M-orbit; an instance witness (a terminating orbit with an
+   infinite →_ρ-branch) is authored with the instances.  R1.2.R2 (`Ax-NS`): PA-* namespace discipline
+   (commentary).  R1.2.R3 (`Obs-Contract`) OC-2 and R1.2.R4 (`Prod-SingleStep`) tie to the PV
+   component of the observable triple → R3.  Not stubbed. -/
+
+section R1_2_axiom_audit
+#print axioms park_coinduction
+#print axioms greatestFixpoint_postfixed
+end R1_2_axiom_audit
+
 end CRPT

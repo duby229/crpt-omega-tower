@@ -19,7 +19,7 @@
 
 module CRPT_OMEGA_TOWER where
 
-open import Agda.Primitive using (Level; lzero; lsuc; _⊔_)
+open import Agda.Primitive using (Level; lzero; lsuc; _⊔_; Setω)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Sigma using (Σ; _,_; fst; snd)
@@ -1027,3 +1027,69 @@ bisimilar-trans {Carrier} reduction observation x y z (R1 , (h1 , h1xy)) (R2 , (
 -- — depends on the projection operator (R1.8) and the Observable Contract of PA-Prod (R1.2);
 -- assembled there.  R1.1.R1–R5 are remarks (Two-Rel, Div-NotDet, Bisim-NotEq, Disc-Bisim,
 -- Min-Interp), no separate formal content.  Not stubbed.
+
+-- ## R1.2 — The Axiom System.
+-- The six aspect-local projection axioms as profile predicates (an instance declares which it
+-- satisfies, and at what scope — R1.5; not global truths).  PA-WN/Conf/FixNF/NWF/Prod are
+-- commitments (predicates); PA-CoInd (Park's lemma) is the greatest-fixpoint coinduction principle,
+-- proven here as a lattice fact.  Stated over the projection operator ρ_M (projection, R1.8) and the
+-- reduction relation →_ρ.  PA-Bisim/PA-Reach are R1.3; PA-WN_top is R1.7.  As with bisimilarity, the
+-- greatest fixpoint is a union of Set₀ post-fixpoints (so it lands in Set₁); the operator Φ is taken
+-- level-polymorphic so it can also be applied to the union.
+
+-- R1.2.Ax1 (PA-WN) — weak normalisation: every element has a terminating →_ρ-path to a normal form.
+WeakNormalization : {Carrier : Set} (reduction : Carrier → Carrier → Set) → Set
+WeakNormalization {Carrier} reduction =
+  (x : Carrier) → Σ Carrier (λ y → ReductionReachable reduction x y × NormalForm reduction y)
+
+-- R1.2.Ax2 (PA-Conf) — confluence (Church-Rosser): all →_ρ-paths from an element converge.
+Confluence : {Carrier : Set} (reduction : Carrier → Carrier → Set) → Set
+Confluence {Carrier} reduction =
+  (x y1 y2 : Carrier) → ReductionReachable reduction x y1 → ReductionReachable reduction x y2
+  → Σ Carrier (λ z → ReductionReachable reduction y1 z × ReductionReachable reduction y2 z)
+
+-- R1.2.Ax3 (PA-FixNF) — fixpoints are normal forms: ρ_M(x) = x ↔ NF(x).  Forward unconditional (C1);
+-- this axiom adds the converse.  When absent, only NF ⊆ Fix(ρ_M).
+FixpointsAreNormalForms : {Carrier : Set} (projection : Carrier → Carrier) (reduction : Carrier → Carrier → Set) → Set
+FixpointsAreNormalForms {Carrier} projection reduction =
+  (x : Carrier) → IsFixpoint projection x ↔ NormalForm reduction x
+
+-- R1.2.Ax4 (PA-NWF) — non-well-foundedness: some ρ_M-orbit never reaches a fixpoint (∞_M ≠ ∅).
+NonWellFounded : {Carrier : Set} (projection : Carrier → Carrier) → Set
+NonWellFounded {Carrier} projection = Σ Carrier (λ x → IsPersistent projection x)
+
+-- R1.2.Ax6 (PA-Prod) — productivity: every non-fixpoint emits observable content at its ρ_M-successor,
+-- over the pointed observable codomain (O_M, 0) of the Observable Contract.
+Productivity : {Carrier ObservableCodomain : Set} (projection : Carrier → Carrier)
+  (observable : Carrier → ObservableCodomain) (noContent : ObservableCodomain) → Set
+Productivity {Carrier} projection observable noContent =
+  (x : Carrier) → ¬ IsFixpoint projection x → ¬ (observable (projection x) ≡ noContent)
+
+-- R1.2.R3 (Obs-Contract) OC-1 — every non-fixpoint is observable.  OC-2 → R3.
+ObservableContractOC1 : {Carrier ObservableCodomain : Set} (projection : Carrier → Carrier)
+  (observable : Carrier → ObservableCodomain) (noContent : ObservableCodomain) → Set
+ObservableContractOC1 {Carrier} projection observable noContent =
+  (y : Carrier) → ¬ IsFixpoint projection y → ¬ (observable y ≡ noContent)
+
+-- R1.2.Ax5 (PA-CoInd) — a (cross-level) monotone operator on predicates over the carrier.
+MonotoneOp : {Carrier : Set} (Φ : ∀ {ℓ} → (Carrier → Set ℓ) → (Carrier → Set ℓ)) → Setω
+MonotoneOp {Carrier} Φ = ∀ {ℓ1 ℓ2} (P : Carrier → Set ℓ1) (Q : Carrier → Set ℓ2)
+  → ((x : Carrier) → P x → Q x) → (x : Carrier) → Φ P x → Φ Q x
+
+-- the greatest fixpoint of Φ — the union of all Set₀ Φ-post-fixpoints (Knaster-Tarski / Park).
+GreatestFixpoint : {Carrier : Set} (Φ : ∀ {ℓ} → (Carrier → Set ℓ) → (Carrier → Set ℓ)) (x : Carrier) → Set₁
+GreatestFixpoint {Carrier} Φ x = Σ (Carrier → Set) (λ P → ((y : Carrier) → P y → Φ P y) × P x)
+
+-- R1.2.Ax5 (PA-CoInd), Park's lemma — every Φ-post-fixpoint is below the greatest fixpoint.
+park-coinduction : {Carrier : Set} (Φ : ∀ {ℓ} → (Carrier → Set ℓ) → (Carrier → Set ℓ)) (P : Carrier → Set)
+  → ((x : Carrier) → P x → Φ P x) → (x : Carrier) → P x → GreatestFixpoint Φ x
+park-coinduction Φ P hP x hx = P , (hP , hx)
+
+-- the greatest fixpoint is itself Φ-closed (a post-fixpoint), for monotone Φ.
+greatestFixpoint-postfixed : {Carrier : Set} (Φ : ∀ {ℓ} → (Carrier → Set ℓ) → (Carrier → Set ℓ))
+  → MonotoneOp Φ → (x : Carrier) → GreatestFixpoint Φ x → Φ (GreatestFixpoint Φ) x
+greatestFixpoint-postfixed Φ hΦ x (P , (hP , hPx)) =
+  hΦ P (GreatestFixpoint Φ) (λ y hy → P , (hP , hy)) x (hP x hPx)
+
+-- R1.2.R1 (WN-vs-SN): PA-WN is weak (∃ terminating path), not strong (∀ paths terminate).  R1.2.R2
+-- (Ax-NS): namespace discipline (commentary).  R1.2.R3 OC-2 and R1.2.R4 (Prod-SingleStep) → R3.

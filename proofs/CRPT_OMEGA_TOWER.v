@@ -1124,4 +1124,77 @@ Print Assumptions bisimilar_refl.
 Print Assumptions bisimilar_symm.
 Print Assumptions bisimilar_trans.
 
+(* ## R1.2 — The Axiom System.
+   The six aspect-local projection axioms as profile predicates (an instance declares which it
+   satisfies, and at what scope — R1.5; not global truths).  PA-WN/Conf/FixNF/NWF/Prod are
+   commitments (predicates); PA-CoInd (Park's lemma) is the greatest-fixpoint coinduction principle,
+   proven here as a lattice fact (R1.2.Ax5 is derivable in full second-order logic).  Stated over the
+   projection operator ρ_M (projection, R1.8) and the reduction relation →_ρ.  PA-Bisim/PA-Reach are
+   R1.3; PA-WN_top is R1.7. *)
+Section R1_2.
+Context {Carrier : Type}.
+
+(* R1.2.Ax1 (PA-WN) — weak normalisation: every element has a terminating →_ρ-path to a normal form. *)
+Definition WeakNormalization (reduction : Carrier -> Carrier -> Prop) : Prop :=
+  forall x, exists y, ReductionReachable reduction x y /\ NormalForm reduction y.
+
+(* R1.2.Ax2 (PA-Conf) — confluence (Church-Rosser): all →_ρ-paths from an element converge. *)
+Definition Confluence (reduction : Carrier -> Carrier -> Prop) : Prop :=
+  forall x y1 y2, ReductionReachable reduction x y1 -> ReductionReachable reduction x y2 ->
+    exists z, ReductionReachable reduction y1 z /\ ReductionReachable reduction y2 z.
+
+(* R1.2.Ax3 (PA-FixNF) — fixpoints are normal forms: ρ_M(x) = x <-> NF(x).  Forward (NF => Fix) is
+   unconditional (C1, R1.8.T1); this axiom adds the converse.  When absent, only NF ⊆ Fix(ρ_M). *)
+Definition FixpointsAreNormalForms (projection : Carrier -> Carrier)
+  (reduction : Carrier -> Carrier -> Prop) : Prop :=
+  forall x, IsFixpoint projection x <-> NormalForm reduction x.
+
+(* R1.2.Ax4 (PA-NWF) — non-well-foundedness: some ρ_M-orbit never reaches a fixpoint (∞_M ≠ ∅). *)
+Definition NonWellFounded (projection : Carrier -> Carrier) : Prop :=
+  exists x, IsPersistent projection x.
+
+(* R1.2.Ax6 (PA-Prod) — productivity: every non-fixpoint emits observable content at its
+   ρ_M-successor, over the pointed observable codomain (O_M, 0) of the Observable Contract. *)
+Definition Productivity {Observable : Type} (projection : Carrier -> Carrier)
+  (observable : Carrier -> Observable) (noContent : Observable) : Prop :=
+  forall x, ~ IsFixpoint projection x -> observable (projection x) <> noContent.
+
+(* R1.2.R3 (Obs-Contract) OC-1 — every non-fixpoint is observable.  OC-2 (non-zero trajectory
+   weight) ties to the PV component of the observable triple -> R3. *)
+Definition ObservableContractOC1 {Observable : Type} (projection : Carrier -> Carrier)
+  (observable : Carrier -> Observable) (noContent : Observable) : Prop :=
+  forall y, ~ IsFixpoint projection y -> observable y <> noContent.
+
+(* R1.2.Ax5 (PA-CoInd) setting: a monotone operator on predicates over the carrier. *)
+Definition MonotoneOp (Phi : (Carrier -> Prop) -> (Carrier -> Prop)) : Prop :=
+  forall P Q, (forall x, P x -> Q x) -> forall x, Phi P x -> Phi Q x.
+
+(* the greatest fixpoint of Phi — the union of all Phi-post-fixpoints (Knaster-Tarski / Park). *)
+Definition GreatestFixpoint (Phi : (Carrier -> Prop) -> (Carrier -> Prop)) (x : Carrier) : Prop :=
+  exists P : Carrier -> Prop, (forall y, P y -> Phi P y) /\ P x.
+
+(* R1.2.Ax5 (PA-CoInd), Park's lemma — every Phi-post-fixpoint is below the greatest fixpoint. *)
+Lemma park_coinduction (Phi : (Carrier -> Prop) -> (Carrier -> Prop)) (P : Carrier -> Prop)
+  (hP : forall x, P x -> Phi P x) : forall x, P x -> GreatestFixpoint Phi x.
+Proof. intros x hx. exists P. split; [exact hP | exact hx]. Qed.
+
+(* the greatest fixpoint is itself Phi-closed (a post-fixpoint), for monotone Phi. *)
+Lemma greatestFixpoint_postfixed (Phi : (Carrier -> Prop) -> (Carrier -> Prop)) (hPhi : MonotoneOp Phi) :
+  forall x, GreatestFixpoint Phi x -> Phi (GreatestFixpoint Phi) x.
+Proof.
+  intros x [P [hP hPx]].
+  apply (hPhi P (GreatestFixpoint Phi)).
+  - intros y hy. exists P. split; [exact hP | exact hy].
+  - exact (hP x hPx).
+Qed.
+
+End R1_2.
+
+(* R1.2.R1 (WN-vs-SN): PA-WN is weak (∃ terminating path), not strong (∀ paths terminate).  R1.2.R2
+   (Ax-NS): namespace discipline (commentary).  R1.2.R3 OC-2 and R1.2.R4 (Prod-SingleStep) -> R3.
+   Not stubbed. *)
+
+Print Assumptions park_coinduction.
+Print Assumptions greatestFixpoint_postfixed.
+
 End CRPT.
