@@ -1535,3 +1535,34 @@ fixpoint-depth-zero projection h = h , (λ m ())
 -- R1.10 deferrals (cross-rank, not stubbed): dM-Domain (R1.10.R2: d_M total exactly on ↓_M; persistent
 -- counterpart n_M, R2.3.D10); RP=Abs Galois packaging (R1.8.T4) — core is canonicalForm-unique /
 -- derivationHeight-step here.
+
+-- ## R1.11 — Canonical Normal Form Map.
+-- CFix(ρ_M) is the R0 ReachesFixpoint at ρ_M (= R1.8 CanonicalForm).  CNF-Ex (T1): convergent ⟹
+-- reaches a fixpoint; under PA-FixNF that fixpoint is a normal form.  CNF-Uniq (T2, Church–Rosser for
+-- ρ_M-orbits) = reaches-unique.  CNF-Stab (T3): the canonical form is stable (idempotent).  Abs=RP
+-- (T4)/Abs-R0 (D2) are the abstraction-bridge restatement → R3/R4.
+
+-- R1.11.T1 (CNF-Ex) — existence: every convergent element reaches a fixpoint (its canonical form).
+cnf-existence : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → ConvergentInSteps projection x → Σ Carrier (λ f → ReachesFixpoint projection x f)
+cnf-existence projection {x} (n , hn) = iterate projection n x , (hn , (n , refl))
+
+-- under PA-FixNF, the canonical form is a normal form.
+cnf-normalForm : {Carrier : Set} (projection : Carrier → Carrier) (reduction : Carrier → Carrier → Set)
+  → FixpointsAreNormalForms projection reduction → {x f : Carrier}
+  → ReachesFixpoint projection x f → NormalForm reduction f
+cnf-normalForm projection reduction paFixNF {x} {f} h = fst (paFixNF f) (fst h)
+
+-- R1.11.T2 (CNF-Uniq) — orbit-scoped uniqueness (Church–Rosser for ρ_M-orbits).
+cnf-uniqueness : {Carrier : Set} (projection : Carrier → Carrier) {x f g : Carrier}
+  → ReachesFixpoint projection x f → ReachesFixpoint projection x g → f ≡ g
+cnf-uniqueness projection {x} {f} {g} hf hg = reaches-unique projection x f g hf hg
+
+-- R1.11.T3 (CNF-Stab) — the canonical form is stable (it reaches itself; CFix idempotent).
+cnf-stable : {Carrier : Set} (projection : Carrier → Carrier) {x f : Carrier}
+  → ReachesFixpoint projection x f → ReachesFixpoint projection f f
+cnf-stable projection h = fst h , (0 , refl)
+
+-- R1.11 deferrals (cross-rank, not stubbed): Abs-R0 (R1.11.D2) and Abs=RP (R1.11.T4, abstraction =
+-- recursive projection) restate CFix as the abstraction half of the Galois insertion (with RP=Abs
+-- R1.8.T4); the observer/abstraction reading is developed at R3.1.

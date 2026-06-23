@@ -1688,4 +1688,44 @@ Print Assumptions derivationHeight_unique.
 Print Assumptions derivationHeight_step.
 Print Assumptions fixpoint_depth_zero.
 
+(* ## R1.11 — Canonical Normal Form Map.
+   CFix(ρ_M) is the R0 ReachesFixpoint at ρ_M (= R1.8 CanonicalForm).  CNF-Ex (T1): convergent ⟹
+   reaches a fixpoint; under PA-FixNF that fixpoint is a normal form.  CNF-Uniq (T2, Church–Rosser for
+   ρ_M-orbits) = reaches_unique.  CNF-Stab (T3): the canonical form is stable (idempotent).  Abs=RP
+   (T4)/Abs-R0 (D2) are the abstraction-bridge restatement → R3/R4. *)
+Section R1_11.
+Context {Carrier : Type}.
+
+(* R1.11.T1 (CNF-Ex) — existence: every convergent element reaches a fixpoint (its canonical form). *)
+Lemma cnf_existence (projection : Carrier -> Carrier) (x : Carrier)
+  (h : ConvergentInSteps projection x) : exists f, ReachesFixpoint projection x f.
+Proof. destruct h as [n hn]. exists (iterate projection n x). split; [exact hn | exists n; reflexivity]. Qed.
+
+(* under PA-FixNF, the canonical form is a normal form. *)
+Lemma cnf_normalForm (projection : Carrier -> Carrier) (reduction : Carrier -> Carrier -> Prop)
+  (paFixNF : FixpointsAreNormalForms projection reduction) (x f : Carrier)
+  (h : ReachesFixpoint projection x f) : NormalForm reduction f.
+Proof. exact (proj1 (paFixNF f) (proj1 h)). Qed.
+
+(* R1.11.T2 (CNF-Uniq) — orbit-scoped uniqueness (Church–Rosser for ρ_M-orbits). *)
+Lemma cnf_uniqueness (projection : Carrier -> Carrier) (x f g : Carrier)
+  (hf : ReachesFixpoint projection x f) (hg : ReachesFixpoint projection x g) : f = g.
+Proof. exact (reaches_unique projection x f g hf hg). Qed.
+
+(* R1.11.T3 (CNF-Stab) — the canonical form is stable (it reaches itself; CFix idempotent). *)
+Lemma cnf_stable (projection : Carrier -> Carrier) (x f : Carrier)
+  (h : ReachesFixpoint projection x f) : ReachesFixpoint projection f f.
+Proof. split; [exact (proj1 h) | exists 0; reflexivity]. Qed.
+
+End R1_11.
+
+(* R1.11 deferrals (cross-rank, not stubbed): Abs-R0 (R1.11.D2) and Abs=RP (R1.11.T4, abstraction =
+   recursive projection) restate CFix as the abstraction half of the Galois insertion (with RP=Abs
+   R1.8.T4); the observer/abstraction reading is developed at R3.1. *)
+
+Print Assumptions cnf_existence.
+Print Assumptions cnf_uniqueness.
+Print Assumptions cnf_stable.
+Print Assumptions cnf_normalForm.
+
 End CRPT.
