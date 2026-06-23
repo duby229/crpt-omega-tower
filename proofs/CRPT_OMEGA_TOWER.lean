@@ -1895,4 +1895,71 @@ section R1_11_axiom_audit
 #print axioms cnf_normalForm
 end R1_11_axiom_audit
 
+/-! ## R1.12 — Normal-Form Fibers and Church-Rosser Equivalence
+
+The fiber theory of CFix(ρ_M).  `NFC-NM` (D1): the normal-form fiber over `f` is the set reaching `f`
+(= R0 `InFiber` at ρ_M).  `≃_M` (D2, Church–Rosser orbit equivalence) is the R0 `ObservableEquivalence`
+at ρ_M — same canonical form.  `≃-Eq` (T1): ≃_M is a **partial equivalence relation** (symmetric +
+transitive on 𝒰, reflexive exactly on the convergent domain dom CFix) — its reflexivity is partial
+because CFix is partial (R1.12.D2 / R0.1.D2); reuses the R0 PER lemmas.  `CNF=CR` (T2) / `Orb-Bic`
+(L1), forward: ≃_M elements share a common ρ_M-reduct (their canonical form).  Fibers are disjoint
+(NFC partition). -/
+section R1_12
+variable {Carrier : Type u}
+
+/-- **R1.12.D1 (`NFC-NM`)** — the normal-form fiber over `f`: the elements whose canonical form is `f`
+    (= R0 `InFiber` at ρ_M). -/
+def NormalFormFiber (projection : Carrier → Carrier) (f x : Carrier) : Prop :=
+  ReachesFixpoint projection x f
+
+/-- **R1.12.D2 (`≃_M`)** — Church–Rosser orbit equivalence: `x` and `y` share the same canonical form
+    (= R0 `ObservableEquivalence` at ρ_M). -/
+def ChurchRosserEquivalence (projection : Carrier → Carrier) (x y : Carrier) : Prop :=
+  ObservableEquivalence projection x y
+
+/-- **R1.12.T1 (`≃-Eq`)**, symmetry (PER). -/
+theorem churchRosser_symm {projection : Carrier → Carrier} {x y : Carrier}
+    (h : ChurchRosserEquivalence projection x y) : ChurchRosserEquivalence projection y x :=
+  observableEquivalence_symm h
+
+/-- **R1.12.T1 (`≃-Eq`)**, transitivity (PER). -/
+theorem churchRosser_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (hxy : ChurchRosserEquivalence projection x y) (hyz : ChurchRosserEquivalence projection y z) :
+    ChurchRosserEquivalence projection x z :=
+  observableEquivalence_trans hxy hyz
+
+/-- **R1.12.T1 (`≃-Eq`)**, reflexivity on the convergent domain — ≃_M is reflexive exactly where the
+    canonical form is defined (the PER, not a total equivalence, since CFix is partial). -/
+theorem churchRosser_refl_of_convergent {projection : Carrier → Carrier} {x : Carrier}
+    (h : IsConvergent projection x) : ChurchRosserEquivalence projection x x :=
+  observableEquivalence_refl_of_convergent h
+
+/-- **R1.12.T2 (`CNF=CR`) / L1 (`Orb-Bic`)**, forward — orbit-coincidence: ≃_M elements share a common
+    ρ_M-reduct (their canonical form). -/
+theorem churchRosser_common_reduct {projection : Carrier → Carrier} {x y : Carrier}
+    (h : ChurchRosserEquivalence projection x y) :
+    ∃ z, ReachableVia projection x z ∧ ReachableVia projection y z := by
+  obtain ⟨f, hxf, hyf⟩ := h
+  exact ⟨f, hxf.2, hyf.2⟩
+
+/-- **R1.12 (NFC partition)** — normal-form fibers are disjoint: an element lies in at most one. -/
+theorem normalFormFiber_disjoint {projection : Carrier → Carrier} {f g x : Carrier}
+    (hf : NormalFormFiber projection f x) (hg : NormalFormFiber projection g x) : f = g :=
+  reaches_unique hf hg
+
+end R1_12
+
+/- R1.12 deferrals (cross-rank, not stubbed): the reverse of `Orb-Bic` (R1.12.L1) / the full `CNF=CR`
+   (R1.12.T2) — that a common →_ρ-reduct gives ≃_M — is the Church–Rosser quotient identification,
+   needing the →_ρ confluence (PA-Conf) linkage between the ρ_M-orbit and →_ρ*; the ∞_M (topological)
+   reading of ≃_M and NFC fibers uses the 𝒯-limit (R1.7) / ≃∞ (R2.3.D7). -/
+
+section R1_12_axiom_audit
+#print axioms churchRosser_symm
+#print axioms churchRosser_trans
+#print axioms churchRosser_refl_of_convergent
+#print axioms churchRosser_common_reduct
+#print axioms normalFormFiber_disjoint
+end R1_12_axiom_audit
+
 end CRPT

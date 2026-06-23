@@ -1728,4 +1728,55 @@ Print Assumptions cnf_uniqueness.
 Print Assumptions cnf_stable.
 Print Assumptions cnf_normalForm.
 
+(* ## R1.12 — Normal-Form Fibers and Church-Rosser Equivalence.
+   NFC-NM (D1): the normal-form fiber over f = the set reaching f (= R0 InFiber at ρ_M).  ≃_M (D2,
+   Church–Rosser orbit equivalence) = the R0 ObservableEquivalence at ρ_M.  ≃-Eq (T1): ≃_M is a PER
+   (symmetric + transitive on 𝒰, reflexive exactly on the convergent domain dom CFix — partial since
+   CFix is partial); reuses the R0 PER lemmas.  CNF=CR (T2)/Orb-Bic (L1), forward: ≃_M elements share
+   a common ρ_M-reduct.  Fibers are disjoint. *)
+Section R1_12.
+Context {Carrier : Type}.
+
+(* R1.12.D1 (NFC-NM) — the normal-form fiber over f. *)
+Definition NormalFormFiber (projection : Carrier -> Carrier) (f x : Carrier) : Prop :=
+  ReachesFixpoint projection x f.
+(* R1.12.D2 (≃_M) — Church–Rosser orbit equivalence = R0 ObservableEquivalence at ρ_M. *)
+Definition ChurchRosserEquivalence (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  ObservableEquivalence projection x y.
+
+(* R1.12.T1 (≃-Eq) — ≃_M is a PER (symmetric + transitive; reflexive on the convergent domain). *)
+Lemma churchRosser_symm (projection : Carrier -> Carrier) (x y : Carrier)
+  (h : ChurchRosserEquivalence projection x y) : ChurchRosserEquivalence projection y x.
+Proof. exact (observableEquivalence_symm projection x y h). Qed.
+Lemma churchRosser_trans (projection : Carrier -> Carrier) (x y z : Carrier)
+  (hxy : ChurchRosserEquivalence projection x y) (hyz : ChurchRosserEquivalence projection y z) :
+  ChurchRosserEquivalence projection x z.
+Proof. exact (observableEquivalence_trans projection x y z hxy hyz). Qed.
+Lemma churchRosser_refl_of_convergent (projection : Carrier -> Carrier) (x : Carrier)
+  (h : IsConvergent projection x) : ChurchRosserEquivalence projection x x.
+Proof. exact (observableEquivalence_refl_of_convergent projection x h). Qed.
+
+(* R1.12.T2 (CNF=CR) / L1 (Orb-Bic), forward — ≃_M elements share a common ρ_M-reduct. *)
+Lemma churchRosser_common_reduct (projection : Carrier -> Carrier) (x y : Carrier)
+  (h : ChurchRosserEquivalence projection x y) :
+  exists z, ReachableVia projection x z /\ ReachableVia projection y z.
+Proof. destruct h as [f [hxf hyf]]. exists f. split; [exact (proj2 hxf) | exact (proj2 hyf)]. Qed.
+
+(* R1.12 (NFC partition) — normal-form fibers are disjoint. *)
+Lemma normalFormFiber_disjoint (projection : Carrier -> Carrier) (f g x : Carrier)
+  (hf : NormalFormFiber projection f x) (hg : NormalFormFiber projection g x) : f = g.
+Proof. exact (reaches_unique projection x f g hf hg). Qed.
+
+End R1_12.
+
+(* R1.12 deferrals (cross-rank, not stubbed): the reverse of Orb-Bic (L1) / full CNF=CR (T2, common
+   →_ρ-reduct gives ≃_M) needs the PA-Conf →_ρ/ρ_M-orbit linkage; the ∞_M (topological) reading of ≃_M
+   uses the 𝒯-limit (R1.7) / ≃∞ (R2.3.D7). *)
+
+Print Assumptions churchRosser_symm.
+Print Assumptions churchRosser_trans.
+Print Assumptions churchRosser_refl_of_convergent.
+Print Assumptions churchRosser_common_reduct.
+Print Assumptions normalFormFiber_disjoint.
+
 End CRPT.

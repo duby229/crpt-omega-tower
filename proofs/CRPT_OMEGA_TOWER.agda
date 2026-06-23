@@ -1566,3 +1566,42 @@ cnf-stable projection h = fst h , (0 , refl)
 -- R1.11 deferrals (cross-rank, not stubbed): Abs-R0 (R1.11.D2) and Abs=RP (R1.11.T4, abstraction =
 -- recursive projection) restate CFix as the abstraction half of the Galois insertion (with RP=Abs
 -- R1.8.T4); the observer/abstraction reading is developed at R3.1.
+
+-- ## R1.12 — Normal-Form Fibers and Church-Rosser Equivalence.
+-- NFC-NM (D1): the normal-form fiber over f = the set reaching f (= R0 InFiber at ρ_M).  ≃_M (D2,
+-- Church–Rosser orbit equivalence) = the R0 ObservableEquivalence at ρ_M.  ≃-Eq (T1): ≃_M is a PER
+-- (symmetric + transitive on 𝒰, reflexive exactly on the convergent domain — partial since CFix is
+-- partial); reuses the R0 PER lemmas.  CNF=CR (T2)/Orb-Bic (L1), forward: ≃_M elements share a common
+-- ρ_M-reduct.  Fibers are disjoint.
+
+-- R1.12.D1 (NFC-NM) — the normal-form fiber over f.
+NormalFormFiber : {Carrier : Set} (projection : Carrier → Carrier) (f x : Carrier) → Set
+NormalFormFiber projection f x = ReachesFixpoint projection x f
+-- R1.12.D2 (≃_M) — Church–Rosser orbit equivalence = R0 ObservableEquivalence at ρ_M.
+ChurchRosserEquivalence : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier) → Set
+ChurchRosserEquivalence projection x y = ObservableEquivalence projection x y
+
+-- R1.12.T1 (≃-Eq) — ≃_M is a PER (symmetric + transitive; reflexive on the convergent domain).
+churchRosser-symm : {Carrier : Set} (projection : Carrier → Carrier) {x y : Carrier}
+  → ChurchRosserEquivalence projection x y → ChurchRosserEquivalence projection y x
+churchRosser-symm projection {x} {y} h = observableEquivalence-symm projection x y h
+churchRosser-trans : {Carrier : Set} (projection : Carrier → Carrier) {x y z : Carrier}
+  → ChurchRosserEquivalence projection x y → ChurchRosserEquivalence projection y z → ChurchRosserEquivalence projection x z
+churchRosser-trans projection {x} {y} {z} hxy hyz = observableEquivalence-trans projection x y z hxy hyz
+churchRosser-refl-of-convergent : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
+  → IsConvergent projection x → ChurchRosserEquivalence projection x x
+churchRosser-refl-of-convergent projection {x} h = observableEquivalence-refl-of-convergent projection x h
+
+-- R1.12.T2 (CNF=CR) / L1 (Orb-Bic), forward — ≃_M elements share a common ρ_M-reduct.
+churchRosser-common-reduct : {Carrier : Set} (projection : Carrier → Carrier) {x y : Carrier}
+  → ChurchRosserEquivalence projection x y
+  → Σ Carrier (λ z → ReachableVia projection x z × ReachableVia projection y z)
+churchRosser-common-reduct projection (f , (hxf , hyf)) = f , (snd hxf , snd hyf)
+
+-- R1.12 (NFC partition) — normal-form fibers are disjoint.
+normalFormFiber-disjoint : {Carrier : Set} (projection : Carrier → Carrier) {f g x : Carrier}
+  → NormalFormFiber projection f x → NormalFormFiber projection g x → f ≡ g
+normalFormFiber-disjoint projection {f} {g} {x} hf hg = reaches-unique projection x f g hf hg
+
+-- R1.12 deferrals (cross-rank, not stubbed): the reverse of Orb-Bic (L1) / full CNF=CR (T2) needs the
+-- PA-Conf →_ρ/ρ_M-orbit linkage; the ∞_M (topological) reading of ≃_M uses the 𝒯-limit (R1.7) / ≃∞.
