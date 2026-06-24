@@ -447,7 +447,7 @@ PV is the *multiplicative accumulation of step-weights* along the history.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.3.T1 | `PV1` | | **Novel** | ∅ |
-**Synopsis:** The Projection Valuation Theorem: for any semiring V and step-weighting function w, the projection valuation PV_M assigns to each element x ∈ ↓_M the sum PV_M(x) = Σ_{h ∈ ℋ_finite(x)} prod_i(w(hᵢ)) over all finite reduction histories from x. This valuation is well-defined (the sum is finite under PA-WN), invariant under ≃_M (observationally equivalent elements receive equal valuations), and strictly monotone under the projection operator.
+**Synopsis:** The Projection Valuation Theorem: for any semiring V and step-weighting function w, the projection valuation PV_M assigns to each element x ∈ ↓_M the sum PV_M(x) = Σ_{h ∈ ℋ_finite(x)} prod_i(w(hᵢ)) over all finite reduction histories from x. This valuation is well-defined (the sum is finite under PA-WN) and multiplicative over path concatenation (PV-mult). It is **not** ≃_M-invariant — it strictly accumulates along the projection orbit, so it refines ≃_M (the observer separates elements within a ≃_M class, [`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple)); the ≃_M-invariant residue of the observer is the aspect/canonical-class datum alone, and the behavioral (bisimilarity ≈) invariance is the one PV carries (R3.1.D5).
 
 **Source:** CRPT; from [PA-WN (R1.2.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-wn--weak-normalisation) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m) + semiring valuations (Kuich & Salomaa [1986]).
 
@@ -470,7 +470,7 @@ by associativity of · in V. ✓ ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Corollary** | R3.3.C1 | `PV1C` |  | **Derived** | ≅∘ |
-**Synopsis:** The projection valuation corollary: the projection valuation PV_M is the unique numerical function on 𝒰_M that is (1) invariant under ≃_M, (2) strictly monotone under the projection operator on ↓_M, and (3) constant on persistent orbits after stabilization. These three conditions characterise it up to rescaling.
+**Synopsis:** The projection valuation corollary: along the deterministic ρ_M-orbit, PV_c(x) is the multiplicative accumulation of step weights to the canonical form, PV_c(x) = ∏ᵢ w(ρ_M^i(x) →_ρ ρ_M^{i+1}(x)) for i = 0,…,d_M(x)−1. It is (1) **strictly accumulating** under the projection operator on ↓_M — PV_c(x) = w(x →_ρ ρ_M(x)) · PV_c(ρ_M(x)) — and (2) constant on persistent orbits after stabilization. It is **not** ≃_M-invariant: since x ≃_M ρ_M(x) yet PV_c strictly accumulates, the valuation distinguishes ≃_M-equivalent elements ([`Obs-Triple` (R3.1.D5)](CRPT_OMEGA_TOWER_R3.md#coalgebraic-observable-triple)).
 
 **Source:** CRPT; from [`PV1` (R3.3.T1)](CRPT_OMEGA_TOWER_R3.md#pv-1-wf-existence) + [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m).
 

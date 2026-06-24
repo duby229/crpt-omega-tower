@@ -2085,3 +2085,42 @@ projection-preserves-convergent projection x h = convN→conv projection (projec
 aspect-connected : {Carrier : Set} (projection : Carrier → Carrier) (structural : Carrier → Carrier → Set)
   → GatewayReachability projection structural → (x : Carrier) → IsConvergent projection x → ¬ IsFixpoint projection x → Σ Carrier (λ y → IsPersistent projection y × ReductionReachable structural x y)
 aspect-connected projection structural gr x hc hnf = gr x hc hnf
+
+-- ════════ R3.3 — Projection Valuation (π := ρ_M, WF core) ════════
+-- ρ_M deterministic ⇒ the operative PV is over the single canonical orbit: the multiplicative
+-- accumulation of step weights (PV-WF R3.3.D4 / PV1C R3.3.C1; engine path_valuation/observe_length),
+-- valued in the multiplicative monoid (V,·,1) of the value semiring V (R3.3.D1 VS; additive part for
+-- non-deterministic history-trees omitted).  PV1 (T1): PV multiplicative over concatenation (PV-mult).
+-- PV-Dual (T3): PV factors at the canonical form.  PV is NOT ≃_M-invariant (strictly accumulates,
+-- refines ≃_M; R3.1.D5).  PV∞ (D6/T2 topologised limit) + non-deterministic sum-over-histories deferred.
+
+-- R3.3.D1 (VS), multiplicative reduct — the value monoid (V,·,1) of the value semiring.
+record ValueMonoid : Set₁ where
+  field
+    Val : Set
+    vmul : Val → Val → Val
+    vone : Val
+    vone-mul : (a : Val) → vmul vone a ≡ a
+    vmul-one : (a : Val) → vmul a vone ≡ a
+    vmul-assoc : (a b c : Val) → vmul (vmul a b) c ≡ vmul a (vmul b c)
+open ValueMonoid
+
+-- R3.3.D4 (PV-WF)/C1 (PV1C): deterministic orbit valuation — product of step weights along n orbit steps.
+orbitValuation : {Carrier : Set} (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → Val S) → Nat → Carrier → Val S
+orbitValuation S projection w zero x = vone S
+orbitValuation S projection w (suc n) x = vmul S (w x (projection x)) (orbitValuation S projection w n (projection x))
+
+-- R3.3.T1 (PV1), PV-mult: orbit valuation multiplicative over path concatenation.
+orbitValuation-mult : {Carrier : Set} (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → Val S) (n m : Nat) (x : Carrier)
+  → orbitValuation S projection w (n + m) x ≡ vmul S (orbitValuation S projection w n x) (orbitValuation S projection w m (iterate projection n x))
+orbitValuation-mult S projection w zero m x = sym (vone-mul S (orbitValuation S projection w m x))
+orbitValuation-mult S projection w (suc k) m x
+  rewrite orbitValuation-mult S projection w k m (projection x)
+        | iterate-shift projection k x
+        | vmul-assoc S (w x (projection x)) (orbitValuation S projection w k (projection x)) (orbitValuation S projection w m (projection (iterate projection k x)))
+  = refl
+
+-- R3.3.T3 (PV-Dual): PV factors at the canonical form — PV(x) = w-path(x,f) · PV^fix(f).
+pv-dual : {Carrier : Set} (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → Val S) (x f : Carrier) (d : Nat)
+  → iterate projection d x ≡ f → (m : Nat) → orbitValuation S projection w (d + m) x ≡ vmul S (orbitValuation S projection w d x) (orbitValuation S projection w m f)
+pv-dual S projection w x f d hf m rewrite orbitValuation-mult S projection w d m x | hf = refl

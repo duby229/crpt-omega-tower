@@ -2518,4 +2518,72 @@ section R3_2_axiom_audit
 #print axioms aspect_connected
 end R3_2_axiom_audit
 
+/-! ## R3.3 — Projection Valuation (π := ρ_M, WF core)
+
+The path valuation `PV` accumulates step weights along the orbit.  Since ρ_M is deterministic (C1–C2)
+the operative valuation is over the **single canonical orbit** — the multiplicative accumulation of
+step weights (`PV-WF` R3.3.D4 / `PV1C` R3.3.C1; engine `path_valuation`/`observe_length`).  Its
+value lives in the multiplicative monoid `(V, ·, 1)` of the value semiring `V` (R3.3.D1 `VS`; the
+additive `(+, 0)`, for summing over a *non-deterministic* history tree, is not needed here and is
+omitted).  `PV1` (R3.3.T1) — `PV` is multiplicative over path concatenation (`PV-mult`).  `PV-Dual`
+(R3.3.T3) — the valuation factors at the canonical form: `PV(x) = w-path(x,f) · PV^fix(f)`.  PV is
+**not** ≃_M-invariant (it strictly accumulates, refining ≃_M; R3.1.D5 / `observer_refines_churchRosser`).
+The NWF limit valuation `PV∞` (R3.3.D6/T2) needs a topologised semiring + SC-1..3 (R2.3) and is
+deferred; the general non-deterministic sum-over-histories (`FRH` R3.3.D3, sum form of `PV1`) needs the
+additive structure and is deferred with it. -/
+section R3_3
+variable {Carrier : Type u}
+
+/-- **R3.3.D1 (`VS`)**, multiplicative reduct — the **value monoid** `(V, ·, 1)` of the value semiring:
+    carrier `Val`, product `mul`, unit `one`, with the monoid laws.  (The additive part is omitted — see
+    the section note.) -/
+structure ValueMonoid where
+  Val : Type v
+  mul : Val → Val → Val
+  one : Val
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+
+/-- **R3.3.D4 (`PV-WF`) / R3.3.C1 (`PV1C`)** — the deterministic orbit valuation: the multiplicative
+    accumulation of the step weights `w` along the first `n` ρ_M-steps of the orbit of `x`
+    (`PV(ε) = 1`; `PV(step ∘ rest) = w(step) · PV(rest)`).  `PV_c(x) = orbitValuation S π w (d_M x) x`.
+    (`w x y` is the step weighting `Step-W` R3.3.D2 of the step `x →_ρ y`.) -/
+def orbitValuation (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → S.Val) :
+    Nat → Carrier → S.Val
+  | 0,     _ => S.one
+  | n + 1, x => S.mul (w x (projection x)) (orbitValuation S projection w n (projection x))
+
+/-- **R3.3.T1 (`PV1`), PV-mult** — the orbit valuation is multiplicative over path concatenation:
+    valuing `n + m` steps from `x` is valuing the first `n` from `x`, times the next `m` from `π^n(x)`. -/
+theorem orbitValuation_mult (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → S.Val) :
+    ∀ n m x, orbitValuation S projection w (n + m) x
+      = S.mul (orbitValuation S projection w n x) (orbitValuation S projection w m (iterate projection n x)) := by
+  intro n
+  induction n with
+  | zero => intro m x; simp only [Nat.zero_add, orbitValuation, iterate, S.one_mul]
+  | succ k ih =>
+    intro m x
+    have hit : iterate projection (k + 1) x = iterate projection k (projection x) := (iterate_shift projection k x).symm
+    rw [Nat.succ_add]
+    simp only [orbitValuation]
+    rw [ih m (projection x), hit, S.mul_assoc]
+
+/-- **R3.3.T3 (`PV-Dual`)** — the valuation factors at the canonical form: if the orbit of `x` reaches
+    `f` in `d` steps (`π^d(x) = f`), then `PV` over `d + m` steps is the path weight to `f` times the
+    valuation of `f`'s own continued history: `PV(x) = w-path(x,f) · PV^fix(f)`.  (Instance of `PV-mult`
+    at the canonical form.) -/
+theorem pv_dual (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → S.Val)
+    {x f : Carrier} {d : Nat} (hf : iterate projection d x = f) (m : Nat) :
+    orbitValuation S projection w (d + m) x
+      = S.mul (orbitValuation S projection w d x) (orbitValuation S projection w m f) := by
+  rw [orbitValuation_mult, hf]
+
+end R3_3
+
+section R3_3_axiom_audit
+#print axioms orbitValuation_mult
+#print axioms pv_dual
+end R3_3_axiom_audit
+
 end CRPT

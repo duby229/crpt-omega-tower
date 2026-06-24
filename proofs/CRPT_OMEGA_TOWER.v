@@ -2272,4 +2272,51 @@ End R3_2.
 Print Assumptions projection_preserves_convergent.
 Print Assumptions aspect_connected.
 
+(* ## R3.3 — Projection Valuation (π := ρ_M, WF core).
+   ρ_M deterministic ⇒ the operative PV is over the single canonical orbit: the multiplicative
+   accumulation of step weights (PV-WF R3.3.D4 / PV1C R3.3.C1; engine path_valuation/observe_length),
+   valued in the multiplicative monoid (V,·,1) of the value semiring V (R3.3.D1 VS; additive part for
+   non-deterministic history-trees omitted).  PV1 (T1): PV multiplicative over concatenation (PV-mult).
+   PV-Dual (T3): PV factors at the canonical form.  PV is NOT ≃_M-invariant (strictly accumulates,
+   refines ≃_M; R3.1.D5).  PV∞ (D6/T2, topologised limit) + the non-deterministic sum-over-histories
+   need topology/additive structure (R2.3) and are deferred. *)
+Section R3_3.
+Context {Carrier : Type}.
+
+(* R3.3.D1 (VS), multiplicative reduct — the value monoid (V,·,1) of the value semiring. *)
+Record ValueMonoid : Type := {
+  Val : Type;
+  vmul : Val -> Val -> Val;
+  vone : Val;
+  vone_mul : forall a, vmul vone a = a;
+  vmul_one : forall a, vmul a vone = a;
+  vmul_assoc : forall a b c, vmul (vmul a b) c = vmul a (vmul b c)
+}.
+
+(* R3.3.D4 (PV-WF)/C1 (PV1C): deterministic orbit valuation — product of step weights along n orbit steps. *)
+Fixpoint orbitValuation (S : ValueMonoid) (projection : Carrier -> Carrier) (w : Carrier -> Carrier -> Val S) (n : nat) (x : Carrier) : Val S :=
+  match n with
+  | O => vone S
+  | Datatypes.S k => vmul S (w x (projection x)) (orbitValuation S projection w k (projection x))
+  end.
+
+(* R3.3.T1 (PV1), PV-mult: orbit valuation multiplicative over path concatenation. *)
+Lemma orbitValuation_mult : forall (S : ValueMonoid) (projection : Carrier -> Carrier) (w : Carrier -> Carrier -> Val S) (n m : nat) (x : Carrier),
+  orbitValuation S projection w (n + m) x = vmul S (orbitValuation S projection w n x) (orbitValuation S projection w m (iterate projection n x)).
+Proof.
+  intros S projection w n. induction n as [| k IH]; intros m x.
+  - simpl. rewrite (vone_mul S). reflexivity.
+  - simpl. rewrite (IH m (projection x)). rewrite (iterate_shift projection k x). rewrite (vmul_assoc S). reflexivity.
+Qed.
+
+(* R3.3.T3 (PV-Dual): PV factors at the canonical form — PV(x) = w-path(x,f) · PV^fix(f). *)
+Lemma pv_dual : forall (S : ValueMonoid) (projection : Carrier -> Carrier) (w : Carrier -> Carrier -> Val S) (x f : Carrier) (d : nat),
+  iterate projection d x = f -> forall m, orbitValuation S projection w (d + m) x = vmul S (orbitValuation S projection w d x) (orbitValuation S projection w m f).
+Proof. intros S projection w x f d hf m. rewrite orbitValuation_mult. rewrite hf. reflexivity. Qed.
+
+End R3_3.
+
+Print Assumptions orbitValuation_mult.
+Print Assumptions pv_dual.
+
 End CRPT.
