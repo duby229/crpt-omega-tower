@@ -2361,4 +2361,25 @@ section R2_3_axiom_audit
 #print axioms persistentEquivalence_of_convergent
 end R2_3_axiom_audit
 
+/- ## R2 — deferred-item registry (audit trail)
+
+Every R2 Def/Thm/Lem/Cor/Rem is formalized above or listed here as deferred-by-nature — an instance
+bridge discharged by instantiation, or a cross-rank dependency (topology / bisimulation / quotient /
+tower) with its home rank.  None is stubbed.
+
+  R0.3.T5 CRPT-Horiz, R0.4.T3 CRPT-Class — instance bridges (π := ρ_M): discharged by instantiation,
+                                           since the R0.3/R0.4 predicates are generic over the projection
+                                           and `KernelHorizon`/`InvariantHorizon`/`Class*` ARE the
+                                           CRPT H_S/H_I/six-class at ρ_M (R2.1/R2.2 above).
+  R2.1.D5  sig_M (native form)           — convergent (H_K,d) core = `SameStructuralSignature`; the
+                                           persistent ∞-form (trace tail-class) → R5 (Tail-Eq).
+  R2.1.D6  HP (horizon profile)          — components done; the packaged profile feeds R3.1 observer triple.
+  R2.3.D2–D5 SC-1..SC-4                   — stabilisation conditions; bisimulation/topology → R1.3/R1.6/R1.7.
+  R2.3.D6/T3/T4 CNF∞ Ex/Uniq             — persistent canonical form on SC-1 orbits → topology tier.
+  R2.3.D8  Q∞_M                          — persistent quotient → quotient construction (R3/R4).
+  R2.3.D10 n_M (reachability depth)      — persistent depth → R1.10.R2 dM-Domain.
+  R2.3.T9  WF-NWF-Dual                   — graded well-founded/non-well-founded duality → R5.4.
+  R2.2.R4  Fstar-Distinct                — NWF class F* (the persistent 12-class) → R5/R6.
+-/
+
 end CRPT

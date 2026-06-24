@@ -2140,4 +2140,19 @@ Print Assumptions omegaLimit_of_convergent.
 Print Assumptions persistentEquivalence_trans.
 Print Assumptions persistentEquivalence_of_convergent.
 
+(* ## R2 — deferred-item registry (audit trail).
+   Every R2 item is formalized above or deferred-by-nature (instance bridge discharged by
+   instantiation, or cross-rank topology/bisimulation/quotient/tower dependency); none is stubbed.
+     R0.3.T5 CRPT-Horiz, R0.4.T3 CRPT-Class — instance bridges (π := ρ_M): discharged by instantiation
+                                              (R0.3/R0.4 predicates generic ⇒ KernelHorizon/InvariantHorizon/
+                                              Class* ARE the CRPT H_S/H_I/six-class at ρ_M, R2.1/R2.2).
+     R2.1.D5  sig_M native form           — (H_K,d) core = SameStructuralSignature; ∞-form (trace tail) -> R5.
+     R2.1.D6  HP horizon profile          — components done; packaged profile -> R3.1 observer triple.
+     R2.3.D2–D5 SC-1..SC-4                 — stabilisation conditions; bisimulation/topology -> R1.3/R1.6/R1.7.
+     R2.3.D6/T3/T4 CNF∞ Ex/Uniq           — persistent canonical form on SC-1 orbits -> topology tier.
+     R2.3.D8  Q∞_M                        — persistent quotient -> quotient construction (R3/R4).
+     R2.3.D10 n_M reachability depth      — persistent depth -> R1.10.R2 dM-Domain.
+     R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality -> R5.4.
+     R2.2.R4  Fstar-Distinct              — NWF class F* (persistent 12-class) -> R5/R6. *)
+
 End CRPT.
