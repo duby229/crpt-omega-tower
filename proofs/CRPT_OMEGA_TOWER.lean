@@ -2234,4 +2234,56 @@ section R2_1_axiom_audit
 #print axioms Pt6.sameSignature_not_churchRosser
 end R2_1_axiom_audit
 
+/-! ## R2.2 — Six-Class Horizon Partition (the CRPT instance, π := ρ_M)
+
+The six-class partition (`6-Part` R2.2.T1, `F=∅` R2.2.T2) is the universal Boolean stratification
+(R0.4) at ρ_M, with Q2 = `KernelHorizon` (H_S, R2.1.D1) and Q3 = `InvariantHorizon` (H_I, R2.1.D2):
+`boolean_stratification_exhaustive` + `five_classes` + the `disjoint_*` lemmas + `classF_empty` are all
+generic over the projection, so the instance is by instantiation π := ρ_M (the bridge `CRPT-Class`
+R0.4.T3).  Authored here: the **occupancy** — each of the five non-empty classes A–E is inhabited
+(`Six-Uniq` R0.4.T2 / R2.2 occupancy), so the partition is non-degenerate (only F is empty): one
+linear-orbit witness gives Class A, the `a,b ↦ c ↦ f` witness gives Classes B, C and E, and the
+one-point system gives Class D. -/
+section R2_2
+
+/-- a one-step kernel-sibling of `Pt4.c` is the fixpoint `f` (`f, c ↦` share image `f`). -/
+theorem Pt4_kernelHorizon_c : KernelHorizon Pt4.proj Pt4.c := ⟨Pt4.f, by unfold InKernel; decide, by decide⟩
+/-- a one-step kernel-sibling of the fixpoint `Pt4.f` is `c`. -/
+theorem Pt4_kernelHorizon_f : KernelHorizon Pt4.proj Pt4.f := ⟨Pt4.c, by unfold InKernel; decide, by decide⟩
+/-- `H_I(f) = ⊥`: the kernel `{c,f}` mixes depths (c at 1, f at 0). -/
+theorem Pt4_not_invariantHorizon_f : ¬ InvariantHorizon Pt4.proj Pt4.f :=
+  fun h => Pt4.not_depth_c0 (((h.2 Pt4.c (by unfold InKernel; decide)).2 0).mpr Pt4.depth_f0)
+
+/-- **R2.2 occupancy** — Class A: a non-fixpoint with no one-step sibling (linear orbit `x → y → z`). -/
+theorem classA_inhabited : ClassA Pt3.proj Pt3.x := ⟨by unfold IsFixpoint; decide, Pt3.not_kernelHorizon_x⟩
+/-- **R2.2 occupancy** — Class B: a non-fixpoint with distinguishable kernel-siblings (`c`). -/
+theorem classB_inhabited : ClassB Pt4.proj Pt4.c := ⟨by unfold IsFixpoint; decide, Pt4_kernelHorizon_c, Pt4.not_invariantHorizon_c⟩
+/-- **R2.2 occupancy** — Class C: a non-fixpoint with indistinguishable kernel-siblings (`a`). -/
+theorem classC_inhabited : ClassC Pt4.proj Pt4.a := ⟨by unfold IsFixpoint; decide, Pt4.kernelHorizon_a, Pt4.invariantHorizon_a⟩
+/-- **R2.2 occupancy** — Class E: a fixpoint with distinguishable predecessors (`f`). -/
+theorem classE_inhabited : ClassE Pt4.proj Pt4.f := ⟨by unfold IsFixpoint; decide, Pt4_kernelHorizon_f, Pt4_not_invariantHorizon_f⟩
+
+/-- the one-point system: a single isolated fixpoint (the Class D witness). -/
+inductive Pt1 where | pt
+  deriving DecidableEq
+
+namespace Pt1
+def proj : Pt1 → Pt1 | pt => pt
+theorem not_kernelHorizon_pt : ¬ KernelHorizon proj pt := by
+  rintro ⟨w, _, hwpt⟩; cases w; exact hwpt rfl
+end Pt1
+
+/-- **R2.2 occupancy** — Class D: an isolated fixpoint (the one-point system). -/
+theorem classD_inhabited : ClassD Pt1.proj Pt1.pt := ⟨by unfold IsFixpoint; decide, Pt1.not_kernelHorizon_pt⟩
+
+end R2_2
+
+section R2_2_axiom_audit
+#print axioms classA_inhabited
+#print axioms classB_inhabited
+#print axioms classC_inhabited
+#print axioms classD_inhabited
+#print axioms classE_inhabited
+end R2_2_axiom_audit
+
 end CRPT

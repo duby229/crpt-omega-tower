@@ -1860,3 +1860,42 @@ sameSignature-not-churchRosser = (sameStructuralSignature-Qac , contra)
     contra (f , (haf , hcf)) =
       qg≢qh (trans (sym (reaches-unique qproj Qa f Qg haf reachesFixpoint-Qa))
                    (reaches-unique qproj Qc f Qh hcf reachesFixpoint-Qc))
+
+-- ════════ R2.2 — Six-Class Horizon Partition (CRPT instance, π := ρ_M) ════════
+-- The six-class partition (6-Part R2.2.T1, F=∅ R2.2.T2) is the universal Boolean stratification
+-- (R0.4) at ρ_M with Q2 = KernelHorizon (H_S), Q3 = InvariantHorizon (H_I):
+-- boolean-stratification-exhaustive + five-classes + disjoint-* + classF-empty (all generic over the
+-- projection ⇒ the instance is by instantiation π := ρ_M; bridge CRPT-Class R0.4.T3).  Authored: the
+-- occupancy — each non-empty class A–E is inhabited (Six-Uniq R0.4.T2), so only F is empty.
+
+-- supporting horizon facts for the Pt4 witness (Pa,Pb ↦ Pc ↦ Pf):
+Pt4-kernelHorizon-Pc : KernelHorizon pprojection Pc
+Pt4-kernelHorizon-Pc = (Pf , (refl , λ ()))
+Pt4-kernelHorizon-Pf : KernelHorizon pprojection Pf
+Pt4-kernelHorizon-Pf = (Pc , (refl , λ ()))
+Pt4-not-invariantHorizon-Pf : ¬ InvariantHorizon pprojection Pf
+Pt4-not-invariantHorizon-Pf (_ , hall) = not-depth-Pc0 (snd (snd (hall Pc refl) 0) depth-Pf0)
+
+-- R2.2 occupancy — Class A: a non-fixpoint with no one-step sibling (linear orbit Px → Py → Pz).
+classA-inhabited : R0-4.ClassA qprojection Px
+classA-inhabited = ((λ ()) , not-kernelHorizon-Px)
+-- Class B: a non-fixpoint with distinguishable kernel-siblings (Pc).
+classB-inhabited : R0-4.ClassB pprojection Pc
+classB-inhabited = ((λ ()) , (Pt4-kernelHorizon-Pc , not-invariantHorizon-Pc))
+-- Class C: a non-fixpoint with indistinguishable kernel-siblings (Pa).
+classC-inhabited : R0-4.ClassC pprojection Pa
+classC-inhabited = ((λ ()) , (kernelHorizon-Pa , invariantHorizon-Pa))
+-- Class E: a fixpoint with distinguishable predecessors (Pf).
+classE-inhabited : R0-4.ClassE pprojection Pf
+classE-inhabited = (refl , (Pt4-kernelHorizon-Pf , Pt4-not-invariantHorizon-Pf))
+
+-- Class D witness: the one-point system (a single isolated fixpoint).
+data Pt1 : Set where
+  pt1 : Pt1
+oneproj : Pt1 → Pt1
+oneproj pt1 = pt1
+not-kernelHorizon-pt1 : ¬ KernelHorizon oneproj pt1
+not-kernelHorizon-pt1 (pt1 , (_ , hwpt)) = hwpt refl
+-- Class D: an isolated fixpoint (the one-point system).
+classD-inhabited : R0-4.ClassD oneproj pt1
+classD-inhabited = (refl , not-kernelHorizon-pt1)

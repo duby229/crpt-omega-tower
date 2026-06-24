@@ -2026,4 +2026,52 @@ Print Assumptions invariantHorizon_decision.
 Print Assumptions signature_dependence.
 Print Assumptions sameSignature_not_churchRosser.
 
+(* ## R2.2 — Six-Class Horizon Partition (CRPT instance, π := ρ_M).
+   The six-class partition (6-Part R2.2.T1, F=∅ R2.2.T2) is the universal Boolean stratification
+   (R0.4) at ρ_M with Q2 = KernelHorizon (H_S), Q3 = InvariantHorizon (H_I):
+   boolean_stratification_exhaustive + five_classes + disjoint_* + classF_empty (all generic over the
+   projection ⇒ the instance is by instantiation π := ρ_M; bridge CRPT-Class R0.4.T3).  Authored:
+   the occupancy — each non-empty class A–E is inhabited (Six-Uniq R0.4.T2), so only F is empty. *)
+
+(* supporting horizon facts for the Pt4 witness (Pa,Pb ↦ Pc ↦ Pf): *)
+Lemma Pt4_kernelHorizon_Pc : KernelHorizon pprojection Pc.
+Proof. exists Pf. split. unfold InKernel; reflexivity. discriminate. Qed.
+Lemma Pt4_kernelHorizon_Pf : KernelHorizon pprojection Pf.
+Proof. exists Pc. split. unfold InKernel; reflexivity. discriminate. Qed.
+Lemma Pt4_not_invariantHorizon_Pf : ~ InvariantHorizon pprojection Pf.
+Proof.
+  intros [_ hall].
+  assert (hk : InKernel pprojection Pf Pc) by (unfold InKernel; reflexivity).
+  destruct (hall Pc hk) as [_ hdep].
+  apply not_depth_Pc0. exact (proj2 (hdep 0) depth_Pf0).
+Qed.
+
+(* R2.2 occupancy — Class A: a non-fixpoint with no one-step sibling (linear orbit Px → Py → Pz). *)
+Lemma classA_inhabited : ClassA qprojection Px.
+Proof. split. unfold IsFixpoint; simpl; discriminate. exact not_kernelHorizon_Px. Qed.
+(* Class B: a non-fixpoint with distinguishable kernel-siblings (Pc). *)
+Lemma classB_inhabited : ClassB pprojection Pc.
+Proof. split. unfold IsFixpoint; simpl; discriminate. split. exact Pt4_kernelHorizon_Pc. exact not_invariantHorizon_Pc. Qed.
+(* Class C: a non-fixpoint with indistinguishable kernel-siblings (Pa). *)
+Lemma classC_inhabited : ClassC pprojection Pa.
+Proof. split. unfold IsFixpoint; simpl; discriminate. split. exact kernelHorizon_Pa. exact invariantHorizon_Pa. Qed.
+(* Class E: a fixpoint with distinguishable predecessors (Pf). *)
+Lemma classE_inhabited : ClassE pprojection Pf.
+Proof. split. unfold IsFixpoint; reflexivity. split. exact Pt4_kernelHorizon_Pf. exact Pt4_not_invariantHorizon_Pf. Qed.
+
+(* Class D witness: the one-point system (a single isolated fixpoint). *)
+Inductive Pt1 : Type := pt1.
+Definition oneproj (x : Pt1) : Pt1 := pt1.
+Lemma not_kernelHorizon_pt1 : ~ KernelHorizon oneproj pt1.
+Proof. intros [w [_ hwpt]]. destruct w. apply hwpt. reflexivity. Qed.
+(* Class D: an isolated fixpoint (the one-point system). *)
+Lemma classD_inhabited : ClassD oneproj pt1.
+Proof. split. unfold IsFixpoint; reflexivity. exact not_kernelHorizon_pt1. Qed.
+
+Print Assumptions classA_inhabited.
+Print Assumptions classB_inhabited.
+Print Assumptions classC_inhabited.
+Print Assumptions classD_inhabited.
+Print Assumptions classE_inhabited.
+
 End CRPT.
