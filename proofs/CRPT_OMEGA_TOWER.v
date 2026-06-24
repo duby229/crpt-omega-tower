@@ -2155,4 +2155,82 @@ Print Assumptions persistentEquivalence_of_convergent.
      R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality -> R5.4.
      R2.2.R4  Fstar-Distinct              — NWF class F* (persistent 12-class) -> R5/R6. *)
 
+(* ## R3.1 — The Observable Triple (π := ρ_M).
+   𝒪(x) = (PV(x), H(x), D(x)) (R3.1.D5 Obs-Triple; engine ObserverTriple/observe) reads off prior
+   structure — no new axiom (R3.1.T1 Obs-Const, discharged by construction).  PV (R3.1.D2 PV-Obs),
+   unweighted (w≡1, V=(ℕ,+,0)) = orbit length = IsOrbitDepth (engine observe_length); H (R3.1.D3 HC-Obs)
+   = six-class label (R2.2), coords IsFixpoint/KernelHorizon/InvariantHorizon; D (R3.1.D4 AD-Obs) =
+   aspect discriminator {WF,NWF} = IsConvergent/IsPersistent (R1.9; engine aspect_discriminator).
+   SameObservable (R3.1.R3 Disc-Obs) = kernel of 𝒪.  𝒪 is strictly finer than ≃_M: only D is
+   ≃_M-invariant (aspect_churchRosser_invariant); PV/H separate within a ≃_M class
+   (observer_refines_churchRosser).  Behav-F (D1) + Obs-Nat (T2) / Obs-Pres (T3) need homomorphisms (R4),
+   deferred there; Prod-Conn / Coal-Term are commentary. *)
+Section R3_1.
+Context {Carrier : Type}.
+
+(* R3.1.D2 (PV-Obs), unweighted: PV(orbit(x)) = orbit length = derivation height. *)
+Definition PathValuation (projection : Carrier -> Carrier) (x : Carrier) (n : nat) : Prop := IsOrbitDepth projection x n.
+(* R3.1.D4 (AD-Obs): aspect discriminator, WF half (NWF = IsPersistent). *)
+Definition AspectWF (projection : Carrier -> Carrier) (x : Carrier) : Prop := IsConvergent projection x.
+(* R3.1.D3 (HC-Obs): same six-class horizon label = agree on Q1/Q2/Q3. *)
+Definition SameHorizonClass (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  (IsFixpoint projection x <-> IsFixpoint projection y)
+  /\ (KernelHorizon projection x <-> KernelHorizon projection y)
+  /\ (InvariantHorizon projection x <-> InvariantHorizon projection y).
+(* R3.1.D5 (Obs-Triple) / R3.1.R3 (Disc-Obs): observational indiscernibility (kernel of 𝒪). *)
+Definition SameObservable (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  (forall n, PathValuation projection x n <-> PathValuation projection y n)
+  /\ SameHorizonClass projection x y
+  /\ (AspectWF projection x <-> AspectWF projection y).
+
+(* R3.1.R3 (Disc-Obs): SameObservable is an equivalence relation. *)
+Lemma sameObservable_refl : forall (projection : Carrier -> Carrier) (x : Carrier), SameObservable projection x x.
+Proof. intros projection x. split; [| split]; [ intro n; tauto | unfold SameHorizonClass; tauto | tauto ]. Qed.
+Lemma sameObservable_symm : forall (projection : Carrier -> Carrier) (x y : Carrier),
+  SameObservable projection x y -> SameObservable projection y x.
+Proof.
+  intros projection x y [hpv [hh ha]]. split; [| split].
+  - intro n. specialize (hpv n); tauto.
+  - unfold SameHorizonClass in *; tauto.
+  - tauto.
+Qed.
+Lemma sameObservable_trans : forall (projection : Carrier -> Carrier) (x y z : Carrier),
+  SameObservable projection x y -> SameObservable projection y z -> SameObservable projection x z.
+Proof.
+  intros projection x y z [hpv1 [hh1 ha1]] [hpv2 [hh2 ha2]]. split; [| split].
+  - intro n. specialize (hpv1 n); specialize (hpv2 n); tauto.
+  - unfold SameHorizonClass in *; tauto.
+  - tauto.
+Qed.
+
+(* R3.1.D5 (Obs-Triple), invariance: the aspect D is ≃_M-invariant (≃_M does not cross aspects). *)
+Lemma aspect_churchRosser_invariant : forall (projection : Carrier -> Carrier) (x y : Carrier),
+  ObservableEquivalence projection x y -> (AspectWF projection x <-> AspectWF projection y).
+Proof.
+  intros projection x y [f [hxf hyf]]. unfold AspectWF, IsConvergent.
+  split; intros _; [ exists f; exact hyf | exists f; exact hxf ].
+Qed.
+
+End R3_1.
+
+(* path-valuation witnesses on the linear orbit Px -> Py -> Pz: PV(Px)=2, PV(Py)=1. *)
+Lemma Pt3_depth_Px : IsOrbitDepth qprojection Px 2.
+Proof. split. unfold IsFixpoint; reflexivity. intros m hm. assert (hm2 : m = 0 \/ m = 1) by lia. destruct hm2 as [e|e]; subst m; unfold IsFixpoint; simpl; discriminate. Qed.
+Lemma Pt3_depth_Py : IsOrbitDepth qprojection Py 1.
+Proof. split. unfold IsFixpoint; reflexivity. intros m hm. assert (hm0 : m = 0) by lia. subst m. unfold IsFixpoint; simpl; discriminate. Qed.
+Lemma Pt3_not_depth_Py2 : ~ IsOrbitDepth qprojection Py 2.
+Proof. intro h. assert (e : 1 = 2) by exact (orbitDepth_unique qprojection Py 1 2 Pt3_depth_Py h). discriminate e. Qed.
+
+(* R3.1.D5 (Obs-Triple), refinement: 𝒪 strictly finer than ≃_M — Px ≃_M Py but PV(Px)=2 ≠ 1=PV(Py). *)
+Lemma observer_refines_churchRosser : ObservableEquivalence qprojection Px Py /\ ~ SameObservable qprojection Px Py.
+Proof.
+  split.
+  - exists Pz. split. exact reachesFixpoint_Px. exact reachesFixpoint_Py.
+  - intros [hpv _]. apply Pt3_not_depth_Py2. exact (proj1 (hpv 2) Pt3_depth_Px).
+Qed.
+
+Print Assumptions sameObservable_trans.
+Print Assumptions aspect_churchRosser_invariant.
+Print Assumptions observer_refines_churchRosser.
+
 End CRPT.

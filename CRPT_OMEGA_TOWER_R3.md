@@ -176,8 +176,14 @@ the observer separates elements *within* a single ≃_M class. Of the three comp
 the aspect D(x) is ≃_M-invariant (≃_M does not cross aspects, [`≃_M` (R1.12.D2)](CRPT_OMEGA_TOWER_R1.md#church-rosser-orbit-equivalence-notation-_m)); the
 behavioural valuation PV and the horizon class H are **not** ≃_M-invariant. **Witness.** On a
 forward orbit a →_ρ b →_ρ c with also d →_ρ c, all of a, b, d share the canonical form
-CFix = c and so lie in one ≃_M class, yet PV accumulates distinct trajectories and H records
-distinct orbit positions — so 𝒪(a), 𝒪(b), 𝒪(d) are pairwise distinct. The ≃_M-invariant
+CFix = c and so lie in one ≃_M class, yet the observer separates them. The horizon class
+already distinguishes a — H(a) = A, since ρ⁻¹(b) = {a} is a single preimage — from b and d,
+which are both H(b) = H(d) = B (ramified at c, kernel {b, c, d} of mixed depth). The path
+valuation distinguishes the orbits by trajectory length: PV(a) = 2 while PV(b) = PV(d) = 1.
+So under the unweighted observer 𝒪(a) ≠ 𝒪(b) = 𝒪(d) (b and d sit in symmetric position one
+step from c and are observationally identical), and a faithful step-weighting w that separates
+b →_ρ c from d →_ρ c makes all three pairwise distinct. Either way 𝒪 properly refines ≃_M —
+it separates a from b within the single ≃_M class of c. The ≃_M-invariant
 residue of 𝒪 is exactly the (aspect, canonical-form) datum recorded by the semantic base
 [`Sem` (R2.3.D9)](CRPT_OMEGA_TOWER_R2.md#unified-semantic-domain-semm); the full observer refines it.
 

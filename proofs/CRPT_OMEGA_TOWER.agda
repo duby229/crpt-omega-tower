@@ -1983,3 +1983,81 @@ persistentEquivalence-of-convergent projection x y f hx hy p =
 --   R2.3.D10 n_M reachability depth      — persistent depth → R1.10.R2 dM-Domain.
 --   R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality → R5.4.
 --   R2.2.R4  Fstar-Distinct              — NWF class F* (persistent 12-class) → R5/R6.
+
+-- ════════ R3.1 — The Observable Triple (π := ρ_M) ════════
+-- 𝒪(x) = (PV(x), H(x), D(x)) (R3.1.D5 Obs-Triple; engine ObserverTriple/observe) reads off prior
+-- structure — no new axiom (R3.1.T1 Obs-Const, discharged by construction).  PV (R3.1.D2 PV-Obs),
+-- unweighted (w≡1, V=(ℕ,+,0)) = orbit length = IsOrbitDepth (engine observe_length); H (R3.1.D3 HC-Obs)
+-- = six-class label (R2.2), coords IsFixpoint/KernelHorizon/InvariantHorizon; D (R3.1.D4 AD-Obs) =
+-- aspect discriminator {WF,NWF} = IsConvergent/IsPersistent (R1.9; engine aspect_discriminator).
+-- SameObservable (R3.1.R3 Disc-Obs) = kernel of 𝒪.  𝒪 strictly finer than ≃_M: only D is ≃_M-invariant
+-- (aspect-churchRosser-invariant); PV/H separate within a ≃_M class (observer-refines-churchRosser).
+-- Behav-F (D1) + Obs-Nat (T2)/Obs-Pres (T3) need homomorphisms (R4), deferred; Prod-Conn/Coal-Term commentary.
+
+-- R3.1.D2 (PV-Obs), unweighted: PV(orbit(x)) = orbit length = IsOrbitDepth.
+PathValuation : {Carrier : Set} → (Carrier → Carrier) → Carrier → Nat → Set
+PathValuation projection x n = IsOrbitDepth projection x n
+-- R3.1.D4 (AD-Obs): aspect discriminator, WF half (NWF = IsPersistent).
+AspectWF : {Carrier : Set} → (Carrier → Carrier) → Carrier → Set
+AspectWF projection x = IsConvergent projection x
+-- R3.1.D3 (HC-Obs): same six-class horizon label (agree on Q1/Q2/Q3).
+SameHorizonClass : {Carrier : Set} → (Carrier → Carrier) → Carrier → Carrier → Set
+SameHorizonClass projection x y =
+  (IsFixpoint projection x ↔ IsFixpoint projection y)
+  × ((KernelHorizon projection x ↔ KernelHorizon projection y)
+     × (InvariantHorizon projection x ↔ InvariantHorizon projection y))
+-- R3.1.D5 (Obs-Triple)/R3.1.R3 (Disc-Obs): observational indiscernibility (kernel of 𝒪).
+SameObservable : {Carrier : Set} → (Carrier → Carrier) → Carrier → Carrier → Set
+SameObservable projection x y =
+  ((n : Nat) → PathValuation projection x n ↔ PathValuation projection y n)
+  × (SameHorizonClass projection x y × (AspectWF projection x ↔ AspectWF projection y))
+
+-- R3.1.R3 (Disc-Obs): SameObservable is an equivalence relation.
+sameObservable-refl : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) → SameObservable projection x x
+sameObservable-refl projection x =
+  ( (λ n → ((λ h → h) , (λ h → h)))
+  , ( (((λ h → h) , (λ h → h)) , (((λ h → h) , (λ h → h)) , ((λ h → h) , (λ h → h))))
+    , ((λ h → h) , (λ h → h)) ) )
+sameObservable-symm : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier) → SameObservable projection x y → SameObservable projection y x
+sameObservable-symm projection x y (hpv , ((hf , (hk , hi)) , ha)) =
+  ( (λ n → (snd (hpv n) , fst (hpv n)))
+  , ( ((snd hf , fst hf) , ((snd hk , fst hk) , (snd hi , fst hi)))
+    , (snd ha , fst ha) ) )
+sameObservable-trans : {Carrier : Set} (projection : Carrier → Carrier) (x y z : Carrier) → SameObservable projection x y → SameObservable projection y z → SameObservable projection x z
+sameObservable-trans projection x y z (p1 , ((f1 , (k1 , i1)) , a1)) (p2 , ((f2 , (k2 , i2)) , a2)) =
+  ( (λ n → ((λ h → fst (p2 n) (fst (p1 n) h)) , (λ h → snd (p1 n) (snd (p2 n) h))))
+  , ( ( ((λ h → fst f2 (fst f1 h)) , (λ h → snd f1 (snd f2 h)))
+      , ( ((λ h → fst k2 (fst k1 h)) , (λ h → snd k1 (snd k2 h)))
+        , ((λ h → fst i2 (fst i1 h)) , (λ h → snd i1 (snd i2 h))) ) )
+    , ((λ h → fst a2 (fst a1 h)) , (λ h → snd a1 (snd a2 h))) ) )
+
+-- R3.1.D5 (Obs-Triple), invariance: the aspect D is ≃_M-invariant (≃_M does not cross aspects).
+aspect-churchRosser-invariant : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier) → ObservableEquivalence projection x y → (AspectWF projection x ↔ AspectWF projection y)
+aspect-churchRosser-invariant projection x y (f , (hxf , hyf)) = ((λ _ → (f , hyf)) , (λ _ → (f , hxf)))
+
+-- path-valuation witnesses on the linear orbit Px → Py → Pz: PV(Px)=2, PV(Py)=1.
+Pt3-depth-Px : IsOrbitDepth qprojection Px 2
+Pt3-depth-Px = (refl , bound)
+  where
+    bound : (m : Nat) → m < 2 → ¬ IsFixpoint qprojection (iterate qprojection m Px)
+    bound zero _ = λ ()
+    bound (suc zero) _ = λ ()
+    bound (suc (suc k)) (s≤s (s≤s ()))
+Pt3-depth-Py : IsOrbitDepth qprojection Py 1
+Pt3-depth-Py = (refl , bound)
+  where
+    bound : (m : Nat) → m < 1 → ¬ IsFixpoint qprojection (iterate qprojection m Py)
+    bound zero _ = λ ()
+    bound (suc k) (s≤s ())
+Pt3-not-depth-Py2 : ¬ IsOrbitDepth qprojection Py 2
+Pt3-not-depth-Py2 h = oneNeqTwo (orbitDepth-unique qprojection Py 1 2 Pt3-depth-Py h)
+  where
+    oneNeqTwo : ¬ (1 ≡ 2)
+    oneNeqTwo ()
+
+-- R3.1.D5 (Obs-Triple), refinement: 𝒪 strictly finer than ≃_M — Px ≃_M Py but PV(Px)=2 ≠ 1=PV(Py).
+observer-refines-churchRosser : ObservableEquivalence qprojection Px Py × ¬ SameObservable qprojection Px Py
+observer-refines-churchRosser = ( (Pz , (reachesFixpoint-Px , reachesFixpoint-Py)) , contra )
+  where
+    contra : ¬ SameObservable qprojection Px Py
+    contra (hpv , _) = Pt3-not-depth-Py2 (fst (hpv 2) Pt3-depth-Px)

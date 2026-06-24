@@ -2382,4 +2382,94 @@ tower) with its home rank.  None is stubbed.
   R2.2.R4  Fstar-Distinct                — NWF class F* (the persistent 12-class) → R5/R6.
 -/
 
+/-! ## R3.1 — The Observable Triple (π := ρ_M)
+
+The observer `𝒪(x) = (PV(x), H(x), D(x))` (R3.1.D5 `Obs-Triple`; engine `ObserverTriple`/`observe`)
+reads off properties already fixed by the substrate — it adds no axiom (R3.1.T1 `Obs-Const`, discharged
+by construction: every component is a function of prior structure, confirmed axiom-clean below).
+Components: **PV** (R3.1.D2 `PV-Obs`) — path valuation; unweighted (`w ≡ 1`, `V = (ℕ,+,0)`) it is the
+**orbit length** = derivation height `IsOrbitDepth` (engine `observe_length`).  **H** (R3.1.D3 `HC-Obs`)
+— the six-class horizon label (R2.2), coordinates `IsFixpoint`/`KernelHorizon`/`InvariantHorizon`
+(Q1/Q2/Q3).  **D** (R3.1.D4 `AD-Obs`) — the aspect discriminator `{WF,NWF}` = `IsConvergent`/
+`IsPersistent` (R1.9; engine `aspect_discriminator`), well-defined by the aspect dichotomy.
+`SameObservable` (R3.1.R3 `Disc-Obs`) is the kernel of 𝒪 (observational indiscernibility).  The observer
+is **strictly finer than `≃_M`**: only `D` is `≃_M`-invariant (`aspect_churchRosser_invariant`), while
+`PV`/`H` separate elements inside one `≃_M` class (`observer_refines_churchRosser`).  The behavioral
+functor (R3.1.D1 `Behav-F`) and the naturality/preservation profile (R3.1.T2 `Obs-Nat`, R3.1.T3
+`Obs-Pres`) concern instance homomorphisms (R4) and are deferred there; `Prod-Conn`/`Coal-Term` are
+commentary. -/
+section R3_1
+variable {Carrier : Type u}
+
+/-- **R3.1.D2 (`PV-Obs`)**, unweighted — the path valuation of the orbit of `x` is its **length**:
+    `w ≡ 1` over `(ℕ, +, 0)` makes `PV(orbit(x))` the number of ρ_M-steps to the canonical form, i.e.
+    the derivation height `d_M` (engine `observe_length`). -/
+def PathValuation (projection : Carrier → Carrier) (x : Carrier) (n : Nat) : Prop := IsOrbitDepth projection x n
+
+/-- **R3.1.D4 (`AD-Obs`)** — the aspect discriminator `D(x) = WF` for convergent elements (`WF` half;
+    `NWF` is `IsPersistent`).  `D` is total and single-valued by the aspect dichotomy (R1.9). -/
+def AspectWF (projection : Carrier → Carrier) (x : Carrier) : Prop := IsConvergent projection x
+
+/-- **R3.1.D3 (`HC-Obs`)** — `x` and `y` share the **horizon class** (the six-class label, R2.2) when
+    they agree on the three class coordinates Q1/Q2/Q3. -/
+def SameHorizonClass (projection : Carrier → Carrier) (x y : Carrier) : Prop :=
+  (IsFixpoint projection x ↔ IsFixpoint projection y)
+  ∧ (KernelHorizon projection x ↔ KernelHorizon projection y)
+  ∧ (InvariantHorizon projection x ↔ InvariantHorizon projection y)
+
+/-- **R3.1.D5 (`Obs-Triple`) / R3.1.R3 (`Disc-Obs`)** — observational indiscernibility: same observable
+    triple `𝒪 = (PV, H, D)` (same path valuation, same horizon class, same aspect).  The kernel of 𝒪. -/
+def SameObservable (projection : Carrier → Carrier) (x y : Carrier) : Prop :=
+  (∀ n, PathValuation projection x n ↔ PathValuation projection y n)
+  ∧ SameHorizonClass projection x y
+  ∧ (AspectWF projection x ↔ AspectWF projection y)
+
+/-- **R3.1.R3 (`Disc-Obs`)** — `SameObservable` is an equivalence relation (the kernel of 𝒪). -/
+theorem sameObservable_refl {projection : Carrier → Carrier} (x : Carrier) : SameObservable projection x x :=
+  ⟨fun _ => Iff.rfl, ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩, Iff.rfl⟩
+theorem sameObservable_symm {projection : Carrier → Carrier} {x y : Carrier}
+    (h : SameObservable projection x y) : SameObservable projection y x :=
+  ⟨fun n => (h.1 n).symm, ⟨h.2.1.1.symm, h.2.1.2.1.symm, h.2.1.2.2.symm⟩, h.2.2.symm⟩
+theorem sameObservable_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (hxy : SameObservable projection x y) (hyz : SameObservable projection y z) : SameObservable projection x z :=
+  ⟨fun n => (hxy.1 n).trans (hyz.1 n),
+    ⟨hxy.2.1.1.trans hyz.2.1.1, hxy.2.1.2.1.trans hyz.2.1.2.1, hxy.2.1.2.2.trans hyz.2.1.2.2⟩,
+    hxy.2.2.trans hyz.2.2⟩
+
+/-- **R3.1.D5 (`Obs-Triple`), invariance** — the aspect `D` is `≃_M`-invariant: `≃_M`-equivalent elements
+    are both convergent, hence both `WF` (`≃_M` does not cross aspects). -/
+theorem aspect_churchRosser_invariant {projection : Carrier → Carrier} {x y : Carrier}
+    (h : ObservableEquivalence projection x y) : AspectWF projection x ↔ AspectWF projection y := by
+  obtain ⟨f, hxf, hyf⟩ := h
+  exact ⟨fun _ => ⟨f, hyf⟩, fun _ => ⟨f, hxf⟩⟩
+
+/-- path-valuation witnesses on the linear orbit `x → y → z`: `PV(x) = 2`, `PV(y) = 1`. -/
+theorem Pt3_depth_x : IsOrbitDepth Pt3.proj Pt3.x 2 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
+  intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
+  rcases h2 with h | h <;> subst h <;> · unfold IsFixpoint; decide
+theorem Pt3_depth_y : IsOrbitDepth Pt3.proj Pt3.y 1 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
+  intro m hm; have : m = 0 := by omega
+  subst this; unfold IsFixpoint; decide
+theorem Pt3_not_depth_y2 : ¬ IsOrbitDepth Pt3.proj Pt3.y 2 :=
+  fun h => (by decide : (1:Nat) ≠ 2) (orbitDepth_unique Pt3_depth_y h)
+
+/-- **R3.1.D5 (`Obs-Triple`), refinement** — the observer is **strictly finer than `≃_M`**: on the
+    linear orbit `x → y → z`, `x ≃_M y` (both reach `z`) yet `¬ SameObservable x y` — the path
+    valuations differ (`PV(x) = 2 ≠ 1 = PV(y)`).  So `𝒪` separates elements within one `≃_M` class. -/
+theorem observer_refines_churchRosser :
+    ObservableEquivalence Pt3.proj Pt3.x Pt3.y ∧ ¬ SameObservable Pt3.proj Pt3.x Pt3.y := by
+  refine ⟨⟨Pt3.z, Pt3.reachesFixpoint_x, Pt3.reachesFixpoint_y⟩, ?_⟩
+  rintro ⟨hpv, _, _⟩
+  exact Pt3_not_depth_y2 ((hpv 2).mp Pt3_depth_x)
+
+end R3_1
+
+section R3_1_axiom_audit
+#print axioms sameObservable_trans
+#print axioms aspect_churchRosser_invariant
+#print axioms observer_refines_churchRosser
+end R3_1_axiom_audit
+
 end CRPT
