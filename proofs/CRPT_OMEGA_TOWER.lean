@@ -299,16 +299,29 @@ theorem orbitDepth_unique {projection : Carrier → Carrier} {x : Carrier} {n m 
     (orbit-depth), distinct from the ramification dimensions `H_S^π`/`H_I^π` (R0.3.R1). -/
 def DepthHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := IsOrbitDepth projection x 1
 
-/-- **R0.3.D1 (`ker_π`)** — one-step kernel: same immediate projection-image (the rc9-
-    corrected locus for `InvariantHorizon`, matching the CRPT instance R2.1.D2). -/
+/-- **R0.3.D1 (`ker_π`)** — one-step kernel: same immediate projection-image. -/
 def InKernel (projection : Carrier → Carrier) (x z : Carrier) : Prop := projection z = projection x
 
-/-- structural-signature equality: same `StructuralHorizon` and same depth. -/
-def SameStructuralSignature (projection : Carrier → Carrier) (x z : Carrier) : Prop :=
-  (StructuralHorizon projection x ↔ StructuralHorizon projection z) ∧ ∀ n, IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n
+/-- **R0.3.D1 (`H_K^π`)** — the **kernel (one-step) structural horizon**: `|ker_π(x)| > 1`,
+    i.e. `π` is non-injective at `π(x)` (x has a one-step branch-sibling).  This is the
+    **branch-locus** ramification — distinct from the canonical-fiber `StructuralHorizon`
+    (`H_S^π`, total collapse): `H_K^π` refines `H_S^π` (`kernelHorizon_imp_structuralHorizon`)
+    and is strictly stronger (`Pt3.structuralHorizon_x` ∧ `¬ Pt3.kernelHorizon_x`).  It is
+    orbit-non-invariant (`Pt3.kernelHorizon_orbit_noninvariant`).  This is the locus the
+    invariant horizon, the orbit signature, and the six-class partition are built over, and
+    the universal form of the CRPT instance `H_S` (R2.1.D1, `|ρ_M⁻¹(ρ_M(x))| > 1`). -/
+def KernelHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := ∃ z, InKernel projection x z ∧ z ≠ x
 
-/-- **R0.3.D1 (`H_I^π`)** — invisible ramification, over the kernel `ker_π(x)`. -/
-def InvariantHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := StructuralHorizon projection x ∧ ∀ z, InKernel projection x z → SameStructuralSignature projection z x
+/-- structural (kernel) signature equality: same `KernelHorizon` and same depth — the
+    `sig_π(x) := (H_K^π(x), d_π(x))` comparison used by `InvariantHorizon` and the six-class. -/
+def SameStructuralSignature (projection : Carrier → Carrier) (x z : Carrier) : Prop :=
+  (KernelHorizon projection x ↔ KernelHorizon projection z) ∧ ∀ n, IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n
+
+/-- **R0.3.D1 (`H_I^π`)** — invisible ramification, over the kernel `ker_π(x)`: the
+    branch-ramification `H_K^π(x)` holds and every kernel-sibling shares x's structural
+    signature.  Precondition and quantifier locus agree (both the one-step kernel), so this
+    specializes clause-for-clause to the CRPT instance `H_I` (R2.1.D2). -/
+def InvariantHorizon (projection : Carrier → Carrier) (x : Carrier) : Prop := KernelHorizon projection x ∧ ∀ z, InKernel projection x z → SameStructuralSignature projection z x
 
 /-- **R0.3.T1(a) (`Horiz-Ind`)** — `H_S^π(x)` ⟺ some invariant is projection-unobservable at x. -/
 theorem horizon_indicators_a {projection : Carrier → Carrier} {x : Carrier} :
@@ -331,6 +344,25 @@ theorem observableEquivalence_projection {projection : Carrier → Carrier} {z x
   constructor
   · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFixpoint_projection.mp hx⟩
   · rintro ⟨f, hz, hx⟩; exact ⟨f, hz, reachesFixpoint_projection.mpr hx⟩
+
+/-- a one-step kernel-sibling is a canonical-fiber sibling: for convergent `x`,
+    `InKernel x z → InFiber x z` (same immediate image ⇒ same canonical form). -/
+theorem inKernel_imp_inFiber {projection : Carrier → Carrier} {x z : Carrier}
+    (hx : IsConvergent projection x) (hxz : InKernel projection x z) : InFiber projection x z := by
+  obtain ⟨f, hxf⟩ := hx
+  have hzf : ReachesFixpoint projection z f := by
+    have : ReachesFixpoint projection (projection z) f := by
+      show ReachesFixpoint projection (projection z) f; rw [hxz]; exact reachesFixpoint_projection.mp hxf
+    exact reachesFixpoint_projection.mpr this
+  exact ⟨f, hzf, hxf⟩
+
+/-- **R0.3 (`Ram-Refine`)** — **kernel ramification refines fiber ramification**: on
+    `IsConvergent(projection)`, `H_K^π(x) → H_S^π(x)`.  A one-step branch-sibling is, a
+    fortiori, a canonical-fiber sibling; the converse fails (`Pt3`), so `H_K^π ⊊ H_S^π`. -/
+theorem kernelHorizon_imp_structuralHorizon {projection : Carrier → Carrier} {x : Carrier}
+    (hx : IsConvergent projection x) (hk : KernelHorizon projection x) : StructuralHorizon projection x := by
+  obtain ⟨z, hxz, hzx⟩ := hk
+  exact ⟨z, inKernel_imp_inFiber hx hxz, hzx⟩
 
 /-- **R0.3.T3(a) (`H-Orbit-NonInv`)** — `H_S^π` is **orbit-invariant**: for `x ∈ IsConvergent(projection)`,
     `H_S^π(x) ⟺ H_S^π(projection x)` (the proof shows `L_π(projection x) = L_π(x)`); only `H_I^π` is
@@ -400,6 +432,8 @@ section R0_3_axiom_audit
 #print axioms horizon_indicators_a
 #print axioms reachesFixpoint_projection
 #print axioms structuralHorizon_orbit_invariant
+#print axioms inKernel_imp_inFiber
+#print axioms kernelHorizon_imp_structuralHorizon
 #print axioms orbitDepth_step
 #print axioms invariantHorizon_well_defined
 end R0_3_axiom_audit
@@ -431,6 +465,10 @@ theorem structuralHorizon_a : StructuralHorizon proj a := ⟨b, ⟨f, reachesFix
 theorem structuralHorizon_b : StructuralHorizon proj b := ⟨a, ⟨f, reachesFixpoint_a, reachesFixpoint_b⟩, by decide⟩
 theorem structuralHorizon_c : StructuralHorizon proj c := ⟨a, ⟨f, reachesFixpoint_a, reachesFixpoint_c⟩, by decide⟩
 
+/-- `H_K^π(a) = ⊤`: the one-step kernel of `a` is `{a,b}` (both `↦ c`). -/
+theorem kernelHorizon_a : KernelHorizon proj a := ⟨b, by unfold InKernel; decide, by decide⟩
+theorem kernelHorizon_b : KernelHorizon proj b := ⟨a, by unfold InKernel; decide, by decide⟩
+
 theorem depth_a : IsOrbitDepth proj a 2 := by
   refine ⟨by unfold IsFixpoint; decide, ?_⟩
   intro m hm; have h2 : m = 0 ∨ m = 1 := by omega
@@ -453,11 +491,11 @@ theorem depth_b_iff (n : Nat) : IsOrbitDepth proj b n ↔ n = 2 :=
 
 theorem sameStructuralSignature_aa : SameStructuralSignature proj a a := ⟨Iff.rfl, fun _ => Iff.rfl⟩
 theorem sameStructuralSignature_ba : SameStructuralSignature proj b a :=
-  ⟨⟨fun _ => structuralHorizon_a, fun _ => structuralHorizon_b⟩, fun n => (depth_b_iff n).trans (depth_a_iff n).symm⟩
+  ⟨⟨fun _ => kernelHorizon_a, fun _ => kernelHorizon_b⟩, fun n => (depth_b_iff n).trans (depth_a_iff n).symm⟩
 
 /-- `H_I^π(a) = ⊤`: the one-step kernel of `a` is `{a,b}`, depth-uniform (both depth 2). -/
 theorem invariantHorizon_a : InvariantHorizon proj a := by
-  refine ⟨structuralHorizon_a, ?_⟩
+  refine ⟨kernelHorizon_a, ?_⟩
   intro z hz
   cases z with
   | a => exact sameStructuralSignature_aa
@@ -479,19 +517,72 @@ theorem invariantHorizon_orbit_noninvariant : InvariantHorizon proj a ∧ ¬ Inv
   refine ⟨invariantHorizon_a, ?_⟩; show ¬ InvariantHorizon proj c; exact not_invariantHorizon_c
 
 end Pt4
+
+/-! ## R0.3 (`Ram-Refine`, strictness) + R0.3.T3 — `H_K^π` vs `H_S^π` on the linear orbit `x→y→z`
+
+The chain `x ↦ y ↦ z` (`z` fixed), with `x` the **unique** one-step preimage of `y`, separates
+the two ramifications: `x` shares the canonical fiber `{x,y,z}` (so `H_S^π(x) = ⊤`) yet has no
+one-step branch-sibling (`H_K^π(x) = ⊥`).  This witnesses both the **strictness** of
+`kernelHorizon_imp_structuralHorizon` (`H_K^π ⊊ H_S^π`) and the **orbit-non-invariance** of
+`H_K^π` (`H_K^π(x) = ⊥` while `H_K^π(projection x) = H_K^π(y) = ⊤`, since `ker_π(y) = {y,z}`). -/
+section R0_3c
+
+inductive Pt3 where | x | y | z
+  deriving DecidableEq
+
+namespace Pt3
+
+/-- The witness projection `x ↦ y`, `y ↦ z`, `z ↦ z`. -/
+def proj : Pt3 → Pt3
+  | x => y | y => z | z => z
+
+theorem reachesFixpoint_x : ReachesFixpoint proj x z := ⟨by unfold IsFixpoint; decide, 2, by decide⟩
+theorem reachesFixpoint_y : ReachesFixpoint proj y z := ⟨by unfold IsFixpoint; decide, 1, by decide⟩
+theorem isConvergent_x : IsConvergent proj x := ⟨z, reachesFixpoint_x⟩
+
+/-- `H_S^π(x) = ⊤`: the canonical fiber of `x` is `{x,y,z}` (the sibling `y ≃_π x`). -/
+theorem structuralHorizon_x : StructuralHorizon proj x := ⟨y, ⟨z, reachesFixpoint_y, reachesFixpoint_x⟩, by decide⟩
+
+/-- `H_K^π(x) = ⊥`: `x` is the **unique** one-step preimage of `proj x = y`. -/
+theorem not_kernelHorizon_x : ¬ KernelHorizon proj x := by
+  rintro ⟨w, hw, hwx⟩
+  cases w
+  · exact hwx rfl
+  · exact absurd hw (by unfold InKernel; decide)
+  · exact absurd hw (by unfold InKernel; decide)
+
+/-- `H_K^π(y) = ⊤`: `ker_π(y) = {y,z}` (both `↦ z`). -/
+theorem kernelHorizon_y : KernelHorizon proj y := ⟨z, by unfold InKernel; decide, by decide⟩
+
+/-- **R0.3 (`Ram-Refine`, strictness)** — `H_K^π ⊊ H_S^π`: `x` has `H_S^π(x) = ⊤` but
+    `H_K^π(x) = ⊥`, so the refinement `kernelHorizon_imp_structuralHorizon` is strict. -/
+theorem structuralHorizon_strictly_weaker : StructuralHorizon proj x ∧ ¬ KernelHorizon proj x :=
+  ⟨structuralHorizon_x, not_kernelHorizon_x⟩
+
+/-- **R0.3.T3 (`H-Orbit-NonInv`)** — `H_K^π` is **orbit-non-invariant**: `H_K^π(x) = ⊥`
+    while `H_K^π(projection x) = ⊤` (the dual to the orbit-invariance of `H_S^π`). -/
+theorem kernelHorizon_orbit_noninvariant : ¬ KernelHorizon proj x ∧ KernelHorizon proj (proj x) :=
+  ⟨not_kernelHorizon_x, kernelHorizon_y⟩
+
+end Pt3
+end R0_3c
 end R0_3b
 
 /-! ## R0.4 — Universal Boolean Stratification
 
-The three classification predicates `Q1 = Fix`, `Q2 = StructuralHorizon`, `Q3 = InvariantHorizon` (R0.4.D1)
-stratify `IsConvergent(projection)` into six logical classes; exactly five are inhabitable, Class F
-(`Fix ∧ StructuralHorizon ∧ InvariantHorizon`) being provably empty (R0.4.T1 / the `F=∅` clause, instance R2.2.T2).
+The three classification predicates `Q1 = Fix`, `Q2 = KernelHorizon` (`H_K^π`, the one-step
+branch ramification — the coordinate the CRPT six-class R2.2 uses), `Q3 = InvariantHorizon`
+(R0.4.D1) stratify `IsConvergent(projection)` into six logical classes; exactly five are
+inhabitable, Class F (`Fix ∧ H_K^π ∧ H_I^π`) being provably empty (R0.4.T1 / the `F=∅`
+clause, instance R2.2.T2).
 
-Class F (`Fix ∧ StructuralHorizon ∧ InvariantHorizon`) is empty in every projection system, unconditionally: `H_I^π`
-is evaluated over the one-step kernel `ker_π(f)`, a fixpoint sits at depth 0 while any
-preimage that makes its fiber non-trivial sits at depth 1, so the kernel signature is never
-uniform — no idempotence/C1 needed.  `classF_empty` below is that kernel/depth proof; it is
-the universal form of the instance-level `F=∅` (R2.2.T2). -/
+Class F is empty in every projection system, unconditionally: `H_I^π` is evaluated over the
+one-step kernel `ker_π(f)`; a fixpoint sits at depth 0 while any one-step preimage making
+`H_K^π(f)` hold sits at depth 1, so the kernel signature is never uniform — no idempotence/C1
+needed.  `classF_empty` below is that kernel/depth proof.  `classF_empty_fiber` proves the
+**stronger** fiber-precondition statement (`Fix ∧ H_S^π ∧ H_I^π = ∅`): even the weaker
+canonical-fiber ramification `H_S^π(f)` already forces a depth-1 kernel preimage (orbit-walk),
+so both ramification paths yield `F = ∅`.  These are the universal form of R2.2.T2. -/
 section R0_4
 variable {Carrier : Type u}
 
@@ -513,38 +604,79 @@ theorem fixpoint_has_nonfixpoint_preimage {projection : Carrier → Carrier} (em
       exact ih h.symm hzf
     · exact ⟨iterate projection k z, hz, hnfix⟩
 
-/-- **R0.4.D1 (`Q1`,`Q2`,`Q3`)** — the six classes as Boolean combinations. -/
-def ClassA (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ ¬ StructuralHorizon projection x
-def ClassB (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ StructuralHorizon projection x ∧ ¬ InvariantHorizon projection x
-def ClassC (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ StructuralHorizon projection x ∧ InvariantHorizon projection x
-def ClassD (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ ¬ StructuralHorizon projection x
-def ClassE (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x ∧ ¬ InvariantHorizon projection x
-def ClassF (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ StructuralHorizon projection x ∧ InvariantHorizon projection x
+/-- **R0.3 (`Ram-Refine`, converse on `Fix`)** — the refinement `H_K^π → H_S^π`
+    (`kernelHorizon_imp_structuralHorizon`) has a partial converse **on fixpoints**:
+    `IsFixpoint f → H_S^π(f) → H_K^π(f)`.  A fixpoint with a non-trivial canonical fiber has,
+    by the orbit-walk, a depth-1 one-step preimage, hence a kernel-sibling.  (The converse
+    fails off `Fix(π)` — `Pt3`.) -/
+theorem fixpoint_structuralHorizon_imp_kernelHorizon (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {f : Carrier}
+    (hf : IsFixpoint projection f) (hs : StructuralHorizon projection f) : KernelHorizon projection f := by
+  obtain ⟨z, hz, hzf⟩ := hs
+  obtain ⟨g, hzg, hfg⟩ := hz
+  have hgf : g = f := reaches_unique hfg ⟨hf, 0, rfl⟩
+  obtain ⟨_, n, hn⟩ := hzg
+  rw [hgf] at hn
+  obtain ⟨w, hpw, hwnf⟩ := fixpoint_has_nonfixpoint_preimage em hf n hn hzf
+  refine ⟨w, ?_, ?_⟩
+  · show projection w = projection f; rw [hpw, hf]
+  · intro hwf; subst hwf; exact hwnf hf
+
+/-- **R0.4.D1 (`Q1`,`Q2`,`Q3`)** — the six classes as Boolean combinations.  `Q2 = H_K^π`
+    (one-step branch ramification, `KernelHorizon`): "siblings" are the kernel-siblings the
+    CRPT six-class (R2.2) classifies. -/
+def ClassA (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ ¬ KernelHorizon projection x
+def ClassB (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ KernelHorizon projection x ∧ ¬ InvariantHorizon projection x
+def ClassC (projection : Carrier → Carrier) (x : Carrier) : Prop := ¬ IsFixpoint projection x ∧ KernelHorizon projection x ∧ InvariantHorizon projection x
+def ClassD (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ ¬ KernelHorizon projection x
+def ClassE (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ KernelHorizon projection x ∧ ¬ InvariantHorizon projection x
+def ClassF (projection : Carrier → Carrier) (x : Carrier) : Prop := IsFixpoint projection x ∧ KernelHorizon projection x ∧ InvariantHorizon projection x
 
 /-- **R0.4.T1 (`Bool-Strat`)** — exhaustiveness: every element lands in one of the six
     classes.  (Classical: needs `em` to decide the three predicates.) -/
 theorem boolean_stratification_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} (x : Carrier) :
     ClassA projection x ∨ ClassB projection x ∨ ClassC projection x ∨ ClassD projection x ∨ ClassE projection x ∨ ClassF projection x := by
   rcases em (IsFixpoint projection x) with hf | hf
-  · rcases em (StructuralHorizon projection x) with hs | hs
+  · rcases em (KernelHorizon projection x) with hs | hs
     · rcases em (InvariantHorizon projection x) with hi | hi
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf, hs, hi⟩))))
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))))
     · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf, hs⟩)))
-  · rcases em (StructuralHorizon projection x) with hs | hs
+  · rcases em (KernelHorizon projection x) with hs | hs
     · rcases em (InvariantHorizon projection x) with hi | hi
       · exact Or.inr (Or.inr (Or.inl ⟨hf, hs, hi⟩))
       · exact Or.inr (Or.inl ⟨hf, hs, hi⟩)
     · exact Or.inl ⟨hf, hs⟩
 
 /-- **R0.4.T1 (`Bool-Strat`) / `F=∅` (R2.2.T2)** — Class F is empty in **every**
-    projection system: a fixpoint `f` has depth 0, but `H_S^π(f)` supplies a non-fixpoint
-    `w ∈ ker_π(f)` of depth 1, so `H_I^π(f)` (kernel signature-uniformity) is false.
-    Kernel/depth proof — no idempotence/C1 hypothesis. -/
-theorem classF_empty (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {f : Carrier} :
+    projection system: a fixpoint `f` has depth 0, but `H_K^π(f)` is a one-step kernel-sibling
+    `z` with `π(z) = f`, hence a non-fixpoint of depth 1, so `H_I^π(f)` (kernel
+    signature-uniformity) is false.  Direct kernel/depth proof — no idempotence/C1. -/
+theorem classF_empty {projection : Carrier → Carrier} {f : Carrier} :
     ¬ ClassF projection f := by
-  rintro ⟨hf, _hs, hi⟩
-  obtain ⟨z, hz, hzf⟩ := hi.1
+  rintro ⟨hf, _hk, hi⟩
+  obtain ⟨z, hzk, hzf⟩ := hi.1
+  have hpz : projection z = f := by show projection z = f; rw [hzk]; exact hf
+  have hznf : ¬ IsFixpoint projection z := fun h => hzf (h.symm.trans hpz)
+  have hss : SameStructuralSignature projection z f := hi.2 z hzk
+  have hiz : iterate projection 1 z = f := by simp only [iterate]; exact hpz
+  have hdz : IsOrbitDepth projection z 1 := by
+    refine ⟨by rw [hiz]; exact hf, ?_⟩
+    intro m hm; have : m = 0 := by omega
+    subst this; simp only [iterate]; exact hznf
+  have hdf : IsOrbitDepth projection f 0 :=
+    ⟨hf, by intro m hm; exact absurd hm (Nat.not_lt_zero m)⟩
+  exact absurd (orbitDepth_unique hdf ((hss.2 1).mp hdz)) (by decide)
+
+/-- **R0.4.T1 / `F=∅`, fiber path** — the **stronger** statement: a fixpoint with a non-trivial
+    *canonical fiber* (`H_S^π`, weaker than `H_K^π` since `H_K^π ⊆ H_S^π`) plus
+    kernel-signature-uniformity is already impossible.  The fiber-sibling `z` is walked back
+    along its orbit to a depth-1 one-step kernel preimage `w` of `f`, contradicting uniformity.
+    Subsumes `classF_empty` (via `kernelHorizon_imp_structuralHorizon`); both ramification
+    paths yield `F = ∅`. -/
+theorem classF_empty_fiber (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {f : Carrier}
+    (hf : IsFixpoint projection f) (hs : StructuralHorizon projection f)
+    (hi : InvariantHorizon projection f) : False := by
+  obtain ⟨z, hz, hzf⟩ := hs
   obtain ⟨g, hzg, hfg⟩ := hz
   have hgf : g = f := reaches_unique hfg ⟨hf, 0, rfl⟩
   obtain ⟨_, n, hn⟩ := hzg
@@ -570,15 +702,15 @@ theorem five_classes (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → C
   · exact Or.inr (Or.inr (Or.inl h))
   · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
-  · exact absurd h (classF_empty em)
+  · exact absurd h classF_empty
 
 /-- **R0.4.T1 (`Bool-Strat`)** — pairwise disjointness.  Each pair of distinct classes
-    disagrees on a definite coordinate (`IsFixpoint`, `StructuralHorizon`, or `InvariantHorizon`); representative clashes
+    disagrees on a definite coordinate (`IsFixpoint`, `KernelHorizon`, or `InvariantHorizon`); representative clashes
     on all three coordinates are shown — every other pair is the identical pattern. -/
 theorem disjoint_AD {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassA projection x ∧ ClassD projection x) :=
   fun ⟨hA, hD⟩ => hA.1 hD.1            -- IsFixpoint coordinate
 theorem disjoint_AB {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassA projection x ∧ ClassB projection x) :=
-  fun ⟨hA, hB⟩ => hA.2 hB.2.1          -- StructuralHorizon coordinate
+  fun ⟨hA, hB⟩ => hA.2 hB.2.1          -- KernelHorizon coordinate
 theorem disjoint_BC {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassB projection x ∧ ClassC projection x) :=
   fun ⟨hB, hC⟩ => hB.2.2 hC.2.2        -- InvariantHorizon coordinate
 theorem disjoint_EF {projection : Carrier → Carrier} {x : Carrier} : ¬ (ClassE projection x ∧ ClassF projection x) :=
@@ -594,9 +726,12 @@ end R0_4
 
 section R0_4_axiom_audit
 #print axioms Pt4.invariantHorizon_orbit_noninvariant
+#print axioms Pt3.structuralHorizon_strictly_weaker
+#print axioms Pt3.kernelHorizon_orbit_noninvariant
 #print axioms fixpoint_has_nonfixpoint_preimage
 #print axioms boolean_stratification_exhaustive
 #print axioms classF_empty
+#print axioms classF_empty_fiber
 #print axioms five_classes
 #print axioms disjoint_BC
 end R0_4_axiom_audit
@@ -807,9 +942,9 @@ variable {Carrier : Type u}
     fixpoints**: no fixpoint is `H_I^π`-positive (its one-step kernel is never d_π-uniform).
     This is what makes `SOL-Nec-U` (R0.7.T1) trigger only at non-fixpoints (Class C); it is the
     `F=∅` content (`classF_empty`). -/
-theorem invariantHorizon_false_on_fixpoint (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {y : Carrier}
+theorem invariantHorizon_false_on_fixpoint {projection : Carrier → Carrier} {y : Carrier}
     (hy : IsFixpoint projection y) : ¬ InvariantHorizon projection y :=
-  fun hi => classF_empty em ⟨hy, hi.1, hi⟩
+  fun hi => classF_empty ⟨hy, hi.1, hi⟩
 
 /-- **R0.7 Source 1 carrier** — reach (the projection*-closure datum): `x` converges iff some iterate
     is a fixpoint (the Σ⁰₁ shape whose FOL-inexpressibility over infinite instances is Source 1). -/
@@ -1016,7 +1151,7 @@ theorem selfConsistency_reaches_root {projection : Carrier → Carrier} {r : Car
     fiber, is **Class E** (it cannot be Class F: a fixpoint is never InvariantHorizon-positive, `F=∅`). -/
 theorem root_classE (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {r : Carrier}
     (hfix : IsFixpoint projection r) (hs : StructuralHorizon projection r) : ClassE projection r :=
-  ⟨hfix, hs, invariantHorizon_false_on_fixpoint em hfix⟩
+  ⟨hfix, fixpoint_structuralHorizon_imp_kernelHorizon em hfix hs, invariantHorizon_false_on_fixpoint hfix⟩
 
 end R0_10
 

@@ -11,7 +11,7 @@
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R2.1.D1 | `H_S` | H_S(x) | **Novel** | ∅ |
-**Synopsis:** An element x has a structural horizon (H_S(x) = ⊤) when ρ_M is not injective at ρ_M(x) — that is, when x has at least one sibling: another element z ≠ x with ρ_M(z) = ρ_M(x). H_S detects branching in the reduction graph. Elements with H_S = ⊥ are structurally isolated — their canonical form uniquely identifies them. H_S is the first and coarsest of the three horizon predicates.
+**Synopsis:** An element x has a structural horizon (H_S(x) = ⊤) when ρ_M is not injective at ρ_M(x) — that is, when x has at least one **one-step sibling**: another element z ≠ x with ρ_M(z) = ρ_M(x). H_S detects branching in the reduction graph. Elements with H_S = ⊥ are **one-step isolated** — no other element shares their immediate ρ_M-image. H_S is the CRPT instance of the universal **branch horizon** H_K^π ([`H_S^π…H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates), `|ρ_M⁻¹(ρ_M(x))| > 1`), distinct from the universal **fiber horizon** H_S^π (`|L_π(x)| > 1`, total collapse to a common canonical form), which the branch horizon refines and coincides with only on fixpoints (`Ram-Refine` R0.3.R2). H_S is the first and coarsest of the three horizon predicates the six-class partition is built over.
 
 **Source:** CRPT; from [`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m) + [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
 

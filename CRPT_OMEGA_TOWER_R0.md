@@ -331,20 +331,33 @@ any projection system.*
 ### Universal Horizon Predicates
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.3.D1 | `H_S^π`, `H_I^π`, `H_O^π` | | **Novel** | ∅ |
-**Synopsis:** The universal horizon predicates H_S^π, H_I^π, H_O^π are the projection-system-level forms of the structural, invariant, and depth horizons, defined for any projection system Π via fibers and the projection map. They specialize to the CRPT horizons H_S, H_I, H_O.
+| **Definition** | R0.3.D1 | `H_S^π`, `H_K^π`, `H_I^π`, `H_O^π` | | **Novel** | ∅ |
+**Synopsis:** The universal horizon predicates are the projection-system-level forms of the horizon hierarchy: H_S^π (structural ramification — non-trivial canonical fiber, total collapse), H_K^π (branch ramification — non-trivial one-step kernel), H_I^π (invisible branch ramification — kernel signature-uniformity), and H_O^π (depth-boundary, d_π = 1). H_K^π refines H_S^π (`Ram-Refine` R0.3.R2); the branch horizon H_K^π is the one the invariant horizon, orbit signature, and six-class partition are built over (it specializes to the CRPT H_S, R2.1.D1), while the fiber horizon H_S^π is the orbit-invariant observability horizon (R0.3.T1(a)/T3).
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
 
-*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence). **New:** The universal horizon predicates H_S^π, H_I^π, H_O^π are the projection-system-level forms of the structural, invariant, and depth horizons, defined for any projection system Π via fibers and the projection map. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence). **New:** The universal horizon predicates H_S^π (fiber/total-collapse ramification), H_K^π (one-step/branch ramification), H_I^π (invisible branch ramification), H_O^π (depth boundary) are the projection-system-level forms of the horizon hierarchy, defined for any projection system Π via the canonical fiber, the one-step kernel, and the projection map; the fiber and kernel ramifications are distinct (π is generally not idempotent) and ordered by refinement. **Why it does not follow:** the basis supplies the ingredients; the notions assembled from them, and the roles they are defined to play in the theory, are introduced here rather than entailed.
 
 For any projection system Π = (𝒰, π, →_σ) and any x ∈ Conv(π):
 
-**Horizon-S (Structural Ramification):**
+**Horizon-S (Structural Ramification — canonical fiber, total collapse):**
 ```
 H_S^π(x)  :⟺  |L_π(x)| > 1
 ```
-H_S^π(x) = ⊤ iff x lies in a non-trivial fiber.
+H_S^π(x) = ⊤ iff x lies in a non-trivial fiber: some other element shares x's canonical form.
+This is the **total-collapse** ramification; it is **orbit-invariant** (R0.3.T3) and is exactly
+the observability horizon (R0.3.T1(a) / [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness)).
+
+**Horizon-K (Branch Ramification — one-step kernel):**
+```
+ker_π(x)  :=  { z ∈ 𝒰 | π(z) = π(x) }        H_K^π(x)  :⟺  |ker_π(x)| > 1
+```
+H_K^π(x) = ⊤ iff π is non-injective at π(x): x has a **one-step branch-sibling** z ≠ x with
+π(z) = π(x). This is the **branch-locus** ramification — the locus over which the invariant
+horizon, the orbit signature, and the six-class partition (R0.4) are defined, and the universal
+form of the CRPT instance H_S ([`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s),
+`|ρ_M⁻¹(ρ_M(x))| > 1`). It **refines** H_S^π (`Ram-Refine`, R0.3.R2: H_K^π ⟹ H_S^π, strictly)
+and, unlike H_S^π, is **orbit-non-invariant** (R0.3.T3).
 
 **Horizon-O (Depth Boundary Horizon):**
 ```
@@ -358,32 +371,27 @@ R5.4.D3), under the WF/NWF duality.
 
 **Horizon-I (Invisible Ramification):**
 
-The *(one-step) kernel* of x — its kernel-congruence class, the elements sharing
-x's immediate π-image:
-```
-ker_π(x)  :=  { z ∈ 𝒰 | π(z) = π(x) }
-```
 Let the *structural signature* of x be:
 ```
-sig_π(x)  :=  (H_S^π(x),  d_π(x))
+sig_π(x)  :=  (H_K^π(x),  d_π(x))
 ```
 where d_π(x) := min{n ∈ ℕ | π^n(x) ∈ Fix(π)} for x ∈ Conv(π).
 
 ```
-H_I^π(x)  :⟺  H_S^π(x)  ∧  ∀z ∈ ker_π(x) : sig_π(z) = sig_π(x)
+H_I^π(x)  :⟺  H_K^π(x)  ∧  ∀z ∈ ker_π(x) : sig_π(z) = sig_π(x)
 ```
-H_I^π(x) = ⊤ iff x lies in a non-trivial fiber AND all of its kernel-siblings
-(the elements with the same π-image) are signature-indistinguishable from x — the
-ramification is observationally invisible.
+H_I^π(x) = ⊤ iff x has a one-step branch-sibling (H_K^π(x)) AND all of its
+kernel-siblings (the elements with the same π-image) are signature-indistinguishable
+from x — the branch ramification is observationally invisible.
 
-The locus is the **kernel ker_π(x), not the full canonical fiber L_π(x)**: this
-is the correct, non-degenerate definition, and the one the CRPT instance H_I
-(R2.1.D2) realizes via the kernel congruence ker(ρ_M, ρ_M(x)). Over the full
-L_π(x) the canonical form CNF_π(x) always sits at depth 0 while a non-fixpoint x
-sits at depth d_π(x) ≥ 1, so sig_π is never uniform on L_π(x) and H_I^π would be
-vacuously ⊥ for every x; the kernel restores non-triviality because the
-kernel-siblings of a non-fixpoint share its depth (d_π(z) = d_π(π(x)) + 1), so
-sig_π can be uniform across ker_π(x).
+The precondition and the quantifier locus are **both the one-step kernel ker_π(x)**,
+not the full canonical fiber L_π(x): this is the non-degenerate definition, and the one
+the CRPT instance H_I (R2.1.D2) realizes via the kernel congruence ker(ρ_M, ρ_M(x)).
+Over the full L_π(x) the canonical form CNF_π(x) always sits at depth 0 while a
+non-fixpoint x sits at depth d_π(x) ≥ 1, so a fiber-quantified signature is never uniform
+on L_π(x) and a fiber H_I would be vacuously ⊥ for every non-fixpoint; the kernel restores
+non-triviality because the kernel-siblings of a non-fixpoint share its depth
+(d_π(z) = d_π(π(x)) + 1), so sig_π can be uniform across ker_π(x).
 
 ### H_O^π Is the Boundary Layer
 
@@ -400,8 +408,31 @@ The depth-boundary horizon H_O^π(x) := (d_π(x) = 1) — "x is one π-step from
 form" — is the boundary layer ∂Conv(π). It must not be conflated with the fixpoint-ramification
 region Fix(π) ∧ H_S^π(x) (canonical representatives with non-trivial fibers, the depth-0
 classes E/F): the former concerns non-fixpoints at depth 1, the latter fixpoints at depth 0.
-The fixpoint-ramification region is recovered from the class coordinates (Q1 = Fix, Q2 = H_S,
+The fixpoint-ramification region is recovered from the class coordinates (Q1 = Fix, Q2 = H_K,
 R0.4.D1), not from a horizon predicate.
+
+### Branch Ramification Refines Fiber Ramification
+
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Remark** | R0.3.R2 | `Ram-Refine` | | **Novel** | ∅ |
+**Synopsis:** The two ramification horizons are ordered: one-step branch ramification refines total-collapse fiber ramification. For x ∈ Conv(π), H_K^π(x) ⟹ H_S^π(x) — a one-step branch-sibling (π(z) = π(x), z ≠ x) is, a fortiori, a canonical-fiber sibling (CNF_π(z) = CNF_π(x)). The implication is **strict**: on a linear orbit x → y → z (z fixed) with x the unique one-step preimage of y, x has H_S^π(x) = ⊤ (the fiber {x,y,z}) but H_K^π(x) = ⊥ (no one-step sibling). The converse holds **on fixpoints**: for f ∈ Fix(π), H_S^π(f) ⟹ H_K^π(f) (a non-trivial canonical fiber of a fixpoint supplies a depth-1 one-step preimage).
+
+**Source:** CRPT; from `H_S^π`, [`H_K^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence).
+
+*Novelty Note.* **Basis (credited):** `H_S^π`, [`H_K^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** branch ramification H_K^π strictly refines fiber ramification H_S^π (with equality forced on Fix(π)); the two horizons are the one-step and total-collapse non-injectivity loci of π, distinct because π is generally not idempotent. **Why it does not follow:** the basis supplies the two predicates; their ordering, strictness, and the fixpoint coincidence are established here, not entailed.
+
+For x ∈ Conv(π):
+```
+H_K^π(x)  ⟹  H_S^π(x)                              (refinement)
+∃Π,x :  H_S^π(x) = ⊤  ∧  H_K^π(x) = ⊥             (strictness; the linear orbit)
+f ∈ Fix(π) :  H_S^π(f)  ⟺  H_K^π(f)               (coincidence on fixpoints)
+```
+*Proof.* (Refinement) If π(z) = π(x) and z ≠ x then z and x have the same orbit tail, so
+CNF_π(z) = CNF_π(π(z)) = CNF_π(π(x)) = CNF_π(x), i.e. z ∈ L_π(x); thus |L_π(x)| > 1.
+(Strictness) On x → y → z the fiber of x is {x,y,z} while ker_π(x) = π⁻¹(y) = {x}.
+(Fixpoint coincidence) A fixpoint f with |L_π(f)| > 1 has a fiber-sibling whose orbit reaches f;
+its last non-fixpoint predecessor w satisfies π(w) = f = π(f), w ≠ f, so |ker_π(f)| > 1. ∎
 
 ### Universal Horizon Indicators
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -421,22 +452,22 @@ R0.4.D1), not from a horizon predicate.
 *(b) H_O^π(x) = ⊤ iff x is in the boundary layer (d_π(x) = 1) — exactly one π-step from
 its canonical form. This is the orbit-depth dimension, independent of ramification (H_S^π/H_I^π).*
 
-*(c) H_I^π(x) = ⊤ iff all kernel-siblings ker_π(x) are signature-indistinguishable
-from x. The canonical fiber is non-trivial but the ramification is invisible to sig_π.*
+*(c) H_I^π(x) = ⊤ iff H_K^π(x) and all kernel-siblings ker_π(x) are signature-indistinguishable
+from x. The one-step kernel is non-trivial but the branch ramification is invisible to sig_π.*
 
-*(d) H_S^π(x) = ⊤ ∧ H_I^π(x) = ⊥ iff the canonical fiber L_π(x) is non-trivial while
-the kernel ker_π(x) has signature-distinguishable members — the projection collapses
+*(d) H_K^π(x) = ⊤ ∧ H_I^π(x) = ⊥ iff the one-step kernel ker_π(x) is non-trivial while
+its members are signature-distinguishable — the projection collapses
 them but they differ in their observable derived properties (depth or signature).*
 
 *Proof.* (a) is [`Fiber-Compl` (R0.1.T1)](CRPT_OMEGA_TOWER_R0.md#fiber-completeness) by definition of H_S^π.
-(b) follows directly from H_O^π(x) := (d_π(x) = 1), and its independence from H_S^π / H_I^π is the depth/ramification split.
-(c) and (d) are the two exhaustive cases under H_S^π = ⊤ by definition of H_I^π. ∎
+(b) follows directly from H_O^π(x) := (d_π(x) = 1), and its independence from the ramification predicates is the depth/ramification split.
+(c) and (d) are the two exhaustive cases under H_K^π = ⊤ by definition of H_I^π; H_K^π itself refines H_S^π (`Ram-Refine` R0.3.R2). ∎
 
 ### H_I Well-Definedness — Universal Kernel Theorem
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.3.T2 | `H_I-WD-U` | | **Novel** | ∅ |
-**Synopsis:** H_I^π is well-defined — its value does not depend on which representative of a fiber one picks to compare signatures. This is proved by the two-case kernel theorem: when a fiber is a singleton (H_S^π = ⊥), H_I^π is vacuously satisfied; when the fiber is non-trivial, signature uniformity is a property of the fiber, not of any particular element.
+**Synopsis:** H_I^π is well-defined — its value does not depend on which representative of a one-step kernel one picks to compare signatures. This is proved by the two-case kernel theorem: when the kernel is a singleton (H_K^π = ⊥), H_I^π is ⊥; when the kernel is non-trivial, signature uniformity is a property of the kernel, not of any particular element (constant on each kernel).
 
 **Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates).
 
@@ -463,27 +494,30 @@ Case 2: Fix z₁, z₂ ∈ K with d_π(z₁) ≠ d_π(z₂). Then sig_π(z₁) �
 (take w = z₁ or w = z₂ whichever differs from z). Thus H_I^π(z) = ⊥ for all
 z ∈ K. Uniqueness: the ⊥ assignment is the only one satisfying the condition. ∎
 
-### Orbit Invariance of H_S^π; Non-Invariance of H_I^π
+### Orbit Invariance of H_S^π; Non-Invariance of H_K^π and H_I^π
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.3.T3 | `H-Orbit-NonInv` | | **Novel** | ∅ |
-**Synopsis:** Horizon predicates that depend only on the canonical fiber are orbit-invariant; those that depend on the depth-signature are not. H_S^π is orbit-INVARIANT — the canonical fiber L_π is constant along an orbit (because CNF_π is), so H_S^π(x) = H_S^π(π(x)). H_I^π is generally NOT orbit-invariant — it is evaluated over the one-step kernel ker_π, which changes along the orbit, and its reference signature carries d_π, which drops by 1 under π. And d_π is strictly orbit-monotone. So an implementation re-evaluates H_I^π (and decrements d_π) along the orbit, but H_S^π is stable.
+**Synopsis:** The total-collapse horizon is orbit-invariant; the one-step and depth-signature horizons are not. H_S^π is orbit-INVARIANT — the canonical fiber L_π is constant along an orbit (because CNF_π is), so H_S^π(x) = H_S^π(π(x)). H_K^π is generally NOT orbit-invariant — the one-step kernel ker_π shifts along the orbit. H_I^π is generally NOT orbit-invariant — it is evaluated over ker_π and its reference signature carries d_π, which drops by 1 under π. And d_π is strictly orbit-monotone. So an implementation re-evaluates H_K^π and H_I^π (and decrements d_π) along the orbit, but H_S^π is stable.
 
-**Source:** CRPT; from `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
+**Source:** CRPT; from `H_S^π`, `H_K^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) + `Conv`, [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements).
 
-*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** H_S^π is orbit-invariant (the canonical fiber is constant along orbits) while H_I^π is not (its kernel and depth-signature reference shift under π), and d_π is strictly orbit-monotone. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). **New:** H_S^π is orbit-invariant (the canonical fiber is constant along orbits) while H_K^π and H_I^π are not (their kernel and depth-signature reference shift under π), and d_π is strictly orbit-monotone. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *In any projection system Π, for x ∈ Conv(π):*
 
 *(a) H_S^π is orbit-invariant: H_S^π(x) = H_S^π(π(x)). Indeed L_π(π(x)) = L_π(x),
 because CNF_π(π(x)) = CNF_π(x).*
 
-*(b) H_I^π is not orbit-invariant: H_I^π(x) = ⊤ does not imply H_I^π(π(x)) = ⊤.*
+*(b) H_K^π is not orbit-invariant: H_K^π(x) = ⊥ does not imply H_K^π(π(x)) = ⊥
+(and conversely). The one-step kernel is not preserved by π.*
 
-*(c) d_π is strictly orbit-monotone: d_π(π(x)) = d_π(x) − 1 for all x ∈ Conv(π) \ Fix(π).*
+*(c) H_I^π is not orbit-invariant: H_I^π(x) = ⊤ does not imply H_I^π(π(x)) = ⊤.*
 
-*(d) Any implementation of the HOA must re-evaluate H_I^π at each orbit step and
-decrement d_π by (c); H_S^π and the canonical fiber L_π are stable along the orbit.*
+*(d) d_π is strictly orbit-monotone: d_π(π(x)) = d_π(x) − 1 for all x ∈ Conv(π) \ Fix(π).*
+
+*(e) Any implementation of the HOA must re-evaluate H_K^π and H_I^π at each orbit step and
+decrement d_π by (d); H_S^π and the canonical fiber L_π are stable along the orbit.*
 
 *Proof.*
 (a) For x ∈ Conv(π), the orbit of π(x) is the tail of the orbit of x, so both reach the
@@ -492,12 +526,17 @@ same fixpoint: CNF_π(π(x)) = CNF_π(x). Hence L_π(π(x)) = {z | CNF_π(z) = C
 (In particular the configuration "x with H_S^π(x) = ⊤ projecting to π(x) ∈ Fix(π) with
 H_S^π(π(x)) = ⊥" cannot occur: x ∈ L_π(π(x)) and x ≠ π(x), so that fiber is non-trivial.)
 
-(b) Counterexample. Let 𝒰 = {a, b, c, f} with π : a ↦ c, b ↦ c, c ↦ f, f ↦ f
-(Fix(π) = {f}). Then ker_π(a) = {a, b} is d_π-uniform (both depth 2) and H_S^π-uniform,
-so H_I^π(a) = ⊤; but ker_π(π(a)) = ker_π(c) = {c, f} is d_π-non-uniform (depths 1 and 0),
+(b) Counterexample. On the linear orbit 𝒰 = {x, y, z} with π : x ↦ y, y ↦ z, z ↦ z
+(Fix(π) = {z}), ker_π(x) = π⁻¹(y) = {x} so H_K^π(x) = ⊥, but ker_π(π(x)) = ker_π(y) =
+π⁻¹(z) = {y, z} so H_K^π(π(x)) = ⊤. (This same orbit is the `Ram-Refine` strictness witness:
+H_S^π(x) = ⊤ while H_K^π(x) = ⊥.)
+
+(c) Counterexample. Let 𝒰 = {a, b, c, f} with π : a ↦ c, b ↦ c, c ↦ f, f ↦ f
+(Fix(π) = {f}). Then ker_π(a) = {a, b} is d_π-uniform (both depth 2), so H_I^π(a) = ⊤;
+but ker_π(π(a)) = ker_π(c) = {c, f} is d_π-non-uniform (depths 1 and 0),
 so H_I^π(c) = ⊥. Hence H_I^π(a) = ⊤ while H_I^π(π(a)) = ⊥.
 
-(c) d_π(π(x)) = min{n | π^n(π(x)) ∈ Fix(π)} = min{n | π^{n+1}(x) ∈ Fix(π)}
+(d) d_π(π(x)) = min{n | π^n(π(x)) ∈ Fix(π)} = min{n | π^{n+1}(x) ∈ Fix(π)}
 = min{m | π^m(x) ∈ Fix(π)} − 1 = d_π(x) − 1 for x ∉ Fix(π). ∎
 
 ### H_I as SOL Activity Indicator
@@ -531,19 +570,23 @@ terms of d_π comparisons — no bisimilarity quantification is needed. ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.3.T5 | `CRPT-Horiz` | | **Derived** | ≅∘ |
-**Synopsis:** This instance theorem confirms that the CRPT horizon predicates H_S, H_I, H_O defined in R2 are exact instances of H_S^π, H_I^π, H_O^π with π = the projection operator and the fiber structure given by normal-form fibers.
+**Synopsis:** This instance theorem confirms that the CRPT horizon predicates H_S, H_I, H_O defined in R2 are exact instances of the universal horizon predicates with π := ρ_M. The CRPT H_S (R2.1.D1) is the instance of the **branch horizon H_K^π** (one-step kernel ρ_M⁻¹(ρ_M(x))); H_I, H_O are the instances of H_I^π, H_O^π; and the universal **fiber horizon H_S^π** (total collapse to a common canonical form) specializes to the normal-form-fiber ramification NFC_M.
 
-**Source:** CRPT; from [`Horiz-Ind` (R0.3.T1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-indicators) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i).
+**Source:** CRPT; from [`Horiz-Ind` (R0.3.T1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-indicators) + `Ram-Refine` (R0.3.R2) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i).
 
 *Derivation:* composed from [`Horiz-Ind` (R0.3.T1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-indicators) + [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) + [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i); no content beyond the composition.
 
-*The CRPT horizon predicates H_S (R2.1.D1), H_I (R2.1.D2),
-H_O (R2.1.D4) are the canonical realization of `H_S^π`, `H_I^π`, [`H_O^π`
-(R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) for the CRPT substrate with π := ρ_M. The CRPT structural signature
-the orbit signature (R2.1.D5) is the CRPT instance of sig_π. `H_I-WD` (R2.1.T2,
-R2.1.2a) is the CRPT instance of [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem).*
+*With π := ρ_M, the CRPT H_S (R2.1.D1, `|ρ_M⁻¹(ρ_M(x))| > 1`) is the instance of the **branch
+horizon** `H_K^π`; H_I (R2.1.D2) of `H_I^π`; H_O (R2.1.D4) of [`H_O^π`
+(R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates). The orbit signature
+(R2.1.D5) is the CRPT instance of sig_π. The universal **fiber horizon** `H_S^π`
+(`|L_π(x)| > 1`) specializes to the normal-form-fiber ramification (a non-trivial
+[`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form) class) — the
+orbit-invariant observability horizon over ρ_M, of which the branch horizon H_S is a refinement
+(`Ram-Refine` R0.3.R2). `H_I-WD` (R2.1.T2) is the CRPT instance of [`H_I-WD-U`
+(R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem).*
 
-*Proof.* Instantiate π := ρ_M. The universal fiber L_π(x) becomes the kernel fiber ρ_M^{-1}(ρ_M(x)), and the three clauses of `H_S^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) specialize clause-for-clause to [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) (fiber ramification), [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) (fiber signature-uniformity), and [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) (depth-1 boundary); sig_π specializes to sig_M ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)). Well-definedness transports along the same instantiation: [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem) yields [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem). ∎
+*Proof.* Instantiate π := ρ_M. The one-step kernel ker_π(x) becomes ρ_M⁻¹(ρ_M(x)), and the clauses of `H_K^π`, `H_I^π`, [`H_O^π` (R0.3.D1)](CRPT_OMEGA_TOWER_R0.md#universal-horizon-predicates) specialize clause-for-clause to [`H_S` (R2.1.D1)](CRPT_OMEGA_TOWER_R2.md#structural-horizon-h_s) (one-step branch ramification), [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) (kernel signature-uniformity), and [`H_O` (R2.1.D4)](CRPT_OMEGA_TOWER_R2.md#abstraction-depth-horizon-h_o) (depth-1 boundary); sig_π specializes to sig_M ([`sig_M-NM` (R2.1.D5)](CRPT_OMEGA_TOWER_R2.md#orbit-signature--native-form)). The universal fiber horizon `H_S^π` specializes to the canonical normal-form fiber L_{ρ_M}(x) = NFC_M(CNF_M(x)); since ρ_M is generally not idempotent, ker_π(x) ⊊ L_{ρ_M}(x) and the two are distinct (`Ram-Refine` R0.3.R2). Well-definedness transports along the same instantiation: [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem) yields [`H_I-WD` (R2.1.T2)](CRPT_OMEGA_TOWER_R2.md#h_i-well-definedness--general-kernel-theorem). ∎
 
 ---
 
@@ -567,8 +610,8 @@ system, and that no coarser scheme preserves all observability distinctions.*
 For x ∈ 𝒰 of any projection system Π with Conv(π) ≠ ∅:
 ```
 Q1(x)  :=  x ∈ Fix(π)         [fixpoint membership]
-Q2(x)  :=  H_S^π(x)           [structural ramification]
-Q3(x)  :=  H_I^π(x)           [invisible ramification; defined only when Q2(x) = ⊤]
+Q2(x)  :=  H_K^π(x)           [branch ramification — one-step kernel non-trivial]
+Q3(x)  :=  H_I^π(x)           [invisible branch ramification; defined only when Q2(x) = ⊤]
 ```
 
 ### Boolean Stratification Theorem
@@ -585,12 +628,12 @@ Q3(x)  :=  H_I^π(x)           [invisible ramification; defined only when Q2(x) 
 jointly exhaustive, pairwise disjoint classes:*
 
 ```
-Class A:  Q1 = ⊥, Q2 = ⊥              — non-fixpoint, singleton fiber
-Class B:  Q1 = ⊥, Q2 = ⊤, Q3 = ⊥    — non-fixpoint, distinguishable siblings
-Class C:  Q1 = ⊥, Q2 = ⊤, Q3 = ⊤    — non-fixpoint, indistinguishable siblings
-Class D:  Q1 = ⊤, Q2 = ⊥              — fixpoint, singleton fiber
-Class E:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊥    — fixpoint, distinguishable sibling fiber
-Class F:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊤    — fixpoint, indistinguishable sibling fiber
+Class A:  Q1 = ⊥, Q2 = ⊥              — non-fixpoint, no one-step sibling (trivial kernel)
+Class B:  Q1 = ⊥, Q2 = ⊤, Q3 = ⊥    — non-fixpoint, distinguishable kernel-siblings
+Class C:  Q1 = ⊥, Q2 = ⊤, Q3 = ⊤    — non-fixpoint, indistinguishable kernel-siblings
+Class D:  Q1 = ⊤, Q2 = ⊥              — fixpoint, no one-step sibling (trivial kernel)
+Class E:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊥    — fixpoint, distinguishable kernel-siblings
+Class F:  Q1 = ⊤, Q2 = ⊤, Q3 = ⊤    — fixpoint, indistinguishable kernel-siblings
 ```
 
 *Class F is provably empty in **every** projection system Π — unconditionally, with
@@ -602,33 +645,33 @@ instance is [`F=∅` (R2.2.T2)](CRPT_OMEGA_TOWER_R2.md#class-f---in-every-determ
 *Proof.*
 
 *Exhaustiveness.* Q1 is a well-defined Boolean for every x ∈ Conv(π) (fixpoint
-membership is determinate). Q2 = H_S^π is well-defined (fiber size > 1 is
+membership is determinate). Q2 = H_K^π is well-defined (one-step kernel size > 1 is
 determinate). Q3 = H_I^π is well-defined when Q2 = ⊤ (unique solution by
 `H_I-WD-U` R0.3.T2). The four combinations of (Q1, Q2) give 4 atoms; the Q2 = ⊤
 row is subdivided by Q3 into 2 sub-cases each (non-fixpoints: B vs C; fixpoints:
 E vs F), giving 4 + 2 = 6 total classes. Every x ∈ Conv(π) is in exactly one. ✓
 
-*Class F emptiness.* Let f ∈ Fix(π) with Q2(f) = H_S^π(f) = ⊤; we show
+*Class F emptiness.* Let f ∈ Fix(π) with Q2(f) = H_K^π(f) = ⊤; we show
 Q3(f) = H_I^π(f) = ⊥, so no element satisfies all three. Recall H_I^π is evaluated
 over the **one-step kernel** ker_π(f) = {z | π(z) = π(f)} (R0.3.D1), and
-sig_π(x) = (H_S^π(x), d_π(x)).
+sig_π(x) = (H_K^π(x), d_π(x)).
 
 (i) Since f ∈ Fix(π), d_π(f) = 0.
 
-(ii) By H_S^π(f) = ⊤, |L_π(f)| > 1, so there is z ≠ f with CNF_π(z) = f; hence
-z ∈ Conv(π), and z ∉ Fix(π) (else z = CNF_π(z) = f). Let k := d_π(z) ≥ 1 and
-w := π^{k−1}(z).
+(ii) By H_K^π(f) = ⊤, |ker_π(f)| > 1, so there is z ≠ f with π(z) = π(f) = f.
 
-(iii) π(w) = π^k(z) = CNF_π(z) = f. Since f ∈ Fix(π), π(f) = f, so π(w) = π(f) and
-therefore **w ∈ ker_π(f)**.
+(iii) z ∉ Fix(π): otherwise z = π(z) = f, contradicting z ≠ f. Hence d_π(z) = 1
+(π(z) = f ∈ Fix(π), z ∉ Fix(π)).
 
-(iv) w ∉ Fix(π): otherwise w = π(w) = f gives π^{k−1}(z) = f with k−1 < k,
-contradicting the minimality of k = d_π(z). Hence d_π(w) = 1 (π(w) = f ∈ Fix(π),
-w ∉ Fix(π)).
-
-(v) sig_π(w) = (H_S^π(w), 1) and sig_π(f) = (H_S^π(f), 0) differ in their d_π-component
-(1 ≠ 0), while w ∈ ker_π(f). So ker_π(f) is not d_π-uniform; by the kernel definition
+(iv) sig_π(z) = (H_K^π(z), 1) and sig_π(f) = (H_K^π(f), 0) differ in their d_π-component
+(1 ≠ 0), while z ∈ ker_π(f). So ker_π(f) is not d_π-uniform; by the kernel definition
 of H_I^π (equivalently [`H_I-WD-U` (R0.3.T2)](CRPT_OMEGA_TOWER_R0.md#h_i-well-definedness--universal-kernel-theorem), Case 2), H_I^π(f) = ⊥.
+
+(v) *Fiber path (stronger form).* The same emptiness holds from the **weaker** hypothesis
+H_S^π(f) = ⊤ (non-trivial canonical fiber): a fiber-sibling's orbit has a last non-fixpoint
+predecessor w with π(w) = f, a depth-1 element of ker_π(f), giving the identical contradiction.
+Since H_K^π ⟹ H_S^π (`Ram-Refine` R0.3.R2), the fiber form subsumes the kernel form; both
+ramification paths yield F = ∅.
 
 Thus Q3(f) = ⊥ for every fixpoint with Q2 = ⊤, so Class F = ∅. The argument uses only
 Fix(π), the orbit-depth d_π, the canonical fiber L_π (for H_S^π) and the one-step
