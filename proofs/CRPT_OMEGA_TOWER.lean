@@ -2671,4 +2671,55 @@ section R3_4_axiom_audit
 #print axioms tpers_greatest
 end R3_4_axiom_audit
 
+/-! ## R3.5 — Projection Depth and Inversion Horizon (π := ρ_M, WF core)
+
+`PD3` (R3.5.C1, depth decrement `d_M(ρ_M x) = d_M(x) − 1`) is R1.10.T2 `orbitDepth_step`/
+`derivationHeight_step`; `IH1.1` (R3.5.C2, `H(x) = d_M(x) ∈ ℕ` finite) is the Nat-valuedness of the
+orbit depth (R1.10.T1).  `IH1.2` (R3.5.C3) — the structural horizon is exactly one-step inversion
+ambiguity (`kernelHorizon_iff_nonunique_preimage`).  **PD4/IH** (R3.5.T1/T2, inversion horizon): beyond
+the horizon the orbit collapses x's fiber.  As audited, the j-step coincidence set is only the part of
+the NFC class converged by step j — `inversionHorizon_preimage_subset` (the ⊆ into `NFC_M(CFix x)`) and
+`fiber_eventually_collapsed` (every fiber-mate is identified once j passes both depths — the exhaustion /
+the real non-injectivity).  The co-projection depth `CPD` (D1), `CPD-Fin` (T3) and `CIH` (T4) are the
+persistent-aspect period notions (bisimulation quotient + SC-4, R2.3/R1.6) and are deferred there. -/
+section R3_5
+variable {Carrier : Type u}
+
+/-- **R3.5.C3 (`IH1.2`)** — the structural horizon is exactly one-step inversion ambiguity:
+    `H_S(x)` holds iff `x` is not uniquely recoverable from `ρ_M(x)` (some `y ≠ x` shares its image). -/
+theorem kernelHorizon_iff_nonunique_preimage {projection : Carrier → Carrier} {x : Carrier} :
+    KernelHorizon projection x ↔ ∃ y, projection y = projection x ∧ y ≠ x :=
+  Iff.rfl
+
+/-- **R3.5.T1 (`PD4`) / R3.5.T2 (`IH`), ⊆** — beyond the inversion horizon the orbit collapses x's
+    fiber: if `ρ_M^j` sends `y` and `x` to the same fixpoint, then `y` lies in `x`'s NFC class.  So the
+    j-step coincidence set is contained in `NFC_M(CFix(x))`. -/
+theorem inversionHorizon_preimage_subset {projection : Carrier → Carrier} {x y f : Carrier} {j : Nat}
+    (hf : IsFixpoint projection f) (hx : iterate projection j x = f)
+    (hy : iterate projection j y = iterate projection j x) : NormalFormFiber projection f y :=
+  ⟨hf, j, hy.trans hx⟩
+
+/-- **R3.5.T1 (`PD4`) / R3.5.T2 (`IH`), exhaustion** — the orbit eventually identifies every fiber-mate:
+    if `x` and `y` reach the same canonical fixpoint (`x ≃_M y`), there is a horizon `J` beyond which
+    `ρ_M^j(x) = ρ_M^j(y)` for all `j ≥ J` — no inverse separates the NFC class. -/
+theorem fiber_eventually_collapsed {projection : Carrier → Carrier} {x y f : Carrier}
+    (hx : ReachesFixpoint projection x f) (hy : ReachesFixpoint projection y f) :
+    ∃ J, ∀ j, J ≤ j → iterate projection j x = iterate projection j y := by
+  obtain ⟨hf, dx, hdx⟩ := hx
+  obtain ⟨_, dy, hdy⟩ := hy
+  refine ⟨dx + dy, fun j hj => ?_⟩
+  have hjx : iterate projection j x = f :=
+    iterate_const_after_fixpoint hf hdx j (Nat.le_trans (Nat.le_add_right dx dy) hj)
+  have hjy : iterate projection j y = f :=
+    iterate_const_after_fixpoint hf hdy j (Nat.le_trans (Nat.le_add_left dy dx) hj)
+  rw [hjx, hjy]
+
+end R3_5
+
+section R3_5_axiom_audit
+#print axioms kernelHorizon_iff_nonunique_preimage
+#print axioms inversionHorizon_preimage_subset
+#print axioms fiber_eventually_collapsed
+end R3_5_axiom_audit
+
 end CRPT

@@ -2392,4 +2392,45 @@ Print Assumptions tconv_least.
 Print Assumptions isPersistent_tpers_fixpoint.
 Print Assumptions tpers_greatest.
 
+(* ## R3.5 — Projection Depth and Inversion Horizon (π := ρ_M, WF core).
+   PD3 (R3.5.C1, d_M decrement) = R1.10.T2 orbitDepth_step/derivationHeight_step; IH1.1 (C2, finite) =
+   d_M Nat-valued (R1.10.T1).  IH1.2 (C3): H_S = one-step inversion ambiguity
+   (kernelHorizon_iff_nonunique_preimage).  PD4/IH (T1/T2, corrected): beyond the horizon the orbit
+   collapses x's fiber — inversionHorizon_preimage_subset (⊆ NFC_M(CFix x)) + fiber_eventually_collapsed
+   (every fiber-mate identified once j passes both depths — exhaustion / the real non-injectivity).
+   CPD (D1)/CPD-Fin (T3)/CIH (T4) are persistent-aspect period notions (bisimulation + SC-4, R2.3) deferred. *)
+Section R3_5.
+Context {Carrier : Type}.
+
+(* R3.5.C3 (IH1.2): H_S = one-step inversion ambiguity. *)
+Lemma kernelHorizon_iff_nonunique_preimage : forall (projection : Carrier -> Carrier) (x : Carrier),
+  KernelHorizon projection x <-> exists y, projection y = projection x /\ y <> x.
+Proof. intros projection x. split; intros [z [h1 h2]]; exists z; split; assumption. Qed.
+
+(* R3.5.T1 (PD4)/T2 (IH), ⊆: the j-step coincidence set is contained in NFC_M(CFix x). *)
+Lemma inversionHorizon_preimage_subset : forall (projection : Carrier -> Carrier) (x y f : Carrier) (j : nat),
+  IsFixpoint projection f -> iterate projection j x = f -> iterate projection j y = iterate projection j x -> NormalFormFiber projection f y.
+Proof.
+  intros projection x y f j hf hx hy. split.
+  - exact hf.
+  - exists j. rewrite hy. exact hx.
+Qed.
+
+(* R3.5.T1 (PD4)/T2 (IH), exhaustion: every fiber-mate is identified once j passes both depths. *)
+Lemma fiber_eventually_collapsed : forall (projection : Carrier -> Carrier) (x y f : Carrier),
+  ReachesFixpoint projection x f -> ReachesFixpoint projection y f -> exists J, forall j, J <= j -> iterate projection j x = iterate projection j y.
+Proof.
+  intros projection x y f [hf [dx hdx]] [_ [dy hdy]].
+  exists (dx + dy). intros j hj.
+  assert (hjx : iterate projection j x = f) by (apply (iterate_const_after_fixpoint projection x f dx hf hdx j); lia).
+  assert (hjy : iterate projection j y = f) by (apply (iterate_const_after_fixpoint projection y f dy hf hdy j); lia).
+  rewrite hjx, hjy. reflexivity.
+Qed.
+
+End R3_5.
+
+Print Assumptions kernelHorizon_iff_nonunique_preimage.
+Print Assumptions inversionHorizon_preimage_subset.
+Print Assumptions fiber_eventually_collapsed.
+
 End CRPT.

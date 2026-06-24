@@ -853,15 +853,26 @@ d_M(ρ_M(x)) = d_M(x) − 1.
 
 *Novelty Note.* **Basis (credited):** [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient). **New:** Orbit non-injectivity beyond the horizon: for j > d_M(x), ρ_M^j collapses x to its canonical fixpoint, so the j-step pre-image of x is exactly its NFC class NFC_M(CFix(ρ_M)(x)). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-Under PA-WN + PA-Conf:
-for j > d_M(x): {y ∈ μT_{ρ,M} | ρ_M^j(y) = ρ_M^j(x)} = NFC_M(CFix(ρ_M)(x)).
+Under PA-WN + PA-Conf, for j ≥ d_M(x) we have ρ_M^j(x) = CFix(ρ_M)(x), and the j-step
+coincidence set is the part of x's NFC class that has **converged by step j**:
+```
+{y ∈ μT_{ρ,M} | ρ_M^j(y) = ρ_M^j(x)} = {y ∈ NFC_M(CFix(ρ_M)(x)) | d_M(y) ≤ j}
+                                     ⊆ NFC_M(CFix(ρ_M)(x)).
+```
+As j → ∞ the bound d_M(y) ≤ j drops away and the union exhausts the whole class:
+⋃_{j ≥ d_M(x)} {y | ρ_M^j(y) = ρ_M^j(x)} = NFC_M(CFix(ρ_M)(x)). So beyond the horizon the
+orbit collapses x's entire fiber to a single point — no inverse separates elements of the
+same NFC class.
 
-*Proof.* For j > d_M(x): ρ_M^j(x) = ρ_M^{j−d_M(x)}(CFix(ρ_M)(x)) = CFix(ρ_M)(x) (since
-CFix(ρ_M)(x) ∈ Fix(ρ_M) and applying ρ_M to a fixpoint returns it unchanged).
-Therefore {y | ρ_M^j(y) = CFix(ρ_M)(x)} = {y ∈ μT_{ρ,M} | CFix(ρ_M)(y) = CFix(ρ_M)(x)} =
-NFC_M(CFix(ρ_M)(x)) (by [`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient): x ≃_M y iff CFix(ρ_M)(x) = CFix(ρ_M)(y)).
-The preimage under ρ_M^j is the entire NFC class; no inverse can distinguish
-elements within it. ∎
+*Proof.* For j ≥ d_M(x): ρ_M^j(x) = ρ_M^{j−d_M(x)}(CFix(ρ_M)(x)) = CFix(ρ_M)(x) (since
+CFix(ρ_M)(x) ∈ Fix(ρ_M) and ρ_M fixes it). (⊆) If ρ_M^j(y) = ρ_M^j(x) = CFix(ρ_M)(x), then
+ρ_M^j(y) ∈ Fix(ρ_M), so d_M(y) ≤ j and CFix(ρ_M)(y) = ρ_M^j(y) = CFix(ρ_M)(x), i.e.
+y ∈ NFC_M(CFix(ρ_M)(x)) ([`CNF=CR` (R1.12.T2)](CRPT_OMEGA_TOWER_R1.md#cnf-fiber--church-rosser-quotient): x ≃_M y iff CFix(ρ_M)(x) = CFix(ρ_M)(y)).
+(⊇ for the converged part) If y ∈ NFC_M(CFix(ρ_M)(x)) with d_M(y) ≤ j, then ρ_M^j(y) =
+CFix(ρ_M)(y) = CFix(ρ_M)(x) = ρ_M^j(x). (Exhaustion) every y ∈ NFC_M(CFix(ρ_M)(x)) has
+d_M(y) ≤ j once j ≥ d_M(y), so it enters the coincidence set; the union over j is the entire
+NFC class. The set equality at a *fixed* j requires j ≥ max{d_M(y) : y ∈ NFC class} (e.g.
+bounded-depth/finite instances); in general only the inclusion and the limit hold. ∎
 
 ### IH-1: Inversion Horizon
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -874,10 +885,13 @@ elements within it. ∎
 *Novelty Note.* **Basis (credited):** [`PD4` (R3.5.T1)](CRPT_OMEGA_TOWER_R3.md#pd-4-orbit-non-injectivity-beyond-horizon). **New:** The inversion horizon H(x) := d_M(x) is the depth beyond which ρ_M^j cannot invert x: for every j > H(x), x's entire NFC class maps to a single point. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Under PA-WN + PA-Conf:
-H(x) := d_M(x) is the inversion horizon of x ∈ μT_{ρ,M}. For j > H(x):
-{y ∈ μT_{ρ,M} | ρ_M^j(y) = ρ_M^j(x)} = NFC_M(CFix(ρ_M)(x)).
+H(x) := d_M(x) is the inversion horizon of x ∈ μT_{ρ,M}. For j ≥ H(x) the j-step
+coincidence set is x's NFC class restricted to the elements converged by step j,
+{y ∈ μT_{ρ,M} | ρ_M^j(y) = ρ_M^j(x)} = {y ∈ NFC_M(CFix(ρ_M)(x)) | d_M(y) ≤ j} ⊆ NFC_M(CFix(ρ_M)(x)),
+and ⋃_{j} of these is NFC_M(CFix(ρ_M)(x)): past the horizon the orbit irrecoverably
+collapses x's fiber.
 
-*Proof.* [`PD4` (R3.5.T1)](CRPT_OMEGA_TOWER_R3.md#pd-4-orbit-non-injectivity-beyond-horizon) with j > d_M(x). ∎
+*Proof.* [`PD4` (R3.5.T1)](CRPT_OMEGA_TOWER_R3.md#pd-4-orbit-non-injectivity-beyond-horizon) with H(x) = d_M(x). ∎
 
 ### IH-1.1
 | Type | Label | Tag | Notation | Status | Sameness |

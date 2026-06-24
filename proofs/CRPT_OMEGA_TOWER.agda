@@ -2182,3 +2182,37 @@ tpers-greatest {Carrier} projection {X} h x hx = snd (persistent-iff-forall proj
     key : (n : Nat) → X (iterate projection n x)
     key zero = hx
     key (suc k) = snd (h (iterate projection k x) (key k))
+
+-- ════════ R3.5 — Projection Depth and Inversion Horizon (π := ρ_M, WF core) ════════
+-- PD3 (R3.5.C1, d_M decrement) = R1.10.T2 orbitDepth-step; IH1.1 (C2, finite) = d_M Nat-valued.
+-- IH1.2 (C3): H_S = one-step inversion ambiguity (kernelHorizon-iff-nonunique-preimage).
+-- PD4/IH (T1/T2, corrected): beyond the horizon the orbit collapses x's fiber —
+-- inversionHorizon-preimage-subset (⊆ NFC_M(CFix x)) + fiber-eventually-collapsed (every fiber-mate
+-- identified once j passes both depths — exhaustion / the real non-injectivity).  CPD/CPD-Fin/CIH
+-- (D1/T3/T4) are persistent-aspect period notions (bisimulation + SC-4, R2.3) deferred.
+
+-- small Nat facts (z≤n/s≤s order):
+≤-trans : {a b c : Nat} → a ≤ b → b ≤ c → a ≤ c
+≤-trans z≤n _ = z≤n
+≤-trans (s≤s ab) (s≤s bc) = s≤s (≤-trans ab bc)
+≤-add-r : (n k : Nat) → n ≤ n + k
+≤-add-r zero k = z≤n
+≤-add-r (suc n) k = s≤s (≤-add-r n k)
+
+-- R3.5.C3 (IH1.2): H_S = one-step inversion ambiguity.
+kernelHorizon-iff-nonunique-preimage : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
+  → KernelHorizon projection x ↔ Σ Carrier (λ y → (projection y ≡ projection x) × ¬ (y ≡ x))
+kernelHorizon-iff-nonunique-preimage projection x = ((λ h → h) , (λ h → h))
+
+-- R3.5.T1 (PD4)/T2 (IH), ⊆: the j-step coincidence set is contained in NFC_M(CFix x).
+inversionHorizon-preimage-subset : {Carrier : Set} (projection : Carrier → Carrier) (x y f : Carrier) (j : Nat)
+  → IsFixpoint projection f → iterate projection j x ≡ f → iterate projection j y ≡ iterate projection j x → NormalFormFiber projection f y
+inversionHorizon-preimage-subset projection x y f j hf hx hy = (hf , (j , trans hy hx))
+
+-- R3.5.T1 (PD4)/T2 (IH), exhaustion: every fiber-mate is identified once j passes both depths.
+fiber-eventually-collapsed : {Carrier : Set} (projection : Carrier → Carrier) (x y f : Carrier)
+  → ReachesFixpoint projection x f → ReachesFixpoint projection y f → Σ Nat (λ J → (j : Nat) → J ≤ j → iterate projection j x ≡ iterate projection j y)
+fiber-eventually-collapsed projection x y f (hf , (dx , hdx)) (_ , (dy , hdy)) =
+  (dx + dy , λ j hj →
+    trans (iterate-const-after-fixpoint projection x f dx hf hdx j (≤-trans (≤-add-r dx dy) hj))
+          (sym (iterate-const-after-fixpoint projection y f dy hf hdy j (≤-trans (≤-add-l dx dy) hj))))
