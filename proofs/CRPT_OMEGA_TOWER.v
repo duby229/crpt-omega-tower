@@ -2467,4 +2467,54 @@ Print Assumptions convergentInSteps_iterate.
 Print Assumptions selfProjection_idempotent_at_fixpoint.
 Print Assumptions selfProjection_exists.
 
+(* ## R3.7 — Coherent Perturbation (π := ρ_M, finite-support core).
+   A perturbation of ρ_M (R3.7.D1 Perturb) differs from ρ_M at finitely many points (agrees outside a
+   finite list).  Its backbone — the finite-support relation is an equivalence (refl/symm/trans:
+   nil, same support, lapp l1 l2) — is the "perturbations form a group under composition" content.
+   C1–C2 validity + the CNF∞-stability layer (CPEP R3.7.D2, CPEP-Ind R3.7.T1, Refl-Abs R3.7.D3/T2) are
+   persistent-aspect (CNF∞ R2.3.D6, bisimulation) and deferred; SP3-Enc (R3.6.R1) is encoding commentary. *)
+Section R3_7.
+Context {Carrier : Type}.
+
+(* x does not occur in the finite list l. *)
+Fixpoint NotInList (x : Carrier) (l : list Carrier) : Prop :=
+  match l with
+  | nil => True
+  | cons a as' => x <> a /\ NotInList x as'
+  end.
+
+Fixpoint lapp (l1 l2 : list Carrier) : list Carrier :=
+  match l1 with nil => l2 | cons a as' => cons a (lapp as' l2) end.
+
+Lemma notInList_lapp : forall (x : Carrier) (l1 l2 : list Carrier),
+  NotInList x (lapp l1 l2) -> NotInList x l1 /\ NotInList x l2.
+Proof.
+  intros x l1 l2. induction l1 as [| a as' IH]; simpl.
+  - intro h. split; [exact I | exact h].
+  - intros [hne hrest]. destruct (IH hrest) as [h1 h2]. split; [split; assumption | exact h2].
+Qed.
+
+(* R3.7.D1 (Perturb), finite-support relation: ρ' agrees with ρ outside a finite list. *)
+Definition IsPerturbation (projection projection' : Carrier -> Carrier) : Prop :=
+  exists l : list Carrier, forall x, NotInList x l -> projection' x = projection x.
+
+(* R3.7.D1 (Perturb): the finite-support relation is an equivalence (group backbone). *)
+Lemma isPerturbation_refl : forall projection, IsPerturbation projection projection.
+Proof. intros projection. exists (@nil Carrier). intros x _. reflexivity. Qed.
+Lemma isPerturbation_symm : forall projection projection', IsPerturbation projection projection' -> IsPerturbation projection' projection.
+Proof. intros projection projection' [l hl]. exists l. intros x hx. symmetry. exact (hl x hx). Qed.
+Lemma isPerturbation_trans : forall projection projection' projection'',
+  IsPerturbation projection projection' -> IsPerturbation projection' projection'' -> IsPerturbation projection projection''.
+Proof.
+  intros projection projection' projection'' [l1 h1] [l2 h2]. exists (lapp l1 l2). intros x hx.
+  destruct (notInList_lapp x l1 l2 hx) as [hx1 hx2].
+  rewrite (h2 x hx2). exact (h1 x hx1).
+Qed.
+
+End R3_7.
+
+Print Assumptions isPerturbation_refl.
+Print Assumptions isPerturbation_symm.
+Print Assumptions isPerturbation_trans.
+
 End CRPT.

@@ -23,6 +23,7 @@ open import Agda.Primitive using (Level; lzero; lsuc; _⊔_; Setω)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Sigma using (Σ; _,_; fst; snd)
+open import Agda.Builtin.List using (List; []; _∷_)
 
 -- ── self-contained logic / equality combinators (level-polymorphic) ──
 data ⊥ : Set where
@@ -2238,3 +2239,38 @@ selfProjection-idempotent-at-fixpoint projection f hf = cong projection hf
 selfProjection-exists : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
   → IsConvergent projection x → Σ Carrier (λ y → projection (projection y) ≡ projection y)
 selfProjection-exists projection x (f , (hf , _)) = (f , cong projection hf)
+
+-- ════════ R3.7 — Coherent Perturbation (π := ρ_M, finite-support core) ════════
+-- A perturbation of ρ_M (R3.7.D1 Perturb) differs from ρ_M at finitely many points (agrees outside a
+-- finite list).  Backbone — the finite-support relation is an equivalence (refl/symm/trans: []/same/++)
+-- = the "perturbations form a group under composition" content.  C1–C2 validity + CNF∞-stability layer
+-- (CPEP R3.7.D2, CPEP-Ind R3.7.T1, Refl-Abs R3.7.D3/T2) are persistent-aspect (CNF∞ R2.3.D6) deferred;
+-- SP3-Enc (R3.6.R1) encoding commentary.
+
+_++L_ : {A : Set} → List A → List A → List A
+[] ++L ys = ys
+(x ∷ xs) ++L ys = x ∷ (xs ++L ys)
+
+-- x does not occur in the finite list l.
+NotInList : {Carrier : Set} → Carrier → List Carrier → Set
+NotInList x [] = ¬ ⊥
+NotInList x (a ∷ as) = ¬ (x ≡ a) × NotInList x as
+
+notInList-++ : {Carrier : Set} (x : Carrier) (l1 l2 : List Carrier) → NotInList x (l1 ++L l2) → NotInList x l1 × NotInList x l2
+notInList-++ x [] l2 h = ((λ z → z) , h)
+notInList-++ x (a ∷ as) l2 (hne , hrest) = let (h1 , h2) = notInList-++ x as l2 hrest in ((hne , h1) , h2)
+
+-- R3.7.D1 (Perturb), finite-support relation: ρ' agrees with ρ outside a finite list.
+IsPerturbation : {Carrier : Set} → (Carrier → Carrier) → (Carrier → Carrier) → Set
+IsPerturbation {Carrier} projection projection' = Σ (List Carrier) (λ l → (x : Carrier) → NotInList x l → projection' x ≡ projection x)
+
+-- R3.7.D1 (Perturb): the finite-support relation is an equivalence (group backbone).
+isPerturbation-refl : {Carrier : Set} (projection : Carrier → Carrier) → IsPerturbation projection projection
+isPerturbation-refl projection = ([] , (λ x _ → refl))
+isPerturbation-symm : {Carrier : Set} (projection projection' : Carrier → Carrier) → IsPerturbation projection projection' → IsPerturbation projection' projection
+isPerturbation-symm projection projection' (l , hl) = (l , (λ x hx → sym (hl x hx)))
+isPerturbation-trans : {Carrier : Set} (projection projection' projection'' : Carrier → Carrier) → IsPerturbation projection projection' → IsPerturbation projection' projection'' → IsPerturbation projection projection''
+isPerturbation-trans {Carrier} projection projection' projection'' (l1 , h1) (l2 , h2) = (l1 ++L l2 , bridge)
+  where
+    bridge : (x : Carrier) → NotInList x (l1 ++L l2) → projection'' x ≡ projection x
+    bridge x hx = let (hx1 , hx2) = notInList-++ x l1 l2 hx in trans (h2 x hx2) (h1 x hx1)

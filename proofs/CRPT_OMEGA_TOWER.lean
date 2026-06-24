@@ -2765,4 +2765,60 @@ section R3_6_axiom_audit
 #print axioms selfProjection_exists
 end R3_6_axiom_audit
 
+/-! ## R3.7 — Coherent Perturbation (π := ρ_M, finite-support core)
+
+A **perturbation** of ρ_M (R3.7.D1 `Perturb`) is an alternative projection map differing from ρ_M at
+only **finitely many points** (modelled: agreeing outside a finite list `l`).  Its algebraic backbone —
+the finite-support relation is an **equivalence relation** (reflexive, symmetric, transitive: `∅`, same
+support, `l₁ ++ l₂`) — is the "perturbations form a group under composition" content of the stability
+theory.  The C1–C2 validity of the perturbed operator and the observational-stability layer — `CPEP`
+(R3.7.D2), its PA-* independence `CPEP-Ind` (R3.7.T1), and the reflective/absorbing dichotomy
+`Refl-Abs-D`/`Refl-Abs-T` (R3.7.D3/T2) — all concern the persistent canonical form `CNF∞` (R2.3.D6) and
+the bisimulation-quotient orbit tails, and are deferred to that home; `SP3-Enc` (R3.6.R1) is encoding
+commentary. -/
+section R3_7
+variable {Carrier : Type u}
+
+/-- `x` does not occur in the finite list `l` (recursive, no decidability needed). -/
+def NotInList (x : Carrier) : List Carrier → Prop
+  | []      => True
+  | a :: as => x ≠ a ∧ NotInList x as
+
+theorem notInList_append {x : Carrier} : ∀ (l₁ l₂ : List Carrier),
+    NotInList x (l₁ ++ l₂) → NotInList x l₁ ∧ NotInList x l₂
+  | [],       _,  h => ⟨trivial, h⟩
+  | _a :: as, l₂, h => ⟨⟨h.1, (notInList_append as l₂ h.2).1⟩, (notInList_append as l₂ h.2).2⟩
+
+/-- **R3.7.D1 (`Perturb`)**, finite-support relation — `ρ'` is a perturbation of `ρ` if it agrees with
+    `ρ` outside a finite set (a finite list `l` of differing points).  (The C1–C2 validity of `ρ'` and
+    the `CNF∞`-stability layer are deferred to the persistent home.) -/
+def IsPerturbation (projection projection' : Carrier → Carrier) : Prop :=
+  ∃ l : List Carrier, ∀ x, NotInList x l → projection' x = projection x
+
+/-- **R3.7.D1 (`Perturb`)**, reflexivity — `ρ` is a (trivial) perturbation of itself. -/
+theorem isPerturbation_refl (projection : Carrier → Carrier) : IsPerturbation projection projection :=
+  ⟨[], fun _ _ => rfl⟩
+/-- **R3.7.D1 (`Perturb`)**, symmetry — the finite-support relation is symmetric. -/
+theorem isPerturbation_symm {projection projection' : Carrier → Carrier}
+    (h : IsPerturbation projection projection') : IsPerturbation projection' projection := by
+  obtain ⟨l, hl⟩ := h
+  exact ⟨l, fun x hx => (hl x hx).symm⟩
+/-- **R3.7.D1 (`Perturb`)**, transitivity — composing perturbations (supports `l₁ ++ l₂`). -/
+theorem isPerturbation_trans {projection projection' projection'' : Carrier → Carrier}
+    (h₁ : IsPerturbation projection projection') (h₂ : IsPerturbation projection' projection'') :
+    IsPerturbation projection projection'' := by
+  obtain ⟨l₁, hl₁⟩ := h₁
+  obtain ⟨l₂, hl₂⟩ := h₂
+  refine ⟨l₁ ++ l₂, fun x hx => ?_⟩
+  obtain ⟨hx₁, hx₂⟩ := notInList_append l₁ l₂ hx
+  exact (hl₂ x hx₂).trans (hl₁ x hx₁)
+
+end R3_7
+
+section R3_7_axiom_audit
+#print axioms isPerturbation_refl
+#print axioms isPerturbation_symm
+#print axioms isPerturbation_trans
+end R3_7_axiom_audit
+
 end CRPT
