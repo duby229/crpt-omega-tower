@@ -2372,3 +2372,14 @@ instanceIso-symm projection1 structural1 projection2 structural2 f g h = record
   ; iso-backward = iso-forward h
   ; iso-leftInverse = iso-rightInverse h
   ; iso-rightInverse = iso-leftInverse h }
+
+-- ════════ R4.3 — T_CRPT and Model-Correspondence (model-theory metatheory — deferred) ════════
+-- R4.3 frames CRPT model-theoretically: standard imported model theory (Lang-Sig D1, L-Str D2, L-Th D3,
+-- sat D4, L-Mod D5, SO-Ext D6, Rel-Sent D7, L-Hom D8, L-ModCat D9), the CRPT signature Σ_CRPT (D10) and
+-- theory T_CRPT (D11), scope-aware satisfaction Scope-Sat (D12), model correspondence Mod-Corr
+-- (T1, Mod(T_CRPT) ≃ Inst_CRPT), Term-Just1 (C1), Hom-Corr (T2), C2-SOL (R1).  Metatheory about CRPT as a
+-- (second-order) logical theory; needs a formalized satisfaction relation; deferred-by-nature (cf. R0.7
+-- SOL metatheorems).  Here PA-* are Prop predicates (R1.2), scope statuses are ScopedOn (R1.5.D1),
+-- CRPT/L-homs are IsProjectionMorphism (R0.9/R4.2) — so Mod-Corr holds by construction (the profile
+-- predicates ARE the T_CRPT axioms), and Hom-Corr's structural part is IsProjectionMorphism (CNF clause =
+-- Obs-Nat R3.1.T2 → R6.11).

@@ -2949,4 +2949,18 @@ section R4_2_axiom_audit
 #print axioms instanceIso_symm
 end R4_2_axiom_audit
 
+/- ## R4.3 — T_CRPT and Model-Correspondence (model-theory metatheory — deferred)
+
+R4.3 frames CRPT model-theoretically: standard imported model theory (`Lang-Sig` D1, `L-Str` D2, `L-Th`
+D3, `⊧` D4, `L-Mod` D5, `SO-Ext` D6, `Rel-Sent` D7, `L-Hom` D8, `L-ModCat` D9), the CRPT signature
+`Σ_CRPT` (D10) and theory `T_CRPT` (D11), scope-aware satisfaction `Scope-Sat` (D12), the model
+correspondence `Mod-Corr` (T1, `Mod(T_CRPT) ≃ Inst_CRPT`), `Term-Just1` (C1), `Hom-Corr` (T2), and
+`C2-SOL` (R1).  This is metatheory about CRPT as a (second-order) logical theory and would require a
+formalized satisfaction relation `⊧`; it is deferred-by-nature (like the R0.7 SOL metatheorems).  In this
+development the PA-* axioms are modelled directly as Prop predicates (R1.2), the four scope statuses as
+`ScopedOn` (R1.5.D1), and CRPT/L-homomorphisms as `IsProjectionMorphism` (R0.9/R4.2) — so `Mod-Corr`
+holds by construction of the encoding (the profile predicates ARE the T_CRPT axioms; there is no separate
+satisfaction gap), and the `Hom-Corr` structural part is `IsProjectionMorphism`, its canonical-form
+preservation clause being `Obs-Nat` (R3.1.T2 → R6.11). -/
+
 end CRPT
