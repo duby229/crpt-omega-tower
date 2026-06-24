@@ -2286,4 +2286,79 @@ section R2_2_axiom_audit
 #print axioms classE_inhabited
 end R2_2_axiom_audit
 
+/-! ## R2.3 — Persistent Orbit Equivalence and the ω-Limit (π := ρ_M)
+
+The ∞_M / topological tier.  The discrete **ω-limit** `ω(π,x)` (R2.3.D1 `ω-Lim`): the points the
+orbit of `x` visits infinitely often.  On the **convergent** aspect ↓_M it collapses to the canonical
+fixpoint — `ω(π,x) = {CFix(x)}` (the bridge between the two canonical forms, `Hybrid-TwoCanon` R2.3.R1;
+engine `certify_convergent_omega_limit_is_canonical_fixpoint`).  **≃∞** (R2.3.D7) is equality of
+ω-limit sets — the kernel of the ω-limit map, hence a **total** equivalence (R2.3.T5 `≃∞-Eq`), in
+contrast to the partial `≃_M` (R1.12.T1); on ↓_M the two agree (same canonical fixpoint).  The
+persistent quotient `Q∞_M` (R2.3.D8) is the quotient by ≃∞.  The SC-1..SC-4 stabilisation conditions,
+`CNF∞` on aperiodic orbits, `n_M`, and the graded WF/NWF duality use the bisimulation/topology
+machinery (R1.3/R1.6/R1.7) and are deferred there. -/
+section R2_3
+variable {Carrier : Type u}
+
+/-- **R2.3.D1 (`ω-Lim`)** — the discrete ω-limit: `p` is visited infinitely often along the orbit of
+    `x` (for every horizon `N` there is a later step landing on `p`). -/
+def InOmegaLimit (projection : Carrier → Carrier) (x p : Carrier) : Prop :=
+  ∀ N, ∃ n, N ≤ n ∧ iterate projection n x = p
+
+/-- the orbit stabilises at its fixpoint: if `iterate k x = f` with `f` a fixpoint, every later
+    iterate equals `f`. -/
+theorem iterate_const_after_fixpoint {projection : Carrier → Carrier} {x f : Carrier} {k : Nat}
+    (hf : IsFixpoint projection f) (hk : iterate projection k x = f) :
+    ∀ n, k ≤ n → iterate projection n x = f := by
+  intro n hkn
+  obtain ⟨j, rfl⟩ := Nat.le.dest hkn
+  rw [iterate_add, hk]; exact iterate_fixpoint hf j
+
+/-- **R2.3 (`Hybrid-TwoCanon` / convergent bridge)** — on a convergent orbit the discrete ω-limit is
+    exactly the canonical fixpoint: `ReachesFixpoint x f → (InOmegaLimit x p ↔ p = f)`.  The two
+    canonical forms agree on ↓_M (engine `certify_convergent_omega_limit_is_canonical_fixpoint`). -/
+theorem omegaLimit_of_convergent {projection : Carrier → Carrier} {x f p : Carrier}
+    (h : ReachesFixpoint projection x f) : InOmegaLimit projection x p ↔ p = f := by
+  obtain ⟨hf, k, hk⟩ := h
+  constructor
+  · intro hp
+    obtain ⟨n, hkn, hn⟩ := hp k
+    rw [← hn]; exact iterate_const_after_fixpoint hf hk n hkn
+  · rintro rfl
+    intro N
+    exact ⟨N + k, Nat.le_add_right N k, iterate_const_after_fixpoint hf hk (N + k) (Nat.le_add_left k N)⟩
+
+/-- **R2.3.D7 (`≃∞`)** — persistent orbit equivalence: `x` and `y` have the same ω-limit set. -/
+def PersistentEquivalence (projection : Carrier → Carrier) (x y : Carrier) : Prop :=
+  ∀ p, InOmegaLimit projection x p ↔ InOmegaLimit projection y p
+
+/-- **R2.3.T5 (`≃∞-Eq`)**, reflexivity — ≃∞ is **total** (reflexive everywhere), unlike the partial
+    `≃_M` (R1.12.T1): it is the kernel of the (always-defined) ω-limit map. -/
+theorem persistentEquivalence_refl {projection : Carrier → Carrier} (x : Carrier) :
+    PersistentEquivalence projection x x := fun _ => Iff.rfl
+/-- **R2.3.T5 (`≃∞-Eq`)**, symmetry. -/
+theorem persistentEquivalence_symm {projection : Carrier → Carrier} {x y : Carrier}
+    (h : PersistentEquivalence projection x y) : PersistentEquivalence projection y x :=
+  fun p => (h p).symm
+/-- **R2.3.T5 (`≃∞-Eq`)**, transitivity. -/
+theorem persistentEquivalence_trans {projection : Carrier → Carrier} {x y z : Carrier}
+    (hxy : PersistentEquivalence projection x y) (hyz : PersistentEquivalence projection y z) :
+    PersistentEquivalence projection x z := fun p => (hxy p).trans (hyz p)
+
+/-- **R2.3.D7 (`≃∞`), ↓_M coincidence** — on the convergent aspect ≃∞ extends `≃_M`: convergent
+    elements reaching the same canonical fixpoint are ≃∞ (both ω-limits being that singleton). -/
+theorem persistentEquivalence_of_convergent {projection : Carrier → Carrier} {x y f : Carrier}
+    (hx : ReachesFixpoint projection x f) (hy : ReachesFixpoint projection y f) :
+    PersistentEquivalence projection x y :=
+  fun _p => (omegaLimit_of_convergent hx).trans (omegaLimit_of_convergent hy).symm
+
+end R2_3
+
+section R2_3_axiom_audit
+#print axioms iterate_const_after_fixpoint
+#print axioms omegaLimit_of_convergent
+#print axioms persistentEquivalence_trans
+#print axioms persistentEquivalence_of_convergent
+end R2_3_axiom_audit
+
 end CRPT

@@ -2074,4 +2074,70 @@ Print Assumptions classC_inhabited.
 Print Assumptions classD_inhabited.
 Print Assumptions classE_inhabited.
 
+(* ## R2.3 — Persistent Orbit Equivalence and the ω-Limit (π := ρ_M).
+   The discrete ω-limit ω(π,x) (R2.3.D1 ω-Lim): the points the orbit visits infinitely often.  On ↓_M
+   it collapses to the canonical fixpoint — ω(π,x) = {CFix(x)} (Hybrid-TwoCanon R2.3.R1; engine
+   certify_convergent_omega_limit_is_canonical_fixpoint).  ≃∞ (R2.3.D7) is equality of ω-limit sets —
+   the kernel of the ω-limit map, hence a TOTAL equivalence (R2.3.T5 ≃∞-Eq), unlike the partial ≃_M
+   (R1.12.T1); on ↓_M the two agree.  Q∞_M (R2.3.D8) is the quotient by ≃∞.  SC-1..SC-4 / CNF∞ /
+   n_M / WF-NWF use the bisimulation/topology machinery (R1.3/R1.6/R1.7) and are deferred there. *)
+Section R2_3.
+Context {Carrier : Type}.
+
+(* R2.3.D1 (ω-Lim): p is visited infinitely often along the orbit of x. *)
+Definition InOmegaLimit (projection : Carrier -> Carrier) (x p : Carrier) : Prop :=
+  forall N, exists n, N <= n /\ iterate projection n x = p.
+
+(* the orbit stabilises at its fixpoint: iterate k x = f, f fixed ⇒ every later iterate equals f. *)
+Lemma iterate_const_after_fixpoint : forall (projection : Carrier -> Carrier) (x f : Carrier) (k : nat),
+  IsFixpoint projection f -> iterate projection k x = f -> forall n, k <= n -> iterate projection n x = f.
+Proof.
+  intros projection x f k hf hk n hkn.
+  replace n with (k + (n - k)) by lia.
+  rewrite iterate_add_l, hk. apply (iterate_fixpoint projection f hf).
+Qed.
+
+(* R2.3 (Hybrid-TwoCanon / convergent bridge): on a convergent orbit the discrete ω-limit is exactly
+   the canonical fixpoint. *)
+Lemma omegaLimit_of_convergent : forall (projection : Carrier -> Carrier) (x f p : Carrier),
+  ReachesFixpoint projection x f -> (InOmegaLimit projection x p <-> p = f).
+Proof.
+  intros projection x f p [hf [k hk]]. split.
+  - intros hp. destruct (hp k) as [n [hkn hn]].
+    rewrite <- hn. exact (iterate_const_after_fixpoint projection x f k hf hk n hkn).
+  - intros ->. intros N. exists (k + N). split.
+    + lia.
+    + exact (iterate_const_after_fixpoint projection x f k hf hk (k + N) (Nat.le_add_r k N)).
+Qed.
+
+(* R2.3.D7 (≃∞): persistent orbit equivalence — same ω-limit set. *)
+Definition PersistentEquivalence (projection : Carrier -> Carrier) (x y : Carrier) : Prop :=
+  forall p, InOmegaLimit projection x p <-> InOmegaLimit projection y p.
+
+(* R2.3.T5 (≃∞-Eq): ≃∞ is a TOTAL equivalence (reflexive everywhere, unlike the partial ≃_M). *)
+Lemma persistentEquivalence_refl : forall (projection : Carrier -> Carrier) (x : Carrier), PersistentEquivalence projection x x.
+Proof. intros projection x p. split; intro h; exact h. Qed.
+Lemma persistentEquivalence_symm : forall (projection : Carrier -> Carrier) (x y : Carrier),
+  PersistentEquivalence projection x y -> PersistentEquivalence projection y x.
+Proof. intros projection x y h p. split; intro hh; [exact (proj2 (h p) hh) | exact (proj1 (h p) hh)]. Qed.
+Lemma persistentEquivalence_trans : forall (projection : Carrier -> Carrier) (x y z : Carrier),
+  PersistentEquivalence projection x y -> PersistentEquivalence projection y z -> PersistentEquivalence projection x z.
+Proof. intros projection x y z hxy hyz p. split; intro hh; [exact (proj1 (hyz p) (proj1 (hxy p) hh)) | exact (proj2 (hxy p) (proj2 (hyz p) hh))]. Qed.
+
+(* R2.3.D7 (≃∞), ↓_M coincidence: convergent elements reaching the same fixpoint are ≃∞. *)
+Lemma persistentEquivalence_of_convergent : forall (projection : Carrier -> Carrier) (x y f : Carrier),
+  ReachesFixpoint projection x f -> ReachesFixpoint projection y f -> PersistentEquivalence projection x y.
+Proof.
+  intros projection x y f hx hy p. split; intro h.
+  - apply (proj2 (omegaLimit_of_convergent projection y f p hy)). exact (proj1 (omegaLimit_of_convergent projection x f p hx) h).
+  - apply (proj2 (omegaLimit_of_convergent projection x f p hx)). exact (proj1 (omegaLimit_of_convergent projection y f p hy) h).
+Qed.
+
+End R2_3.
+
+Print Assumptions iterate_const_after_fixpoint.
+Print Assumptions omegaLimit_of_convergent.
+Print Assumptions persistentEquivalence_trans.
+Print Assumptions persistentEquivalence_of_convergent.
+
 End CRPT.

@@ -1899,3 +1899,72 @@ not-kernelHorizon-pt1 (pt1 , (_ , hwpt)) = hwpt refl
 -- Class D: an isolated fixpoint (the one-point system).
 classD-inhabited : R0-4.ClassD oneproj pt1
 classD-inhabited = (refl , not-kernelHorizon-pt1)
+
+-- ════════ R2.3 — Persistent Orbit Equivalence and the ω-Limit (π := ρ_M) ════════
+-- The discrete ω-limit ω(π,x) (R2.3.D1 ω-Lim): the points the orbit visits infinitely often.  On ↓_M
+-- it collapses to the canonical fixpoint — ω(π,x) = {CFix(x)} (Hybrid-TwoCanon R2.3.R1; engine
+-- certify_convergent_omega_limit_is_canonical_fixpoint).  ≃∞ (R2.3.D7) is equality of ω-limit sets —
+-- the kernel of the ω-limit map, hence a TOTAL equivalence (R2.3.T5 ≃∞-Eq), unlike the partial ≃_M
+-- (R1.12.T1); on ↓_M the two agree.  Q∞_M (R2.3.D8) is the quotient by ≃∞.  SC-1..SC-4 / CNF∞ / n_M /
+-- WF-NWF use the bisimulation/topology machinery (R1.3/R1.6/R1.7) and are deferred there.
+
+-- small Nat facts (z≤n/s≤s order):
+≤-suc : {m n : Nat} → m ≤ n → m ≤ suc n
+≤-suc z≤n = z≤n
+≤-suc (s≤s h) = s≤s (≤-suc h)
+≤-add-l : (k n : Nat) → n ≤ k + n
+≤-add-l zero n = ≤-refl n
+≤-add-l (suc k) n = ≤-suc (≤-add-l k n)
+≤→add : {k n : Nat} → k ≤ n → Σ Nat (λ j → n ≡ k + j)
+≤→add {zero} {n} z≤n = (n , refl)
+≤→add {suc k} {suc n} (s≤s h) with ≤→add h
+... | (j , e) = (j , cong suc e)
+
+-- R2.3.D1 (ω-Lim): p is visited infinitely often along the orbit of x.
+InOmegaLimit : {Carrier : Set} → (Carrier → Carrier) → Carrier → Carrier → Set
+InOmegaLimit projection x p = (N : Nat) → Σ Nat (λ n → (N ≤ n) × (iterate projection n x ≡ p))
+
+-- the orbit at any later index past a reached fixpoint equals that fixpoint.
+iterate-plus-const : {Carrier : Set} (projection : Carrier → Carrier) (x f : Carrier) (k : Nat)
+  → IsFixpoint projection f → iterate projection k x ≡ f → (j : Nat) → iterate projection (k + j) x ≡ f
+iterate-plus-const projection x f k hf hk j =
+  trans (iterate-add-l projection k j x) (trans (cong (iterate projection j) hk) (iterate-fixpoint projection f hf j))
+
+iterate-const-after-fixpoint : {Carrier : Set} (projection : Carrier → Carrier) (x f : Carrier) (k : Nat)
+  → IsFixpoint projection f → iterate projection k x ≡ f → (n : Nat) → k ≤ n → iterate projection n x ≡ f
+iterate-const-after-fixpoint projection x f k hf hk n hkn with ≤→add hkn
+... | (j , e) = subst (λ m → iterate projection m x ≡ f) (sym e) (iterate-plus-const projection x f k hf hk j)
+
+-- R2.3 (Hybrid-TwoCanon / convergent bridge): on a convergent orbit the discrete ω-limit is exactly
+-- the canonical fixpoint.
+omegaLimit-of-convergent : {Carrier : Set} (projection : Carrier → Carrier) (x f p : Carrier)
+  → ReachesFixpoint projection x f → (InOmegaLimit projection x p ↔ (p ≡ f))
+omegaLimit-of-convergent projection x f p (hf , (k , hk)) = (fwd , bwd)
+  where
+    fwd : InOmegaLimit projection x p → p ≡ f
+    fwd hp with hp k
+    ... | (n , (hkn , hn)) = trans (sym hn) (iterate-const-after-fixpoint projection x f k hf hk n hkn)
+    bwd : p ≡ f → InOmegaLimit projection x p
+    bwd refl N = (k + N , (≤-add-l k N , iterate-plus-const projection x f k hf hk N))
+
+-- R2.3.D7 (≃∞): persistent orbit equivalence — same ω-limit set.
+PersistentEquivalence : {Carrier : Set} → (Carrier → Carrier) → Carrier → Carrier → Set
+PersistentEquivalence {Carrier} projection x y = (p : Carrier) → (InOmegaLimit projection x p ↔ InOmegaLimit projection y p)
+
+-- R2.3.T5 (≃∞-Eq): ≃∞ is a TOTAL equivalence (reflexive everywhere, unlike the partial ≃_M).
+persistentEquivalence-refl : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) → PersistentEquivalence projection x x
+persistentEquivalence-refl projection x p = ((λ h → h) , (λ h → h))
+persistentEquivalence-symm : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier)
+  → PersistentEquivalence projection x y → PersistentEquivalence projection y x
+persistentEquivalence-symm projection x y h p = (snd (h p) , fst (h p))
+persistentEquivalence-trans : {Carrier : Set} (projection : Carrier → Carrier) (x y z : Carrier)
+  → PersistentEquivalence projection x y → PersistentEquivalence projection y z → PersistentEquivalence projection x z
+persistentEquivalence-trans projection x y z hxy hyz p =
+  ((λ h → fst (hyz p) (fst (hxy p) h)) , (λ h → snd (hxy p) (snd (hyz p) h)))
+
+-- R2.3.D7 (≃∞), ↓_M coincidence: convergent elements reaching the same fixpoint are ≃∞.
+persistentEquivalence-of-convergent : {Carrier : Set} (projection : Carrier → Carrier) (x y f : Carrier)
+  → ReachesFixpoint projection x f → ReachesFixpoint projection y f → PersistentEquivalence projection x y
+persistentEquivalence-of-convergent projection x y f hx hy p =
+  ( (λ h → snd (omegaLimit-of-convergent projection y f p hy) (fst (omegaLimit-of-convergent projection x f p hx) h))
+  , (λ h → snd (omegaLimit-of-convergent projection x f p hx) (fst (omegaLimit-of-convergent projection y f p hy) h)) )
