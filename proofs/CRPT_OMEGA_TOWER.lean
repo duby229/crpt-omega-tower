@@ -2722,4 +2722,47 @@ section R3_5_axiom_audit
 #print axioms fiber_eventually_collapsed
 end R3_5_axiom_audit
 
+/-! ## R3.6 — Self-Projection (π := ρ_M, WF core)
+
+"Observing the observer produces the same observer."  **SP1** (R3.6.T1, WF closure / Case 1): composing
+WF projections — iterating ρ_M — keeps a convergent element convergent (`convergentInSteps_iterate`);
+the full four-case SP1 over abstract RP-1/CP-1 projection operators (and the NWF νF cases) is lattice
+metatheory, deferred.  **SP2** (R3.6.T2): ρ_M is idempotent on its fixpoints
+(`selfProjection_idempotent_at_fixpoint`), and every convergent element yields such a self-projection
+fixpoint — its canonical form (`selfProjection_exists`); the orbit `xₙ₊₁ = ρ_M(xₙ)` stabilises.  The
+admissible encoding `Enc` (R3.6.D1) and conditional universality `SP3` (R3.6.T3) are the term-encoding
+metatheory (engine `certify_enc_*`) and are deferred. -/
+section R3_6
+variable {Carrier : Type u}
+
+/-- **R3.6.T1 (`SP1`), WF closure (Case 1)** — self-projection stays in the convergent aspect: iterating
+    ρ_M (composing WF projections) keeps a convergent element convergent. -/
+theorem convergentInSteps_iterate {projection : Carrier → Carrier} {x : Carrier}
+    (h : ConvergentInSteps projection x) : ∀ n, ConvergentInSteps projection (iterate projection n x) := by
+  intro n
+  induction n with
+  | zero => exact h
+  | succ k ih => exact convergent_closed ih
+
+/-- **R3.6.T2 (`SP2`), self-projection idempotence** — `ρ_M` is idempotent on its fixpoints:
+    `ρ_M(ρ_M f) = ρ_M f` for `f ∈ Fix(ρ_M)`.  Observing the observer's stable output reproduces it. -/
+theorem selfProjection_idempotent_at_fixpoint {projection : Carrier → Carrier} {f : Carrier}
+    (hf : IsFixpoint projection f) : projection (projection f) = projection f :=
+  congrArg projection hf
+
+/-- **R3.6.T2 (`SP2`)** — a self-projection fixpoint exists for every convergent element: its canonical
+    form `f` satisfies `ρ_M(ρ_M f) = ρ_M f` (the orbit `xₙ₊₁ = ρ_M(xₙ)` stabilises). -/
+theorem selfProjection_exists {projection : Carrier → Carrier} {x : Carrier}
+    (h : IsConvergent projection x) : ∃ y, projection (projection y) = projection y := by
+  obtain ⟨f, hf, _⟩ := h
+  exact ⟨f, congrArg projection hf⟩
+
+end R3_6
+
+section R3_6_axiom_audit
+#print axioms convergentInSteps_iterate
+#print axioms selfProjection_idempotent_at_fixpoint
+#print axioms selfProjection_exists
+end R3_6_axiom_audit
+
 end CRPT

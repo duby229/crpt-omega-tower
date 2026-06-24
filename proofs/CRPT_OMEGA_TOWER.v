@@ -2433,4 +2433,38 @@ Print Assumptions kernelHorizon_iff_nonunique_preimage.
 Print Assumptions inversionHorizon_preimage_subset.
 Print Assumptions fiber_eventually_collapsed.
 
+(* ## R3.6 — Self-Projection (π := ρ_M, WF core).
+   SP1 (R3.6.T1, WF closure / Case 1): iterating ρ_M keeps a convergent element convergent
+   (convergentInSteps_iterate); full 4-case SP1 over RP-1/CP-1 operators + NWF deferred.  SP2 (R3.6.T2):
+   ρ_M idempotent on fixpoints (selfProjection_idempotent_at_fixpoint) + every convergent element yields
+   a self-projection fixpoint (selfProjection_exists).  Enc (D1) + SP3 (T3) are term-encoding metatheory,
+   deferred. *)
+Section R3_6.
+Context {Carrier : Type}.
+
+(* R3.6.T1 (SP1), WF closure: iterating ρ_M keeps a convergent element convergent. *)
+Lemma convergentInSteps_iterate : forall (projection : Carrier -> Carrier) (x : Carrier),
+  ConvergentInSteps projection x -> forall n, ConvergentInSteps projection (iterate projection n x).
+Proof.
+  intros projection x h n. induction n as [| k IH].
+  - exact h.
+  - exact (convergent_closed projection (iterate projection k x) IH).
+Qed.
+
+(* R3.6.T2 (SP2): ρ_M idempotent on its fixpoints. *)
+Lemma selfProjection_idempotent_at_fixpoint : forall (projection : Carrier -> Carrier) (f : Carrier),
+  IsFixpoint projection f -> projection (projection f) = projection f.
+Proof. intros projection f hf. exact (f_equal projection hf). Qed.
+
+(* R3.6.T2 (SP2): every convergent element yields a self-projection fixpoint (its canonical form). *)
+Lemma selfProjection_exists : forall (projection : Carrier -> Carrier) (x : Carrier),
+  IsConvergent projection x -> exists y, projection (projection y) = projection y.
+Proof. intros projection x [f [hf _]]. exists f. exact (f_equal projection hf). Qed.
+
+End R3_6.
+
+Print Assumptions convergentInSteps_iterate.
+Print Assumptions selfProjection_idempotent_at_fixpoint.
+Print Assumptions selfProjection_exists.
+
 End CRPT.

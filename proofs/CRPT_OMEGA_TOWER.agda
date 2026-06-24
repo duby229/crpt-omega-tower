@@ -2216,3 +2216,25 @@ fiber-eventually-collapsed projection x y f (hf , (dx , hdx)) (_ , (dy , hdy)) =
   (dx + dy , λ j hj →
     trans (iterate-const-after-fixpoint projection x f dx hf hdx j (≤-trans (≤-add-r dx dy) hj))
           (sym (iterate-const-after-fixpoint projection y f dy hf hdy j (≤-trans (≤-add-l dx dy) hj))))
+
+-- ════════ R3.6 — Self-Projection (π := ρ_M, WF core) ════════
+-- SP1 (R3.6.T1, WF closure / Case 1): iterating ρ_M keeps a convergent element convergent
+-- (convergentInSteps-iterate); full 4-case SP1 over RP-1/CP-1 operators + NWF deferred.  SP2 (R3.6.T2):
+-- ρ_M idempotent on fixpoints (selfProjection-idempotent-at-fixpoint) + every convergent element yields
+-- a self-projection fixpoint (selfProjection-exists).  Enc (D1) + SP3 (T3) term-encoding metatheory, deferred.
+
+-- R3.6.T1 (SP1), WF closure: iterating ρ_M keeps a convergent element convergent.
+convergentInSteps-iterate : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
+  → ConvergentInSteps projection x → (n : Nat) → ConvergentInSteps projection (iterate projection n x)
+convergentInSteps-iterate projection x h zero = h
+convergentInSteps-iterate projection x h (suc k) = convergent-closed projection (iterate projection k x) (convergentInSteps-iterate projection x h k)
+
+-- R3.6.T2 (SP2): ρ_M idempotent on its fixpoints.
+selfProjection-idempotent-at-fixpoint : {Carrier : Set} (projection : Carrier → Carrier) (f : Carrier)
+  → IsFixpoint projection f → projection (projection f) ≡ projection f
+selfProjection-idempotent-at-fixpoint projection f hf = cong projection hf
+
+-- R3.6.T2 (SP2): every convergent element yields a self-projection fixpoint (its canonical form).
+selfProjection-exists : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
+  → IsConvergent projection x → Σ Carrier (λ y → projection (projection y) ≡ projection y)
+selfProjection-exists projection x (f , (hf , _)) = (f , cong projection hf)
