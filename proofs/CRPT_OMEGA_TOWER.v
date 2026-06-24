@@ -2585,4 +2585,42 @@ Print Assumptions prodProjection_comm.
 Print Assumptions prodProjection_assoc.
 Print Assumptions instanceIntersection_subset_left.
 
+(* ## R4.2 — Instance Homomorphisms and the category Inst_CRPT.
+   Hom (R4.2.D1; engine Homomorphism) = R0.9 IsProjectionMorphism (Φ_R/Φ_E/Φ_ρ); Φ_LA model-theoretic
+   compatibility (R4.2.R1) deferred.  Inst-Cat (R4.2.T1) = R0.9 category laws (projectionMorphism_id/
+   _composition/_assoc/_id_left/_id_right; CRPT-InstCat R0.9.T2) with ≃-residue preserved by
+   projectionMorphism_reflexiveObservableEquivalence (Obs-Nat R3.1.T2 ≃-part).  Authored: Iso (R4.2.D2).
+   Deferred: Φ_ZC/Φ_CH/Φ_ZH (T2-T4), Iso-Hor (T5), Coll-Fix (T6), Inst-Emb (D4), A-Iso/A-Iso∞ (D3/D5,
+   T7/T8 -> R5), Obs-Pres H/PV non-preservation (R3.1.T3 -> instances/R6). *)
+
+(* R4.2.D2 (Iso): a CRPT instance isomorphism — mutually-inverse homomorphisms. *)
+Record IsInstanceIsomorphism {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop) (pi2 : B -> B) (sig2 : B -> B -> Prop)
+       (f : A -> B) (g : B -> A) : Prop := {
+  iso_forward : IsProjectionMorphism pi1 sig1 pi2 sig2 f;
+  iso_backward : IsProjectionMorphism pi2 sig2 pi1 sig1 g;
+  iso_leftInverse : forall x, g (f x) = x;
+  iso_rightInverse : forall y, f (g y) = y
+}.
+
+(* R4.2.D2 (Iso): the identity is an isomorphism (M ≅ M). *)
+Lemma instanceIso_id : forall {A : Type} (projection : A -> A) (sig : A -> A -> Prop),
+  IsInstanceIsomorphism projection sig projection sig (fun x => x) (fun x => x).
+Proof.
+  intros A projection sig. constructor.
+  - exact (projectionMorphism_id projection sig).
+  - exact (projectionMorphism_id projection sig).
+  - intro x. reflexivity.
+  - intro y. reflexivity.
+Qed.
+
+(* R4.2.D2 (Iso): isomorphism is symmetric. *)
+Lemma instanceIso_symm : forall {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop) (pi2 : B -> B) (sig2 : B -> B -> Prop) (f : A -> B) (g : B -> A),
+  IsInstanceIsomorphism pi1 sig1 pi2 sig2 f g -> IsInstanceIsomorphism pi2 sig2 pi1 sig1 g f.
+Proof.
+  intros A B pi1 sig1 pi2 sig2 f g [hf hg hl hr]. constructor; [exact hg | exact hf | exact hr | exact hl].
+Qed.
+
+Print Assumptions instanceIso_id.
+Print Assumptions instanceIso_symm.
+
 End CRPT.

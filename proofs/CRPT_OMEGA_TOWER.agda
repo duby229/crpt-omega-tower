@@ -2333,3 +2333,42 @@ instanceIntersection-subset-left : {A : Set} (U1 U2 : A → Set) (x : A) → (U1
 instanceIntersection-subset-left U1 U2 x h = fst h
 instanceIntersection-subset-right : {A : Set} (U1 U2 : A → Set) (x : A) → (U1 x × U2 x) → U2 x
 instanceIntersection-subset-right U1 U2 x h = snd h
+
+-- ════════ R4.2 — Instance Homomorphisms and the category Inst_CRPT ════════
+-- Hom (R4.2.D1; engine Homomorphism) = R0.9 IsProjectionMorphism (Φ_R/Φ_E/Φ_ρ); Φ_LA model-theoretic
+-- compatibility (R4.2.R1) deferred.  Inst-Cat (R4.2.T1) = R0.9 category laws (projectionMorphism-id/
+-- -composition/-assoc/-id-left/-id-right; CRPT-InstCat R0.9.T2) with ≃-residue preserved by
+-- projectionMorphism-reflexiveObservableEquivalence (Obs-Nat R3.1.T2 ≃-part).  Authored: Iso (R4.2.D2).
+-- Deferred: Φ_ZC/Φ_CH/Φ_ZH (T2-T4), Iso-Hor (T5), Coll-Fix (T6), Inst-Emb (D4), A-Iso/A-Iso∞ (D3/D5,
+-- T7/T8 → R5), Obs-Pres H/PV non-preservation (R3.1.T3 → instances/R6).
+
+-- R4.2.D2 (Iso): a CRPT instance isomorphism — mutually-inverse homomorphisms.
+record IsInstanceIsomorphism {Carrier1 Carrier2 : Set} (projection1 : Carrier1 → Carrier1) (structural1 : Carrier1 → Carrier1 → Set)
+    (projection2 : Carrier2 → Carrier2) (structural2 : Carrier2 → Carrier2 → Set)
+    (f : Carrier1 → Carrier2) (g : Carrier2 → Carrier1) : Set where
+  field
+    iso-forward : IsProjectionMorphism projection1 structural1 projection2 structural2 f
+    iso-backward : IsProjectionMorphism projection2 structural2 projection1 structural1 g
+    iso-leftInverse : (x : Carrier1) → g (f x) ≡ x
+    iso-rightInverse : (y : Carrier2) → f (g y) ≡ y
+open IsInstanceIsomorphism
+
+-- R4.2.D2 (Iso): the identity is an isomorphism (M ≅ M).
+instanceIso-id : {Carrier1 : Set} (projection : Carrier1 → Carrier1) (structural : Carrier1 → Carrier1 → Set)
+  → IsInstanceIsomorphism projection structural projection structural (λ x → x) (λ x → x)
+instanceIso-id projection structural = record
+  { iso-forward = projectionMorphism-id projection structural
+  ; iso-backward = projectionMorphism-id projection structural
+  ; iso-leftInverse = λ x → refl
+  ; iso-rightInverse = λ y → refl }
+
+-- R4.2.D2 (Iso): isomorphism is symmetric.
+instanceIso-symm : {Carrier1 Carrier2 : Set} (projection1 : Carrier1 → Carrier1) (structural1 : Carrier1 → Carrier1 → Set)
+    (projection2 : Carrier2 → Carrier2) (structural2 : Carrier2 → Carrier2 → Set) (f : Carrier1 → Carrier2) (g : Carrier2 → Carrier1)
+  → IsInstanceIsomorphism projection1 structural1 projection2 structural2 f g
+  → IsInstanceIsomorphism projection2 structural2 projection1 structural1 g f
+instanceIso-symm projection1 structural1 projection2 structural2 f g h = record
+  { iso-forward = iso-backward h
+  ; iso-backward = iso-forward h
+  ; iso-leftInverse = iso-rightInverse h
+  ; iso-rightInverse = iso-leftInverse h }

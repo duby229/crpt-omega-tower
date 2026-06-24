@@ -2904,4 +2904,49 @@ section R4_1_axiom_audit
 #print axioms instanceIntersection_subset_left
 end R4_1_axiom_audit
 
+/-! ## R4.2 — Instance Homomorphisms and the category Inst_CRPT
+
+A CRPT instance **homomorphism** (R4.2.D1 `Hom`; engine `Homomorphism`) is the R0.9 projection morphism
+`IsProjectionMorphism` — Φ_R (relation), Φ_E (≃), Φ_ρ (projection up to ≃); its `Φ_LA` (model-theoretic
+local-axiom *compatibility*, R4.2.R1 `PhiLA-Compat`) is satisfiability, deferred.  **Inst-Cat** (R4.2.T1):
+Inst_CRPT is a category — `projectionMorphism_id`, `projectionMorphism_composition`,
+`projectionMorphism_assoc`, `projectionMorphism_id_left`/`_id_right` (R0.9.T1/T2 `CRPT-InstCat`), with
+the ≃-residue preserved by `projectionMorphism_reflexiveObservableEquivalence` (the ≃-part of `Obs-Nat`
+R3.1.T2).  Authored here: **Iso** (R4.2.D2).  Deferred: the foundational correspondences
+`Φ_ZC`/`Φ_CH`/`Φ_ZH` (T2–T4, ZFC/Cat/HoTT instance bridges), `Iso-Hor` (T5), `Coll-Fix` (T6), the
+faithful embedding `Inst-Emb` (D4), aspect-restricted isos `A-Iso`/`A-Iso∞` (D3/D5, T7/T8 — need
+d_M/CNF/CPer/AOI, R5), and the `Obs-Pres` H/PV non-preservation witnesses (R3.1.T3 → instances/R6). -/
+section R4_2
+variable {Carrier₁ Carrier₂ : Type u}
+
+/-- **R4.2.D2 (`Iso`)** — a CRPT instance isomorphism: mutually-inverse instance homomorphisms `f`, `g`
+    (engine `is_isomorphism`). -/
+structure IsInstanceIsomorphism (projection₁ : Carrier₁ → Carrier₁) (structural₁ : Carrier₁ → Carrier₁ → Prop)
+    (projection₂ : Carrier₂ → Carrier₂) (structural₂ : Carrier₂ → Carrier₂ → Prop)
+    (f : Carrier₁ → Carrier₂) (g : Carrier₂ → Carrier₁) : Prop where
+  forward : IsProjectionMorphism projection₁ structural₁ projection₂ structural₂ f
+  backward : IsProjectionMorphism projection₂ structural₂ projection₁ structural₁ g
+  leftInverse : ∀ x, g (f x) = x
+  rightInverse : ∀ y, f (g y) = y
+
+/-- **R4.2.D2 (`Iso`)** — the identity is an isomorphism (`M ≅ M`). -/
+theorem instanceIso_id (projection : Carrier₁ → Carrier₁) (structural : Carrier₁ → Carrier₁ → Prop) :
+    IsInstanceIsomorphism projection structural projection structural id id :=
+  ⟨projectionMorphism_id projection structural, projectionMorphism_id projection structural,
+    fun _ => rfl, fun _ => rfl⟩
+
+/-- **R4.2.D2 (`Iso`)** — isomorphism is symmetric: the inverse of an isomorphism is an isomorphism. -/
+theorem instanceIso_symm {projection₁ : Carrier₁ → Carrier₁} {structural₁ : Carrier₁ → Carrier₁ → Prop}
+    {projection₂ : Carrier₂ → Carrier₂} {structural₂ : Carrier₂ → Carrier₂ → Prop} {f : Carrier₁ → Carrier₂} {g : Carrier₂ → Carrier₁}
+    (h : IsInstanceIsomorphism projection₁ structural₁ projection₂ structural₂ f g) :
+    IsInstanceIsomorphism projection₂ structural₂ projection₁ structural₁ g f :=
+  ⟨h.backward, h.forward, h.rightInverse, h.leftInverse⟩
+
+end R4_2
+
+section R4_2_axiom_audit
+#print axioms instanceIso_id
+#print axioms instanceIso_symm
+end R4_2_axiom_audit
+
 end CRPT
