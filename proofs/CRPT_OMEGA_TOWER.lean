@@ -1863,9 +1863,10 @@ def PreImage (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carr
 def Tconv (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carrier) : Prop :=
   IsFixpoint projection x ∨ PreImage projection X x
 
-/-- **R1.9.D2 (`T^pers`)** — the persistent aspect operator (its greatest fixpoint is ∞_M). -/
+/-- **R1.9.D2 (`T^pers`)** — the persistent aspect operator `(𝒰 ∖ Fix(π)) ∩ Pre_ρ(X)` (its greatest
+    fixpoint is ∞_M, R3.4.T1). -/
 def Tpers (projection : Carrier → Carrier) (X : Carrier → Prop) (x : Carrier) : Prop :=
-  PreImage projection X x
+  ¬ IsFixpoint projection x ∧ PreImage projection X x
 
 /-- **R1.9.L1 (`L-Mono`)** — the aspect operators are monotone. -/
 theorem tconv_mono (projection : Carrier → Carrier) {X Y : Carrier → Prop} (h : ∀ z, X z → Y z) :
@@ -1873,7 +1874,7 @@ theorem tconv_mono (projection : Carrier → Carrier) {X Y : Carrier → Prop} (
   fun _ hx => hx.imp id (fun hp => h _ hp)
 theorem tpers_mono (projection : Carrier → Carrier) {X Y : Carrier → Prop} (h : ∀ z, X z → Y z) :
     ∀ x, Tpers projection X x → Tpers projection Y x :=
-  fun _ hx => h _ hx
+  fun _ hx => ⟨hx.1, h _ hx.2⟩
 
 /-- **R1.9.T1 (`↓-Closed`)** — the convergent aspect is ρ_M-closed (= R0.2 `convergent_closed`). -/
 theorem convergentAspect_closed {projection : Carrier → Carrier} {x : Carrier}
@@ -2585,5 +2586,89 @@ section R3_3_axiom_audit
 #print axioms orbitValuation_mult
 #print axioms pv_dual
 end R3_3_axiom_audit
+
+/-! ## R3.4 — Duality Theorems (π := ρ_M)
+
+The aspect partition is the least/greatest fixpoint (μ/ν) decomposition on the powerset lattice
+`(𝒫(𝒰), ⊆)` (sets as predicates `Carrier → Prop`).  The **predecessor** `Pre_ρ` (R3.4.D1; engine
+`predecessor`) and the two monotone **aspect operators** `T_conv = Fix(π) ∪ Pre_ρ`, `T_pers = (𝒰∖Fix(π))
+∩ Pre_ρ` (R3.4.D2; engine `t_conv`/`t_pers`) with their monotonicity (R3.4.L1 `T-Mono`) are the R1.9
+`PreImage`/`Tconv`/`Tpers`/`tconv_mono`/`tpers_mono` (R1.9.D1/D2/L1 — same operators, reused here).
+**Asp-FP** (R3.4.T1; engine `least_fixpoint_convergent`/`greatest_fixpoint_persistent`): the convergent
+aspect ↓_M is the **least** fixpoint `μT_conv` (`convergentInSteps_tconv_fixpoint` + `tconv_least`, the
+RP-2 well-founded-induction discipline) and the persistent aspect ∞_M is the **greatest** fixpoint
+`νT_pers` (`isPersistent_tpers_fixpoint` + `tpers_greatest`, the CP-2 Park-coinduction principle =
+`Ind-CoInd` R3.4.T3).  The fixpoint-duality narrative `FP-Dual` (T2, DU-1), `PV-Dual-14` (T4, DU-3 —
+needs PV∞, R3.3), `Fold-Unfold` (T5 — initial-algebra/terminal-coalgebra, needs the orbit trace OT
+R5.1), the RP-1/CP-1/RP-2/CP-2 naming conventions (D3/D4) and meta-observations (DU-4/DU-5) are
+order-duality commentary on this μ/ν core. -/
+section R3_4
+variable {Carrier : Type u}
+
+/-- **R3.4.T1 (`Asp-FP`), convergent fixpoint** — ↓_M is a fixpoint of `T_conv`. -/
+theorem convergentInSteps_tconv_fixpoint (projection : Carrier → Carrier) (x : Carrier) :
+    ConvergentInSteps projection x ↔ Tconv projection (ConvergentInSteps projection) x := by
+  constructor
+  · rintro ⟨n, hn⟩
+    cases n with
+    | zero => exact Or.inl hn
+    | succ k => refine Or.inr ⟨k, ?_⟩; rw [iterate_shift projection k x]; exact hn
+  · rintro (hfix | ⟨n, hn⟩)
+    · exact ⟨0, hfix⟩
+    · refine ⟨n + 1, ?_⟩
+      show IsFixpoint projection (projection (iterate projection n x))
+      rw [← iterate_shift projection n x]; exact hn
+
+/-- **R3.4.T1 (`Asp-FP`), convergent leastness (RP-2)** — ↓_M is the **least** fixpoint of `T_conv`:
+    every pre-fixpoint `X` (`T_conv X ⊆ X`) contains ↓_M.  Proved by well-founded induction on the
+    derivation height (the number of projection steps to a fixpoint). -/
+theorem tconv_least (projection : Carrier → Carrier) {X : Carrier → Prop}
+    (h : ∀ z, Tconv projection X z → X z) : ∀ x, ConvergentInSteps projection x → X x := by
+  have key : ∀ n x, IsFixpoint projection (iterate projection n x) → X x := by
+    intro n
+    induction n with
+    | zero => intro x hx; exact h x (Or.inl hx)
+    | succ k ih =>
+      intro x hx
+      have hx' : IsFixpoint projection (iterate projection k (projection x)) := by
+        rw [iterate_shift projection k x]; exact hx
+      exact h x (Or.inr (ih (projection x) hx'))
+  rintro x ⟨n, hn⟩
+  exact key n x hn
+
+/-- **R3.4.T1 (`Asp-FP`), persistent fixpoint** — ∞_M is a fixpoint of `T_pers`. -/
+theorem isPersistent_tpers_fixpoint (projection : Carrier → Carrier) (x : Carrier) :
+    IsPersistent projection x ↔ Tpers projection (IsPersistent projection) x := by
+  constructor
+  · intro hx
+    refine ⟨persistent_iff_forall.mp hx 0, persistent_iff_forall.mpr (fun n => ?_)⟩
+    rw [iterate_shift projection n x]; exact persistent_iff_forall.mp hx (n + 1)
+  · rintro ⟨hnf, hp⟩
+    refine persistent_iff_forall.mpr (fun n => ?_)
+    cases n with
+    | zero => exact hnf
+    | succ k => have := persistent_iff_forall.mp hp k; rw [iterate_shift projection k x] at this; exact this
+
+/-- **R3.4.T1 (`Asp-FP`), persistent greatestness / R3.4.T3 (`Ind-CoInd`, CP-2)** — ∞_M is the
+    **greatest** fixpoint of `T_pers`: every post-fixpoint `X` (`X ⊆ T_pers X`) is contained in ∞_M.
+    This is Park's coinduction principle for `T_pers` — NWF reasoning is greatest-fixpoint reasoning. -/
+theorem tpers_greatest (projection : Carrier → Carrier) {X : Carrier → Prop}
+    (h : ∀ z, X z → Tpers projection X z) : ∀ x, X x → IsPersistent projection x := by
+  intro x hx
+  have key : ∀ n, X (iterate projection n x) := by
+    intro n
+    induction n with
+    | zero => exact hx
+    | succ k ih => exact (h _ ih).2
+  exact persistent_iff_forall.mpr (fun n => (h _ (key n)).1)
+
+end R3_4
+
+section R3_4_axiom_audit
+#print axioms convergentInSteps_tconv_fixpoint
+#print axioms tconv_least
+#print axioms isPersistent_tpers_fixpoint
+#print axioms tpers_greatest
+end R3_4_axiom_audit
 
 end CRPT

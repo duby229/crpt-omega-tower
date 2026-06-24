@@ -1585,8 +1585,9 @@ PreImage projection X x = X (projection x)
 -- R1.9.D2 (T^conv / T^pers) — aspect operators.
 Tconv : {Carrier : Set} (projection : Carrier → Carrier) (X : Carrier → Set) (x : Carrier) → Set
 Tconv projection X x = IsFixpoint projection x ⊎ PreImage projection X x
+-- R1.9.D2 (T^pers): the persistent aspect operator (𝒰 ∖ Fix(π)) ∩ Pre_ρ(X) (greatest fixpoint ∞_M, R3.4.T1).
 Tpers : {Carrier : Set} (projection : Carrier → Carrier) (X : Carrier → Set) (x : Carrier) → Set
-Tpers projection X x = PreImage projection X x
+Tpers projection X x = ¬ IsFixpoint projection x × PreImage projection X x
 
 -- R1.9.L1 (L-Mono) — the aspect operators are monotone.
 tconv-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
@@ -1595,7 +1596,7 @@ tconv-mono projection h x (inl hf) = inl hf
 tconv-mono projection h x (inr hp) = inr (h _ hp)
 tpepo-mono : {Carrier : Set} (projection : Carrier → Carrier) {X Y : Carrier → Set} (h : (z : Carrier) → X z → Y z)
   → (x : Carrier) → Tpers projection X x → Tpers projection Y x
-tpepo-mono projection h x hp = h _ hp
+tpepo-mono projection h x (hnf , hp) = (hnf , h _ hp)
 
 -- R1.9.T1 (↓-Closed) — the convergent aspect is ρ_M-closed (= R0.2 convergent-closed).
 convergentAspect-closed : {Carrier : Set} (projection : Carrier → Carrier) {x : Carrier}
@@ -2124,3 +2125,60 @@ orbitValuation-mult S projection w (suc k) m x
 pv-dual : {Carrier : Set} (S : ValueMonoid) (projection : Carrier → Carrier) (w : Carrier → Carrier → Val S) (x f : Carrier) (d : Nat)
   → iterate projection d x ≡ f → (m : Nat) → orbitValuation S projection w (d + m) x ≡ vmul S (orbitValuation S projection w d x) (orbitValuation S projection w m f)
 pv-dual S projection w x f d hf m rewrite orbitValuation-mult S projection w d m x | hf = refl
+
+-- ════════ R3.4 — Duality Theorems (π := ρ_M) ════════
+-- The aspect partition is the μ/ν decomposition on (𝒫(𝒰),⊆).  Pre_ρ (R3.4.D1; engine predecessor),
+-- T_conv = Fix∪Pre_ρ, T_pers = (𝒰∖Fix)∩Pre_ρ (R3.4.D2; engine t_conv/t_pers) + monotonicity (R3.4.L1)
+-- are the R1.9 PreImage/Tconv/Tpers/tconv-mono/tpepo-mono (reused).  Asp-FP (R3.4.T1; engine
+-- least_fixpoint_convergent/greatest_fixpoint_persistent): ↓_M = μT_conv (convergentInSteps-tconv-fixpoint
+-- + tconv-least, RP-2) and ∞_M = νT_pers (isPersistent-tpers-fixpoint + tpers-greatest, CP-2 Park
+-- coinduction = Ind-CoInd R3.4.T3).  FP-Dual/PV-Dual-14/Fold-Unfold/RP-CP conventions/DU-4/DU-5 commentary.
+
+-- R3.4.T1 (Asp-FP), convergent fixpoint: ↓_M is a fixpoint of T_conv.
+convergentInSteps-tconv-fixpoint : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
+  → ConvergentInSteps projection x ↔ Tconv projection (ConvergentInSteps projection) x
+convergentInSteps-tconv-fixpoint projection x = (fwd , bwd)
+  where
+    fwd : ConvergentInSteps projection x → Tconv projection (ConvergentInSteps projection) x
+    fwd (zero , hn) = inl hn
+    fwd (suc k , hn) = inr (k , subst (λ t → IsFixpoint projection t) (sym (iterate-shift projection k x)) hn)
+    bwd : Tconv projection (ConvergentInSteps projection) x → ConvergentInSteps projection x
+    bwd (inl hfix) = (zero , hfix)
+    bwd (inr (n , hn)) = (suc n , subst (λ t → IsFixpoint projection t) (iterate-shift projection n x) hn)
+
+-- R3.4.T1 (Asp-FP), convergent leastness (RP-2): ↓_M is the least fixpoint of T_conv.
+tconv-least : {Carrier : Set} (projection : Carrier → Carrier) {X : Carrier → Set}
+  → ((z : Carrier) → Tconv projection X z → X z) → (x : Carrier) → ConvergentInSteps projection x → X x
+tconv-least {Carrier} projection {X} h x (n , hn) = key n x hn
+  where
+    key : (n : Nat) (x : Carrier) → IsFixpoint projection (iterate projection n x) → X x
+    key zero x hx = h x (inl hx)
+    key (suc k) x hx = h x (inr (key k (projection x) (subst (λ t → IsFixpoint projection t) (sym (iterate-shift projection k x)) hx)))
+
+-- R3.4.T1 (Asp-FP), persistent fixpoint: ∞_M is a fixpoint of T_pers.
+isPersistent-tpers-fixpoint : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier)
+  → IsPersistent projection x ↔ Tpers projection (IsPersistent projection) x
+isPersistent-tpers-fixpoint projection x = (fwd , bwd)
+  where
+    fwd : IsPersistent projection x → Tpers projection (IsPersistent projection) x
+    fwd hx = ( fst (persistent-iff-forall projection x) hx 0
+             , snd (persistent-iff-forall projection (projection x))
+                   (λ n → subst (λ t → ¬ IsFixpoint projection t) (sym (iterate-shift projection n x))
+                                (fst (persistent-iff-forall projection x) hx (suc n))) )
+    bwd : Tpers projection (IsPersistent projection) x → IsPersistent projection x
+    bwd (hnf , hp) = snd (persistent-iff-forall projection x) bound
+      where
+        bound : (n : Nat) → ¬ IsFixpoint projection (iterate projection n x)
+        bound zero = hnf
+        bound (suc k) = subst (λ t → ¬ IsFixpoint projection t) (iterate-shift projection k x)
+                              (fst (persistent-iff-forall projection (projection x)) hp k)
+
+-- R3.4.T1 (Asp-FP) persistent greatestness / R3.4.T3 (Ind-CoInd, CP-2): ∞_M is the greatest fixpoint of
+-- T_pers — Park's coinduction principle for T_pers.
+tpers-greatest : {Carrier : Set} (projection : Carrier → Carrier) {X : Carrier → Set}
+  → ((z : Carrier) → X z → Tpers projection X z) → (x : Carrier) → X x → IsPersistent projection x
+tpers-greatest {Carrier} projection {X} h x hx = snd (persistent-iff-forall projection x) (λ n → fst (h (iterate projection n x) (key n)))
+  where
+    key : (n : Nat) → X (iterate projection n x)
+    key zero = hx
+    key (suc k) = snd (h (iterate projection k x) (key k))

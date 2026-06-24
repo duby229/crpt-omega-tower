@@ -1710,7 +1710,7 @@ Definition PreImage (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x :
 Definition Tconv (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Carrier) : Prop :=
   IsFixpoint projection x \/ PreImage projection X x.
 Definition Tpers (projection : Carrier -> Carrier) (X : Carrier -> Prop) (x : Carrier) : Prop :=
-  PreImage projection X x.
+  ~ IsFixpoint projection x /\ PreImage projection X x.
 
 (* R1.9.L1 (L-Mono) — the aspect operators are monotone. *)
 Lemma tconv_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
@@ -1718,7 +1718,7 @@ Lemma tconv_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : 
 Proof. intros x [hf | hp]; [left; exact hf | right; exact (h _ hp)]. Qed.
 Lemma tpepo_mono (projection : Carrier -> Carrier) (X Y : Carrier -> Prop) (h : forall z, X z -> Y z) :
   forall x, Tpers projection X x -> Tpers projection Y x.
-Proof. intros x hp. exact (h _ hp). Qed.
+Proof. intros x [hnf hp]. split; [exact hnf | exact (h _ hp)]. Qed.
 
 (* R1.9.T1 (↓-Closed) — the convergent aspect is ρ_M-closed (= R0.2 convergent_closed). *)
 Lemma convergentAspect_closed (projection : Carrier -> Carrier) (x : Carrier)
@@ -2318,5 +2318,78 @@ End R3_3.
 
 Print Assumptions orbitValuation_mult.
 Print Assumptions pv_dual.
+
+(* ## R3.4 — Duality Theorems (π := ρ_M).
+   The aspect partition is the μ/ν decomposition on (𝒫(𝒰),⊆).  Pre_ρ (R3.4.D1; engine predecessor),
+   T_conv = Fix∪Pre_ρ, T_pers = (𝒰∖Fix)∩Pre_ρ (R3.4.D2; engine t_conv/t_pers), with monotonicity
+   (R3.4.L1) are the R1.9 PreImage/Tconv/Tpers/tconv_mono/tpepo_mono (reused).  Asp-FP (R3.4.T1; engine
+   least_fixpoint_convergent/greatest_fixpoint_persistent): ↓_M = μT_conv (convergentInSteps_tconv_fixpoint
+   + tconv_least, RP-2 induction) and ∞_M = νT_pers (isPersistent_tpers_fixpoint + tpers_greatest, the
+   CP-2 Park-coinduction = Ind-CoInd R3.4.T3).  FP-Dual (T2)/PV-Dual-14 (T4, PV∞)/Fold-Unfold (T5, OT
+   R5.1)/RP-CP conventions (D3/D4)/DU-4/DU-5 are commentary on this μ/ν core. *)
+Section R3_4.
+Context {Carrier : Type}.
+
+(* R3.4.T1 (Asp-FP), convergent fixpoint: ↓_M is a fixpoint of T_conv. *)
+Lemma convergentInSteps_tconv_fixpoint : forall (projection : Carrier -> Carrier) (x : Carrier),
+  ConvergentInSteps projection x <-> Tconv projection (ConvergentInSteps projection) x.
+Proof.
+  intros projection x. split.
+  - intros [n hn]. destruct n as [| k].
+    + left. exact hn.
+    + right. unfold PreImage. exists k. rewrite (iterate_shift projection k x). exact hn.
+  - intros [hfix | hp].
+    + exists 0. exact hfix.
+    + unfold PreImage in hp. destruct hp as [n hn]. exists (Datatypes.S n). simpl. rewrite <- (iterate_shift projection n x). exact hn.
+Qed.
+
+(* R3.4.T1 (Asp-FP), convergent leastness (RP-2): ↓_M is the least fixpoint of T_conv. *)
+Lemma tconv_least : forall (projection : Carrier -> Carrier) (X : Carrier -> Prop),
+  (forall z, Tconv projection X z -> X z) -> forall x, ConvergentInSteps projection x -> X x.
+Proof.
+  intros projection X h.
+  assert (key : forall n x, IsFixpoint projection (iterate projection n x) -> X x).
+  { induction n as [| k IH]; intros x hx.
+    - apply h. left. exact hx.
+    - apply h. right. unfold PreImage. apply (IH (projection x)).
+      rewrite (iterate_shift projection k x). exact hx. }
+  intros x [n hn]. exact (key n x hn).
+Qed.
+
+(* R3.4.T1 (Asp-FP), persistent fixpoint: ∞_M is a fixpoint of T_pers. *)
+Lemma isPersistent_tpers_fixpoint : forall (projection : Carrier -> Carrier) (x : Carrier),
+  IsPersistent projection x <-> Tpers projection (IsPersistent projection) x.
+Proof.
+  intros projection x. split.
+  - intro hx. split.
+    + exact (proj1 (persistent_iff_forall projection x) hx 0).
+    + unfold PreImage. apply (proj2 (persistent_iff_forall projection (projection x))).
+      intro n. rewrite (iterate_shift projection n x). exact (proj1 (persistent_iff_forall projection x) hx (Datatypes.S n)).
+  - intros [hnf hp]. unfold PreImage in hp. apply (proj2 (persistent_iff_forall projection x)).
+    intro n. destruct n as [| k].
+    + exact hnf.
+    + simpl. rewrite <- (iterate_shift projection k x). exact (proj1 (persistent_iff_forall projection (projection x)) hp k).
+Qed.
+
+(* R3.4.T1 (Asp-FP) persistent greatestness / R3.4.T3 (Ind-CoInd, CP-2): ∞_M is the greatest fixpoint of
+   T_pers — Park's coinduction principle for T_pers. *)
+Lemma tpers_greatest : forall (projection : Carrier -> Carrier) (X : Carrier -> Prop),
+  (forall z, X z -> Tpers projection X z) -> forall x, X x -> IsPersistent projection x.
+Proof.
+  intros projection X h x hx.
+  assert (key : forall n, X (iterate projection n x)).
+  { induction n as [| k IH].
+    - exact hx.
+    - simpl. exact (proj2 (h (iterate projection k x) IH)). }
+  apply (proj2 (persistent_iff_forall projection x)). intro n.
+  exact (proj1 (h (iterate projection n x) (key n))).
+Qed.
+
+End R3_4.
+
+Print Assumptions convergentInSteps_tconv_fixpoint.
+Print Assumptions tconv_least.
+Print Assumptions isPersistent_tpers_fixpoint.
+Print Assumptions tpers_greatest.
 
 End CRPT.
