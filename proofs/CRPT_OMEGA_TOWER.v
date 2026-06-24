@@ -2517,4 +2517,15 @@ Print Assumptions isPerturbation_refl.
 Print Assumptions isPerturbation_symm.
 Print Assumptions isPerturbation_trans.
 
+(* ## R3 — deferred-item registry (audit trail).
+   Every R3 item is formalized above or deferred-by-nature (R4 Hom / R2.3 topology+bisimulation+CNF∞ /
+   R5 OT / encoding metatheory / commentary); none is stubbed.
+     R3.1.D1 Behav-F; T2 Obs-Nat; T3 Obs-Pres   — behavioral functor + naturality/preservation -> R4.
+     R3.1.R1 Prod-Conn; R2 Coal-Term            — commentary.
+     R3.3.D3 FRH + sum-PV1; D5 IRH-x; D6 PV∞; T2 PV2 — non-det history tree / topologised limit -> R2.3.
+     R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP; DU-4/DU-5 — duality narrative on μ/ν core.
+     R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — persistent period (bisimulation + SC-4) -> R2.3.
+     R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
+     R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) -> R2.3/R5. *)
+
 End CRPT.
