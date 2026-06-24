@@ -2233,4 +2233,43 @@ Print Assumptions sameObservable_trans.
 Print Assumptions aspect_churchRosser_invariant.
 Print Assumptions observer_refines_churchRosser.
 
+(* ## R3.2 — Aspect Reachability: Gateway Structure (π := ρ_M, structural relation →_σ).
+   GW (R3.2.D1; engine is_gateway) = convergent element with a one-step →_σ-step to a persistent element.
+   GR (Gateway Reachability) = every non-fixpoint convergent element has a →_σ*-path into ∞_M
+   (ReductionReachable = generic reflexive-transitive closure, on →_σ); not a PA-* axiom, vacuous when
+   ∞_M=∅.  Cross-aspect reachability needs →_σ not →_ρ: projection keeps convergent convergent (↓_M
+   ρ_M-closed R1.9.T1), so no →_ρ-step is a gateway (R3.2.R1 GR-vs-Reach).  Asp-Conn (R3.2.T1): under GR,
+   ↓_M and ∞_M are →_σ*-connected — direct from GR + RT*. *)
+Section R3_2.
+Context {Carrier : Type}.
+
+(* R3.2.D1 (GW): gateway = convergent element with a one-step →_σ-step to a persistent element. *)
+Definition Gateway (projection : Carrier -> Carrier) (structural : Carrier -> Carrier -> Prop) (x : Carrier) : Prop :=
+  IsConvergent projection x /\ exists y, IsPersistent projection y /\ structural x y.
+(* R3.2.D1 (GR): every non-fixpoint convergent element has a →_σ*-path into ∞_M. *)
+Definition GatewayReachability (projection : Carrier -> Carrier) (structural : Carrier -> Carrier -> Prop) : Prop :=
+  forall x, IsConvergent projection x -> ~ IsFixpoint projection x ->
+    exists y, IsPersistent projection y /\ ReductionReachable structural x y.
+
+(* R3.2.R1 (GR-vs-Reach): projection keeps a convergent element convergent — →_ρ never crosses to ∞_M. *)
+Lemma projection_preserves_convergent : forall (projection : Carrier -> Carrier) (x : Carrier),
+  IsConvergent projection x -> IsConvergent projection (projection x).
+Proof.
+  intros projection x h.
+  apply (proj1 (convergentInSteps_iff_convergent projection (projection x))).
+  apply convergent_closed.
+  apply (proj2 (convergentInSteps_iff_convergent projection x)). exact h.
+Qed.
+
+(* R3.2.T1 (Asp-Conn): under GR, ↓_M and ∞_M are →_σ*-connected — direct from GR + RT* closure. *)
+Lemma aspect_connected : forall (projection : Carrier -> Carrier) (structural : Carrier -> Carrier -> Prop),
+  GatewayReachability projection structural -> forall x, IsConvergent projection x -> ~ IsFixpoint projection x ->
+    exists y, IsPersistent projection y /\ ReductionReachable structural x y.
+Proof. intros projection structural gr x hc hnf. exact (gr x hc hnf). Qed.
+
+End R3_2.
+
+Print Assumptions projection_preserves_convergent.
+Print Assumptions aspect_connected.
+
 End CRPT.

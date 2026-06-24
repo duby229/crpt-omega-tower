@@ -2472,4 +2472,50 @@ section R3_1_axiom_audit
 #print axioms observer_refines_churchRosser
 end R3_1_axiom_audit
 
+/-! ## R3.2 — Aspect Reachability: Gateway Structure (π := ρ_M, structural relation →_σ)
+
+The gateway construction is the principal use of the structural relation →_σ.  A **gateway** (R3.2.D1
+`GW`; engine `is_gateway`) is a convergent element with a one-step →_σ-step to a persistent element —
+the →_σ passage point between ↓_M and ∞_M.  **Gateway Reachability** (`GR`) is the instance-level →_σ
+property that every non-fixpoint convergent element has a →_σ*-path into ∞_M (`ReductionReachable` is the
+generic reflexive-transitive closure, applied to →_σ); it is not a PA-* axiom and is vacuous when
+∞_M = ∅.  Cross-aspect reachability must use →_σ, not →_ρ: the projection keeps a convergent element
+convergent (↓_M is ρ_M-closed, R1.9.T1), so no →_ρ-step is ever a gateway (R3.2.R1 `GR-vs-Reach`).
+**Asp-Conn** (R3.2.T1): under GR, ↓_M and ∞_M are →_σ*-connected — direct from GR + RT* (R1.1.D4). -/
+section R3_2
+variable {Carrier : Type u}
+
+/-- **R3.2.D1 (`GW`)** — gateway: a convergent element with a one-step →_σ-step to a persistent element
+    (`x ∈ ↓_M ∧ ∃ y ∈ ∞_M, x →_σ y`; engine `is_gateway`). -/
+def Gateway (projection : Carrier → Carrier) (structural : Carrier → Carrier → Prop) (x : Carrier) : Prop :=
+  IsConvergent projection x ∧ ∃ y, IsPersistent projection y ∧ structural x y
+
+/-- **R3.2.D1 (`GW`), Gateway Reachability (`GR`)** — every non-fixpoint convergent element has a
+    →_σ*-path to some persistent element.  An instance-level →_σ property, not a PA-* axiom; vacuous
+    when ∞_M = ∅. -/
+def GatewayReachability (projection : Carrier → Carrier) (structural : Carrier → Carrier → Prop) : Prop :=
+  ∀ x, IsConvergent projection x → ¬ IsFixpoint projection x →
+    ∃ y, IsPersistent projection y ∧ ReductionReachable structural x y
+
+/-- **R3.2.R1 (`GR-vs-Reach`)** — cross-aspect reachability needs →_σ, not →_ρ: the projection keeps a
+    convergent element convergent (↓_M is ρ_M-closed, R1.9.T1), so a →_ρ-step never crosses into ∞_M. -/
+theorem projection_preserves_convergent {projection : Carrier → Carrier} {x : Carrier}
+    (h : IsConvergent projection x) : IsConvergent projection (projection x) :=
+  convergentInSteps_iff_convergent.mp (convergent_closed (convergentInSteps_iff_convergent.mpr h))
+
+/-- **R3.2.T1 (`Asp-Conn`)** — under Gateway Reachability, ↓_M and ∞_M are →_σ*-connected: every
+    non-fixpoint convergent element has a →_σ*-path into ∞_M.  Direct from GR + RT* (R1.1.D4). -/
+theorem aspect_connected {projection : Carrier → Carrier} {structural : Carrier → Carrier → Prop}
+    (gr : GatewayReachability projection structural) {x : Carrier}
+    (hc : IsConvergent projection x) (hnf : ¬ IsFixpoint projection x) :
+    ∃ y, IsPersistent projection y ∧ ReductionReachable structural x y :=
+  gr x hc hnf
+
+end R3_2
+
+section R3_2_axiom_audit
+#print axioms projection_preserves_convergent
+#print axioms aspect_connected
+end R3_2_axiom_audit
+
 end CRPT

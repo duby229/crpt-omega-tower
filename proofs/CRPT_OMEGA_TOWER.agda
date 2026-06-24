@@ -2061,3 +2061,27 @@ observer-refines-churchRosser = ( (Pz , (reachesFixpoint-Px , reachesFixpoint-Py
   where
     contra : ¬ SameObservable qprojection Px Py
     contra (hpv , _) = Pt3-not-depth-Py2 (fst (hpv 2) Pt3-depth-Px)
+
+-- ════════ R3.2 — Aspect Reachability: Gateway Structure (π := ρ_M, structural relation →_σ) ════════
+-- GW (R3.2.D1; engine is_gateway) = convergent element with a one-step →_σ-step to a persistent element.
+-- GR (Gateway Reachability) = every non-fixpoint convergent element has a →_σ*-path into ∞_M
+-- (ReductionReachable = generic reflexive-transitive closure, on →_σ); not a PA-* axiom, vacuous when
+-- ∞_M=∅.  Cross-aspect reachability needs →_σ not →_ρ: projection keeps convergent convergent (↓_M
+-- ρ_M-closed R1.9.T1), so no →_ρ-step is a gateway (R3.2.R1 GR-vs-Reach).  Asp-Conn (R3.2.T1): under GR,
+-- ↓_M and ∞_M are →_σ*-connected — direct from GR + RT* closure.
+
+-- R3.2.D1 (GW): gateway = convergent element with a one-step →_σ-step to a persistent element.
+Gateway : {Carrier : Set} → (Carrier → Carrier) → (Carrier → Carrier → Set) → Carrier → Set
+Gateway {Carrier} projection structural x = IsConvergent projection x × Σ Carrier (λ y → IsPersistent projection y × structural x y)
+-- R3.2.D1 (GR): every non-fixpoint convergent element has a →_σ*-path into ∞_M.
+GatewayReachability : {Carrier : Set} → (Carrier → Carrier) → (Carrier → Carrier → Set) → Set
+GatewayReachability {Carrier} projection structural = (x : Carrier) → IsConvergent projection x → ¬ IsFixpoint projection x → Σ Carrier (λ y → IsPersistent projection y × ReductionReachable structural x y)
+
+-- R3.2.R1 (GR-vs-Reach): projection keeps a convergent element convergent — →_ρ never crosses to ∞_M.
+projection-preserves-convergent : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) → IsConvergent projection x → IsConvergent projection (projection x)
+projection-preserves-convergent projection x h = convN→conv projection (projection x) (convergent-closed projection x (conv→convN projection x h))
+
+-- R3.2.T1 (Asp-Conn): under GR, ↓_M and ∞_M are →_σ*-connected (direct from GR + RT* closure).
+aspect-connected : {Carrier : Set} (projection : Carrier → Carrier) (structural : Carrier → Carrier → Set)
+  → GatewayReachability projection structural → (x : Carrier) → IsConvergent projection x → ¬ IsFixpoint projection x → Σ Carrier (λ y → IsPersistent projection y × ReductionReachable structural x y)
+aspect-connected projection structural gr x hc hnf = gr x hc hnf
