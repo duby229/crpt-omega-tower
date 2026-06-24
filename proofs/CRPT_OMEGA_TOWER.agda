@@ -2285,3 +2285,51 @@ isPerturbation-trans {Carrier} projection projection' projection'' (l1 , h1) (l2
 --   R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — persistent period (bisimulation + SC-4) → R2.3.
 --   R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
 --   R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) → R2.3/R5.
+
+-- ════════ R4.1 — Instance Algebra (the CRPT-instance operations) ════════
+-- Product M₁ × M₂ (R4.1.D3 Inst-×): projection componentwise (prodProjection), reduction interleaves
+-- (prodRel), →_ρ ⊆ →_σ lifts componentwise (prodRel-mono); projections fst/snd are homomorphisms
+-- (R4.1.T3 Prod-Proj: prodProjection-fst/-snd); product symmetric monoidal (R4.1.T2 ×-Mon): swap/reassoc
+-- isos commute with the projection (prodProjection-comm/-assoc).  ∩-Dec (R4.1.T1):
+-- instanceIntersection-subset-left/right.  CRPT-Inst (D1 = R1.1 Substrate), lattice ops (D2/D4/D5/D6),
+-- Dist-Laws (T4), CNF∞-BQF (T5 → R2.3 bisimulation) deferred.
+
+-- R4.1.D3 (Inst-×): product projection operator (ρ componentwise).
+prodProjection : {A B : Set} → (A → A) → (B → B) → (A × B) → (A × B)
+prodProjection projA projB p = (projA (fst p) , projB (snd p))
+
+-- R4.1.D3 (Inst-×): interleaved product reduction relation →_ρ^×.
+prodRel : {A B : Set} → (A → A → Set) → (B → B → Set) → (A × B) → (A × B) → Set
+prodRel r1 r2 p q = (r1 (fst p) (fst q) × (snd p ≡ snd q)) ⊎ ((fst p ≡ fst q) × r2 (snd p) (snd q))
+
+-- R4.1.D3 (Inst-×): the substrate inclusion →_ρ ⊆ →_σ lifts componentwise.
+prodRel-mono : {A B : Set} {r1 s1 : A → A → Set} {r2 s2 : B → B → Set}
+  → ((a a' : A) → r1 a a' → s1 a a') → ((b b' : B) → r2 b b' → s2 b b')
+  → (p q : A × B) → prodRel r1 r2 p q → prodRel s1 s2 p q
+prodRel-mono h1 h2 p q (inl (hr , he)) = inl (h1 (fst p) (fst q) hr , he)
+prodRel-mono h1 h2 p q (inr (he , hr)) = inr (he , h2 (snd p) (snd q) hr)
+
+-- R4.1.T3 (Prod-Proj): fst/snd are homomorphisms (Φ_ρ).
+prodProjection-fst : {A B : Set} (projA : A → A) (projB : B → B) (p : A × B) → fst (prodProjection projA projB p) ≡ projA (fst p)
+prodProjection-fst projA projB p = refl
+prodProjection-snd : {A B : Set} (projA : A → A) (projB : B → B) (p : A × B) → snd (prodProjection projA projB p) ≡ projB (snd p)
+prodProjection-snd projA projB p = refl
+
+-- R4.1.T2 (×-Mon), commutativity: swap commutes with the product projection.
+prodSwap : {A B : Set} → (A × B) → (B × A)
+prodSwap p = (snd p , fst p)
+prodProjection-comm : {A B : Set} (projA : A → A) (projB : B → B) (p : A × B) → prodSwap (prodProjection projA projB p) ≡ prodProjection projB projA (prodSwap p)
+prodProjection-comm projA projB p = refl
+
+-- R4.1.T2 (×-Mon), associativity: reassoc commutes with the product projection.
+prodAssoc : {A B C : Set} → ((A × B) × C) → (A × (B × C))
+prodAssoc p = (fst (fst p) , (snd (fst p) , snd p))
+prodProjection-assoc : {A B C : Set} (projA : A → A) (projB : B → B) (projC : C → C) (p : (A × B) × C)
+  → prodAssoc (prodProjection (prodProjection projA projB) projC p) ≡ prodProjection projA (prodProjection projB projC) (prodAssoc p)
+prodProjection-assoc projA projB projC p = refl
+
+-- R4.1.T1 (∩-Dec): instance intersection decreases the universe.
+instanceIntersection-subset-left : {A : Set} (U1 U2 : A → Set) (x : A) → (U1 x × U2 x) → U1 x
+instanceIntersection-subset-left U1 U2 x h = fst h
+instanceIntersection-subset-right : {A : Set} (U1 U2 : A → Set) (x : A) → (U1 x × U2 x) → U2 x
+instanceIntersection-subset-right U1 U2 x h = snd h

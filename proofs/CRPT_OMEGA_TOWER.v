@@ -2528,4 +2528,61 @@ Print Assumptions isPerturbation_trans.
      R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
      R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) -> R2.3/R5. *)
 
+(* ## R4.1 — Instance Algebra (the CRPT-instance operations).
+   Product M₁ × M₂ (R4.1.D3 Inst-×; engine instance_product): projection componentwise (prodProjection),
+   reduction interleaves (prodRel), →_ρ ⊆ →_σ lifts componentwise (prodRel_mono); projections fst/snd are
+   homomorphisms (R4.1.T3 Prod-Proj: prodProjection_fst/_snd); product symmetric monoidal (R4.1.T2 ×-Mon):
+   swap/reassoc isos commute with the projection (prodProjection_comm/_assoc).  ∩-Dec (R4.1.T1):
+   intersection decreases the universe (instanceIntersection_subset_left/right).  CRPT-Inst (D1 = R1.1 Substrate),
+   lattice ops (D2/D4/D5/D6), Dist-Laws (T4), CNF∞-BQF (T5 -> R2.3 bisimulation) deferred. *)
+(* (type parameters per-definition implicit — not section variables — so the operations are
+   polymorphic and can be re-instantiated at swapped types, e.g. for commutativity.) *)
+
+(* R4.1.D3 (Inst-×): product projection operator (ρ componentwise). *)
+Definition prodProjection {A B : Type} (projA : A -> A) (projB : B -> B) : A * B -> A * B := fun p => (projA (fst p), projB (snd p)).
+
+(* R4.1.D3 (Inst-×): interleaved product reduction relation →_ρ^×. *)
+Definition prodRel {A B : Type} (r1 : A -> A -> Prop) (r2 : B -> B -> Prop) : A * B -> A * B -> Prop :=
+  fun p q => (r1 (fst p) (fst q) /\ snd p = snd q) \/ (fst p = fst q /\ r2 (snd p) (snd q)).
+
+(* R4.1.D3 (Inst-×): the substrate inclusion →_ρ ⊆ →_σ lifts componentwise. *)
+Lemma prodRel_mono : forall {A B : Type} (r1 s1 : A -> A -> Prop) (r2 s2 : B -> B -> Prop),
+  (forall a a', r1 a a' -> s1 a a') -> (forall b b', r2 b b' -> s2 b b') ->
+  forall p q, prodRel r1 r2 p q -> prodRel s1 s2 p q.
+Proof.
+  intros A B r1 s1 r2 s2 h1 h2 p q [[hr he] | [he hr]].
+  - left. split; [exact (h1 _ _ hr) | exact he].
+  - right. split; [exact he | exact (h2 _ _ hr)].
+Qed.
+
+(* R4.1.T3 (Prod-Proj): fst/snd are homomorphisms (Φ_ρ). *)
+Lemma prodProjection_fst : forall {A B : Type} (projA : A -> A) (projB : B -> B) (p : A * B), fst (prodProjection projA projB p) = projA (fst p).
+Proof. intros. reflexivity. Qed.
+Lemma prodProjection_snd : forall {A B : Type} (projA : A -> A) (projB : B -> B) (p : A * B), snd (prodProjection projA projB p) = projB (snd p).
+Proof. intros. reflexivity. Qed.
+
+(* R4.1.T2 (×-Mon), commutativity: swap commutes with the product projection. *)
+Definition prodSwap {A B : Type} : A * B -> B * A := fun p => (snd p, fst p).
+Lemma prodProjection_comm : forall {A B : Type} (projA : A -> A) (projB : B -> B) (p : A * B),
+  prodSwap (prodProjection projA projB p) = prodProjection projB projA (prodSwap p).
+Proof. intros. reflexivity. Qed.
+
+(* R4.1.T2 (×-Mon), associativity: reassoc commutes with the product projection. *)
+Definition prodAssoc {A B C : Type} : (A * B) * C -> A * (B * C) := fun p => (fst (fst p), (snd (fst p), snd p)).
+Lemma prodProjection_assoc : forall {A B C : Type} (projA : A -> A) (projB : B -> B) (projC : C -> C) (p : (A * B) * C),
+  prodAssoc (prodProjection (prodProjection projA projB) projC p) = prodProjection projA (prodProjection projB projC) (prodAssoc p).
+Proof. intros. reflexivity. Qed.
+
+(* R4.1.T1 (∩-Dec): instance intersection decreases the universe. *)
+Lemma instanceIntersection_subset_left : forall {A : Type} (U1 U2 : A -> Prop) (x : A), U1 x /\ U2 x -> U1 x.
+Proof. intros A U1 U2 x [h _]. exact h. Qed.
+Lemma instanceIntersection_subset_right : forall {A : Type} (U1 U2 : A -> Prop) (x : A), U1 x /\ U2 x -> U2 x.
+Proof. intros A U1 U2 x [_ h]. exact h. Qed.
+
+Print Assumptions prodRel_mono.
+Print Assumptions prodProjection_fst.
+Print Assumptions prodProjection_comm.
+Print Assumptions prodProjection_assoc.
+Print Assumptions instanceIntersection_subset_left.
+
 End CRPT.

@@ -2838,4 +2838,70 @@ commentary, with its home.  None is stubbed.
   R3.7.D2 CPEP; T1 CPEP-Ind; D3 Refl-Abs-D; T2 Refl-Abs-T — CNF∞ perturbation-stability (persistent) → R2.3/R5.
 -/
 
+/-! ## R4.1 — Instance Algebra (the CRPT-instance operations)
+
+The class of CRPT instances carries an algebra of operations.  The substantive, projection-level core:
+the **product** `M₁ × M₂` (R4.1.D3 `Inst-×`; engine `instance_product`) — projection acts componentwise
+(`prodProjection`), the reduction relation interleaves (`prodRel`), and the substrate inclusion
+`→_ρ ⊆ →_σ` lifts componentwise (`prodRel_mono`); the projections `π₁ = fst`, `π₂ = snd` are instance
+homomorphisms (R4.1.T3 `Prod-Proj`, the `Φ_ρ` condition: `prodProjection_fst`/`_snd`); and the product
+is **symmetric monoidal** (R4.1.T2 `×-Mon`) — `swap`/reassoc are CRPT isomorphisms commuting with the
+projection (`prodProjection_comm`/`_assoc`).  **∩-Dec** (R4.1.T1): instance intersection (a partial
+meet) decreases the universe (`instanceIntersection_subset_*`, universes as predicates).  The instance
+bundling `CRPT-Inst` (R4.1.D1 = R1.1 Substrate / R1.8 ProjectionOperator), the lattice operations
+intersection/quotient/union/special-instances (D2/D4/D5/D6) and `Dist-Laws` (T4) are set/lattice
+bookkeeping, and `CNF∞-BQF` (T5) is the bisimulation-quotient fixpoint (CNF∞, R2.3) — deferred. -/
+section R4_1
+variable {A B C : Type u}
+
+/-- **R4.1.D3 (`Inst-×`)** — the product instance's projection operator: ρ acts componentwise on 𝒰₁ × 𝒰₂. -/
+def prodProjection (proj₁ : A → A) (proj₂ : B → B) : A × B → A × B := fun p => (proj₁ p.1, proj₂ p.2)
+
+/-- **R4.1.D3 (`Inst-×`)** — the interleaved product reduction relation →_ρ^× (exactly one component steps). -/
+def prodRel (r₁ : A → A → Prop) (r₂ : B → B → Prop) : A × B → A × B → Prop :=
+  fun p q => (r₁ p.1 q.1 ∧ p.2 = q.2) ∨ (p.1 = q.1 ∧ r₂ p.2 q.2)
+
+/-- **R4.1.D3 (`Inst-×`)** — the substrate inclusion `→_ρ ⊆ →_σ` lifts componentwise to the product. -/
+theorem prodRel_mono {r₁ s₁ : A → A → Prop} {r₂ s₂ : B → B → Prop}
+    (h₁ : ∀ a a', r₁ a a' → s₁ a a') (h₂ : ∀ b b', r₂ b b' → s₂ b b') :
+    ∀ p q, prodRel r₁ r₂ p q → prodRel s₁ s₂ p q := by
+  rintro p q (⟨hr, he⟩ | ⟨he, hr⟩)
+  · exact Or.inl ⟨h₁ _ _ hr, he⟩
+  · exact Or.inr ⟨he, h₂ _ _ hr⟩
+
+/-- **R4.1.T3 (`Prod-Proj`)** — `π₁ = fst` is an instance homomorphism: it commutes with the product
+    projection (the `Φ_ρ` condition).  (`π₂ = snd` is symmetric.) -/
+theorem prodProjection_fst (proj₁ : A → A) (proj₂ : B → B) (p : A × B) :
+    (prodProjection proj₁ proj₂ p).1 = proj₁ p.1 := rfl
+theorem prodProjection_snd (proj₁ : A → A) (proj₂ : B → B) (p : A × B) :
+    (prodProjection proj₁ proj₂ p).2 = proj₂ p.2 := rfl
+
+/-- **R4.1.T2 (`×-Mon`), commutativity** — `swap` is a CRPT isomorphism `M₁ × M₂ ≅ M₂ × M₁`, commuting
+    with the product projection. -/
+def prodSwap : A × B → B × A := fun p => (p.2, p.1)
+theorem prodProjection_comm (proj₁ : A → A) (proj₂ : B → B) (p : A × B) :
+    prodSwap (prodProjection proj₁ proj₂ p) = prodProjection proj₂ proj₁ (prodSwap p) := rfl
+
+/-- **R4.1.T2 (`×-Mon`), associativity** — reassociation `(M₁ × M₂) × M₃ ≅ M₁ × (M₂ × M₃)` commutes
+    with the product projection. -/
+def prodAssoc : (A × B) × C → A × (B × C) := fun p => (p.1.1, (p.1.2, p.2))
+theorem prodProjection_assoc (proj₁ : A → A) (proj₂ : B → B) (proj₃ : C → C) (p : (A × B) × C) :
+    prodAssoc (prodProjection (prodProjection proj₁ proj₂) proj₃ p)
+      = prodProjection proj₁ (prodProjection proj₂ proj₃) (prodAssoc p) := rfl
+
+/-- **R4.1.T1 (`∩-Dec`)** — where defined, instance intersection decreases the universe:
+    `𝒰_{M₁∩M₂} ⊆ 𝒰_{M₁}` and `⊆ 𝒰_{M₂}` (universes as membership predicates, ∩ = conjunction). -/
+theorem instanceIntersection_subset_left (U₁ U₂ : A → Prop) (x : A) : U₁ x ∧ U₂ x → U₁ x := And.left
+theorem instanceIntersection_subset_right (U₁ U₂ : A → Prop) (x : A) : U₁ x ∧ U₂ x → U₂ x := And.right
+
+end R4_1
+
+section R4_1_axiom_audit
+#print axioms prodRel_mono
+#print axioms prodProjection_fst
+#print axioms prodProjection_comm
+#print axioms prodProjection_assoc
+#print axioms instanceIntersection_subset_left
+end R4_1_axiom_audit
+
 end CRPT
