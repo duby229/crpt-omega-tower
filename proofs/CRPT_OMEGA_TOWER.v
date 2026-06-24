@@ -1927,4 +1927,103 @@ Print Assumptions normalFormFiber_disjoint.
      R1.11.D2/T4   Abs-R0, Abs=RP              — abstraction / observer reading -> R3.1
      R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M -> R2.3 *)
 
+(* ## R2.1 — Orbit Signature and Horizon Predicates (CRPT instance, π := ρ_M).
+   H_S (R2.1.D1) = KernelHorizon at ρ_M (one-step kernel |ρ_M⁻¹(ρ_M x)|>1); H_I (R2.1.D2) =
+   InvariantHorizon; H_O (R2.1.D4) = DepthHorizon (d_M=1); ker(ρ_M,·) (R2.1.D3) = InKernel.
+   H_I-WD (R2.1.T2) = invariantHorizon_well_defined (R0.3.T2) at ρ_M; d_M = IsOrbitDepth
+   (= R1.10 DerivationHeight).  Authored: H_I-Dec (R2.1.C1), Sig-Dep (R2.1.T1), sig-Insuf (R2.1.R6). *)
+Section R2_1.
+Context {Carrier : Type}.
+
+(* KernelHorizon is constant on each one-step kernel: for z ∈ ker_π(x), H_K(x) <-> H_K(z) (same
+   preimage set).  Basis of the decision criterion (the H_K-component of the signature is automatic). *)
+Lemma kernelHorizon_kernel_invariant : (forall P : Prop, P \/ ~ P) ->
+  forall (projection : Carrier -> Carrier) (x z : Carrier),
+    InKernel projection x z -> (KernelHorizon projection x <-> KernelHorizon projection z).
+Proof.
+  intros em projection x z hxz. unfold InKernel in hxz. split.
+  - intros [w [hw hwx]]. unfold InKernel in hw. destruct (em (w = z)) as [hwz | hwz].
+    + subst w. exists x. split. unfold InKernel. symmetry. exact hxz. intro h. apply hwx. symmetry. exact h.
+    + exists w. split. unfold InKernel. rewrite hw. symmetry. exact hxz. exact hwz.
+  - intros [w [hw hwz]]. unfold InKernel in hw. destruct (em (w = x)) as [hwx | hwx].
+    + subst w. exists z. split. unfold InKernel. exact hxz. intro h. apply hwz. symmetry. exact h.
+    + exists w. split. unfold InKernel. rewrite hw. exact hxz. exact hwx.
+Qed.
+
+(* R2.1.C1 (H_I-Dec): the decision criterion — H_I determined by one-step-kernel depth-uniformity,
+   no signature self-reference.  H_I(x) <-> H_K(x) /\ every kernel-sibling shares x's orbit depth. *)
+Lemma invariantHorizon_decision : (forall P : Prop, P \/ ~ P) ->
+  forall (projection : Carrier -> Carrier) (x : Carrier),
+    InvariantHorizon projection x <->
+    (KernelHorizon projection x /\ forall z, InKernel projection x z -> forall n, IsOrbitDepth projection x n <-> IsOrbitDepth projection z n).
+Proof.
+  intros em projection x. split.
+  - intros [hk hall]. split. exact hk.
+    intros z hz n. destruct (hall z hz) as [_ hdep]. destruct (hdep n) as [df db]. split; [exact db | exact df].
+  - intros [hk hdep]. split. exact hk.
+    intros z hz. split.
+    + destruct (kernelHorizon_kernel_invariant em projection x z hz) as [kf kb]. split; [exact kb | exact kf].
+    + intro n. destruct (hdep z hz n) as [df db]. split; [exact db | exact df].
+Qed.
+
+(* R2.1.T1 (Sig-Dep): the orbit signature determines the orbit depth. *)
+Lemma signature_dependence : forall (projection : Carrier -> Carrier) (x y : Carrier) (n : nat),
+  SameStructuralSignature projection x y -> IsOrbitDepth projection x n -> IsOrbitDepth projection y n.
+Proof. intros projection x y n [_ hdep] hx. exact (proj1 (hdep n) hx). Qed.
+
+End R2_1.
+
+(* ## R2.1.R6 (sig-Insuf) — the orbit signature is not a complete NFC invariant.
+   Two isomorphic depth-1 branch components with distinct fixpoints: Qa,Qa2 ↦ Qg (fixed),
+   Qc,Qc2 ↦ Qh (fixed).  Qa and Qc have the SAME signature (H_K=⊤, d_π=1) yet Qa ≄_M Qc
+   (canonical forms Qg ≠ Qh): sig_M(x)=sig_M(y) does not entail x ≃_M y. *)
+Inductive Pt6 : Type := Qa | Qa2 | Qg | Qc | Qc2 | Qh.
+
+Definition qproj (x : Pt6) : Pt6 :=
+  match x with Qa => Qg | Qa2 => Qg | Qg => Qg | Qc => Qh | Qc2 => Qh | Qh => Qh end.
+
+Lemma reachesFixpoint_Qa : ReachesFixpoint qproj Qa Qg.
+Proof. split. unfold IsFixpoint; reflexivity. exists 1; reflexivity. Qed.
+Lemma reachesFixpoint_Qc : ReachesFixpoint qproj Qc Qh.
+Proof. split. unfold IsFixpoint; reflexivity. exists 1; reflexivity. Qed.
+
+Lemma kernelHorizon_Qa : KernelHorizon qproj Qa.
+Proof. exists Qa2. split. unfold InKernel; reflexivity. discriminate. Qed.
+Lemma kernelHorizon_Qc : KernelHorizon qproj Qc.
+Proof. exists Qc2. split. unfold InKernel; reflexivity. discriminate. Qed.
+
+Lemma depth_Qa : IsOrbitDepth qproj Qa 1.
+Proof. split. unfold IsFixpoint; reflexivity. intros m hm. assert (e : m = 0) by lia. subst m. unfold IsFixpoint; simpl; discriminate. Qed.
+Lemma depth_Qc : IsOrbitDepth qproj Qc 1.
+Proof. split. unfold IsFixpoint; reflexivity. intros m hm. assert (e : m = 0) by lia. subst m. unfold IsFixpoint; simpl; discriminate. Qed.
+
+Lemma depth_Qa_iff : forall n, IsOrbitDepth qproj Qa n <-> n = 1.
+Proof. intros n. split. intros h. exact (orbitDepth_unique qproj Qa n 1 h depth_Qa). intros ->. exact depth_Qa. Qed.
+Lemma depth_Qc_iff : forall n, IsOrbitDepth qproj Qc n <-> n = 1.
+Proof. intros n. split. intros h. exact (orbitDepth_unique qproj Qc n 1 h depth_Qc). intros ->. exact depth_Qc. Qed.
+
+Lemma sameStructuralSignature_Qac : SameStructuralSignature qproj Qa Qc.
+Proof.
+  split.
+  - split; intros _; [exact kernelHorizon_Qc | exact kernelHorizon_Qa].
+  - intros n. split; intro h.
+    + apply (proj2 (depth_Qc_iff n)). exact (proj1 (depth_Qa_iff n) h).
+    + apply (proj2 (depth_Qa_iff n)). exact (proj1 (depth_Qc_iff n) h).
+Qed.
+
+(* R2.1.R6 (sig-Insuf): equal signature, distinct canonical form — Qa ≄_M Qc. *)
+Lemma sameSignature_not_churchRosser : SameStructuralSignature qproj Qa Qc /\ ~ ObservableEquivalence qproj Qa Qc.
+Proof.
+  split. exact sameStructuralSignature_Qac.
+  intros [f [haf hcf]].
+  assert (hg : f = Qg) by exact (reaches_unique qproj Qa f Qg haf reachesFixpoint_Qa).
+  assert (hh : f = Qh) by exact (reaches_unique qproj Qc f Qh hcf reachesFixpoint_Qc).
+  rewrite hg in hh. discriminate hh.
+Qed.
+
+Print Assumptions kernelHorizon_kernel_invariant.
+Print Assumptions invariantHorizon_decision.
+Print Assumptions signature_dependence.
+Print Assumptions sameSignature_not_churchRosser.
+
 End CRPT.

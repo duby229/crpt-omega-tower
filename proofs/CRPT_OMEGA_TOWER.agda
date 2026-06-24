@@ -1756,3 +1756,107 @@ normalFormFiber-disjoint projection {f} {g} {x} hf hg = reaches-unique projectio
 --   R1.10.R2      dM-Domain, n_M              — persistent reachability depth → R2.3
 --   R1.11.D2/T4   Abs-R0, Abs=RP              — abstraction / observer reading → R3.1
 --   R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M → R2.3
+
+-- ════════ R2.1 — Orbit Signature and Horizon Predicates (CRPT instance, π := ρ_M) ════════
+-- The CRPT horizon predicates are the universal R0.3 predicates at ρ_M: H_S (R2.1.D1) =
+-- KernelHorizon (one-step kernel |ρ_M⁻¹(ρ_M x)|>1); H_I (R2.1.D2) = InvariantHorizon; H_O
+-- (R2.1.D4) = DepthHorizon (d_M=1); ker(ρ_M,·) (R2.1.D3) = InKernel.  H_I-WD (R2.1.T2) =
+-- invariantHorizon-well-defined (R0.3.T2) at ρ_M; d_M = IsOrbitDepth (= R1.10 DerivationHeight).
+-- Authored: H_I-Dec (R2.1.C1), Sig-Dep (R2.1.T1), sig-Insuf (R2.1.R6).
+
+-- KernelHorizon is constant on each one-step kernel: for z ∈ ker_π(x), H_K(x) ↔ H_K(z).
+kernelHorizon-kernel-invariant : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (projection : Carrier → Carrier) (x z : Carrier)
+  → InKernel projection x z → (KernelHorizon projection x ↔ KernelHorizon projection z)
+kernelHorizon-kernel-invariant em projection x z hxz = (fwd , bwd)
+  where
+    fwd : KernelHorizon projection x → KernelHorizon projection z
+    fwd (w , (hw , hwx)) with em (w ≡ z)
+    ... | inl hwz = (x , (sym hxz , λ h → hwx (trans hwz (sym h))))
+    ... | inr hwz = (w , (trans hw (sym hxz) , hwz))
+    bwd : KernelHorizon projection z → KernelHorizon projection x
+    bwd (w , (hw , hwz)) with em (w ≡ x)
+    ... | inl hwx = (z , (hxz , λ h → hwz (trans hwx (sym h))))
+    ... | inr hwx = (w , (trans hw hxz , hwx))
+
+-- R2.1.C1 (H_I-Dec): the decision criterion — H_I determined by one-step-kernel depth-uniformity.
+invariantHorizon-decision : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (projection : Carrier → Carrier) (x : Carrier)
+  → InvariantHorizon projection x ↔ (KernelHorizon projection x × ((z : Carrier) → InKernel projection x z → (n : Nat) → IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n))
+invariantHorizon-decision {Carrier} em projection x = (fwd , bwd)
+  where
+    Dec : Set
+    Dec = KernelHorizon projection x × ((z : Carrier) → InKernel projection x z → (n : Nat) → IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n)
+    fwd : InvariantHorizon projection x → Dec
+    fwd (hk , hall) = (hk , λ z hz n → let (_ , hdep) = hall z hz in (snd (hdep n) , fst (hdep n)))
+    bwd : Dec → InvariantHorizon projection x
+    bwd (hk , hdep) = (hk , λ z hz →
+      ( (let (kf , kb) = kernelHorizon-kernel-invariant em projection x z hz in (kb , kf))
+      , (λ n → let (df , db) = hdep z hz n in (db , df)) ))
+
+-- R2.1.T1 (Sig-Dep): the orbit signature determines the orbit depth.
+signature-dependence : {Carrier : Set} (projection : Carrier → Carrier) (x y : Carrier) (n : Nat)
+  → SameStructuralSignature projection x y → IsOrbitDepth projection x n → IsOrbitDepth projection y n
+signature-dependence projection x y n (_ , hdep) hx = fst (hdep n) hx
+
+-- ════════ R2.1.R6 (sig-Insuf) — the orbit signature is not a complete NFC invariant ════════
+-- Two isomorphic depth-1 branch components with distinct fixpoints: Qa,Qa2 ↦ Qg (fixed),
+-- Qc,Qc2 ↦ Qh (fixed).  Qa and Qc have the SAME signature (H_K=⊤, d_π=1) yet Qa ≄_M Qc.
+
+data Pt6 : Set where
+  Qa Qa2 Qg Qc Qc2 Qh : Pt6
+
+qproj : Pt6 → Pt6
+qproj Qa = Qg
+qproj Qa2 = Qg
+qproj Qg = Qg
+qproj Qc = Qh
+qproj Qc2 = Qh
+qproj Qh = Qh
+
+reachesFixpoint-Qa : ReachesFixpoint qproj Qa Qg
+reachesFixpoint-Qa = (refl , (1 , refl))
+reachesFixpoint-Qc : ReachesFixpoint qproj Qc Qh
+reachesFixpoint-Qc = (refl , (1 , refl))
+
+kernelHorizon-Qa : KernelHorizon qproj Qa
+kernelHorizon-Qa = (Qa2 , (refl , λ ()))
+kernelHorizon-Qc : KernelHorizon qproj Qc
+kernelHorizon-Qc = (Qc2 , (refl , λ ()))
+
+depth-Qa : IsOrbitDepth qproj Qa 1
+depth-Qa = (refl , bound)
+  where
+    bound : (m : Nat) → m < 1 → ¬ IsFixpoint qproj (iterate qproj m Qa)
+    bound zero _ = λ ()
+    bound (suc k) (s≤s ())
+depth-Qc : IsOrbitDepth qproj Qc 1
+depth-Qc = (refl , bound)
+  where
+    bound : (m : Nat) → m < 1 → ¬ IsFixpoint qproj (iterate qproj m Qc)
+    bound zero _ = λ ()
+    bound (suc k) (s≤s ())
+
+depth-Qa-iff : (n : Nat) → IsOrbitDepth qproj Qa n ↔ (n ≡ 1)
+depth-Qa-iff n =
+  ( (λ h → orbitDepth-unique qproj Qa n 1 h depth-Qa)
+  , (λ e → subst (λ k → IsOrbitDepth qproj Qa k) (sym e) depth-Qa) )
+depth-Qc-iff : (n : Nat) → IsOrbitDepth qproj Qc n ↔ (n ≡ 1)
+depth-Qc-iff n =
+  ( (λ h → orbitDepth-unique qproj Qc n 1 h depth-Qc)
+  , (λ e → subst (λ k → IsOrbitDepth qproj Qc k) (sym e) depth-Qc) )
+
+sameStructuralSignature-Qac : SameStructuralSignature qproj Qa Qc
+sameStructuralSignature-Qac =
+  ( ((λ _ → kernelHorizon-Qc) , (λ _ → kernelHorizon-Qa))
+  , (λ n → ( (λ h → snd (depth-Qc-iff n) (fst (depth-Qa-iff n) h))
+           , (λ h → snd (depth-Qa-iff n) (fst (depth-Qc-iff n) h)) )) )
+
+-- R2.1.R6 (sig-Insuf): equal signature, distinct canonical form — Qa ≄_M Qc.
+sameSignature-not-churchRosser : SameStructuralSignature qproj Qa Qc × ¬ ObservableEquivalence qproj Qa Qc
+sameSignature-not-churchRosser = (sameStructuralSignature-Qac , contra)
+  where
+    qg≢qh : ¬ (Qg ≡ Qh)
+    qg≢qh ()
+    contra : ¬ ObservableEquivalence qproj Qa Qc
+    contra (f , (haf , hcf)) =
+      qg≢qh (trans (sym (reaches-unique qproj Qa f Qg haf reachesFixpoint-Qa))
+                   (reaches-unique qproj Qc f Qh hcf reachesFixpoint-Qc))

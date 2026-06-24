@@ -2121,4 +2121,117 @@ None is stubbed.
   R1.12.L1/T2   Orb-Bic (reverse), CNF=CR (full) — →_ρ confluence linkage; ≃_M on ∞_M → R2.3
 -/
 
+/-! ## R2.1 — Orbit Signature and Horizon Predicates (the CRPT instance, π := ρ_M)
+
+The CRPT horizon predicates are the universal R0.3 predicates at the projection operator ρ_M
+(R1.8 `ProjectionOperator`): `H_S` (R2.1.D1) = `KernelHorizon` at ρ_M — the one-step kernel
+`|ρ_M⁻¹(ρ_M x)| > 1` (engine r2 `structural_horizon`); `H_I` (R2.1.D2) = `InvariantHorizon`;
+`H_O` (R2.1.D4) = `DepthHorizon` (`d_M = 1`); `ker(ρ_M,·)` (R2.1.D3) = `InKernel`.  `H_I-WD`
+(R2.1.T2/T4, kernel-local) is `invariantHorizon_well_defined` (R0.3.T2) at ρ_M; `d_M` is
+`IsOrbitDepth` (= R1.10 `DerivationHeight`).  Authored here: the **decision criterion** `H_I-Dec`
+(R2.1.C1), **signature dependence** `Sig-Dep` (R2.1.T1), and the **non-completeness** witness
+`sig-Insuf` (R2.1.R6).  All hold for any projection; the CRPT instance specializes π := ρ_M. -/
+section R2_1
+variable {Carrier : Type u}
+
+/-- `KernelHorizon` is **constant on each one-step kernel**: for `z ∈ ker_π(x)`,
+    `H_K^π(x) ⟺ H_K^π(z)` (both range over the same preimage set `ker_π(x) = ker_π(z)`).  This is
+    why the H_K-component of the signature is automatic on a kernel — the basis of `H_I-Dec`. -/
+theorem kernelHorizon_kernel_invariant (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {x z : Carrier}
+    (hxz : InKernel projection x z) : KernelHorizon projection x ↔ KernelHorizon projection z := by
+  constructor
+  · rintro ⟨w, hw, hwx⟩
+    rcases em (w = z) with hwz | hwz
+    · subst hwz; exact ⟨x, hxz.symm, fun h => hwx h.symm⟩
+    · exact ⟨w, hw.trans hxz.symm, hwz⟩
+  · rintro ⟨w, hw, hwz⟩
+    rcases em (w = x) with hwx | hwx
+    · subst hwx; exact ⟨z, hxz, fun h => hwz h.symm⟩
+    · exact ⟨w, hw.trans hxz, hwx⟩
+
+/-- **R2.1.C1 (`H_I-Dec`)** — the **decision criterion**: `H_I` is determined by one-step-kernel
+    depth-uniformity, with no signature self-reference.  `H_I(x) ⟺ H_K(x) ∧ every kernel-sibling
+    shares x's orbit depth`.  (The H_K-component of the signature is automatic on a kernel by
+    `kernelHorizon_kernel_invariant`, so only depth-uniformity remains — the non-circular form of
+    R2.1.D2.) -/
+theorem invariantHorizon_decision (em : ∀ P : Prop, P ∨ ¬ P) {projection : Carrier → Carrier} {x : Carrier} :
+    InvariantHorizon projection x ↔
+      KernelHorizon projection x ∧ ∀ z, InKernel projection x z → ∀ n, IsOrbitDepth projection x n ↔ IsOrbitDepth projection z n := by
+  constructor
+  · rintro ⟨hk, hall⟩
+    exact ⟨hk, fun z hz n => ((hall z hz).2 n).symm⟩
+  · rintro ⟨hk, hdep⟩
+    exact ⟨hk, fun z hz => ⟨(kernelHorizon_kernel_invariant em hz).symm, fun n => (hdep z hz n).symm⟩⟩
+
+/-- **R2.1.T1 (`Sig-Dep`)** — signature dependence: the orbit signature determines the orbit depth.
+    Two elements with the same structural signature `(H_K, d_π)` have the same depth. -/
+theorem signature_dependence {projection : Carrier → Carrier} {x y : Carrier} {n : Nat}
+    (h : SameStructuralSignature projection x y) (hx : IsOrbitDepth projection x n) :
+    IsOrbitDepth projection y n :=
+  (h.2 n).mp hx
+
+end R2_1
+
+/-! ## R2.1.R6 (`sig-Insuf`) — the orbit signature is not a complete NFC invariant
+
+Two **structurally isomorphic** depth-1 branch components with **distinct** fixpoints: `a, a' ↦ g`
+(g fixed) and `c, c' ↦ h` (h fixed).  Then `a` and `c` have the *same* structural signature —
+both `H_K = ⊤` (a one-step sibling) and `d_π = 1` — yet `a ≄_M c` (their canonical forms `g ≠ h`).
+So `sig_M(x) = sig_M(y)` does **not** entail `x ≃_M y`: the signature classifies local position,
+not global destination. -/
+section R2_1_R6
+
+inductive Pt6 where | a | a' | g | c | c' | h
+  deriving DecidableEq
+
+namespace Pt6
+
+/-- `a, a' ↦ g` (g fixed); `c, c' ↦ h` (h fixed) — two isomorphic depth-1 branch components. -/
+def proj : Pt6 → Pt6
+  | a => g | a' => g | g => g | c => h | c' => h | h => h
+
+theorem reachesFixpoint_a : ReachesFixpoint proj a g := ⟨by unfold IsFixpoint; decide, 1, by decide⟩
+theorem reachesFixpoint_c : ReachesFixpoint proj c h := ⟨by unfold IsFixpoint; decide, 1, by decide⟩
+
+theorem kernelHorizon_a : KernelHorizon proj a := ⟨a', by unfold InKernel; decide, by decide⟩
+theorem kernelHorizon_c : KernelHorizon proj c := ⟨c', by unfold InKernel; decide, by decide⟩
+
+theorem depth_a : IsOrbitDepth proj a 1 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
+  intro m hm; have : m = 0 := by omega
+  subst this; unfold IsFixpoint; decide
+theorem depth_c : IsOrbitDepth proj c 1 := by
+  refine ⟨by unfold IsFixpoint; decide, ?_⟩
+  intro m hm; have : m = 0 := by omega
+  subst this; unfold IsFixpoint; decide
+
+theorem depth_a_iff (n : Nat) : IsOrbitDepth proj a n ↔ n = 1 :=
+  ⟨fun h => orbitDepth_unique h depth_a, fun h => h ▸ depth_a⟩
+theorem depth_c_iff (n : Nat) : IsOrbitDepth proj c n ↔ n = 1 :=
+  ⟨fun h => orbitDepth_unique h depth_c, fun h => h ▸ depth_c⟩
+
+/-- `sig_M(a) = sig_M(c)`: same branch ramification and same depth. -/
+theorem sameStructuralSignature_ac : SameStructuralSignature proj a c :=
+  ⟨⟨fun _ => kernelHorizon_c, fun _ => kernelHorizon_a⟩, fun n => (depth_a_iff n).trans (depth_c_iff n).symm⟩
+
+/-- **R2.1.R6 (`sig-Insuf`)** — equal signature, distinct canonical form: `sig_M(a) = sig_M(c)` yet
+    `a ≄_M c` (their normal forms `g ≠ h`).  The orbit signature is not a sufficient NFC invariant. -/
+theorem sameSignature_not_churchRosser :
+    SameStructuralSignature proj a c ∧ ¬ ObservableEquivalence proj a c := by
+  refine ⟨sameStructuralSignature_ac, ?_⟩
+  rintro ⟨f, haf, hcf⟩
+  have hg : f = g := reaches_unique haf reachesFixpoint_a
+  have hh : f = h := reaches_unique hcf reachesFixpoint_c
+  exact absurd (hg.symm.trans hh) (by decide)
+
+end Pt6
+end R2_1_R6
+
+section R2_1_axiom_audit
+#print axioms kernelHorizon_kernel_invariant
+#print axioms invariantHorizon_decision
+#print axioms signature_dependence
+#print axioms Pt6.sameSignature_not_churchRosser
+end R2_1_axiom_audit
+
 end CRPT
