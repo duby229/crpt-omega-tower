@@ -3049,4 +3049,56 @@ Print Assumptions nwfSixClass_exhaustive.
      R5.4.T1 NWF-6P, F*-empty — Class F* empty by the co-fixpoint dual of classF_empty (R0.4); needs CPD /
                     co-fixpoint depth-grading (R3.5).  Disjointness of A*-F* is immediate (distinct combos). *)
 
+(* ## R5.5 — Aspect-Type Determinacy.
+   A substrate's aspect type — WF (∞_M=∅), NWF (↓_M=∅), Mixed (both non-empty) — is a structural
+   consequence of its projection operator: the three types are predicates of projection alone, so ATD-Det
+   (T1) holds by construction.  The trichotomy (T5) is proved here.  Decidability on finite substrates
+   (ATD-Dec T2), undecidability (ATD-Und T3, Rice), and non-internalisability (ATD-NI T4) are
+   computability/meta-level theorems, deferred (registry below). *)
+
+Section R5_5.
+Context {Carrier : Type}.
+
+(* R5.5.D1 (ATD): WF / NWF / Mixed aspect types. *)
+Definition aspectTypeWF (projection : Carrier -> Carrier) : Prop := forall x, ~ IsPersistent projection x.
+Definition aspectTypeNWF (projection : Carrier -> Carrier) : Prop := forall x, ~ ConvergentInSteps projection x.
+Definition aspectTypeMixed (projection : Carrier -> Carrier) : Prop :=
+  (exists x, ConvergentInSteps projection x) /\ (exists x, IsPersistent projection x).
+
+(* R5.5.T5 (AspType-Tri), exhaustiveness: every substrate is WF, NWF, or Mixed. *)
+Theorem aspectType_trichotomy_exhaustive (em : forall P : Prop, P \/ ~ P) (projection : Carrier -> Carrier) :
+  aspectTypeWF projection \/ aspectTypeNWF projection \/ aspectTypeMixed projection.
+Proof.
+  destruct (em (exists x, IsPersistent projection x)) as [hP | hnP].
+  - destruct (em (exists x, ConvergentInSteps projection x)) as [hC | hnC].
+    + right; right. split; [exact hC | exact hP].
+    + right; left. intros x hcx. apply hnC. exists x. exact hcx.
+  - left. intros x hpx. apply hnP. exists x. exact hpx.
+Qed.
+
+(* R5.5.T5 (AspType-Tri), pairwise exclusivity (WF/NWF needs a non-empty witness). *)
+Theorem aspectType_wf_not_nwf (projection : Carrier -> Carrier) (x0 : Carrier)
+  (hWF : aspectTypeWF projection) (hNWF : aspectTypeNWF projection) : False.
+Proof. apply (hWF x0). exact (hNWF x0). Qed.
+
+Theorem aspectType_wf_not_mixed (projection : Carrier -> Carrier)
+  (hWF : aspectTypeWF projection) (hMixed : aspectTypeMixed projection) : False.
+Proof. destruct hMixed as [_ [x hpx]]. apply (hWF x). exact hpx. Qed.
+
+Theorem aspectType_nwf_not_mixed (projection : Carrier -> Carrier)
+  (hNWF : aspectTypeNWF projection) (hMixed : aspectTypeMixed projection) : False.
+Proof. destruct hMixed as [[x hcx] _]. apply (hNWF x). exact hcx. Qed.
+
+End R5_5.
+
+Print Assumptions aspectType_trichotomy_exhaustive.
+Print Assumptions aspectType_wf_not_nwf.
+
+(* ## R5.5 — deferred-item registry.
+     R5.5.T1 ATD-Det — substrate-determined; holds by construction (WF/NWF/Mixed are predicates of
+                       projection alone, before any axiom).
+     R5.5.T2 ATD-Dec — decidable on finite substrates (bounded orbit + pigeonhole); needs finiteness model.
+     R5.5.T3 ATD-Und — undecidable in general (Rice): computability metatheorem.
+     R5.5.T4 ATD-NI  — non-internalisability: meta-language schema over all substrates (and Enc, R3.6). *)
+
 End CRPT.
