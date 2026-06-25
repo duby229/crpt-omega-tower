@@ -2595,3 +2595,97 @@ module R5-2 {Carrier : Set} where
   orbitType-eventuallyPeriodic-not-aperiodic : (S : ProjectionOperator Carrier) {x : Carrier}
     → orbit-type-eventually-periodic S x → orbit-type-aperiodic S x → ⊥
   orbitType-eventuallyPeriodic-not-aperiodic S (h4 , _) hAP = hAP h4
+
+-- Nat-arithmetic helpers for tail-equivalence transitivity (local; +-assoc is top-level above).
++-suc : (a b : Nat) → a + suc b ≡ suc (a + b)
++-suc zero    b = refl
++-suc (suc a) b = cong suc (+-suc a b)
+
++-comm : (a b : Nat) → a + b ≡ b + a
++-comm zero    b = sym (plus0 b)
++-comm (suc a) b = trans (cong suc (+-comm a b)) (sym (+-suc b a))
+
+-- ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁).
+-- Single-Class Impossibility (SC-Imp) and the Level-1 orbit-trace invariant AOI₁ (tail-equivalence class
+-- of the orbit trace).  Level 2 (orbit spectrum — Cesàro/Birkhoff frequency measures) and Level 3 (orbit
+-- complexity — Cantor–Bendixson / Borel rank) are real-analysis / descriptive-set-theory metatheory and
+-- are in the R5 deferred-item registry, with the CNF∞ bridges (T4/C1), computability remark (T5), and
+-- stream-instance witness (T6).
+
+module R5-3 {Carrier : Set} where
+
+  -- A shift-invariant, orbit-tracking single-class assignment forces the orbit into one class.
+  singleClass-shiftInvariant-forces-single-class : (S : ProjectionOperator Carrier)
+    → ((a : Carrier) → po-bisimilar S a a)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier} (Phi : Carrier → Carrier)
+    → ((y : Carrier) → po-bisimilar S (Phi (po-projection S y)) (Phi y))
+    → ((y : Carrier) → po-bisimilar S (Phi y) y)
+    → (n : Nat) → po-bisimilar S (iterate (po-projection S) n x) x
+  singleClass-shiftInvariant-forces-single-class S hrefl hsymm htrans {x} Phi shiftInv tracks n =
+    htrans _ _ _ (hsymm _ _ (tracks (iterate (po-projection S) n x)))
+                 (htrans _ _ _ (hPhi n) (tracks x))
+    where
+      hPhi : (m : Nat) → po-bisimilar S (Phi (iterate (po-projection S) m x)) (Phi x)
+      hPhi zero    = hrefl _
+      hPhi (suc k) = htrans _ _ _ (shiftInv (iterate (po-projection S) k x)) (hPhi k)
+
+  -- R5.3.T1 (SC-Imp): Single-Class Impossibility for aperiodic orbits.
+  no-singleClass-for-aperiodic : (S : ProjectionOperator Carrier)
+    → ((a : Carrier) → po-bisimilar S a a)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier} → Σ Nat (λ n → ¬ po-bisimilar S (iterate (po-projection S) n x) x)
+    → ¬ Σ (Carrier → Carrier) (λ Phi →
+         ((y : Carrier) → po-bisimilar S (Phi (po-projection S y)) (Phi y))
+         × ((y : Carrier) → po-bisimilar S (Phi y) y))
+  no-singleClass-for-aperiodic S hrefl hsymm htrans {x} (n , hn) (Phi , (shiftInv , tracks)) =
+    hn (singleClass-shiftInvariant-forces-single-class S hrefl hsymm htrans {x} Phi shiftInv tracks n)
+
+  -- R5.3.D2 (Tail-Eq): tail equivalence of orbit traces.
+  tail-equivalent-trace : ProjectionOperator Carrier → Carrier → Carrier → Set
+  tail-equivalent-trace S x y =
+    Σ Nat (λ m → Σ Nat (λ n → (k : Nat) → po-bisimilar S (iterate (po-projection S) (m + k) x) (iterate (po-projection S) (n + k) y)))
+
+  -- R5.3.L1 (Tail-EqRel): tail equivalence is an equivalence relation.
+  tail-equivalent-trace-refl : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
+    → (x : Carrier) → tail-equivalent-trace S x x
+  tail-equivalent-trace-refl S hrefl x = 0 , (0 , λ k → hrefl _)
+
+  tail-equivalent-trace-symm : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → {x y : Carrier} → tail-equivalent-trace S x y → tail-equivalent-trace S y x
+  tail-equivalent-trace-symm S hsymm (m , (n , hk)) = n , (m , λ k → hsymm _ _ (hk k))
+
+  tail-equivalent-trace-trans : (S : ProjectionOperator Carrier)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x y z : Carrier} → tail-equivalent-trace S x y → tail-equivalent-trace S y z → tail-equivalent-trace S x z
+  tail-equivalent-trace-trans S htrans {x} {y} {z} (m1 , (n1 , h1)) (m2 , (n2 , h2)) =
+    (m1 + m2) , ((n2 + n1) , go)
+    where
+      e1 : (k : Nat) → po-bisimilar S (iterate (po-projection S) (m1 + (m2 + k)) x) (iterate (po-projection S) (n1 + (m2 + k)) y)
+      e1 k = h1 (m2 + k)
+      e2 : (k : Nat) → po-bisimilar S (iterate (po-projection S) (m2 + (n1 + k)) y) (iterate (po-projection S) (n2 + (n1 + k)) z)
+      e2 k = h2 (n1 + k)
+      eqy : (k : Nat) → (n1 + (m2 + k)) ≡ (m2 + (n1 + k))
+      eqy k = trans (sym (+-assoc n1 m2 k)) (trans (cong (λ w → w + k) (+-comm n1 m2)) (+-assoc m2 n1 k))
+      go : (k : Nat) → po-bisimilar S (iterate (po-projection S) ((m1 + m2) + k) x) (iterate (po-projection S) ((n2 + n1) + k) z)
+      go k = subst (λ j → po-bisimilar S (iterate (po-projection S) j x) (iterate (po-projection S) ((n2 + n1) + k) z))
+                   (sym (+-assoc m1 m2 k))
+                   (subst (λ j → po-bisimilar S (iterate (po-projection S) (m1 + (m2 + k)) x) (iterate (po-projection S) j z))
+                          (sym (+-assoc n2 n1 k))
+                          (htrans _ _ _
+                            (subst (λ j → po-bisimilar S (iterate (po-projection S) (m1 + (m2 + k)) x) (iterate (po-projection S) j y))
+                                   (eqy k) (e1 k))
+                            (e2 k)))
+
+  -- R5.3.D3 (AOI₁): equality of AOI₁ values = tail-equivalence of traces.  T2 (AOI₁-WD) = the equivalence
+  -- lemmas above (so the classes are well-defined).
+  same-AOI1 : ProjectionOperator Carrier → Carrier → Carrier → Set
+  same-AOI1 S x y = tail-equivalent-trace S x y
+
+  -- R5.3.T3 (AOI-BisInv): AOI₁ is bisimulation-invariant (pointwise via C2, a fortiori tail-equivalent).
+  aoi1-bisimulation-invariant : (S : ProjectionOperator Carrier) {x y : Carrier}
+    → po-bisimilar S x y → same-AOI1 S x y
+  aoi1-bisimulation-invariant S {x} {y} h = 0 , (0 , λ k → R5-1.bisimilar-iterate S h k)

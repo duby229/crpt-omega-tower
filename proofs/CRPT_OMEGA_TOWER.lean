@@ -3252,4 +3252,105 @@ section R5_2_axiom_audit
 #print axioms orbitType_periodic_not_aperiodic
 end R5_2_axiom_audit
 
+/- ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁)
+
+Single-Class Impossibility (`SC-Imp`) and the Level-1 orbit-trace invariant `AOI₁` (tail-equivalence class
+of the orbit trace).  Level 2 (orbit spectrum — Cesàro/Birkhoff frequency measures) and Level 3 (orbit
+complexity — Cantor–Bendixson / Borel rank) are real-analysis / descriptive-set-theory metatheory and are
+recorded in the R5 deferred-item registry, together with the CNF∞ bridges (`AOI-CNF∞` T4 / `CNF∞⊂AOI₁` C1),
+the computability remark (`AOI-Const` T5), and the stream-instance witness (`AOI₁>CNF∞` T6). -/
+
+section R5_3
+variable {Carrier : Type u}
+
+/-- A shift-invariant, orbit-tracking single-class assignment forces the orbit into one bisimulation class:
+    if `Phi` is shift-invariant up to ≈ (`Phi (ρ y) ≈ Phi y`) and tracks the current class (`Phi y ≈ y`),
+    then every iterate is bisimilar to `x` — the orbit is single-class (SC-1 with N=0). -/
+theorem singleClass_shiftInvariant_forces_single_class (S : ProjectionOperator Carrier)
+    (hrefl : ∀ a, S.bisimilar a a) (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (Phi : Carrier → Carrier)
+    (shiftInv : ∀ y, S.bisimilar (Phi (S.projection y)) (Phi y))
+    (tracks : ∀ y, S.bisimilar (Phi y) y) :
+    ∀ n, S.bisimilar (iterate S.projection n x) x := by
+  have hPhi : ∀ n, S.bisimilar (Phi (iterate S.projection n x)) (Phi x) := by
+    intro n
+    induction n with
+    | zero => exact hrefl _
+    | succ k ih => exact htrans _ _ _ (shiftInv (iterate S.projection k x)) ih
+  intro n
+  exact htrans _ _ _ (hsymm _ _ (tracks (iterate S.projection n x)))
+        (htrans _ _ _ (hPhi n) (tracks x))
+
+/-- **R5.3.T1 (`SC-Imp`)** — Single-Class Impossibility: for an aperiodic element (some iterate is not
+    bisimilar to `x`) there is no shift-invariant orbit-tracking single-class assignment.  A single
+    bisimulation class therefore cannot be an asymptotic invariant of an aperiodic orbit — richer
+    structure (AOI₁, the orbit trace) is required. -/
+theorem no_singleClass_for_aperiodic (S : ProjectionOperator Carrier)
+    (hrefl : ∀ a, S.bisimilar a a) (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (haper : ∃ n, ¬ S.bisimilar (iterate S.projection n x) x) :
+    ¬ ∃ Phi : Carrier → Carrier,
+      (∀ y, S.bisimilar (Phi (S.projection y)) (Phi y)) ∧ (∀ y, S.bisimilar (Phi y) y) := by
+  rintro ⟨Phi, shiftInv, tracks⟩
+  obtain ⟨n, hn⟩ := haper
+  exact hn (singleClass_shiftInvariant_forces_single_class S hrefl hsymm htrans Phi shiftInv tracks n)
+
+/-- **R5.3.D2 (`Tail-Eq`)** — two orbit traces are tail-equivalent when, after discarding finite initial
+    segments, they visit the same bisimulation class at every step: `∃ m n, ∀ k, ρ^{m+k}x ≈ ρ^{n+k}y`. -/
+def TailEquivalentTrace (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
+  ∃ m n, ∀ k, S.bisimilar (iterate S.projection (m + k) x) (iterate S.projection (n + k) y)
+
+/-- **R5.3.L1 (`Tail-EqRel`)**, reflexivity. -/
+theorem tailEquivalentTrace_refl (S : ProjectionOperator Carrier) (hrefl : ∀ a, S.bisimilar a a)
+    (x : Carrier) : TailEquivalentTrace S x x :=
+  ⟨0, 0, fun _ => hrefl _⟩
+
+/-- **R5.3.L1 (`Tail-EqRel`)**, symmetry. -/
+theorem tailEquivalentTrace_symm (S : ProjectionOperator Carrier)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a) {x y : Carrier}
+    (h : TailEquivalentTrace S x y) : TailEquivalentTrace S y x := by
+  obtain ⟨m, n, hk⟩ := h
+  exact ⟨n, m, fun k => hsymm _ _ (hk k)⟩
+
+/-- **R5.3.L1 (`Tail-EqRel`)**, transitivity — align the two traces at their shared middle factor `y`
+    using the offsets `m2`/`n1` (the y-indices `n1+(m2+k)` and `m2+(n1+k)` agree by commutativity). -/
+theorem tailEquivalentTrace_trans (S : ProjectionOperator Carrier)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c) {x y z : Carrier}
+    (hxy : TailEquivalentTrace S x y) (hyz : TailEquivalentTrace S y z) :
+    TailEquivalentTrace S x z := by
+  obtain ⟨m1, n1, h1⟩ := hxy
+  obtain ⟨m2, n2, h2⟩ := hyz
+  refine ⟨m1 + m2, n2 + n1, fun k => ?_⟩
+  have e1 := h1 (m2 + k)
+  have e2 := h2 (n1 + k)
+  have hy : n1 + (m2 + k) = m2 + (n1 + k) := by omega
+  rw [hy] at e1
+  have h := htrans _ _ _ e1 e2
+  have hx : m1 + m2 + k = m1 + (m2 + k) := by omega
+  have hz : n2 + n1 + k = n2 + (n1 + k) := by omega
+  rw [hx, hz]
+  exact h
+
+/-- **R5.3.D3 (`AOI₁`)** — the level-1 asymptotic orbit invariant is the tail-equivalence class of the
+    orbit trace; equality of AOI₁ values is tail-equivalence of traces.  (**T2 `AOI₁-WD`**: well-defined —
+    `TailEquivalentTrace` is an equivalence by `tailEquivalentTrace_refl/_symm/_trans`, so the classes
+    exist and are unique.) -/
+def SameAOI1 (S : ProjectionOperator Carrier) (x y : Carrier) : Prop := TailEquivalentTrace S x y
+
+/-- **R5.3.T3 (`AOI-BisInv`)** — AOI₁ is bisimulation-invariant: `x ≈ y ⟹ AOI₁(x) = AOI₁(y)`.  By C2
+    equivariance the traces agree pointwise (R5.1 `bisimilar_iterate`, = `AOI₁-PW` R5.3.R2), a fortiori
+    tail-equivalent (`m = n = 0`). -/
+theorem aoi1_bisimulation_invariant (S : ProjectionOperator Carrier) {x y : Carrier}
+    (h : S.bisimilar x y) : SameAOI1 S x y :=
+  ⟨0, 0, fun k => by rw [Nat.zero_add]; exact bisimilar_iterate S h k⟩
+
+end R5_3
+
+section R5_3_axiom_audit
+#print axioms no_singleClass_for_aperiodic
+#print axioms tailEquivalentTrace_trans
+#print axioms aoi1_bisimulation_invariant
+end R5_3_axiom_audit
+
 end CRPT

@@ -2862,4 +2862,90 @@ Print Assumptions satisfiesSC1_imp_satisfiesSC4.
 Print Assumptions orbitType_partition_exhaustive.
 Print Assumptions orbitType_periodic_not_aperiodic.
 
+(* ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁).
+   Single-Class Impossibility (SC-Imp) and the Level-1 orbit-trace invariant AOI₁ (tail-equivalence class
+   of the orbit trace).  Level 2 (orbit spectrum — Cesàro/Birkhoff frequency measures) and Level 3 (orbit
+   complexity — Cantor–Bendixson / Borel rank) are real-analysis / descriptive-set-theory metatheory and
+   are in the R5 deferred-item registry, with the CNF∞ bridges (T4/C1), computability remark (T5), and
+   stream-instance witness (T6). *)
+
+Section R5_3.
+Context {Carrier : Type}.
+
+(* A shift-invariant, orbit-tracking single-class assignment forces the orbit into one class. *)
+Theorem singleClass_shiftInvariant_forces_single_class (S : ProjectionOperator)
+  (hrefl : forall a, po_bisimilar S a a)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x : Carrier) (Phi : Carrier -> Carrier)
+  (shiftInv : forall y, po_bisimilar S (Phi (po_projection S y)) (Phi y))
+  (tracks : forall y, po_bisimilar S (Phi y) y) :
+  forall n, po_bisimilar S (iterate (po_projection S) n x) x.
+Proof.
+  assert (hPhi : forall n, po_bisimilar S (Phi (iterate (po_projection S) n x)) (Phi x)).
+  { induction n as [| k ih]; simpl.
+    - apply hrefl.
+    - apply (htrans _ (Phi (iterate (po_projection S) k x)) _); [ apply shiftInv | exact ih ]. }
+  intro n.
+  apply (htrans _ (Phi (iterate (po_projection S) n x)) _).
+  - apply hsymm. apply tracks.
+  - apply (htrans _ (Phi x) _); [ apply hPhi | apply tracks ].
+Qed.
+
+(* R5.3.T1 (SC-Imp): Single-Class Impossibility for aperiodic orbits. *)
+Theorem no_singleClass_for_aperiodic (S : ProjectionOperator)
+  (hrefl : forall a, po_bisimilar S a a)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x : Carrier) (haper : exists n, ~ po_bisimilar S (iterate (po_projection S) n x) x) :
+  ~ exists Phi : Carrier -> Carrier,
+      (forall y, po_bisimilar S (Phi (po_projection S y)) (Phi y)) /\ (forall y, po_bisimilar S (Phi y) y).
+Proof.
+  intros [Phi [shiftInv tracks]]. destruct haper as [n hn]. apply hn.
+  apply (singleClass_shiftInvariant_forces_single_class S hrefl hsymm htrans x Phi shiftInv tracks).
+Qed.
+
+(* R5.3.D2 (Tail-Eq): tail equivalence of orbit traces. *)
+Definition tailEquivalentTrace (S : ProjectionOperator) (x y : Carrier) : Prop :=
+  exists m n, forall k, po_bisimilar S (iterate (po_projection S) (m + k) x) (iterate (po_projection S) (n + k) y).
+
+(* R5.3.L1 (Tail-EqRel): tail equivalence is an equivalence relation. *)
+Theorem tailEquivalentTrace_refl (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a) (x : Carrier) :
+  tailEquivalentTrace S x x.
+Proof. exists 0, 0. intro k. apply hrefl. Qed.
+
+Theorem tailEquivalentTrace_symm (S : ProjectionOperator)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a) (x y : Carrier)
+  (h : tailEquivalentTrace S x y) : tailEquivalentTrace S y x.
+Proof. destruct h as [m [n hk]]. exists n, m. intro k. apply hsymm. apply hk. Qed.
+
+Theorem tailEquivalentTrace_trans (S : ProjectionOperator)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x y z : Carrier) (hxy : tailEquivalentTrace S x y) (hyz : tailEquivalentTrace S y z) :
+  tailEquivalentTrace S x z.
+Proof.
+  destruct hxy as [m1 [n1 h1]]. destruct hyz as [m2 [n2 h2]].
+  exists (m1 + m2), (n2 + n1). intro k.
+  specialize (h1 (m2 + k)). specialize (h2 (n1 + k)).
+  replace (n1 + (m2 + k)) with (m2 + (n1 + k)) in h1 by lia.
+  replace (m1 + m2 + k) with (m1 + (m2 + k)) by lia.
+  replace (n2 + n1 + k) with (n2 + (n1 + k)) by lia.
+  apply (htrans _ (iterate (po_projection S) (m2 + (n1 + k)) y) _); [ exact h1 | exact h2 ].
+Qed.
+
+(* R5.3.D3 (AOI₁): equality of AOI₁ values = tail-equivalence of traces.  T2 (AOI₁-WD) = the equivalence
+   lemmas above (so the classes are well-defined). *)
+Definition sameAOI1 (S : ProjectionOperator) (x y : Carrier) : Prop := tailEquivalentTrace S x y.
+
+(* R5.3.T3 (AOI-BisInv): AOI₁ is bisimulation-invariant (pointwise via C2, a fortiori tail-equivalent). *)
+Theorem aoi1_bisimulation_invariant (S : ProjectionOperator) (x y : Carrier) (h : po_bisimilar S x y) :
+  sameAOI1 S x y.
+Proof. exists 0, 0. intro k. apply (bisimilar_iterate S x y h). Qed.
+
+End R5_3.
+
+Print Assumptions no_singleClass_for_aperiodic.
+Print Assumptions tailEquivalentTrace_trans.
+Print Assumptions aoi1_bisimulation_invariant.
+
 End CRPT.
