@@ -2596,6 +2596,16 @@ module R5-2 {Carrier : Set} where
     → orbit-type-eventually-periodic S x → orbit-type-aperiodic S x → ⊥
   orbitType-eventuallyPeriodic-not-aperiodic S (h4 , _) hAP = hAP h4
 
+-- ## R5.1 / R5.2 — deferred-item registry.
+--   R5.1.D2 OS / T3 AOI5-Spec — orbit spectrum: Cesàro/measure frequencies; need real analysis + decidable ≈.
+--   R5.1.D3 OC                — orbit complexity: Borel rank in Q_M^ω (descriptive set theory).
+--   R5.1.T4 AOI-Mast          — master theorem; OT clauses = orbit-trace-bisimulation-invariant (T1) +
+--                               orbit-trace-eventually-single-class (T2); OS/OC clauses defer.
+--   R5.2.D2 3-Tier / T2 Tier-Compat / R1 NonConv-Answer / R2 ThreeTier-Rel — organizational schema over
+--                               CNF∞/CPD/topology.
+--   R5.2.T3 AP-Irred          — (i) definitional; (ii) cardinality metatheorem, (iii) OC, (iv) PA-WN_top
+--                               twelve-class — deferred.
+
 -- Nat-arithmetic helpers for tail-equivalence transitivity (local; +-assoc is top-level above).
 +-suc : (a b : Nat) → a + suc b ≡ suc (a + b)
 +-suc zero    b = refl

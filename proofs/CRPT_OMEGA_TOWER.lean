@@ -3252,6 +3252,19 @@ section R5_2_axiom_audit
 #print axioms orbitType_periodic_not_aperiodic
 end R5_2_axiom_audit
 
+/- ## R5.1 / R5.2 — deferred-item registry
+  R5.1.D2 OS / T3 AOI5-Spec  — orbit spectrum: asymptotic visit frequencies are Cesàro limits / a
+                              probability measure on 𝒰_M/≈; need real analysis + a decidable ≈ quotient.
+  R5.1.D3 OC                 — orbit complexity: Borel rank of {OT(x)} in Q_M^ω (descriptive set theory).
+  R5.1.T4 AOI-Mast           — AOI master theorem: minimality/completeness of the three-level hierarchy;
+                              its OT clauses are `orbitTrace_bisimulation_invariant` (T1) +
+                              `orbitTrace_eventually_single_class` (T2), the OS/OC clauses defer.
+  R5.2.D2 3-Tier / T2 Tier-Compat / R1 NonConv-Answer / R2 ThreeTier-Rel — organizational schema over the
+                              CNF∞/CPD/topology machinery (tiers add hypotheses monotonically).
+  R5.2.T3 AP-Irred           — (i) is definitional (Type AP = infinitely many classes); (ii) cardinality
+                              metatheorem, (iii) OC ordinal, (iv) PA-WN_top twelve-class — deferred.
+-/
+
 /- ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁)
 
 Single-Class Impossibility (`SC-Imp`) and the Level-1 orbit-trace invariant `AOI₁` (tail-equivalence class

@@ -2862,6 +2862,16 @@ Print Assumptions satisfiesSC1_imp_satisfiesSC4.
 Print Assumptions orbitType_partition_exhaustive.
 Print Assumptions orbitType_periodic_not_aperiodic.
 
+(* ## R5.1 / R5.2 — deferred-item registry.
+     R5.1.D2 OS / T3 AOI5-Spec — orbit spectrum: Cesàro/measure frequencies; need real analysis + decidable ≈.
+     R5.1.D3 OC                — orbit complexity: Borel rank in Q_M^ω (descriptive set theory).
+     R5.1.T4 AOI-Mast          — master theorem; OT clauses = orbitTrace_bisimulation_invariant (T1) +
+                                 orbitTrace_eventually_single_class (T2); OS/OC clauses defer.
+     R5.2.D2 3-Tier / T2 Tier-Compat / R1 NonConv-Answer / R2 ThreeTier-Rel — organizational schema over
+                                 CNF∞/CPD/topology.
+     R5.2.T3 AP-Irred          — (i) definitional; (ii) cardinality metatheorem, (iii) OC, (iv) PA-WN_top
+                                 twelve-class — deferred. *)
+
 (* ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁).
    Single-Class Impossibility (SC-Imp) and the Level-1 orbit-trace invariant AOI₁ (tail-equivalence class
    of the orbit trace).  Level 2 (orbit spectrum — Cesàro/Birkhoff frequency measures) and Level 3 (orbit
