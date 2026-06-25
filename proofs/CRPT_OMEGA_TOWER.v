@@ -3139,4 +3139,57 @@ Print Assumptions injective_imp_no_kernelHorizon.
                                 stratification; minimality + meta-level clauses rest on ATD-NI (R5.5.T4).
      R5.6.C1 ClassTable-Meta; R3 Emp-Status; R4 Class-Ref — meta-level classification-table / refinement. *)
 
+(* ════════════════════════════ R6 — The CRPT Tower ════════════════════════════ *)
+
+(* ## R6.1 — Abstraction as Epimorphism / Collapse.
+   CRPT's abstraction-concretisation duality is a Galois insertion α_M ⊣ γ_M with α_M(x)=CFix(ρ_M)(x)
+   (= ReachesFixpoint), γ_M = inclusion.  GC (T1) is RP=Abs (R1.8.T4) in α/γ notation; the kernel of the
+   collapse map is exactly ≃_M (Ker-Fib T2).  Reuses R1.8/R1.10/R1.12.  The quotient set Q_M / π_M
+   (D2/D3/L1), the Collapse(M) instance (T3/D4/T4/R3/C4), and the persistent α∞ ⊣ γ∞ (D5/T5/R4) are
+   deferred (registry below). *)
+
+Section R6_1.
+Context {Carrier : Type}.
+
+(* R6.1.T1 (GC): Galois connection biconditional — for a fixpoint f, CFix(x)=f iff x ≤_ρ f. *)
+Theorem galoisConnection (projection : Carrier -> Carrier) (x f : Carrier) (hf : IsFixpoint projection f) :
+  ReachesFixpoint projection x f <-> ReachableVia projection x f.
+Proof. split. - intros [_ h]. exact h. - intro h. split; [exact hf | exact h]. Qed.
+
+(* R6.1.C1 (GC1): retraction — a fixpoint abstracts to itself (CFix(f)=f). *)
+Theorem abstraction_retraction (projection : Carrier -> Carrier) (f : Carrier) (hf : IsFixpoint projection f) :
+  ReachesFixpoint projection f f.
+Proof. split; [exact hf | exists 0; reflexivity]. Qed.
+
+(* R6.1.C2 (GC2): round-trip — x is observationally equivalent to its canonical form. *)
+Theorem abstraction_roundtrip (projection : Carrier -> Carrier) (x f : Carrier)
+  (h : ReachesFixpoint projection x f) : ObservableEquivalence projection x f.
+Proof. exists f. split; [exact h | apply abstraction_retraction; exact (proj1 h)]. Qed.
+
+(* R6.1.T2 (Ker-Fib) / R6.1.C3 (GC3): the kernel of the abstraction map is ≃_M — for x,y reaching f,g,
+   x ≃_M y iff f = g. *)
+Theorem kernel_is_observableEquivalence (projection : Carrier -> Carrier) (x y f g : Carrier)
+  (hx : ReachesFixpoint projection x f) (hy : ReachesFixpoint projection y g) :
+  ObservableEquivalence projection x y <-> f = g.
+Proof.
+  split.
+  - intros [h [hxh hyh]].
+    rewrite (reaches_unique projection x f h hx hxh).
+    rewrite (reaches_unique projection y g h hy hyh). reflexivity.
+  - intro e. exists f. split; [exact hx | rewrite e; exact hy].
+Qed.
+
+End R6_1.
+
+Print Assumptions galoisConnection.
+Print Assumptions kernel_is_observableEquivalence.
+
+(* ## R6.1 — deferred-item registry.
+     R6.1.D1 GI / R1 GC-vs-R1.8 — the adjoint pair (= the lemmas above in structure form).
+     R6.1.D2 Quot-Proj / D3 Ab-Quot / L1 π-Sur — quotient set Q_M = ↓_M/≃_M and surjection π_M (need a
+                                 quotient type).
+     R6.1.T3 Abs-Coll / R2 2-Frame / D4 Collapse-Def / T4 Collapse-Instance / R3 Collapse-DegHor / C4
+          Collapse-Hom          — the Collapse(M) instance on Q_M and π_M as an instance homomorphism.
+     R6.1.D5 GI∞ / T5 GC∞ / R4 Graded-Abs — persistent Galois insertion α∞ ⊣ γ∞ (∞_M quotient by ≃∞). *)
+
 End CRPT.

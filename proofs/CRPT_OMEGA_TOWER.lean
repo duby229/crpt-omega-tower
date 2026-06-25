@@ -3597,4 +3597,66 @@ end R5_6_axiom_audit
   R5.6.C1 ClassTable-Meta; R3 Emp-Status; R4 Class-Ref — meta-level classification-table / refinement remarks.
 -/
 
+/- ════════════════════════════ R6 — The CRPT Tower ════════════════════════════ -/
+
+/- ## R6.1 — Abstraction as Epimorphism / Collapse
+
+CRPT's abstraction–concretisation duality, built from ρ_M, is a Galois insertion α_M ⊣ γ_M with
+α_M(x) = CFix(ρ_M)(x) (= `ReachesFixpoint`) and γ_M = inclusion.  The Galois connection (`GC` T1) is
+`RP=Abs` (R1.8.T4) in α/γ notation; the kernel of the collapse map π_M is exactly ≃_M (`Ker-Fib` T2).
+These reuse the R1.8/R1.10/R1.12 machinery (canonical form, ≤_ρ, observable equivalence).  The categorical
+constructions — the quotient set Q_M and surjection π_M (D2/D3/L1), the Collapse(M) instance (T3/D4/T4/R3/
+C4), and the persistent variants α∞ ⊣ γ∞ (D5/T5/R4) — build a new instance on the quotient and are deferred
+(registry below). -/
+
+section R6_1
+variable {Carrier : Type u}
+
+/-- **R6.1.T1 (`GC`)** — the Galois connection α_M ⊣ γ_M as a biconditional: for a fixpoint `f`, `x`
+    abstracts to `f` (CFix(x)=f) iff `x ≤_ρ f` (x reaches f).  `RP=Abs` (R1.8.T4) in α/γ notation. -/
+theorem galoisConnection {projection : Carrier → Carrier} {x f : Carrier} (hf : IsFixpoint projection f) :
+    ReachesFixpoint projection x f ↔ ReachableVia projection x f :=
+  ⟨fun h => h.2, fun h => ⟨hf, h⟩⟩
+
+/-- **R6.1.C1 (`GC1`)**, retraction α_M ∘ γ_M = id — a fixpoint abstracts to itself (CFix(f)=f). -/
+theorem abstraction_retraction {projection : Carrier → Carrier} {f : Carrier} (hf : IsFixpoint projection f) :
+    ReachesFixpoint projection f f :=
+  ⟨hf, 0, rfl⟩
+
+/-- **R6.1.C2 (`GC2`)**, round-trip γ_M ∘ α_M ≃_M id — `x` is observationally equivalent to its canonical
+    form: if `x` reaches `f` then `x ≃_M f`. -/
+theorem abstraction_roundtrip {projection : Carrier → Carrier} {x f : Carrier}
+    (h : ReachesFixpoint projection x f) : ObservableEquivalence projection x f :=
+  ⟨f, h, abstraction_retraction h.1⟩
+
+/-- **R6.1.T2 (`Ker-Fib`) / R6.1.C3 (`GC3`)** — the kernel of the abstraction/collapse map is ≃_M: for
+    `x, y` reaching fixpoints `f, g`, `x ≃_M y ⟺ f = g` (observable equivalence = equality of canonical
+    forms).  The forward direction is GC3 (α preserves ≃_M); the biconditional is the kernel of π_M. -/
+theorem kernel_is_observableEquivalence {projection : Carrier → Carrier} {x y f g : Carrier}
+    (hx : ReachesFixpoint projection x f) (hy : ReachesFixpoint projection y g) :
+    ObservableEquivalence projection x y ↔ f = g := by
+  constructor
+  · rintro ⟨h, hxh, hyh⟩
+    rw [reaches_unique hx hxh, reaches_unique hy hyh]
+  · rintro rfl
+    exact ⟨_, hx, hy⟩
+
+end R6_1
+
+section R6_1_axiom_audit
+#print axioms galoisConnection
+#print axioms kernel_is_observableEquivalence
+end R6_1_axiom_audit
+
+/- ## R6.1 — deferred-item registry
+  R6.1.D1 GI / R1 GC-vs-R1.8           — the adjoint pair α_M ⊣ γ_M (= the lemmas above in structure form).
+  R6.1.D2 Quot-Proj / D3 Ab-Quot / L1 π-Sur — the quotient set Q_M = ↓_M/≃_M and its surjection π_M (need a
+                                        quotient type; surjectivity is then immediate).
+  R6.1.T3 Abs-Coll / R2 2-Frame / D4 Collapse-Def / T4 Collapse-Instance / R3 Collapse-DegHor / C4
+       Collapse-Hom                    — the Collapse(M) instance on Q_M and π_M as an instance homomorphism
+                                        (builds a new ProjectionOperator on the quotient).
+  R6.1.D5 GI∞ / T5 GC∞ / R4 Graded-Abs — the persistent Galois insertion α∞ ⊣ γ∞ (needs the ∞_M quotient
+                                        by ≃∞ = `PersistentEquivalence`).
+-/
+
 end CRPT
