@@ -2988,6 +2988,43 @@ End R5_3_termination.
 Print Assumptions iterate_compose.
 Print Assumptions aoi1_shift_invariant.
 
+(* ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
+   OS_M(x)(C) is the Cesàro limit of visitCount/n; its bisimulation-invariance is exact finite
+   combinatorics (equal traces => equal visit counts).  Decidability of ≈ (instance-level) is a hypothesis. *)
+Section R5_3_spectrum.
+Context {Carrier : Type}.
+
+Fixpoint visitCount (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x C : Carrier) (n : nat) : nat :=
+  match n with
+  | O => 0
+  | S k => visitCount S decBisim x C k + (if decBisim (iterate (po_projection S) k x) C then 1 else 0)
+  end.
+
+(* R5.1.T3 (AOI5-Spec) / R5.3-L2 (OS-BisInv): the orbit spectrum is bisimulation-invariant. *)
+Theorem orbitSpectrum_bisimulation_invariant (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x y : Carrier) (hxy : sameOrbitTrace S x y) (C : Carrier) (n : nat) :
+  visitCount S decBisim x C n = visitCount S decBisim y C n.
+Proof.
+  induction n as [| k ih]; simpl.
+  - reflexivity.
+  - rewrite ih. f_equal.
+    destruct (decBisim (iterate (po_projection S) k x) C) as [htx | hfx];
+      destruct (decBisim (iterate (po_projection S) k y) C) as [hty | hfy].
+    + reflexivity.
+    + exfalso. apply hfy. apply (htrans _ (iterate (po_projection S) k x) _);
+        [ apply hsymm; exact (hxy k) | exact htx ].
+    + exfalso. apply hfx. apply (htrans _ (iterate (po_projection S) k y) _);
+        [ exact (hxy k) | exact hty ].
+    + reflexivity.
+Qed.
+
+End R5_3_spectrum.
+Print Assumptions orbitSpectrum_bisimulation_invariant.
+
 (* ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
    Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
    real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel

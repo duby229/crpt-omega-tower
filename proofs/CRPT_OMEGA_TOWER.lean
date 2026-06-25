@@ -3399,6 +3399,53 @@ section R5_3_termination_audit
 #print axioms aoi1_shift_invariant
 end R5_3_termination_audit
 
+/- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
+
+The asymptotic visit frequency OS_M(x)(C) is the Cesàro limit of the empirical frequency `visitCount/n`.
+Its bisimulation-invariance (`AOI5-Spec`) is exact finite combinatorics — equal orbit traces give equal
+visit counts at every horizon.  Decidability of ≈ (an instance-level fact) is a hypothesis: it is what
+makes the count a function. -/
+
+section R5_3_spectrum
+variable {Carrier : Type u}
+
+/-- Empirical visit count: how many of the first `n` orbit positions are bisimilar to the class
+    representative `C` — the numerator of the empirical frequency `visitCount/n`. -/
+def visitCount (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) : Nat → Nat
+  | 0 => 0
+  | n + 1 => visitCount S decBisim x C n +
+      (match decBisim (iterate S.projection n x) C with | isTrue _ => 1 | isFalse _ => 0)
+
+/-- **R5.1.T3 (`AOI5-Spec`) / R5.3-L2 (`OS-BisInv`)** — the orbit spectrum is bisimulation-invariant:
+    bisimilar orbits have identical empirical visit counts at every horizon `n` (hence identical Cesàro
+    limits).  Exact finite combinatorics, no real analysis. -/
+theorem orbitSpectrum_bisimulation_invariant (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x y : Carrier} (hxy : SameOrbitTrace S x y) (C : Carrier) :
+    ∀ n, visitCount S decBisim x C n = visitCount S decBisim y C n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [visitCount]
+    rw [ih]
+    have hk : S.bisimilar (iterate S.projection k x) (iterate S.projection k y) := hxy k
+    rcases decBisim (iterate S.projection k x) C with hfx | htx <;>
+      rcases decBisim (iterate S.projection k y) C with hfy | hty
+    · rfl
+    · exact absurd (htrans _ _ _ hk hty) hfx
+    · exact absurd (htrans _ _ _ (hsymm _ _ hk) htx) hfy
+    · rfl
+
+end R5_3_spectrum
+
+section R5_3_spectrum_audit
+#print axioms orbitSpectrum_bisimulation_invariant
+end R5_3_spectrum_audit
+
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
 
 Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on

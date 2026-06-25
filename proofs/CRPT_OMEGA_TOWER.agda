@@ -2726,6 +2726,33 @@ module R5-3 {Carrier : Set} where
                                  (add-comm-mid n k m)
                                  (hrefl _)))
 
+-- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
+-- OS_M(x)(C) is the Cesàro limit of visit-count/n; its bisimulation-invariance is exact finite
+-- combinatorics (equal traces → equal visit counts).  Decidability of ≈ (instance-level) is a hypothesis.
+module R5-3-spectrum {Carrier : Set} where
+
+  visit-count : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) → Nat → Nat
+  visit-count S decBisim x C zero = zero
+  visit-count S decBisim x C (suc k) with decBisim (iterate (po-projection S) k x) C
+  ... | inl _ = suc (visit-count S decBisim x C k)
+  ... | inr _ = visit-count S decBisim x C k
+
+  -- R5.1.T3 (AOI5-Spec) / R5.3-L2 (OS-BisInv): the orbit spectrum is bisimulation-invariant.
+  orbit-spectrum-bisimulation-invariant : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x y : Carrier} → R5-1.same-orbit-trace S x y → (C : Carrier) (n : Nat)
+    → visit-count S decBisim x C n ≡ visit-count S decBisim y C n
+  orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans hxy C zero = refl
+  orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans {x} {y} hxy C (suc k)
+    with decBisim (iterate (po-projection S) k x) C | decBisim (iterate (po-projection S) k y) C
+  ... | inl _   | inl _   = cong suc (orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans hxy C k)
+  ... | inl htx | inr hfy = ⊥-elim (hfy (htrans _ _ _ (hsymm _ _ (hxy k)) htx))
+  ... | inr hfx | inl hty = ⊥-elim (hfx (htrans _ _ _ (hxy k) hty))
+  ... | inr _   | inr _   = orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans hxy C k
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
