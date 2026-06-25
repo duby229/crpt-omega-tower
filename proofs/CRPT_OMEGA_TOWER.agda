@@ -2531,3 +2531,67 @@ module R5-1 {Carrier : Set} where
         po-bisimilar S (iterate (po-projection S) m x) (iterate (po-projection S) n x))
   orbit-trace-eventually-single-class S hsymm htrans (N , hN) =
     N , λ m n hm hn → htrans _ _ _ (hN m hm) (hsymm _ _ (hN n hn))
+
+-- ## R5.2 — Orbit-Type Classification of ∞_M.
+-- An unconditional partition of the persistent aspect (PA-NWF + PA-Bisim only — no scope condition, no
+-- PA-WN_top) into three orbit types by qualitative long-run behaviour: Periodic (SC-1), Eventually
+-- Periodic (SC-4 but not SC-1), Aperiodic (not SC-4).  SC-4 ("finitely many bisimulation classes
+-- visited") is rendered list-free as "all visited classes are represented within a bounded orbit
+-- prefix", equivalent to |{[ρ_M^n(x)]_≈}| < ∞.
+
+module R5-2 {Carrier : Set} where
+
+  -- le-totality on Nat (local; ≤-refl is from R0.8).
+  ≤-total : (a b : Nat) → (a ≤ b) ⊎ (b ≤ a)
+  ≤-total zero    b       = inl z≤n
+  ≤-total (suc a) zero    = inr z≤n
+  ≤-total (suc a) (suc b) with ≤-total a b
+  ... | inl a≤b = inl (s≤s a≤b)
+  ... | inr b≤a = inr (s≤s b≤a)
+
+  -- R2.3.D5 (SC-4), list-free: every iterate is bisimilar to one of the first N+1 iterates.
+  satisfies-SC4 : ProjectionOperator Carrier → Carrier → Set
+  satisfies-SC4 S x =
+    Σ Nat (λ N → (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x)))
+
+  -- R5.2.D1 (OTC): the three orbit types.
+  orbit-type-periodic : ProjectionOperator Carrier → Carrier → Set
+  orbit-type-periodic S x = R5-1.satisfies-SC1 S x
+
+  orbit-type-eventually-periodic : ProjectionOperator Carrier → Carrier → Set
+  orbit-type-eventually-periodic S x = satisfies-SC4 S x × ¬ R5-1.satisfies-SC1 S x
+
+  orbit-type-aperiodic : ProjectionOperator Carrier → Carrier → Set
+  orbit-type-aperiodic S x = ¬ satisfies-SC4 S x
+
+  -- SC-1 → SC-4 (a fortiori): eventually class-constant → finitely many classes.
+  satisfiesSC1-imp-satisfiesSC4 : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
+    → {x : Carrier} → R5-1.satisfies-SC1 S x → satisfies-SC4 S x
+  satisfiesSC1-imp-satisfiesSC4 S hrefl {x} (N , hN) = N , go
+    where
+      go : (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x))
+      go n with ≤-total n N
+      ... | inl n≤N = n , (n≤N , hrefl _)
+      ... | inr N≤n = N , (≤-refl N , hN n N≤n)
+
+  -- R5.2.T1 (OT-Part), exhaustiveness.
+  orbitType-partition-exhaustive : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier) (x : Carrier)
+    → orbit-type-periodic S x ⊎ (orbit-type-eventually-periodic S x ⊎ orbit-type-aperiodic S x)
+  orbitType-partition-exhaustive em S x with em (satisfies-SC4 S x)
+  ... | inr hnsc4 = inr (inr hnsc4)
+  ... | inl hsc4 with em (R5-1.satisfies-SC1 S x)
+  ...   | inl hsc1  = inl hsc1
+  ...   | inr hnsc1 = inr (inl (hsc4 , hnsc1))
+
+  -- R5.2.T1 (OT-Part), pairwise disjointness.
+  orbitType-periodic-not-eventuallyPeriodic : (S : ProjectionOperator Carrier) {x : Carrier}
+    → orbit-type-periodic S x → orbit-type-eventually-periodic S x → ⊥
+  orbitType-periodic-not-eventuallyPeriodic S hP (_ , hn) = hn hP
+
+  orbitType-periodic-not-aperiodic : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
+    → {x : Carrier} → orbit-type-periodic S x → orbit-type-aperiodic S x → ⊥
+  orbitType-periodic-not-aperiodic S hrefl hP hAP = hAP (satisfiesSC1-imp-satisfiesSC4 S hrefl hP)
+
+  orbitType-eventuallyPeriodic-not-aperiodic : (S : ProjectionOperator Carrier) {x : Carrier}
+    → orbit-type-eventually-periodic S x → orbit-type-aperiodic S x → ⊥
+  orbitType-eventuallyPeriodic-not-aperiodic S (h4 , _) hAP = hAP h4

@@ -2802,4 +2802,64 @@ End R5_1.
 Print Assumptions orbitTrace_bisimulation_invariant.
 Print Assumptions orbitTrace_eventually_single_class.
 
+(* ## R5.2 — Orbit-Type Classification of ∞_M.
+   An unconditional partition of the persistent aspect (PA-NWF + PA-Bisim only — no scope condition, no
+   PA-WN_top) into three orbit types by qualitative long-run behaviour: Periodic (SC-1), Eventually
+   Periodic (SC-4 but not SC-1), Aperiodic (not SC-4).  SC-4 ("finitely many bisimulation classes
+   visited") is rendered list-free as "all visited classes are represented within a bounded orbit
+   prefix", equivalent to |{[ρ_M^n(x)]_≈}| < ∞. *)
+
+Section R5_2.
+Context {Carrier : Type}.
+
+(* R2.3.D5 (SC-4), list-free: every iterate is bisimilar to one of the first N+1 iterates. *)
+Definition satisfiesSC4 (S : ProjectionOperator) (x : Carrier) : Prop :=
+  exists N, forall n, exists k, k <= N /\ po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) k x).
+
+(* R5.2.D1 (OTC): the three orbit types. *)
+Definition orbitTypePeriodic (S : ProjectionOperator) (x : Carrier) : Prop := satisfiesSC1 S x.
+Definition orbitTypeEventuallyPeriodic (S : ProjectionOperator) (x : Carrier) : Prop :=
+  satisfiesSC4 S x /\ ~ satisfiesSC1 S x.
+Definition orbitTypeAperiodic (S : ProjectionOperator) (x : Carrier) : Prop := ~ satisfiesSC4 S x.
+
+(* SC-1 => SC-4 (a fortiori): eventually class-constant => finitely many classes. *)
+Lemma satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a)
+  (x : Carrier) (h : satisfiesSC1 S x) : satisfiesSC4 S x.
+Proof.
+  destruct h as [N hN]. exists N. intro n.
+  assert (n <= N \/ N <= n) as [hle | hge] by lia.
+  - exists n. split; [ exact hle | apply hrefl ].
+  - exists N. split; [ lia | apply hN; exact hge ].
+Qed.
+
+(* R5.2.T1 (OT-Part), exhaustiveness. *)
+Theorem orbitType_partition_exhaustive (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator) (x : Carrier) :
+  orbitTypePeriodic S x \/ orbitTypeEventuallyPeriodic S x \/ orbitTypeAperiodic S x.
+Proof.
+  destruct (em (satisfiesSC4 S x)) as [hsc4 | hnsc4].
+  - destruct (em (satisfiesSC1 S x)) as [hsc1 | hnsc1].
+    + left. exact hsc1.
+    + right. left. split; [ exact hsc4 | exact hnsc1 ].
+  - right. right. exact hnsc4.
+Qed.
+
+(* R5.2.T1 (OT-Part), pairwise disjointness. *)
+Theorem orbitType_periodic_not_eventuallyPeriodic (S : ProjectionOperator) (x : Carrier) :
+  ~ (orbitTypePeriodic S x /\ orbitTypeEventuallyPeriodic S x).
+Proof. intros [hP [_ hn]]. apply hn. exact hP. Qed.
+
+Theorem orbitType_periodic_not_aperiodic (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a) (x : Carrier) :
+  ~ (orbitTypePeriodic S x /\ orbitTypeAperiodic S x).
+Proof. intros [hP hAP]. apply hAP. apply satisfiesSC1_imp_satisfiesSC4; [ exact hrefl | exact hP ]. Qed.
+
+Theorem orbitType_eventuallyPeriodic_not_aperiodic (S : ProjectionOperator) (x : Carrier) :
+  ~ (orbitTypeEventuallyPeriodic S x /\ orbitTypeAperiodic S x).
+Proof. intros [[h4 _] hAP]. apply hAP. exact h4. Qed.
+
+End R5_2.
+
+Print Assumptions satisfiesSC1_imp_satisfiesSC4.
+Print Assumptions orbitType_partition_exhaustive.
+Print Assumptions orbitType_periodic_not_aperiodic.
+
 End CRPT.

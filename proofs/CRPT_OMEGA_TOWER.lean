@@ -3179,4 +3179,77 @@ section R5_1_axiom_audit
 #print axioms orbitTrace_eventually_single_class
 end R5_1_axiom_audit
 
+/- ## R5.2 — Orbit-Type Classification of ∞_M
+
+An unconditional partition of the persistent aspect (PA-NWF + PA-Bisim only — no scope condition, no
+PA-WN_top) into three orbit types by the qualitative long-run behaviour of the projection orbit:
+Periodic (SC-1, eventually class-constant), Eventually Periodic (SC-4 but not SC-1), Aperiodic (not SC-4).
+SC-4 ("finitely many bisimulation classes visited") is rendered list-free as "all visited classes are
+represented within a bounded orbit prefix", equivalent to `|{[ρ_M^n(x)]_≈}| < ∞`. -/
+
+section R5_2
+variable {Carrier : Type u}
+
+/-- **R2.3.D5 (`SC-4`)**, list-free form: the orbit visits only finitely many bisimulation classes —
+    every iterate is bisimilar to one of the first `N+1` iterates (`|{[ρ_M^n(x)]_≈}| < ∞`). -/
+def SatisfiesSC4 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  ∃ N, ∀ n, ∃ k, k ≤ N ∧ S.bisimilar (iterate S.projection n x) (iterate S.projection k x)
+
+/-- **R5.2.D1 (`OTC`), Type P (Periodic / eventually class-constant)** — `x` has orbit type Periodic iff
+    SC-1 holds (`CNF∞_M` is well-defined here). -/
+def OrbitTypePeriodic (S : ProjectionOperator Carrier) (x : Carrier) : Prop := SatisfiesSC1 S x
+
+/-- **R5.2.D1 (`OTC`), Type EP (Eventually Periodic)** — `x` cycles through finitely many classes without
+    fixating: SC-4 holds but SC-1 fails (`CPD(x) ≥ 2`). -/
+def OrbitTypeEventuallyPeriodic (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  SatisfiesSC4 S x ∧ ¬ SatisfiesSC1 S x
+
+/-- **R5.2.D1 (`OTC`), Type AP (Aperiodic)** — the orbit visits infinitely many distinct classes: SC-4
+    fails.  No finite classification applies; only the orbit-trace invariants (R5.1) survive. -/
+def OrbitTypeAperiodic (S : ProjectionOperator Carrier) (x : Carrier) : Prop := ¬ SatisfiesSC4 S x
+
+/-- SC-1 ⟹ SC-4 ("a fortiori"): an eventually class-constant orbit visits finitely many classes — every
+    iterate is bisimilar either to itself (within the prefix) or to the fixation iterate at `N`. -/
+theorem satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator Carrier)
+    (hrefl : ∀ a, S.bisimilar a a) {x : Carrier} (h : SatisfiesSC1 S x) : SatisfiesSC4 S x := by
+  obtain ⟨N, hN⟩ := h
+  refine ⟨N, fun n => ?_⟩
+  rcases Nat.le_total n N with hle | hge
+  · exact ⟨n, hle, hrefl _⟩
+  · exact ⟨N, Nat.le_refl N, hN n hge⟩
+
+/-- **R5.2.T1 (`OT-Part`), exhaustiveness** — every element has at least one orbit type. -/
+theorem orbitType_partition_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (x : Carrier) :
+    OrbitTypePeriodic S x ∨ OrbitTypeEventuallyPeriodic S x ∨ OrbitTypeAperiodic S x := by
+  rcases em (SatisfiesSC4 S x) with hsc4 | hnsc4
+  · rcases em (SatisfiesSC1 S x) with hsc1 | hnsc1
+    · exact Or.inl hsc1
+    · exact Or.inr (Or.inl ⟨hsc4, hnsc1⟩)
+  · exact Or.inr (Or.inr hnsc4)
+
+/-- **R5.2.T1 (`OT-Part`), disjointness P/EP** — Periodic excludes Eventually Periodic (SC-1 vs ¬SC-1). -/
+theorem orbitType_periodic_not_eventuallyPeriodic (S : ProjectionOperator Carrier) {x : Carrier} :
+    ¬ (OrbitTypePeriodic S x ∧ OrbitTypeEventuallyPeriodic S x) :=
+  fun ⟨hP, hEP⟩ => hEP.2 hP
+
+/-- **R5.2.T1 (`OT-Part`), disjointness P/AP** — Periodic excludes Aperiodic (SC-1 ⟹ SC-4 vs ¬SC-4). -/
+theorem orbitType_periodic_not_aperiodic (S : ProjectionOperator Carrier)
+    (hrefl : ∀ a, S.bisimilar a a) {x : Carrier} :
+    ¬ (OrbitTypePeriodic S x ∧ OrbitTypeAperiodic S x) :=
+  fun ⟨hP, hAP⟩ => hAP (satisfiesSC1_imp_satisfiesSC4 S hrefl hP)
+
+/-- **R5.2.T1 (`OT-Part`), disjointness EP/AP** — Eventually Periodic excludes Aperiodic (SC-4 vs ¬SC-4). -/
+theorem orbitType_eventuallyPeriodic_not_aperiodic (S : ProjectionOperator Carrier) {x : Carrier} :
+    ¬ (OrbitTypeEventuallyPeriodic S x ∧ OrbitTypeAperiodic S x) :=
+  fun ⟨hEP, hAP⟩ => hAP hEP.1
+
+end R5_2
+
+section R5_2_axiom_audit
+#print axioms satisfiesSC1_imp_satisfiesSC4
+#print axioms orbitType_partition_exhaustive
+#print axioms orbitType_periodic_not_aperiodic
+end R5_2_axiom_audit
+
 end CRPT
