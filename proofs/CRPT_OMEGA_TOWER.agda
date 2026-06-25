@@ -2469,3 +2469,15 @@ hom-preserves-fixpoint-upto : {A B : Set} (pi1 : A → A) (sig1 : A → A → Se
   → IsProjectionMorphism pi1 sig1 pi2 sig2 f → IsFixpoint pi1 x → ReflexiveObservableEquivalence pi2 (f x) (pi2 (f x))
 hom-preserves-fixpoint-upto pi1 sig1 pi2 sig2 f x hf hx =
   subst (λ t → ReflexiveObservableEquivalence pi2 (f t) (pi2 (f x))) hx (mpi hf x)
+
+-- ## R4 — deferred-item registry (audit trail).
+-- Every R4 item is formalized above or deferred-by-nature (R1.1 restatement / set-lattice bookkeeping /
+-- R2.3 bisimulation-CNF∞ / R5 aspect invariants / R6.11 preservation / model-theory metatheory); none stubbed.
+--   R4.1.D1 CRPT-Inst            — = R1.1 Substrate / R1.8 ProjectionOperator.
+--   R4.1.D2/D4/D5/D6; T4         — ∩/quot/∪/Spec, Dist-Laws: set/lattice bookkeeping.
+--   R4.1.T5 CNF∞-BQF            — bisimulation-quotient fixpoint of CNF∞ → R2.3.
+--   R4.2.R1 Φ_LA; T2-T4/T5/T6/D4/D3/D5/T7/T8 — foundational correspondences / faithful embedding /
+--                                 aspect-restricted isos (need d_M/CNF/CPer/AOI) → R5; model-theoretic Φ_LA.
+--   R4.3 (all)                  — T_CRPT / Model-Correspondence: model-theory metatheory (needs sat) → deferred.
+--   R4.4.T4 Sub-Ord            — ⊑ descends to isomorphism classes (instance quotient).
+--   R4.5.T3 Hom-Pres (i)/(iii)/(iv) + on-the-nose preservation — up-to-≃ profile → R6.11.

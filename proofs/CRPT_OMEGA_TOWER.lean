@@ -3094,4 +3094,22 @@ section R4_5_axiom_audit
 #print axioms hom_preserves_fixpoint_upto
 end R4_5_axiom_audit
 
+/- ## R4 — deferred-item registry (audit trail)
+
+Every R4 Def/Thm/Lem/Cor/Rem is formalized above or listed here as deferred-by-nature (R1.1 restatement,
+set/lattice bookkeeping, R2.3 bisimulation/CNF∞, R5 aspect invariants, R6.11 preservation, or model-theory
+metatheory).  None is stubbed.
+
+  R4.1.D1 CRPT-Inst             — instance bundling = R1.1 Substrate / R1.8 ProjectionOperator.
+  R4.1.D2/D4/D5/D6 ∩/quot/∪/Spec; T4 Dist-Laws — set/lattice bookkeeping on instances.
+  R4.1.T5 CNF∞-BQF             — bisimulation-quotient fixpoint of CNF∞ → R2.3.
+  R4.2.R1 Φ_LA; T2-T4 Φ_ZC/Φ_CH/Φ_ZH; T5 Iso-Hor; T6 Coll-Fix; D4 Inst-Emb; D3/D5 A-Iso/A-Iso∞;
+                                T7/T8 Iso-Sat/Iso-Dual — foundational correspondences / faithful embedding
+                                / aspect-restricted isos (need d_M/CNF/CPer/AOI) → R5; model-theoretic Φ_LA.
+  R4.3 (all)                    — T_CRPT / Model-Correspondence: model-theory metatheory (needs ⊧) → deferred
+                                (see the R4.3 note; Mod-Corr holds by construction of the predicate encoding).
+  R4.4.T4 Sub-Ord              — ⊑ descends to isomorphism classes (instance quotient).
+  R4.5.T3 Hom-Pres (i)/(iii)/(iv) + on-the-nose fixpoint/CNF preservation — up-to-≃ preservation → R6.11.
+-/
+
 end CRPT
