@@ -29,15 +29,15 @@ the coinductive sequence of bisimulation classes visited by the orbit.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R5.1.T1 | `AOI1-BisInv` | | **Novel** | ∅ |
-**Synopsis:** AOI-1 Bisimulation Invariance: the orbit trace OT(x) is invariant under bisimilarity. If x ≈ y then OT(x) = OT(y). This is proved using PA-Bisim: bisimilar elements have bisimilar projection orbits, so their bisimulation-class sequences are identical. OT is therefore a genuine observational invariant.
+**Synopsis:** AOI-1 Bisimulation Invariance: the orbit trace OT(x) is invariant under bisimilarity. If x ≈ y then OT(x) = OT(y). This is proved using the projection operator's bisimulation-equivariance (C2, R1.8.D1): bisimilar elements project to bisimilar elements, so their projection orbits stay bisimilar at every step and their bisimulation-class sequences are identical. OT is therefore a genuine observational invariant.
 
-**Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence).
+**Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`ρ_M` C2 bisimulation-equivariance (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m).
 
-*Novelty Note.* **Basis (credited):** [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence). **New:** AOI-1 Bisimulation Invariance: the orbit trace OT(x) is invariant under bisimilarity. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`ρ_M` C2 bisimulation-equivariance (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m). **New:** AOI-1 Bisimulation Invariance: the orbit trace OT(x) is invariant under bisimilarity. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 x ≈ y ⟹ OT(x) = OT(y).
 
-*Proof.* By PA-Bisim, x ≈ y ⟹ ρ_M(x) ≈ ρ_M(y). By induction, ρ_M^n(x) ≈ ρ_M^n(y)
+*Proof.* By C2 (bisimulation-equivariance, R1.8.D1), x ≈ y ⟹ ρ_M(x) ≈ ρ_M(y). By induction, ρ_M^n(x) ≈ ρ_M^n(y)
 for all n. Hence [ρ_M^n(x)]_≈ = [ρ_M^n(y)]_≈ for all n, so OT(x) = OT(y). ∎
 
 ### AOI-3: Extension of CNF∞

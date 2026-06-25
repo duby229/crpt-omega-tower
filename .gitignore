@@ -24,3 +24,4 @@ CLAUDE.local.md
 .*.aux
 *.agdai
 _build/
+proofs/.lia.cache

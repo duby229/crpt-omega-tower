@@ -2481,3 +2481,53 @@ hom-preserves-fixpoint-upto pi1 sig1 pi2 sig2 f x hf hx =
 --   R4.3 (all)                  — T_CRPT / Model-Correspondence: model-theory metatheory (needs sat) → deferred.
 --   R4.4.T4 Sub-Ord            — ⊑ descends to isomorphism classes (instance quotient).
 --   R4.5.T3 Hom-Pres (i)/(iii)/(iv) + on-the-nose preservation — up-to-≃ profile → R6.11.
+
+-- ════════════════════════════ R5 — Persistent Orbit Invariants ════════════════════════════
+
+-- ## R5.1 — Asymptotic Orbit Invariants (AOI).
+-- The orbit trace OT(x) is the sequence of bisimulation classes visited by the projection orbit; the
+-- bisimulation-invariance theorem AOI1-BisInv is the analysis-layer floor of the persistent aspect.  The
+-- orbit spectrum OS_M (asymptotic class frequencies / probability measure), orbit complexity OC (Borel
+-- rank of {OT(x)} in Q_M^ω), and the AOI master theorem need real-analysis / descriptive-set-theory
+-- infrastructure and a decidable bisimulation quotient; they are in the R5 deferred-item registry.
+
+module R5-1 {Carrier : Set} where
+
+  -- R5.1.D1 (OT): orbit trace as the orbit sequence n ↦ ρ_M^n(x); up to bisimilarity, the sequence of
+  -- bisimulation classes.  Trace equality OT(x)=OT(y) = pointwise bisimilarity (same-orbit-trace).
+  orbit-trace : ProjectionOperator Carrier → Carrier → Nat → Carrier
+  orbit-trace S x n = iterate (po-projection S) n x
+
+  same-orbit-trace : ProjectionOperator Carrier → Carrier → Carrier → Set
+  same-orbit-trace S x y = (n : Nat) → po-bisimilar S (orbit-trace S x n) (orbit-trace S y n)
+
+  -- Bisimulation-equivariance (C2, R1.8.D1) lifts along iteration.
+  bisimilar-iterate : (S : ProjectionOperator Carrier) {x y : Carrier}
+    → po-bisimilar S x y
+    → (n : Nat) → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) n y)
+  bisimilar-iterate S h zero    = h
+  bisimilar-iterate S h (suc k) = po-equivariance S _ _ (bisimilar-iterate S h k)
+
+  -- R5.1.T1 (AOI1-BisInv): the orbit trace is invariant under bisimilarity, x ≈ y → OT(x)=OT(y).
+  -- Proof = C2 (bisimulation-equivariance, R1.8.D1) iterated along the orbit.
+  orbit-trace-bisimulation-invariant : (S : ProjectionOperator Carrier) {x y : Carrier}
+    → po-bisimilar S x y → same-orbit-trace S x y
+  orbit-trace-bisimulation-invariant S h n = bisimilar-iterate S h n
+
+  -- R2.3.D2 (SC-1) ω-limit bisimulation fixation, on the trace: from some N on, every iterate is
+  -- bisimilar to the iterate at N — the orbit trace is eventually class-constant.
+  satisfies-SC1 : ProjectionOperator Carrier → Carrier → Set
+  satisfies-SC1 S x =
+    Σ Nat (λ N → (n : Nat) → N ≤ n → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) N x))
+
+  -- R5.1.T2 (AOI3-Ext): under SC-1 the orbit trace is eventually constant in a single, well-defined
+  -- bisimulation class (the stable class, named CNF∞_M(x) in R2.3 — identification deferred there): any two
+  -- iterates beyond the fixation index are bisimilar.  Uses symmetry/transitivity of ≈ (R1.1.L2).
+  orbit-trace-eventually-single-class : (S : ProjectionOperator Carrier) {x : Carrier}
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → satisfies-SC1 S x
+    → Σ Nat (λ N → (m n : Nat) → N ≤ m → N ≤ n →
+        po-bisimilar S (iterate (po-projection S) m x) (iterate (po-projection S) n x))
+  orbit-trace-eventually-single-class S hsymm htrans (N , hN) =
+    N , λ m n hm hn → htrans _ _ _ (hN m hm) (hsymm _ _ (hN n hn))

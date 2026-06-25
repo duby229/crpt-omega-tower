@@ -591,7 +591,7 @@ aspect-local axioms live in R1.2; the topology interface in R1.7.*
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Axiom** | R1.3.Ax1 | `PA-Bisim` | | **Reframed** | ≈ |
-**Synopsis:** PA-Bisim requires that the projection operator respects bisimilarity: bisimilar elements project to bisimilar elements, and their projection orbits remain bisimilar throughout. This binds bisimulation theory to the canonical form computation: bisimilar elements must produce the same canonical form.
+**Synopsis:** PA-Bisim requires that bisimilarity refines observable equivalence: bisimilar elements are ρ-equivalent (≈ ⟹ ≃_M), so they share the same canonical form. It is the axiom-level companion of the projection operator's bisimulation-equivariance (C2, R1.8.D1 — bisimilar elements project to bisimilar elements, so their projection orbits remain bisimilar throughout); equivariance keeps the orbits bisimilar, and PA-Bisim binds the resulting coinductive equivalence to the canonical-form computation.
 
 **Source:** Park [1981] LNCS 104; Milner [1989] *Communication and Concurrency* — bisimulation congruence, reframed so bisimilarity implies canonical-form equivalence.
 
