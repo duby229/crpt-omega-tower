@@ -2963,4 +2963,103 @@ holds by construction of the encoding (the profile predicates ARE the T_CRPT axi
 satisfaction gap), and the `Hom-Corr` structural part is `IsProjectionMorphism`, its canonical-form
 preservation clause being `Obs-Nat` (R3.1.T2 → R6.11). -/
 
+/-! ## R4.4 — Instance Order
+
+Three orders on CRPT instances.  The **refinement order** `⊑` (R4.4.D1; engine `refines`) — universe
+inclusion + reduction-restriction + ≃-implication — is a **partial order** (R4.4.T1 `⊑-PO`:
+`refinement_refl`/`_trans`/`_antisymm_universe`).  The **expressiveness order** `⪯` (R4.4.D2; engine
+`expressiveness`) — existence of an injective instance homomorphism — is a **preorder** (R4.4.T2 `⪯-Pre`:
+`expressiveness_refl`/`_trans`, reusing the R0.9 morphism `id`/composition), not antisymmetric.  The
+**PA-* profile space** is a bounded (Boolean) lattice (R4.4.T3 `Ax-Lat`): `AxiomProfile` = predicates over
+the nine projection axioms, with `profileMeet`/`profileJoin` the glb/lub and `profileBot`/`profileTop` the
+bounds.  `Sub-Ord` (R4.4.T4 — `⊑` descends to isomorphism classes) needs the instance quotient and is
+deferred. -/
+section R4_4
+variable {Carrier Carrier₁ Carrier₂ Carrier₃ : Type u}
+
+/-- **R4.4.D1 (`⊑`)** — the refinement order on instances (over a common ambient carrier, universes as
+    predicates): universe inclusion, reduction-restriction, and ≃-implication on the smaller universe. -/
+def Refinement (U₁ : Carrier → Prop) (r₁ e₁ : Carrier → Carrier → Prop)
+    (U₂ : Carrier → Prop) (r₂ e₂ : Carrier → Carrier → Prop) : Prop :=
+  (∀ x, U₁ x → U₂ x)
+  ∧ (∀ x y, U₁ x → U₁ y → r₂ x y → r₁ x y)
+  ∧ (∀ x y, U₁ x → U₁ y → e₁ x y → e₂ x y)
+
+/-- **R4.4.T1 (`⊑-PO`)**, reflexivity. -/
+theorem refinement_refl (U : Carrier → Prop) (r e : Carrier → Carrier → Prop) : Refinement U r e U r e :=
+  ⟨fun _ h => h, fun _ _ _ _ h => h, fun _ _ _ _ h => h⟩
+/-- **R4.4.T1 (`⊑-PO`)**, transitivity. -/
+theorem refinement_trans {U₁ U₂ U₃ : Carrier → Prop} {r₁ e₁ r₂ e₂ r₃ e₃ : Carrier → Carrier → Prop}
+    (h₁ : Refinement U₁ r₁ e₁ U₂ r₂ e₂) (h₂ : Refinement U₂ r₂ e₂ U₃ r₃ e₃) :
+    Refinement U₁ r₁ e₁ U₃ r₃ e₃ :=
+  ⟨fun x hx => h₂.1 x (h₁.1 x hx),
+   fun x y hx hy hr => h₁.2.1 x y hx hy (h₂.2.1 x y (h₁.1 x hx) (h₁.1 y hy) hr),
+   fun x y hx hy he => h₂.2.2 x y (h₁.1 x hx) (h₁.1 y hy) (h₁.2.2 x y hx hy he)⟩
+/-- **R4.4.T1 (`⊑-PO`)**, antisymmetry (universe component): mutually refining instances share a universe. -/
+theorem refinement_antisymm_universe {U₁ U₂ : Carrier → Prop} {r₁ e₁ r₂ e₂ : Carrier → Carrier → Prop}
+    (h₁ : Refinement U₁ r₁ e₁ U₂ r₂ e₂) (h₂ : Refinement U₂ r₂ e₂ U₁ r₁ e₁) : ∀ x, U₁ x ↔ U₂ x :=
+  fun x => ⟨h₁.1 x, h₂.1 x⟩
+
+/-- **R4.4.D2 (`⪯`)** — `f` is injective. -/
+def IsInjective (f : Carrier₁ → Carrier₂) : Prop := ∀ x y, f x = f y → x = y
+
+/-- **R4.4.D2 (`⪯`)** — the expressiveness order: an injective instance homomorphism `M₁ ↪ M₂`. -/
+def Expressiveness (projection₁ : Carrier₁ → Carrier₁) (structural₁ : Carrier₁ → Carrier₁ → Prop)
+    (projection₂ : Carrier₂ → Carrier₂) (structural₂ : Carrier₂ → Carrier₂ → Prop) : Prop :=
+  ∃ f, IsProjectionMorphism projection₁ structural₁ projection₂ structural₂ f ∧ IsInjective f
+
+/-- **R4.4.T2 (`⪯-Pre`)**, reflexivity — `id` is an injective homomorphism. -/
+theorem expressiveness_refl (projection : Carrier₁ → Carrier₁) (structural : Carrier₁ → Carrier₁ → Prop) :
+    Expressiveness projection structural projection structural :=
+  ⟨id, projectionMorphism_id projection structural, fun _ _ h => h⟩
+/-- **R4.4.T2 (`⪯-Pre`)**, transitivity — composition of injective homomorphisms. -/
+theorem expressiveness_trans {projection₁ : Carrier₁ → Carrier₁} {structural₁ : Carrier₁ → Carrier₁ → Prop}
+    {projection₂ : Carrier₂ → Carrier₂} {structural₂ : Carrier₂ → Carrier₂ → Prop}
+    {projection₃ : Carrier₃ → Carrier₃} {structural₃ : Carrier₃ → Carrier₃ → Prop}
+    (h₁ : Expressiveness projection₁ structural₁ projection₂ structural₂)
+    (h₂ : Expressiveness projection₂ structural₂ projection₃ structural₃) :
+    Expressiveness projection₁ structural₁ projection₃ structural₃ := by
+  obtain ⟨f, hf, hfi⟩ := h₁
+  obtain ⟨g, hg, hgi⟩ := h₂
+  exact ⟨g ∘ f, projectionMorphism_composition hf hg, fun x y h => hfi x y (hgi (f x) (f y) h)⟩
+
+/-- **R4.4.T3 (`Ax-Lat`)** — the nine projection axioms `𝔄`. -/
+inductive AxiomTag where
+  | weakNormalization | confluence | fixpointsAreNormalForms | nonWellFounded
+  | coInduction | productivity | weakNormalizationTop | bisimulationCongruence | horizonStabilization
+
+/-- **R4.4.T3 (`Ax-Lat`)** — a PA-* axiom profile is a subset of `𝔄` (a predicate over the tags); the
+    profile space is the powerset lattice `(𝒫(𝔄), ⊆)`. -/
+def AxiomProfile := AxiomTag → Prop
+def profileSubset (S T : AxiomProfile) : Prop := ∀ a, S a → T a
+def profileMeet (S T : AxiomProfile) : AxiomProfile := fun a => S a ∧ T a
+def profileJoin (S T : AxiomProfile) : AxiomProfile := fun a => S a ∨ T a
+def profileBot : AxiomProfile := fun _ => False
+def profileTop : AxiomProfile := fun _ => True
+
+/-- **R4.4.T3 (`Ax-Lat`)** — `profileMeet` is the greatest lower bound; `profileJoin` the least upper
+    bound; `profileBot`/`profileTop` the bounds.  So `(𝒫(𝔄), ⊆)` is a bounded lattice. -/
+theorem profileMeet_le_left {S T : AxiomProfile} : profileSubset (profileMeet S T) S := fun _ h => h.1
+theorem profileMeet_le_right {S T : AxiomProfile} : profileSubset (profileMeet S T) T := fun _ h => h.2
+theorem profileMeet_glb {R S T : AxiomProfile} (hS : profileSubset R S) (hT : profileSubset R T) :
+    profileSubset R (profileMeet S T) := fun a ha => ⟨hS a ha, hT a ha⟩
+theorem profileJoin_le_left {S T : AxiomProfile} : profileSubset S (profileJoin S T) := fun _ h => Or.inl h
+theorem profileJoin_le_right {S T : AxiomProfile} : profileSubset T (profileJoin S T) := fun _ h => Or.inr h
+theorem profileJoin_lub {R S T : AxiomProfile} (hS : profileSubset S R) (hT : profileSubset T R) :
+    profileSubset (profileJoin S T) R := fun a ha => ha.elim (hS a) (hT a)
+theorem profileBot_least {S : AxiomProfile} : profileSubset profileBot S := fun _ h => h.elim
+theorem profileTop_greatest {S : AxiomProfile} : profileSubset S profileTop := fun _ _ => trivial
+
+end R4_4
+
+section R4_4_axiom_audit
+#print axioms refinement_trans
+#print axioms refinement_antisymm_universe
+#print axioms expressiveness_refl
+#print axioms expressiveness_trans
+#print axioms profileMeet_glb
+#print axioms profileJoin_lub
+#print axioms profileBot_least
+end R4_4_axiom_audit
+
 end CRPT

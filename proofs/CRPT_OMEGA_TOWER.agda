@@ -2383,3 +2383,76 @@ instanceIso-symm projection1 structural1 projection2 structural2 f g h = record
 -- CRPT/L-homs are IsProjectionMorphism (R0.9/R4.2) — so Mod-Corr holds by construction (the profile
 -- predicates ARE the T_CRPT axioms), and Hom-Corr's structural part is IsProjectionMorphism (CNF clause =
 -- Obs-Nat R3.1.T2 → R6.11).
+
+-- ════════ R4.4 — Instance Order ════════
+-- Refinement ⊑ (R4.4.D1): partial order (R4.4.T1 ⊑-PO: refinement-refl/-trans/-antisymm-universe).
+-- Expressiveness ⪯ (R4.4.D2): injective homomorphism — preorder (R4.4.T2 ⪯-Pre: expressiveness-refl/-trans).
+-- PA-* profile space = bounded lattice (R4.4.T3 Ax-Lat: profileMeet/Join glb/lub, profileBot/Top bounds).
+-- Sub-Ord (R4.4.T4, ⊑ descends to iso classes) needs the instance quotient — deferred.
+
+-- R4.4.D1 (⊑): refinement order.
+Refinement : {Carrier : Set} (U1 : Carrier → Set) (r1 e1 : Carrier → Carrier → Set) (U2 : Carrier → Set) (r2 e2 : Carrier → Carrier → Set) → Set
+Refinement {Carrier} U1 r1 e1 U2 r2 e2 =
+  ((x : Carrier) → U1 x → U2 x)
+  × (((x y : Carrier) → U1 x → U1 y → r2 x y → r1 x y)
+     × ((x y : Carrier) → U1 x → U1 y → e1 x y → e2 x y))
+
+refinement-refl : {Carrier : Set} (U : Carrier → Set) (r e : Carrier → Carrier → Set) → Refinement U r e U r e
+refinement-refl U r e = ((λ x h → h) , ((λ x y hx hy h → h) , (λ x y hx hy h → h)))
+refinement-trans : {Carrier : Set} (U1 U2 U3 : Carrier → Set) (r1 e1 r2 e2 r3 e3 : Carrier → Carrier → Set)
+  → Refinement U1 r1 e1 U2 r2 e2 → Refinement U2 r2 e2 U3 r3 e3 → Refinement U1 r1 e1 U3 r3 e3
+refinement-trans U1 U2 U3 r1 e1 r2 e2 r3 e3 (hu1 , (hr1 , he1)) (hu2 , (hr2 , he2)) =
+  ( (λ x hx → hu2 x (hu1 x hx))
+  , ( (λ x y hx hy hr → hr1 x y hx hy (hr2 x y (hu1 x hx) (hu1 y hy) hr))
+    , (λ x y hx hy he → he2 x y (hu1 x hx) (hu1 y hy) (he1 x y hx hy he)) ) )
+refinement-antisymm-universe : {Carrier : Set} (U1 U2 : Carrier → Set) (r1 e1 r2 e2 : Carrier → Carrier → Set)
+  → Refinement U1 r1 e1 U2 r2 e2 → Refinement U2 r2 e2 U1 r1 e1 → (x : Carrier) → U1 x ↔ U2 x
+refinement-antisymm-universe U1 U2 r1 e1 r2 e2 (hu1 , _) (hu2 , _) x = (hu1 x , hu2 x)
+
+-- R4.4.D2 (⪯): expressiveness via injective homomorphism.
+IsInjective : {A B : Set} → (A → B) → Set
+IsInjective {A} f = (x y : A) → f x ≡ f y → x ≡ y
+Expressiveness : {A B : Set} (projection1 : A → A) (structural1 : A → A → Set) (projection2 : B → B) (structural2 : B → B → Set) → Set
+Expressiveness {A} {B} projection1 structural1 projection2 structural2 = Σ (A → B) (λ f → IsProjectionMorphism projection1 structural1 projection2 structural2 f × IsInjective f)
+
+expressiveness-refl : {A : Set} (projection : A → A) (structural : A → A → Set) → Expressiveness projection structural projection structural
+expressiveness-refl projection structural = ((λ x → x) , (projectionMorphism-id projection structural , (λ x y h → h)))
+expressiveness-trans : {A B C : Set} (p1 : A → A) (s1 : A → A → Set) (p2 : B → B) (s2 : B → B → Set) (p3 : C → C) (s3 : C → C → Set)
+  → Expressiveness p1 s1 p2 s2 → Expressiveness p2 s2 p3 s3 → Expressiveness p1 s1 p3 s3
+expressiveness-trans p1 s1 p2 s2 p3 s3 (f , (hf , hfi)) (g , (hg , hgi)) =
+  ( projectionCompose g f
+  , ( projectionMorphism-composition p1 s1 p2 s2 p3 s3 f g hf hg
+    , (λ x y h → hfi x y (hgi (f x) (f y) h)) ) )
+
+-- R4.4.T3 (Ax-Lat): PA-* profile space is a bounded lattice.
+data AxiomTag : Set where
+  weakNormalization confluence fixpointsAreNormalForms nonWellFounded coInduction productivity weakNormalizationTop bisimulationCongruence horizonStabilization : AxiomTag
+AxiomProfile : Set₁
+AxiomProfile = AxiomTag → Set
+profileSubset : AxiomProfile → AxiomProfile → Set
+profileSubset S T = (a : AxiomTag) → S a → T a
+profileMeet : AxiomProfile → AxiomProfile → AxiomProfile
+profileMeet S T = λ a → S a × T a
+profileJoin : AxiomProfile → AxiomProfile → AxiomProfile
+profileJoin S T = λ a → S a ⊎ T a
+profileBot : AxiomProfile
+profileBot = λ _ → ⊥
+profileTop : AxiomProfile
+profileTop = λ _ → (⊥ → ⊥)
+profileMeet-le-left : (S T : AxiomProfile) → profileSubset (profileMeet S T) S
+profileMeet-le-left S T a h = fst h
+profileMeet-le-right : (S T : AxiomProfile) → profileSubset (profileMeet S T) T
+profileMeet-le-right S T a h = snd h
+profileMeet-glb : (Q S T : AxiomProfile) → profileSubset Q S → profileSubset Q T → profileSubset Q (profileMeet S T)
+profileMeet-glb Q S T hS hT a ha = (hS a ha , hT a ha)
+profileJoin-le-left : (S T : AxiomProfile) → profileSubset S (profileJoin S T)
+profileJoin-le-left S T a h = inl h
+profileJoin-le-right : (S T : AxiomProfile) → profileSubset T (profileJoin S T)
+profileJoin-le-right S T a h = inr h
+profileJoin-lub : (Q S T : AxiomProfile) → profileSubset S Q → profileSubset T Q → profileSubset (profileJoin S T) Q
+profileJoin-lub Q S T hS hT a (inl h) = hS a h
+profileJoin-lub Q S T hS hT a (inr h) = hT a h
+profileBot-least : (S : AxiomProfile) → profileSubset profileBot S
+profileBot-least S a h = ⊥-elim h
+profileTop-greatest : (S : AxiomProfile) → profileSubset S profileTop
+profileTop-greatest S a h = λ z → z

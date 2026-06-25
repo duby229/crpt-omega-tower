@@ -2634,4 +2634,82 @@ Print Assumptions instanceIso_symm.
    predicates ARE the T_CRPT axioms), and Hom-Corr's structural part is IsProjectionMorphism (its CNF
    clause = Obs-Nat R3.1.T2 -> R6.11). *)
 
+(* ## R4.4 — Instance Order.
+   Refinement ⊑ (R4.4.D1): partial order (R4.4.T1 ⊑-PO: refinement_refl/_trans/_antisymm_universe).
+   Expressiveness ⪯ (R4.4.D2): injective homomorphism — preorder (R4.4.T2 ⪯-Pre: expressiveness_refl/_trans),
+   not antisymmetric.  PA-* profile space = bounded lattice (R4.4.T3 Ax-Lat): AxiomProfile = predicates over
+   the nine axioms, profileMeet/profileJoin glb/lub, profileBot/profileTop bounds.  Sub-Ord (R4.4.T4,
+   ⊑ descends to iso classes) needs the instance quotient — deferred. *)
+
+(* R4.4.D1 (⊑): refinement order. *)
+Definition Refinement {Carrier : Type} (U1 : Carrier -> Prop) (r1 e1 : Carrier -> Carrier -> Prop)
+    (U2 : Carrier -> Prop) (r2 e2 : Carrier -> Carrier -> Prop) : Prop :=
+  (forall x, U1 x -> U2 x)
+  /\ (forall x y, U1 x -> U1 y -> r2 x y -> r1 x y)
+  /\ (forall x y, U1 x -> U1 y -> e1 x y -> e2 x y).
+
+Lemma refinement_refl : forall {Carrier : Type} (U : Carrier -> Prop) (r e : Carrier -> Carrier -> Prop), Refinement U r e U r e.
+Proof. intros Carrier U r e. split; [intros x h; exact h | split; intros x y hx hy h; exact h]. Qed.
+Lemma refinement_trans : forall {Carrier : Type} (U1 U2 U3 : Carrier -> Prop) (r1 e1 r2 e2 r3 e3 : Carrier -> Carrier -> Prop),
+  Refinement U1 r1 e1 U2 r2 e2 -> Refinement U2 r2 e2 U3 r3 e3 -> Refinement U1 r1 e1 U3 r3 e3.
+Proof.
+  intros Carrier U1 U2 U3 r1 e1 r2 e2 r3 e3 [hu1 [hr1 he1]] [hu2 [hr2 he2]]. split; [| split].
+  - intros x hx. exact (hu2 x (hu1 x hx)).
+  - intros x y hx hy hr. exact (hr1 x y hx hy (hr2 x y (hu1 x hx) (hu1 y hy) hr)).
+  - intros x y hx hy he. exact (he2 x y (hu1 x hx) (hu1 y hy) (he1 x y hx hy he)).
+Qed.
+Lemma refinement_antisymm_universe : forall {Carrier : Type} (U1 U2 : Carrier -> Prop) (r1 e1 r2 e2 : Carrier -> Carrier -> Prop),
+  Refinement U1 r1 e1 U2 r2 e2 -> Refinement U2 r2 e2 U1 r1 e1 -> forall x, U1 x <-> U2 x.
+Proof. intros Carrier U1 U2 r1 e1 r2 e2 [hu1 _] [hu2 _] x. split; [exact (hu1 x) | exact (hu2 x)]. Qed.
+
+(* R4.4.D2 (⪯): expressiveness via injective homomorphism. *)
+Definition IsInjective {A B : Type} (f : A -> B) : Prop := forall x y, f x = f y -> x = y.
+Definition Expressiveness {A B : Type} (projection1 : A -> A) (structural1 : A -> A -> Prop) (projection2 : B -> B) (structural2 : B -> B -> Prop) : Prop :=
+  exists f, IsProjectionMorphism projection1 structural1 projection2 structural2 f /\ IsInjective f.
+Lemma expressiveness_refl : forall {A : Type} (projection : A -> A) (structural : A -> A -> Prop), Expressiveness projection structural projection structural.
+Proof. intros A projection structural. exists (fun x => x). split; [exact (projectionMorphism_id projection structural) | intros x y h; exact h]. Qed.
+Lemma expressiveness_trans : forall {A B C : Type} (p1 : A -> A) (s1 : A -> A -> Prop) (p2 : B -> B) (s2 : B -> B -> Prop) (p3 : C -> C) (s3 : C -> C -> Prop),
+  Expressiveness p1 s1 p2 s2 -> Expressiveness p2 s2 p3 s3 -> Expressiveness p1 s1 p3 s3.
+Proof.
+  intros A B C p1 s1 p2 s2 p3 s3 [f [hf hfi]] [g [hg hgi]].
+  exists (projectionCompose g f). split.
+  - exact (projectionMorphism_composition p1 s1 p2 s2 p3 s3 f g hf hg).
+  - intros x y h. apply hfi. apply hgi. exact h.
+Qed.
+
+(* R4.4.T3 (Ax-Lat): PA-* profile space is a bounded lattice. *)
+Inductive AxiomTag : Type :=
+  | weakNormalization | confluence | fixpointsAreNormalForms | nonWellFounded
+  | coInduction | productivity | weakNormalizationTop | bisimulationCongruence | horizonStabilization.
+Definition AxiomProfile := AxiomTag -> Prop.
+Definition profileSubset (S T : AxiomProfile) : Prop := forall a, S a -> T a.
+Definition profileMeet (S T : AxiomProfile) : AxiomProfile := fun a => S a /\ T a.
+Definition profileJoin (S T : AxiomProfile) : AxiomProfile := fun a => S a \/ T a.
+Definition profileBot : AxiomProfile := fun _ => False.
+Definition profileTop : AxiomProfile := fun _ => True.
+Lemma profileMeet_le_left : forall (S T : AxiomProfile), profileSubset (profileMeet S T) S.
+Proof. intros S T a h. exact (proj1 h). Qed.
+Lemma profileMeet_le_right : forall (S T : AxiomProfile), profileSubset (profileMeet S T) T.
+Proof. intros S T a h. exact (proj2 h). Qed.
+Lemma profileMeet_glb : forall (Q S T : AxiomProfile), profileSubset Q S -> profileSubset Q T -> profileSubset Q (profileMeet S T).
+Proof. intros Q S T hS hT a ha. split; [exact (hS a ha) | exact (hT a ha)]. Qed.
+Lemma profileJoin_le_left : forall (S T : AxiomProfile), profileSubset S (profileJoin S T).
+Proof. intros S T a h. left. exact h. Qed.
+Lemma profileJoin_le_right : forall (S T : AxiomProfile), profileSubset T (profileJoin S T).
+Proof. intros S T a h. right. exact h. Qed.
+Lemma profileJoin_lub : forall (Q S T : AxiomProfile), profileSubset S Q -> profileSubset T Q -> profileSubset (profileJoin S T) Q.
+Proof. intros Q S T hS hT a [h|h]; [exact (hS a h) | exact (hT a h)]. Qed.
+Lemma profileBot_least : forall (S : AxiomProfile), profileSubset profileBot S.
+Proof. intros S a h. destruct h. Qed.
+Lemma profileTop_greatest : forall (S : AxiomProfile), profileSubset S profileTop.
+Proof. intros S a h. exact I. Qed.
+
+Print Assumptions refinement_trans.
+Print Assumptions refinement_antisymm_universe.
+Print Assumptions expressiveness_refl.
+Print Assumptions expressiveness_trans.
+Print Assumptions profileMeet_glb.
+Print Assumptions profileJoin_lub.
+Print Assumptions profileBot_least.
+
 End CRPT.
