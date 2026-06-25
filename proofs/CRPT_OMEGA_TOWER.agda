@@ -2730,3 +2730,49 @@ module R5-3 {Carrier : Set} where
 --   R5.3.D11 SC-∞; T16 SC∞>SC1; T17 SC-Hier; D12 SC-k; T18 AOI₂/₃ — SC-1 => SC-4 is
 --                                 satisfiesSC1-imp-satisfiesSC4 (R5.2); SC-2/SC-3/SC-∞ defer.
 --   R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — instance verifications; T20 AOI₁ clause = aoi1-shift-invariant.
+
+-- ## R5.4 — NWF Horizon Partition.
+-- The convergent six-class stratification (R0.4/R2.2) dualized to ∞_M.  H_S* uses only asymptotic
+-- invariants (≈ and ≃∞ = PersistentEquivalence); H_O* = (CPD = 1) is exactly SC-1 (period-1 stable tail).
+-- H_I* (via sig_M* = (H_S*, CPD)) and Class-F* emptiness need full CPD (R3.5, deferred); the partition is
+-- proved over H_S*/H_O* concrete with H_I* abstracted by the property it supplies, H_I* → H_S*.
+
+module R5-4 {Carrier : Set} where
+
+  -- R5.4.D1 (H_S*): NWF structural co-horizon.
+  nwf-structural-horizon : ProjectionOperator Carrier → Carrier → Set
+  nwf-structural-horizon S x =
+    Σ Carrier (λ y → (¬ po-bisimilar S y x) × PersistentEquivalence (po-projection S) (po-projection S y) (po-projection S x))
+
+  -- R5.4.D3 (H_O*): NWF depth co-horizon — CPD(x)=1, i.e. SC-1 (period-1 stable tail).
+  nwf-depth-horizon : ProjectionOperator Carrier → Carrier → Set
+  nwf-depth-horizon S x = R5-1.satisfies-SC1 S x
+
+  -- R5.4.T1 (NWF-6P), exhaustiveness: A*-F* (truth-combinations of (H_O*,H_S*,H_I*) with H_I* → H_S*)
+  -- cover ∞_M.  H_I* is abstracted by the property it supplies to the partition.
+  nwfSixClass-exhaustive : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+    → (nwf-invariant-horizon : Carrier → Set)
+    → ((z : Carrier) → nwf-invariant-horizon z → nwf-structural-horizon S z)
+    → (x : Carrier)
+    → ((¬ nwf-depth-horizon S x) × ((¬ nwf-structural-horizon S x) × (¬ nwf-invariant-horizon x)))
+    ⊎ (((¬ nwf-depth-horizon S x) × (nwf-structural-horizon S x × (¬ nwf-invariant-horizon x)))
+    ⊎ (((¬ nwf-depth-horizon S x) × (nwf-structural-horizon S x × nwf-invariant-horizon x))
+    ⊎ ((nwf-depth-horizon S x × ((¬ nwf-structural-horizon S x) × (¬ nwf-invariant-horizon x)))
+    ⊎ ((nwf-depth-horizon S x × (nwf-structural-horizon S x × (¬ nwf-invariant-horizon x)))
+    ⊎ (nwf-depth-horizon S x × (nwf-structural-horizon S x × nwf-invariant-horizon x))))))
+  nwfSixClass-exhaustive em S hi hImpS x with em (nwf-depth-horizon S x) | em (nwf-structural-horizon S x) | em (hi x)
+  ... | inl hO | inl hS | inl hI = inr (inr (inr (inr (inr (hO , (hS , hI))))))
+  ... | inl hO | inl hS | inr hI = inr (inr (inr (inr (inl (hO , (hS , hI))))))
+  ... | inl hO | inr hS | inl hI = ⊥-elim (hS (hImpS x hI))
+  ... | inl hO | inr hS | inr hI = inr (inr (inr (inl (hO , (hS , hI)))))
+  ... | inr hO | inl hS | inl hI = inr (inr (inl (hO , (hS , hI))))
+  ... | inr hO | inl hS | inr hI = inr (inl (hO , (hS , hI)))
+  ... | inr hO | inr hS | inl hI = ⊥-elim (hS (hImpS x hI))
+  ... | inr hO | inr hS | inr hI = inl (hO , (hS , hI))
+
+-- ## R5.4 — deferred-item registry.
+--   R5.4.D2 H_I* — invariant co-horizon via sig_M* = (H_S*, CPD); needs full CPD (R3.5.D1, deferred).
+--                  In nwfSixClass-exhaustive H_I* is abstracted by H_I* → H_S*.
+--   R5.4.D4 A*-F* (concrete) — named classes instantiate the partition once H_I* is concrete (CPD).
+--   R5.4.T1 NWF-6P, F*-empty — Class F* empty by the co-fixpoint dual of classF-empty (R0.4); needs CPD /
+--                  co-fixpoint depth-grading (R3.5).  Disjointness of A*-F* is immediate (distinct combos).

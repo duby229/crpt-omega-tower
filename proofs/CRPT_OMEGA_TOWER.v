@@ -2993,4 +2993,60 @@ Print Assumptions aoi1_shift_invariant.
                                    satisfiesSC1_imp_satisfiesSC4 (R5.2); SC-2/SC-3/SC-∞ defer.
      R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — instance verifications; T20 AOI₁ clause = aoi1_shift_invariant. *)
 
+(* ## R5.4 — NWF Horizon Partition.
+   The convergent six-class stratification (R0.4/R2.2) dualized to ∞_M.  H_S* uses only asymptotic
+   invariants (≈ and ≃∞ = PersistentEquivalence); H_O* = (CPD = 1) is exactly SC-1 (period-1 stable tail).
+   H_I* (via sig_M* = (H_S*, CPD)) and Class-F* emptiness need full CPD (R3.5, deferred); the partition is
+   proved over H_S*/H_O* concrete with H_I* abstracted by the property it supplies, H_I* => H_S*. *)
+
+Section R5_4.
+Context {Carrier : Type}.
+
+(* R5.4.D1 H_S* : NWF structural co-horizon. *)
+Definition nwfStructuralHorizon (S : ProjectionOperator) (x : Carrier) : Prop :=
+  exists y, ~ po_bisimilar S y x /\ PersistentEquivalence (po_projection S) (po_projection S y) (po_projection S x).
+
+(* R5.4.D3 H_O* : NWF depth co-horizon — CPD(x)=1, i.e. SC-1 (period-1 stable tail). *)
+Definition nwfDepthHorizon (S : ProjectionOperator) (x : Carrier) : Prop := satisfiesSC1 S x.
+
+(* R5.4.T1 (NWF-6P), exhaustiveness: A*-F* truth-combinations of H_O*, H_S*, H_I* subject to H_I* => H_S*
+   cover the persistent aspect.  H_I* is abstracted by the property it supplies to the partition. *)
+Theorem nwfSixClass_exhaustive (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (nwfInvariantHorizon : Carrier -> Prop)
+  (hInvImpStruct : forall z, nwfInvariantHorizon z -> nwfStructuralHorizon S z) (x : Carrier) :
+  (~ nwfDepthHorizon S x /\ ~ nwfStructuralHorizon S x /\ ~ nwfInvariantHorizon x) \/
+  (~ nwfDepthHorizon S x /\ nwfStructuralHorizon S x /\ ~ nwfInvariantHorizon x) \/
+  (~ nwfDepthHorizon S x /\ nwfStructuralHorizon S x /\ nwfInvariantHorizon x) \/
+  (nwfDepthHorizon S x /\ ~ nwfStructuralHorizon S x /\ ~ nwfInvariantHorizon x) \/
+  (nwfDepthHorizon S x /\ nwfStructuralHorizon S x /\ ~ nwfInvariantHorizon x) \/
+  (nwfDepthHorizon S x /\ nwfStructuralHorizon S x /\ nwfInvariantHorizon x).
+Proof.
+  destruct (em (nwfDepthHorizon S x)) as [hO | hO].
+  - destruct (em (nwfStructuralHorizon S x)) as [hS | hS].
+    + destruct (em (nwfInvariantHorizon x)) as [hI | hI].
+      * right; right; right; right; right. split; [exact hO | split; [exact hS | exact hI]].
+      * right; right; right; right; left. split; [exact hO | split; [exact hS | exact hI]].
+    + destruct (em (nwfInvariantHorizon x)) as [hI | hI].
+      * exfalso. apply hS. apply hInvImpStruct. exact hI.
+      * right; right; right; left. split; [exact hO | split; [exact hS | exact hI]].
+  - destruct (em (nwfStructuralHorizon S x)) as [hS | hS].
+    + destruct (em (nwfInvariantHorizon x)) as [hI | hI].
+      * right; right; left. split; [exact hO | split; [exact hS | exact hI]].
+      * right; left. split; [exact hO | split; [exact hS | exact hI]].
+    + destruct (em (nwfInvariantHorizon x)) as [hI | hI].
+      * exfalso. apply hS. apply hInvImpStruct. exact hI.
+      * left. split; [exact hO | split; [exact hS | exact hI]].
+Qed.
+
+End R5_4.
+
+Print Assumptions nwfSixClass_exhaustive.
+
+(* ## R5.4 — deferred-item registry.
+     R5.4.D2 H_I* — invariant co-horizon via sig_M* = (H_S*, CPD); needs full CPD (R3.5.D1, deferred).
+                    In nwfSixClass_exhaustive H_I* is abstracted by H_I* => H_S*.
+     R5.4.D4 A*-F* (concrete) — named classes instantiate the partition once H_I* is concrete (CPD).
+     R5.4.T1 NWF-6P, F*-empty — Class F* empty by the co-fixpoint dual of classF_empty (R0.4); needs CPD /
+                    co-fixpoint depth-grading (R3.5).  Disjointness of A*-F* is immediate (distinct combos). *)
+
 End CRPT.

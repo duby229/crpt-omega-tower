@@ -3413,4 +3413,72 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               AOI₁ shift-invariance clause of T20 is `aoi1_shift_invariant`.
 -/
 
+/- ## R5.4 — NWF Horizon Partition
+
+The convergent six-class stratification (R0.4/R2.2) dualized to the persistent aspect ∞_M.  The NWF
+structural co-horizon H_S* uses only asymptotic invariants (bisimilarity ≈ and persistent orbit
+equivalence ≃∞ = `PersistentEquivalence`); the depth co-horizon H_O* = (CPD = 1) is exactly SC-1
+(period-1 stable tail — a single bisimulation class in the limit).  The invariant co-horizon H_I* (via
+sig_M* = (H_S*, CPD)) and Class-F* emptiness need the full co-projection depth CPD (R3.5, deferred); the
+six-class partition is proved over H_S*/H_O* concrete with H_I* abstracted by the one structural property
+it supplies — H_I* ⟹ H_S*. -/
+
+section R5_4
+variable {Carrier : Type u}
+
+/-- **R5.4.D1 (`H_S*`)** — NWF structural co-horizon: x has an asymptotic co-sibling, a non-bisimilar `y`
+    whose one-step image shares x's persistent orbit class ≃∞. -/
+def NwfStructuralHorizon (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  ∃ y, ¬ S.bisimilar y x ∧ PersistentEquivalence S.projection (S.projection y) (S.projection x)
+
+/-- **R5.4.D3 (`H_O*`)** — NWF depth co-horizon: x is a period-1 co-fixpoint, `CPD(x) = 1` — i.e. the
+    stable tail is a single bisimulation class, which is exactly SC-1. -/
+def NwfDepthHorizon (S : ProjectionOperator Carrier) (x : Carrier) : Prop := SatisfiesSC1 S x
+
+/-- **R5.4.T1 (`NWF-6P`), exhaustiveness** — the NWF classes A*–F* (the truth-combinations of
+    `(H_O*, H_S*, H_I*)` subject to the structural constraint `H_I* ⟹ H_S*`) cover all of ∞_M.  Stated
+    over `H_S*`/`H_O*` concrete and `H_I*` as any predicate refining `H_S*` (the genuine `H_I*` does, by
+    its definition through sig_M*).  Dual to the convergent `boolean_stratification_exhaustive` (R0.4). -/
+theorem nwfSixClass_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (nwfInvariantHorizon : Carrier → Prop)
+    (hInvImpStruct : ∀ z, nwfInvariantHorizon z → NwfStructuralHorizon S z) (x : Carrier) :
+    (¬ NwfDepthHorizon S x ∧ ¬ NwfStructuralHorizon S x ∧ ¬ nwfInvariantHorizon x) ∨
+    (¬ NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ ¬ nwfInvariantHorizon x) ∨
+    (¬ NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ nwfInvariantHorizon x) ∨
+    (NwfDepthHorizon S x ∧ ¬ NwfStructuralHorizon S x ∧ ¬ nwfInvariantHorizon x) ∨
+    (NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ ¬ nwfInvariantHorizon x) ∨
+    (NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ nwfInvariantHorizon x) := by
+  rcases em (NwfDepthHorizon S x) with hO | hO
+  · rcases em (NwfStructuralHorizon S x) with hS | hS
+    · rcases em (nwfInvariantHorizon x) with hI | hI
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hO, hS, hI⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hO, hS, hI⟩))))
+    · rcases em (nwfInvariantHorizon x) with hI | hI
+      · exact absurd (hInvImpStruct x hI) hS
+      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hO, hS, hI⟩)))
+  · rcases em (NwfStructuralHorizon S x) with hS | hS
+    · rcases em (nwfInvariantHorizon x) with hI | hI
+      · exact Or.inr (Or.inr (Or.inl ⟨hO, hS, hI⟩))
+      · exact Or.inr (Or.inl ⟨hO, hS, hI⟩)
+    · rcases em (nwfInvariantHorizon x) with hI | hI
+      · exact absurd (hInvImpStruct x hI) hS
+      · exact Or.inl ⟨hO, hS, hI⟩
+
+end R5_4
+
+section R5_4_axiom_audit
+#print axioms NwfStructuralHorizon
+#print axioms nwfSixClass_exhaustive
+end R5_4_axiom_audit
+
+/- ## R5.4 — deferred-item registry
+  R5.4.D2 H_I*               — invariant co-horizon via sig_M* = (H_S*, CPD); needs the full co-projection
+                              depth CPD (R3.5.D1, deferred).  In `nwfSixClass_exhaustive` H_I* is abstracted
+                              by the property it actually supplies to the partition, H_I* ⟹ H_S*.
+  R5.4.D4 A*-F* (concrete)   — the named classes instantiate the partition once H_I* is concrete (CPD).
+  R5.4.T1 NWF-6P, F*-empty   — Class F* (period-1 co-fixpoint with full co-horizon) is empty by the
+                              co-fixpoint dual of `classF_empty` (R0.4); needs CPD / co-fixpoint depth-
+                              grading (R3.5).  Disjointness of A*–F* is immediate (distinct truth combos).
+-/
+
 end CRPT
