@@ -3101,4 +3101,32 @@ Print Assumptions aspectType_wf_not_nwf.
      R5.5.T3 ATD-Und — undecidable in general (Rice): computability metatheorem.
      R5.5.T4 ATD-NI  — non-internalisability: meta-language schema over all substrates (and Enc, R3.6). *)
 
+(* ## R5.6 — Instance Classification and Degeneracy.
+   Mostly a meta-level classification instrument.  The one structural result: an injective projection
+   operator collapses the structural horizon (H_S false everywhere), so the six-class partition degenerates
+   to Classes A and D (the spec's canonical degeneracy example, D1/R2).  Class-Meta (T1) existence = R2.2
+   six-class partition; its minimality/meta-level clause, ClassTable-Meta (C1), and remarks R1/R3/R4 are
+   meta-level, deferred (registry below). *)
+
+Section R5_6.
+Context {Carrier : Type}.
+
+(* R5.6.D1 (Dege-Inv) / R5.6.R2 (Deg-OK): degeneracy witness — an injective projection operator has H_S
+   false everywhere (ker is a singleton), collapsing the partition to Classes A and D.  Permitted. *)
+Theorem injective_imp_no_kernelHorizon (projection : Carrier -> Carrier)
+  (hinj : IsInjective projection) (x : Carrier) : ~ KernelHorizon projection x.
+Proof. intros [z [hz hzx]]. apply hzx. apply hinj. exact hz. Qed.
+
+End R5_6.
+
+Print Assumptions injective_imp_no_kernelHorizon.
+
+(* ## R5.6 — deferred-item registry.
+     R5.6.R1 Class-Inst       — five-class canonical instantiations (= R2.2 occupancy classA..E_inhabited).
+     R5.6.D1 Dege-Inv (full)  — per-invariant degeneracy profile is a meta-level instrument; the structural-
+                                horizon case is injective_imp_no_kernelHorizon.
+     R5.6.T1 Class-Meta       — every instance has a (possibly degenerate) partition: existence = R2.2
+                                stratification; minimality + meta-level clauses rest on ATD-NI (R5.5.T4).
+     R5.6.C1 ClassTable-Meta; R3 Emp-Status; R4 Class-Ref — meta-level classification-table / refinement. *)
+
 End CRPT.

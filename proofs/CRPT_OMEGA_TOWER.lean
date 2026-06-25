@@ -3548,4 +3548,40 @@ end R5_5_axiom_audit
                      the encoding Enc, R3.6); not a theorem of any single instance.
 -/
 
+/- ## R5.6 — Instance Classification and Degeneracy
+
+Mostly a meta-level classification instrument.  The one structural result: an injective projection operator
+collapses the structural horizon (H_S ⊥ everywhere), so the six-class partition degenerates to Classes A
+and D — the spec's canonical degeneracy example (D1/R2).  The Classification Metatheorem (`Class-Meta` T1:
+every instance has a — possibly degenerate — six-class partition) has its existence clause discharged by
+the R2.2 six-class partition; its minimality / meta-level (non-internalisable) clause, `ClassTable-Meta`
+(C1), and the degeneracy-profile remarks (R1/R3/R4) are meta-level and deferred (registry below). -/
+
+section R5_6
+variable {Carrier : Type u}
+
+/-- **R5.6.D1 (`Dege-Inv`) / R5.6.R2 (`Deg-OK`)** — a degeneracy witness: when the projection operator is
+    injective, the structural horizon is ⊥ on every element (`ker_ρ(x) = {x}`), so the six-class partition
+    collapses to Classes A and D.  Degeneracy is structurally permitted — injectivity violates no axiom. -/
+theorem injective_imp_no_kernelHorizon {projection : Carrier → Carrier}
+    (hinj : IsInjective projection) (x : Carrier) : ¬ KernelHorizon projection x := by
+  rintro ⟨z, hz, hzx⟩
+  exact hzx (hinj z x hz)
+
+end R5_6
+
+section R5_6_axiom_audit
+#print axioms injective_imp_no_kernelHorizon
+end R5_6_axiom_audit
+
+/- ## R5.6 — deferred-item registry
+  R5.6.R1 Class-Inst       — five-class canonical instantiations (= R2.2 occupancy `classA..E_inhabited`).
+  R5.6.D1 Dege-Inv (full)  — the per-invariant degeneracy profile (NFC/sig/≈/CNF∞/PA-scope/LA) is a
+                             meta-level instrument; the structural-horizon case is `injective_imp_no_kernelHorizon`.
+  R5.6.T1 Class-Meta       — every instance has a (possibly degenerate) six-class partition: existence =
+                             the R2.2 boolean stratification (total); the minimality + meta-level
+                             (non-internalisable) clauses rest on ATD-NI (R5.5.T4, deferred).
+  R5.6.C1 ClassTable-Meta; R3 Emp-Status; R4 Class-Ref — meta-level classification-table / refinement remarks.
+-/
+
 end CRPT
