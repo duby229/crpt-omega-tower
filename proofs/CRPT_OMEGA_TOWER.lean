@@ -3353,4 +3353,64 @@ section R5_3_axiom_audit
 #print axioms aoi1_bisimulation_invariant
 end R5_3_axiom_audit
 
+section R5_3_termination
+variable {Carrier : Type u}
+
+/-- `π^k ∘ π^m = π^(k+m)` — iteration composes additively. -/
+theorem iterate_compose (projection : Carrier → Carrier) (k m : Nat) (x : Carrier) :
+    iterate projection k (iterate projection m x) = iterate projection (k + m) x := by
+  induction k with
+  | zero =>
+    show iterate projection m x = iterate projection (0 + m) x
+    rw [Nat.zero_add]
+  | succ j ih =>
+    rw [show j + 1 + m = (j + m) + 1 from by omega]
+    show projection (iterate projection j (iterate projection m x)) = projection (iterate projection (j + m) x)
+    rw [ih]
+
+/-- **R5.3.T18 (`AOI-ω`), AOI₁ clause / R5.3.T20(c)** — AOI₁ is shift-invariant: every shift of the orbit
+    has a tail-equivalent trace, so `AOI₁(ρ_M^n(x)) = AOI₁(x)` for all m, n.  The AOI hierarchy's level-1
+    component therefore stabilises immediately.  (The AOI₂/AOI₃ stabilisation clauses need the orbit
+    spectrum / Cantor–Bendixson rank and are deferred.) -/
+theorem aoi1_shift_invariant (S : ProjectionOperator Carrier) (hrefl : ∀ a, S.bisimilar a a)
+    (m n : Nat) (x : Carrier) :
+    TailEquivalentTrace S (iterate S.projection m x) (iterate S.projection n x) := by
+  refine ⟨n, m, fun k => ?_⟩
+  rw [iterate_compose, iterate_compose, show (n + k) + m = (m + k) + n from by omega]
+  exact hrefl _
+
+end R5_3_termination
+
+section R5_3_termination_audit
+#print axioms iterate_compose
+#print axioms aoi1_shift_invariant
+end R5_3_termination_audit
+
+/- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
+
+Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
+real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
+rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
+
+  R5.3.D4/D5/D6 Freq/OS/Spec-Def; L2 Freq-Sum; L3 Spec-Shift; T7 OS-BisInv; T8/T9 periodic-spectrum;
+                              R3/R4 examples — Level 2 orbit spectrum: asymptotic visit frequencies are
+                              Cesàro limits / a probability measure on 𝒰_M/≈ (Birkhoff); need real analysis
+                              + a decidable bisimulation quotient.
+  R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
+                              complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
+                              (descriptive set theory).
+  R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — AOI₁ determines CNF∞ on SC-1 orbits; needs CNF∞ (R2.3, deferred).
+  R5.3.T5 AOI-Const          — computability of AOI₁ from finite prefixes (Π⁰₂ / arithmetic-hierarchy
+                              metatheorem).
+  R5.3.T6 AOI₁>CNF∞          — strict refinement witness over a concrete stream instance.
+  R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — unified triple / refinement / master theorem: the
+                              AOI₁ clauses are discharged (AOI-BisInv R5.3.T3, AOI3-Ext R5.1.T2, shift-
+                              invariance R5.3.T18); the OS/OC clauses defer with Levels 2–3.
+  R5.3.D11 SC-∞; T16 SC∞>SC1; T17 SC-Hier; D12 SC-k; T18 AOI₂/AOI₃ clauses — scope-condition hierarchy:
+                              the measure-free fragment SC-1 ⟹ SC-4 is `satisfiesSC1_imp_satisfiesSC4`
+                              (R5.2); SC-2/SC-3/SC-∞ rest on valuation/spectrum stabilisation (deferred).
+  R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — concrete instance verifications (stream / (ℕ,succ)); the
+                              AOI₁ shift-invariance clause of T20 is `aoi1_shift_invariant`.
+-/
+
 end CRPT

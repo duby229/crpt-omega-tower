@@ -2605,6 +2605,9 @@ module R5-2 {Carrier : Set} where
 +-comm zero    b = sym (plus0 b)
 +-comm (suc a) b = trans (cong suc (+-comm a b)) (sym (+-suc b a))
 
+add-comm-mid : (a b c : Nat) → (a + b) + c ≡ (c + b) + a
+add-comm-mid a b c = trans (+-comm (a + b) c) (trans (cong (c +_) (+-comm a b)) (sym (+-assoc c b a)))
+
 -- ## R5.3 — AOI Full Proofs (Level 1: orbit trace, tail equivalence, AOI₁).
 -- Single-Class Impossibility (SC-Imp) and the Level-1 orbit-trace invariant AOI₁ (tail-equivalence class
 -- of the orbit trace).  Level 2 (orbit spectrum — Cesàro/Birkhoff frequency measures) and Level 3 (orbit
@@ -2689,3 +2692,41 @@ module R5-3 {Carrier : Set} where
   aoi1-bisimulation-invariant : (S : ProjectionOperator Carrier) {x y : Carrier}
     → po-bisimilar S x y → same-AOI1 S x y
   aoi1-bisimulation-invariant S {x} {y} h = 0 , (0 , λ k → R5-1.bisimilar-iterate S h k)
+
+  -- π^k ∘ π^m = π^(k+m): iteration composes additively.
+  iterate-compose : (projection : Carrier → Carrier) (k m : Nat) (x : Carrier)
+    → iterate projection k (iterate projection m x) ≡ iterate projection (k + m) x
+  iterate-compose projection zero    m x = refl
+  iterate-compose projection (suc j) m x = cong projection (iterate-compose projection j m x)
+
+  -- R5.3.T18 (AOI-ω), AOI₁ clause / R5.3.T20(c): AOI₁ is shift-invariant — every shift of the orbit has a
+  -- tail-equivalent trace, so AOI₁(ρ_M^n(x)) = AOI₁(x).  (AOI₂/AOI₃ stabilisation clauses defer.)
+  aoi1-shift-invariant : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
+    → (m n : Nat) (x : Carrier)
+    → tail-equivalent-trace S (iterate (po-projection S) m x) (iterate (po-projection S) n x)
+  aoi1-shift-invariant S hrefl m n x = n , (m , go)
+    where
+      go : (k : Nat) → po-bisimilar S (iterate (po-projection S) (n + k) (iterate (po-projection S) m x))
+                                       (iterate (po-projection S) (m + k) (iterate (po-projection S) n x))
+      go k = subst (λ w → po-bisimilar S w (iterate (po-projection S) (m + k) (iterate (po-projection S) n x)))
+                   (sym (iterate-compose (po-projection S) (n + k) m x))
+                   (subst (λ w → po-bisimilar S (iterate (po-projection S) ((n + k) + m) x) w)
+                          (sym (iterate-compose (po-projection S) (m + k) n x))
+                          (subst (λ j → po-bisimilar S (iterate (po-projection S) ((n + k) + m) x) (iterate (po-projection S) j x))
+                                 (add-comm-mid n k m)
+                                 (hrefl _)))
+
+-- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
+-- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
+-- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
+-- rank), or on deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
+--   R5.3.D4/D5/D6; L2/L3; T7/T8/T9 — Level 2 orbit spectrum: Cesàro/Birkhoff frequency measure on 𝒰_M/≈.
+--   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
+--   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
+--   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
+--   R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
+--   R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — AOI₁ clauses discharged (T3 / R5.1.T2 / T18);
+--                                 OS/OC clauses defer with Levels 2-3.
+--   R5.3.D11 SC-∞; T16 SC∞>SC1; T17 SC-Hier; D12 SC-k; T18 AOI₂/₃ — SC-1 => SC-4 is
+--                                 satisfiesSC1-imp-satisfiesSC4 (R5.2); SC-2/SC-3/SC-∞ defer.
+--   R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — instance verifications; T20 AOI₁ clause = aoi1-shift-invariant.

@@ -2948,4 +2948,49 @@ Print Assumptions no_singleClass_for_aperiodic.
 Print Assumptions tailEquivalentTrace_trans.
 Print Assumptions aoi1_bisimulation_invariant.
 
+Section R5_3_termination.
+Context {Carrier : Type}.
+
+(* π^k ∘ π^m = π^(k+m): iteration composes additively. *)
+Lemma iterate_compose (projection : Carrier -> Carrier) (k m : nat) (x : Carrier) :
+  iterate projection k (iterate projection m x) = iterate projection (k + m) x.
+Proof.
+  induction k as [| j ih]; simpl.
+  - reflexivity.
+  - rewrite ih. reflexivity.
+Qed.
+
+(* R5.3.T18 (AOI-ω), AOI₁ clause / R5.3.T20(c): AOI₁ is shift-invariant — every shift of the orbit has a
+   tail-equivalent trace, so AOI₁(ρ_M^n(x)) = AOI₁(x).  (AOI₂/AOI₃ stabilisation clauses defer.) *)
+Theorem aoi1_shift_invariant (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a)
+  (m n : nat) (x : Carrier) :
+  tailEquivalentTrace S (iterate (po_projection S) m x) (iterate (po_projection S) n x).
+Proof.
+  exists n, m. intro k.
+  rewrite (iterate_compose (po_projection S) (n + k) m x).
+  rewrite (iterate_compose (po_projection S) (m + k) n x).
+  replace (n + k + m) with (m + k + n) by lia.
+  apply hrefl.
+Qed.
+
+End R5_3_termination.
+
+Print Assumptions iterate_compose.
+Print Assumptions aoi1_shift_invariant.
+
+(* ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
+   Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
+   real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
+   rank), or on deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
+     R5.3.D4/D5/D6; L2/L3; T7/T8/T9 — Level 2 orbit spectrum: Cesàro/Birkhoff frequency measure on 𝒰_M/≈.
+     R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
+     R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
+     R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
+     R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
+     R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — AOI₁ clauses discharged (T3 / R5.1.T2 / T18);
+                                   OS/OC clauses defer with Levels 2-3.
+     R5.3.D11 SC-∞; T16 SC∞>SC1; T17 SC-Hier; D12 SC-k; T18 AOI₂/₃ — SC-1 => SC-4 is
+                                   satisfiesSC1_imp_satisfiesSC4 (R5.2); SC-2/SC-3/SC-∞ defer.
+     R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — instance verifications; T20 AOI₁ clause = aoi1_shift_invariant. *)
+
 End CRPT.
