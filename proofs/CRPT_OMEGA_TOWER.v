@@ -2712,4 +2712,21 @@ Print Assumptions profileMeet_glb.
 Print Assumptions profileJoin_lub.
 Print Assumptions profileBot_least.
 
+(* ## R4.5 — The Category of CRPT Instances.
+   Inst_CRPT (R4.5.D1) = R0.9 projection-morphism category: Id-Mor (D2) = projectionMorphism_id,
+   Comp-Closed (T1) = projectionMorphism_composition, Cat-Laws (T2) = projectionMorphism_assoc/_id_left/
+   _id_right (R0.9.T1/T2).  D1/D2/T1/T2 discharged by R0.9.  Authored: a Hom-Pres (R4.5.T3) fragment —
+   a homomorphism sends a fixpoint to a ≃-fixpoint; depth/class/aspect + on-the-nose preservation are the
+   up-to-≃ profile (Obs-Pres R3.1.T3 / Asp-Nat R6.11), deferred. *)
+
+(* R4.5.T3 (Hom-Pres), fixpoint clause (up to ≃): a homomorphism sends a fixpoint to a ≃-fixpoint. *)
+Lemma hom_preserves_fixpoint_upto : forall {A B : Type} (pi1 : A -> A) (sig1 : A -> A -> Prop) (pi2 : B -> B) (sig2 : B -> B -> Prop) (f : A -> B) (x : A),
+  IsProjectionMorphism pi1 sig1 pi2 sig2 f -> IsFixpoint pi1 x -> ReflexiveObservableEquivalence pi2 (f x) (pi2 (f x)).
+Proof.
+  intros A B pi1 sig1 pi2 sig2 f x hf hx. destruct hf as [hfR hfE hfpi].
+  pose proof (hfpi x) as h. unfold IsFixpoint in hx. rewrite hx in h. exact h.
+Qed.
+
+Print Assumptions hom_preserves_fixpoint_upto.
+
 End CRPT.

@@ -2456,3 +2456,16 @@ profileBot-least : (S : AxiomProfile) → profileSubset profileBot S
 profileBot-least S a h = ⊥-elim h
 profileTop-greatest : (S : AxiomProfile) → profileSubset S profileTop
 profileTop-greatest S a h = λ z → z
+
+-- ════════ R4.5 — The Category of CRPT Instances ════════
+-- Inst_CRPT (R4.5.D1) = R0.9 projection-morphism category: Id-Mor (D2) = projectionMorphism-id,
+-- Comp-Closed (T1) = projectionMorphism-composition, Cat-Laws (T2) = projectionMorphism-assoc/-id-left/
+-- -id-right (R0.9.T1/T2).  D1/D2/T1/T2 discharged by R0.9.  Authored: a Hom-Pres (R4.5.T3) fragment —
+-- a homomorphism sends a fixpoint to a ≃-fixpoint; depth/class/aspect + on-the-nose preservation are the
+-- up-to-≃ profile (Obs-Pres R3.1.T3 / Asp-Nat R6.11), deferred.
+
+-- R4.5.T3 (Hom-Pres), fixpoint clause (up to ≃): a homomorphism sends a fixpoint to a ≃-fixpoint.
+hom-preserves-fixpoint-upto : {A B : Set} (pi1 : A → A) (sig1 : A → A → Set) (pi2 : B → B) (sig2 : B → B → Set) (f : A → B) (x : A)
+  → IsProjectionMorphism pi1 sig1 pi2 sig2 f → IsFixpoint pi1 x → ReflexiveObservableEquivalence pi2 (f x) (pi2 (f x))
+hom-preserves-fixpoint-upto pi1 sig1 pi2 sig2 f x hf hx =
+  subst (λ t → ReflexiveObservableEquivalence pi2 (f t) (pi2 (f x))) hx (mpi hf x)

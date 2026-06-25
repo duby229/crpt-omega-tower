@@ -3062,4 +3062,36 @@ section R4_4_axiom_audit
 #print axioms profileBot_least
 end R4_4_axiom_audit
 
+/-! ## R4.5 — The Category of CRPT Instances
+
+The category `Inst_CRPT` (R4.5.D1 `Inst_CRPT-Cat`; engine `category_of_instances`) — objects = instances,
+morphisms = `Hom`, composition = function composition, identities = `Id-Mor` (R4.5.D2) — is the R0.9
+projection-morphism category: `Id-Mor` = `projectionMorphism_id`, `Comp-Closed` (R4.5.T1) =
+`projectionMorphism_composition`, `Cat-Laws` (R4.5.T2, associativity + identity units) =
+`projectionMorphism_assoc`/`projectionMorphism_id_left`/`projectionMorphism_id_right` (R0.9.T1/T2).  So
+D1/D2/T1/T2 are discharged by R0.9.  Authored here: a clean fragment of **Hom-Pres** (R4.5.T3) — a
+homomorphism sends a fixpoint to a ≃-fixpoint.  The depth/class/aspect clauses (i)/(iii)/(iv) and the
+on-the-nose fixpoint/canonical-form preservation are the up-to-≃ preservation profile (`Obs-Pres`
+R3.1.T3 / `Asp-Nat` R6.11) and are deferred there. -/
+section R4_5
+variable {Carrier₁ Carrier₂ : Type u}
+
+/-- **R4.5.T3 (`Hom-Pres`), fixpoint clause (up to ≃)** — an instance homomorphism sends a fixpoint to a
+    **≃-fixpoint**: if `x ∈ Fix(ρ₁)` then `f x ≃ ρ₂(f x)` (the reflexive closure of ≃), directly from
+    `Φ_ρ`.  (On-the-nose `f x ∈ Fix(ρ₂)` and the depth/class/aspect clauses are the up-to-≃ preservation
+    profile, R3.1.T3 / R6.11, deferred.) -/
+theorem hom_preserves_fixpoint_upto {projection₁ : Carrier₁ → Carrier₁} {structural₁ : Carrier₁ → Carrier₁ → Prop}
+    {projection₂ : Carrier₂ → Carrier₂} {structural₂ : Carrier₂ → Carrier₂ → Prop} {f : Carrier₁ → Carrier₂}
+    (hf : IsProjectionMorphism projection₁ structural₁ projection₂ structural₂ f) {x : Carrier₁}
+    (hx : IsFixpoint projection₁ x) :
+    ReflexiveObservableEquivalence projection₂ (f x) (projection₂ (f x)) := by
+  have h := hf.mprojection x
+  rwa [hx] at h
+
+end R4_5
+
+section R4_5_axiom_audit
+#print axioms hom_preserves_fixpoint_upto
+end R4_5_axiom_audit
+
 end CRPT
