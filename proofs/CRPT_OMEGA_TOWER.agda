@@ -78,6 +78,100 @@ m < n = suc m ≤ n
 ... | inr (inl n≡m) = inr (inl (cong suc n≡m))
 ... | inr (inr m<n) = inr (inr (s≤s m<n))
 
+-- ════════ PRELIMINARIES — generic finite combinatorics (used by SC4-EP/R2.3, OC/R5, decidability) ════════
+module Pigeon where
+  pred : Nat → Nat
+  pred zero    = zero
+  pred (suc n) = n
+
+  ≤-unsuc : {m n : Nat} → suc m ≤ suc n → m ≤ n
+  ≤-unsuc (s≤s h) = h
+
+  ≤-trans : {a b c : Nat} → a ≤ b → b ≤ c → a ≤ c
+  ≤-trans z≤n       _         = z≤n
+  ≤-trans (s≤s ab) (s≤s bc) = s≤s (≤-trans ab bc)
+
+  ≤-refl : (n : Nat) → n ≤ n
+  ≤-refl zero    = z≤n
+  ≤-refl (suc n) = s≤s (≤-refl n)
+
+  n≤sucn : (n : Nat) → n ≤ suc n
+  n≤sucn zero    = z≤n
+  n≤sucn (suc n) = s≤s (n≤sucn n)
+
+  ≤0→≡0 : {n : Nat} → n ≤ zero → n ≡ zero
+  ≤0→≡0 {zero}  _  = refl
+  ≤0→≡0 {suc n} ()
+
+  pred-≤ : {v N : Nat} → v ≤ suc N → pred v ≤ N
+  pred-≤ {zero}  _ = z≤n
+  pred-≤ {suc v} h = ≤-unsuc h
+
+  <→≤pred : {t w : Nat} → t < w → t ≤ pred w
+  <→≤pred {t} {zero}  ()
+  <→≤pred {t} {suc w} h = ≤-unsuc h
+
+  n≮n : (n : Nat) → ¬ (n < n)
+  n≮n zero    ()
+  n≮n (suc n) (s≤s h) = n≮n n h
+
+  pos-from-< : {a b : Nat} → a < b → suc zero ≤ b
+  pos-from-< h = ≤-trans (s≤s z≤n) h
+
+  suc-pred : {b : Nat} → suc zero ≤ b → suc (pred b) ≡ b
+  suc-pred {zero}  ()
+  suc-pred {suc b} _ = refl
+
+  -- collapse a value: keep it if below the threshold t, else drop by one (closes the gap at t)
+  collapseAt : Nat → Nat → Nat
+  collapseAt t v with <-trichotomy v t
+  ... | inl _ = v
+  ... | inr _ = pred v
+
+  collapseAt-≤ : (t v N : Nat) → v ≤ suc N → ¬ (v ≡ t) → t ≤ suc N → collapseAt t v ≤ N
+  collapseAt-≤ t v N hv hne ht with <-trichotomy v t
+  ... | inl v<t       = ≤-unsuc (≤-trans v<t ht)
+  ... | inr (inl v≡t) = ⊥-elim (hne v≡t)
+  ... | inr (inr t<v) = pred-≤ hv
+
+  collapseAt-inj : (t v w : Nat) → ¬ (v ≡ t) → ¬ (w ≡ t) → collapseAt t v ≡ collapseAt t w → v ≡ w
+  collapseAt-inj t v w hnev hnew heq with <-trichotomy v t | <-trichotomy w t
+  ... | inl v<t       | inl w<t       = heq
+  ... | inl v<t       | inr (inl w≡t) = ⊥-elim (hnew w≡t)
+  ... | inl v<t       | inr (inr t<w) = ⊥-elim (n≮n v (subst (λ z → v < z) (sym heq) (≤-trans v<t (<→≤pred t<w))))
+  ... | inr (inl v≡t) | _             = ⊥-elim (hnev v≡t)
+  ... | inr (inr t<v) | inl w<t       = ⊥-elim (n≮n w (subst (λ z → w < z) heq (≤-trans w<t (<→≤pred t<v))))
+  ... | inr (inr t<v) | inr (inl w≡t) = ⊥-elim (hnew w≡t)
+  ... | inr (inr t<v) | inr (inr t<w) =
+        trans (sym (suc-pred (pos-from-< t<v))) (trans (cong suc heq) (suc-pred (pos-from-< t<w)))
+
+  -- Finite pigeonhole: g mapping {0..N+1} into {0..N} has a collision a<b≤N+1 with g a ≡ g b.
+  pigeonhole : (em : (P : Set) → P ⊎ ¬ P) (N : Nat) (g : Nat → Nat)
+    → ((i : Nat) → i ≤ suc N → g i ≤ N)
+    → Σ Nat (λ a → Σ Nat (λ b → (a < b) × ((b ≤ suc N) × (g a ≡ g b))))
+  pigeonhole em zero g hb =
+    0 , (1 , (s≤s z≤n , (s≤s z≤n , trans (≤0→≡0 (hb 0 z≤n)) (sym (≤0→≡0 (hb 1 (s≤s z≤n)))))))
+  pigeonhole em (suc N) g hb with em (Σ Nat (λ j → (j ≤ suc N) × (g j ≡ g (suc (suc N)))))
+  ... | inl (j , (hj , hgj)) = j , (suc (suc N) , (s≤s hj , (≤-refl (suc (suc N)) , hgj)))
+  ... | inr hno = recur (pigeonhole em N g' hb')
+    where
+      t : Nat
+      t = g (suc (suc N))
+      g' : Nat → Nat
+      g' i = collapseAt t (g i)
+      ht≤ : t ≤ suc N
+      ht≤ = hb (suc (suc N)) (≤-refl (suc (suc N)))
+      hb' : (i : Nat) → i ≤ suc N → g' i ≤ N
+      hb' i hi = collapseAt-≤ t (g i) N (hb i (≤-trans hi (n≤sucn (suc N)))) (λ e → hno (i , (hi , e))) ht≤
+      recur : Σ Nat (λ a → Σ Nat (λ b → (a < b) × ((b ≤ suc N) × (g' a ≡ g' b))))
+            → Σ Nat (λ a → Σ Nat (λ b → (a < b) × ((b ≤ suc (suc N)) × (g a ≡ g b))))
+      recur (a , (b , (hab , (hbN , hg')))) =
+        a , (b , (hab , (≤-trans hbN (n≤sucn (suc N)) ,
+          collapseAt-inj t (g a) (g b)
+            (λ e → hno (a , (≤-trans (≤-unsuc (≤-trans hab hbN)) (n≤sucn N) , e)))
+            (λ e → hno (b , (hbN , e)))
+            hg')))
+
 -- ════════ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ════════
 
 -- ── R0.1 — Projection Systems and Fibers ──

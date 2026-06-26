@@ -21,6 +21,41 @@ From Stdlib Require Import Lia.        (* nat arithmetic for finite casework (ax
 
 Module CRPT.
 
+(* ═══ PRELIMINARIES — generic finite combinatorics (used by SC4-EP/R2.3, OC/R5, decidability) ═══ *)
+
+(* Finite pigeonhole: any g : nat -> nat mapping {0..N+1} into {0..N} has a collision a<b<=N+1 with
+   g a = g b.  The bridge from a finite symbolic orbit to eventual periodicity. *)
+Theorem pigeonhole (em : forall P : Prop, P \/ ~ P) :
+  forall (N : nat) (g : nat -> nat), (forall i, i <= N + 1 -> g i <= N) ->
+    exists a b, a < b /\ b <= N + 1 /\ g a = g b.
+Proof.
+  intro N. induction N as [| N ih]; intros g hb.
+  - pose proof (hb 0 ltac:(lia)) as h0. pose proof (hb 1 ltac:(lia)) as h1.
+    exists 0, 1. split; [ lia | split; [ lia | lia ] ].
+  - destruct (em (exists j, j <= N + 1 /\ g j = g (N + 2))) as [hyes | hno].
+    + destruct hyes as [j [hj hgj]]. exists j, (N + 2). split; [ lia | split; [ lia | exact hgj ] ].
+    + assert (hgN2 : g (N + 2) <= S N) by (apply hb; lia).
+      assert (hb' : forall i, i <= N + 1 -> (if Nat.ltb (g i) (g (N + 2)) then g i else g i - 1) <= N).
+      { intros i hi. assert (hgi : g i <= S N) by (apply hb; lia).
+        destruct (Nat.ltb (g i) (g (N + 2))) eqn:E.
+        - apply Nat.ltb_lt in E. lia.
+        - apply Nat.ltb_ge in E. lia. }
+      destruct (ih (fun i => if Nat.ltb (g i) (g (N + 2)) then g i else g i - 1) hb')
+        as [a [b [hab [hbN hg']]]].
+      assert (hgaN : g a <= S N) by (apply hb; lia).
+      assert (hgbN : g b <= S N) by (apply hb; lia).
+      assert (hnea : g a <> g (N + 2)) by (intro h; apply hno; exists a; split; [ lia | exact h ]).
+      assert (hneb : g b <> g (N + 2)) by (intro h; apply hno; exists b; split; [ lia | exact h ]).
+      exists a, b. split; [ lia | split; [ lia | ] ].
+      cbv beta in hg'.
+      destruct (Nat.ltb (g a) (g (N + 2))) eqn:Ea; destruct (Nat.ltb (g b) (g (N + 2))) eqn:Eb;
+        simpl in hg'.
+      * apply Nat.ltb_lt in Ea. apply Nat.ltb_lt in Eb. lia.
+      * apply Nat.ltb_lt in Ea. apply Nat.ltb_ge in Eb. lia.
+      * apply Nat.ltb_ge in Ea. apply Nat.ltb_lt in Eb. lia.
+      * apply Nat.ltb_ge in Ea. apply Nat.ltb_ge in Eb. lia.
+Qed.
+
 (* ═══ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ═══ *)
 
 (* ── R0.1 — Projection Systems and Fibers ──

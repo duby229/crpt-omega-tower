@@ -24,6 +24,47 @@ namespace CRPT
 universe u
 
 /-! ═══════════════════════════════════════════════════════════════════════════
+    PRELIMINARIES — generic finite combinatorics
+    (placed before the ranks; used by SC4-EP/R2.3, orbit complexity/R5, decidability)
+    ═══════════════════════════════════════════════════════════════════════════ -/
+
+/-- **Finite pigeonhole.** Any `g : ℕ → ℕ` mapping `{0,…,N+1}` into `{0,…,N}` has a collision
+    `a < b ≤ N+1` with `g a = g b`.  The bridge from a finite symbolic orbit to eventual periodicity. -/
+theorem pigeonhole (em : ∀ P : Prop, P ∨ ¬ P) :
+    ∀ (N : Nat) (g : Nat → Nat), (∀ i, i ≤ N + 1 → g i ≤ N) →
+      ∃ a b, a < b ∧ b ≤ N + 1 ∧ g a = g b := by
+  intro N
+  induction N with
+  | zero =>
+    intro g hb
+    have h0 := hb 0 (by omega)
+    have h1 := hb 1 (by omega)
+    exact ⟨0, 1, by omega, by omega, by omega⟩
+  | succ N ih =>
+    intro g hb
+    rcases em (∃ j, j ≤ N + 1 ∧ g j = g (N + 2)) with hyes | hno
+    · obtain ⟨j, hj, hgj⟩ := hyes
+      exact ⟨j, N + 2, by omega, by omega, hgj⟩
+    · have hgN2 : g (N + 2) ≤ N + 1 := hb (N + 2) (by omega)
+      have hb' : ∀ i, i ≤ N + 1 → (if g i < g (N + 2) then g i else g i - 1) ≤ N := by
+        intro i hi
+        have hgi : g i ≤ N + 1 := hb i (by omega)
+        by_cases hlt : g i < g (N + 2)
+        · rw [if_pos hlt]; omega
+        · rw [if_neg hlt]; omega
+      obtain ⟨a, b, hab, hbN, hg'⟩ := ih (fun i => if g i < g (N + 2) then g i else g i - 1) hb'
+      have hgaN : g a ≤ N + 1 := hb a (by omega)
+      have hgbN : g b ≤ N + 1 := hb b (by omega)
+      have hnea : g a ≠ g (N + 2) := fun h => hno ⟨a, by omega, h⟩
+      have hneb : g b ≠ g (N + 2) := fun h => hno ⟨b, by omega, h⟩
+      refine ⟨a, b, hab, by omega, ?_⟩
+      by_cases hla : g a < g (N + 2) <;> by_cases hlb : g b < g (N + 2)
+      · rw [if_pos hla, if_pos hlb] at hg'; omega
+      · rw [if_pos hla, if_neg hlb] at hg'; omega
+      · rw [if_neg hla, if_pos hlb] at hg'; omega
+      · rw [if_neg hla, if_neg hlb] at hg'; omega
+
+/-! ═══════════════════════════════════════════════════════════════════════════
     RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK
     ═══════════════════════════════════════════════════════════════════════════ -/
 
