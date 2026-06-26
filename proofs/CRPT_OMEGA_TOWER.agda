@@ -172,6 +172,18 @@ module Pigeon where
             (λ e → hno (b , (hbN , e)))
             hg')))
 
+-- Well-ordering principle (classical): every non-empty predicate on Nat has a least witness.  Used for
+-- minima of non-decidable predicates — e.g. the minimal eventual period (CPD, R3.5).
+natWellOrder : (em : (Q : Set) → Q ⊎ ¬ Q) (P : Nat → Set)
+  → Σ Nat (λ n → P n) → Σ Nat (λ m → P m × ((k : Nat) → k < m → ¬ P k))
+natWellOrder em P (n0 , hn0) = H n0 n0 (Pigeon.≤-refl n0) hn0
+  where
+    H : (b n : Nat) → n ≤ b → P n → Σ Nat (λ m → P m × ((k : Nat) → k < m → ¬ P k))
+    H zero    n hnb hn = (n , (hn , λ k hk hpk → Pigeon.n≮n k (Pigeon.≤-trans hk (Pigeon.≤-trans hnb z≤n))))
+    H (suc b) n hnb hn with em (Σ Nat (λ k → (k ≤ b) × P k))
+    ... | inl (k , (hkb , hk)) = H b k hkb hk
+    ... | inr hnk = (n , (hn , λ k hk hpk → hnk (k , (Pigeon.≤-unsuc (Pigeon.≤-trans hk hnb) , hpk))))
+
 -- ════════ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ════════
 
 -- ── R0.1 — Projection Systems and Fibers ──

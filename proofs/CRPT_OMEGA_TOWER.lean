@@ -89,6 +89,21 @@ theorem boundedSearch_correct (P : Nat → Bool) :
       obtain ⟨hp, hlt⟩ := ih (start + 1) ⟨k, by omega, by omega, hpk⟩
       exact ⟨hp, by omega⟩
 
+/-- **Well-ordering principle** (classical): every non-empty predicate on ℕ has a least witness.  Used to
+    take minima of non-decidable predicates — e.g. the minimal eventual period (CPD, R3.5). -/
+theorem natWellOrder (em : ∀ P : Prop, P ∨ ¬ P) (P : Nat → Prop) :
+    (∃ n, P n) → ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
+  suffices H : ∀ b n, n ≤ b → P n → ∃ m, P m ∧ ∀ k, k < m → ¬ P k by
+    intro h; obtain ⟨n, hn⟩ := h; exact H n n (Nat.le_refl n) hn
+  intro b
+  induction b with
+  | zero => intro n hnb hn; exact ⟨n, hn, fun k hk => absurd hk (by omega)⟩
+  | succ b ih =>
+    intro n hnb hn
+    rcases em (∃ k, k ≤ b ∧ P k) with hyes | hnk
+    · obtain ⟨k, hkb, hk⟩ := hyes; exact ih k hkb hk
+    · exact ⟨n, hn, fun k hk hpk => hnk ⟨k, by omega, hpk⟩⟩
+
 /-! ═══════════════════════════════════════════════════════════════════════════
     RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK
     ═══════════════════════════════════════════════════════════════════════════ -/

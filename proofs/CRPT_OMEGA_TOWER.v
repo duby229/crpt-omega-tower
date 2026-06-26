@@ -78,6 +78,21 @@ Proof.
       * split; [ exact hp | lia ].
 Qed.
 
+(* Well-ordering principle (classical): every non-empty predicate on nat has a least witness.  Used for
+   minima of non-decidable predicates — e.g. the minimal eventual period (CPD, R3.5). *)
+Theorem natWellOrder (em : forall P : Prop, P \/ ~ P) (P : nat -> Prop) :
+  (exists n, P n) -> exists m, P m /\ forall k, k < m -> ~ P k.
+Proof.
+  intro hex.
+  assert (H : forall b n, n <= b -> P n -> exists m, P m /\ forall k, k < m -> ~ P k).
+  { intro b. induction b as [| b ih]; intros n hnb hn.
+    - exists n. split; [ exact hn | intros k hk hpk; lia ].
+    - destruct (em (exists k, k <= b /\ P k)) as [[k [hkb hk]] | hnk].
+      + exact (ih k hkb hk).
+      + exists n. split; [ exact hn | intros k hk hpk; apply hnk; exists k; split; [ lia | exact hpk ] ]. }
+  destruct hex as [n hn]. exact (H n n (Nat.le_refl n) hn).
+Qed.
+
 (* ═══ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ═══ *)
 
 (* ── R0.1 — Projection Systems and Fibers ──
