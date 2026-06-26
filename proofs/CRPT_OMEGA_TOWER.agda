@@ -2096,6 +2096,107 @@ satisfiesSC1-imp-satisfiesSC4 S hrefl {x} (N , hN) = N , go
     ... | inl n≤N = n , (n≤N , hrefl _)
     ... | inr N≤n = N , (≤-refl N , hN n N≤n)
 
+-- Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
+-- lifts along iteration.
+bisimilar-iterate : {Carrier : Set} (S : ProjectionOperator Carrier) {x y : Carrier}
+  → po-bisimilar S x y
+  → (n : Nat) → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) n y)
+bisimilar-iterate S h zero    = h
+bisimilar-iterate S h (suc k) = po-equivariance S _ _ (bisimilar-iterate S h k)
+
+-- Generic helper (first used by SC4-EP below; reused at R5): π^k ∘ π^m = π^(k+m).
+iterate-compose : {Carrier : Set} (projection : Carrier → Carrier) (k m : Nat) (x : Carrier)
+  → iterate projection k (iterate projection m x) ≡ iterate projection (k + m) x
+iterate-compose projection zero    m x = refl
+iterate-compose projection (suc j) m x = cong projection (iterate-compose projection j m x)
+
+-- Nat helpers for the bounded search (clean primitive inductions).
++1≡suc : (n : Nat) → n + 1 ≡ suc n
++1≡suc zero    = refl
++1≡suc (suc n) = cong suc (+1≡suc n)
+
+<-add-suc : (a b : Nat) → a < a + suc b
+<-add-suc zero    b = s≤s z≤n
+<-add-suc (suc a) b = s≤s (<-add-suc a b)
+
+add-suc-shift : (a b : Nat) → a + suc b ≡ suc a + b
+add-suc-shift zero    b = refl
+add-suc-shift (suc a) b = cong suc (add-suc-shift a b)
+
+≤≠→< : {a b : Nat} → a ≤ b → ¬ (a ≡ b) → suc a ≤ b
+≤≠→< {a} {b} hab hne with <-trichotomy a b
+... | inl a<b       = a<b
+... | inr (inl a≡b) = ⊥-elim (hne a≡b)
+... | inr (inr b<a) = ⊥-elim (Pigeon.n≮n b (Pigeon.≤-trans b<a hab))
+
+-- Bounded search via a decision procedure (choice-free representative map for SC4-EP).
+boundedSearchD : {Q : Nat → Set} (dec : (k : Nat) → Q k ⊎ ¬ Q k) (start fuel : Nat) → Nat
+boundedSearchD dec start zero    = start
+boundedSearchD dec start (suc f) with dec start
+... | inl _ = start
+... | inr _ = boundedSearchD dec (suc start) f
+
+boundedSearchD-correct : {Q : Nat → Set} (dec : (k : Nat) → Q k ⊎ ¬ Q k) (fuel start : Nat)
+  → Σ Nat (λ k → (start ≤ k) × ((k < start + fuel) × Q k))
+  → Q (boundedSearchD dec start fuel) × (boundedSearchD dec start fuel < start + fuel)
+boundedSearchD-correct dec zero start (k , (hsk , (hkf , _))) =
+  ⊥-elim (Pigeon.n≮n k (Pigeon.≤-trans (subst (λ z → k < z) (plus0 start) hkf) hsk))
+boundedSearchD-correct {Q} dec (suc f) start (k , (hsk , (hkf , hqk))) with dec start
+... | inl qs  = (qs , <-add-suc start f)
+... | inr nqs =
+  ( fst rec , subst (λ z → boundedSearchD dec (suc start) f < z) (sym (add-suc-shift start f)) (snd rec) )
+  where
+    rec : Q (boundedSearchD dec (suc start) f) × (boundedSearchD dec (suc start) f < suc start + f)
+    rec = boundedSearchD-correct dec f (suc start)
+            (k , (≤≠→< hsk (λ he → nqs (subst Q (sym he) hqk))
+                 , (subst (λ z → k < z) (add-suc-shift start f) hkf , hqk)))
+
+-- R2.3.T1 (SC4-EP): a finite symbolic orbit is eventually periodic.  Decidable ≈ gives the
+-- representative-index map rep n (least k ≤ N with ρ^n x ≈ ρ^k x) by bounded search; pigeonhole on rep
+-- over {0..N+1} yields a collision ρ^a x ≈ ρ^b x (a<b≤N+1), and C2-equivariance propagates it to a period
+-- from index a (∀ n, ρ^(n+a) x ≈ ρ^(n+b) x).  em + decidable ≈ = the constructive form of the classical
+-- pigeonhole.
+satisfiesSC4-eventually-periodic : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+  → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+  → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+  → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+  → {x : Carrier} → satisfies-SC4 S x
+  → Σ Nat (λ a → Σ Nat (λ b → (a < b)
+      × ((n : Nat) → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) (n + b) x))))
+satisfiesSC4-eventually-periodic {Carrier} em S decBisim htrans hsymm {x} (N , hN) =
+  helper (Pigeon.pigeonhole em N rep (λ i _ → fst (hrep i)))
+  where
+    decn : (n k : Nat) → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x)
+                       ⊎ ¬ po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x)
+    decn n k = decBisim (iterate (po-projection S) n x) (iterate (po-projection S) k x)
+    rep : Nat → Nat
+    rep n = boundedSearchD (decn n) 0 (N + 1)
+    hrep : (n : Nat) → (rep n ≤ N)
+                     × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) (rep n) x)
+    hrep n with hN n
+    ... | (k , (hkN , hk)) =
+      ( Pigeon.≤-unsuc (subst (λ z → suc (rep n) ≤ z) (+1≡suc N) (snd cor))
+      , fst cor )
+      where
+        cor : po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) (rep n) x)
+            × (rep n < 0 + (N + 1))
+        cor = boundedSearchD-correct (decn n) (N + 1) 0
+                (k , (z≤n , (subst (λ z → k < z) (sym (+1≡suc N)) (s≤s hkN) , hk)))
+    helper : Σ Nat (λ a → Σ Nat (λ b → (a < b) × ((b ≤ suc N) × (rep a ≡ rep b))))
+           → Σ Nat (λ a → Σ Nat (λ b → (a < b)
+               × ((n : Nat) → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) (n + b) x))))
+    helper (a , (b , (hab , (hbN , hgab)))) = (a , (b , (hab , go)))
+      where
+        hcol : po-bisimilar S (iterate (po-projection S) a x) (iterate (po-projection S) b x)
+        hcol = htrans _ _ _
+          (subst (λ z → po-bisimilar S (iterate (po-projection S) a x) (iterate (po-projection S) z x)) hgab (snd (hrep a)))
+          (hsymm _ _ (snd (hrep b)))
+        go : (n : Nat) → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) (n + b) x)
+        go n =
+          subst (λ w → po-bisimilar S w (iterate (po-projection S) (n + b) x)) (iterate-compose (po-projection S) n a x)
+            (subst (λ w → po-bisimilar S (iterate (po-projection S) n (iterate (po-projection S) a x)) w) (iterate-compose (po-projection S) n b x)
+              (bisimilar-iterate S hcol n))
+
 -- ## R2 — deferred-item registry (audit trail).
 -- Every R2 item is formalized above or deferred-by-nature (instance bridge discharged by
 -- instantiation, or cross-rank topology/bisimulation/quotient/tower dependency); none is stubbed.
@@ -2626,13 +2727,6 @@ module R5-1 {Carrier : Set} where
   same-orbit-trace : ProjectionOperator Carrier → Carrier → Carrier → Set
   same-orbit-trace S x y = (n : Nat) → po-bisimilar S (orbit-trace S x n) (orbit-trace S y n)
 
-  -- Bisimulation-equivariance (C2, R1.8.D1) lifts along iteration.
-  bisimilar-iterate : (S : ProjectionOperator Carrier) {x y : Carrier}
-    → po-bisimilar S x y
-    → (n : Nat) → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) n y)
-  bisimilar-iterate S h zero    = h
-  bisimilar-iterate S h (suc k) = po-equivariance S _ _ (bisimilar-iterate S h k)
-
   -- R5.1.T1 (AOI1-BisInv): the orbit trace is invariant under bisimilarity, x ≈ y → OT(x)=OT(y).
   -- Proof = C2 (bisimulation-equivariance, R1.8.D1) iterated along the orbit.
   orbit-trace-bisimulation-invariant : (S : ProjectionOperator Carrier) {x y : Carrier}
@@ -2797,13 +2891,7 @@ module R5-3 {Carrier : Set} where
   -- R5.3.T3 (AOI-BisInv): AOI₁ is bisimulation-invariant (pointwise via C2, a fortiori tail-equivalent).
   aoi1-bisimulation-invariant : (S : ProjectionOperator Carrier) {x y : Carrier}
     → po-bisimilar S x y → same-AOI1 S x y
-  aoi1-bisimulation-invariant S {x} {y} h = 0 , (0 , λ k → R5-1.bisimilar-iterate S h k)
-
-  -- π^k ∘ π^m = π^(k+m): iteration composes additively.
-  iterate-compose : (projection : Carrier → Carrier) (k m : Nat) (x : Carrier)
-    → iterate projection k (iterate projection m x) ≡ iterate projection (k + m) x
-  iterate-compose projection zero    m x = refl
-  iterate-compose projection (suc j) m x = cong projection (iterate-compose projection j m x)
+  aoi1-bisimulation-invariant S {x} {y} h = 0 , (0 , λ k → bisimilar-iterate S h k)
 
   -- R5.3.T18 (AOI-ω), AOI₁ clause / R5.3.T20(c): AOI₁ is shift-invariant — every shift of the orbit has a
   -- tail-equivalent trace, so AOI₁(ρ_M^n(x)) = AOI₁(x).  (AOI₂/AOI₃ stabilisation clauses defer.)

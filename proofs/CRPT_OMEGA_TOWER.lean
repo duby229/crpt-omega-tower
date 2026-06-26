@@ -64,6 +64,31 @@ theorem pigeonhole (em : ∀ P : Prop, P ∨ ¬ P) :
       · rw [if_neg hla, if_pos hlb] at hg'; omega
       · rw [if_neg hla, if_neg hlb] at hg'; omega
 
+/-- Bounded linear search: `boundedSearch P start fuel` = the least `k ≥ start` with `P k = true`
+    reachable within `fuel` steps, else `start + fuel`.  With a decidable predicate this computes a
+    witness without choice — e.g. the symbolic-orbit representative map for SC4-EP. -/
+def boundedSearch (P : Nat → Bool) : (start fuel : Nat) → Nat
+  | start, 0 => start
+  | start, fuel + 1 => if P start then start else boundedSearch P (start + 1) fuel
+
+/-- search correctness: a witness in `[start, start+fuel)` makes the search land on one (in range, true). -/
+theorem boundedSearch_correct (P : Nat → Bool) :
+    ∀ (fuel start : Nat), (∃ k, start ≤ k ∧ k < start + fuel ∧ P k = true) →
+      P (boundedSearch P start fuel) = true ∧ boundedSearch P start fuel < start + fuel := by
+  intro fuel
+  induction fuel with
+  | zero => intro start h; obtain ⟨k, hsk, hkf, _⟩ := h; exfalso; omega
+  | succ f ih =>
+    intro start h
+    obtain ⟨k, hsk, hkf, hpk⟩ := h
+    simp only [boundedSearch]
+    by_cases hps : P start = true
+    · rw [if_pos hps]; exact ⟨hps, by omega⟩
+    · rw [if_neg hps]
+      have hstart_ne : start ≠ k := by intro he; subst he; exact hps hpk
+      obtain ⟨hp, hlt⟩ := ih (start + 1) ⟨k, by omega, by omega, hpk⟩
+      exact ⟨hp, by omega⟩
+
 /-! ═══════════════════════════════════════════════════════════════════════════
     RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK
     ═══════════════════════════════════════════════════════════════════════════ -/
@@ -2414,6 +2439,67 @@ theorem satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator Carrier)
   · exact ⟨n, hle, hrefl _⟩
   · exact ⟨N, Nat.le_refl N, hN n hge⟩
 
+/-- Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
+    lifts along iteration — bisimilar seeds stay bisimilar at every step of the projection orbit. -/
+theorem bisimilar_iterate (S : ProjectionOperator Carrier) {x y : Carrier}
+    (h : S.bisimilar x y) : ∀ n, S.bisimilar (iterate S.projection n x) (iterate S.projection n y) := by
+  intro n
+  induction n with
+  | zero => exact h
+  | succ k ih => exact S.equivariance _ _ ih
+
+/-- Generic helper (first used by SC4-EP below; reused at R5): `π^k ∘ π^m = π^(k+m)`. -/
+theorem iterate_compose (projection : Carrier → Carrier) (k m : Nat) (x : Carrier) :
+    iterate projection k (iterate projection m x) = iterate projection (k + m) x := by
+  induction k with
+  | zero =>
+    show iterate projection m x = iterate projection (0 + m) x
+    rw [Nat.zero_add]
+  | succ j ih =>
+    rw [show j + 1 + m = (j + m) + 1 from by omega]
+    show projection (iterate projection j (iterate projection m x)) = projection (iterate projection (j + m) x)
+    rw [ih]
+
+/-- **R2.3.T1 (`SC4-EP`)** — a finite symbolic orbit is eventually periodic.  With decidable ≈ the
+    representative-index map `rep n` (least `k ≤ N` with `ρ^n x ≈ ρ^k x`) is computed by bounded search;
+    `pigeonhole` on `rep` over `{0,…,N+1}` yields a collision `ρ^a x ≈ ρ^b x` (a < b ≤ N+1), and
+    C2-equivariance (`bisimilar_iterate`/`iterate_compose`) propagates it to a period `p = b - a` from
+    index `a`.  `em` and decidable ≈ are the constructive form of the spec's classical pigeonhole (and
+    match the engine's computable symbolic orbit). -/
+theorem satisfiesSC4_eventually_periodic (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    {x : Carrier} (h : SatisfiesSC4 S x) :
+    ∃ a b, a < b ∧
+      ∀ n, S.bisimilar (iterate S.projection (n + a) x) (iterate S.projection (n + b) x) := by
+  obtain ⟨N, hN⟩ := h
+  haveI dB : ∀ a b, Decidable (S.bisimilar a b) := decBisim
+  -- rep n : a representative index ≤ N with ρ^n x ≈ ρ^(rep n) x, found by bounded search over [0,N+1)
+  let rep : Nat → Nat :=
+    fun n => boundedSearch (fun k => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection k x))) 0 (N + 1)
+  have hrep : ∀ n, rep n ≤ N ∧ S.bisimilar (iterate S.projection n x) (iterate S.projection (rep n) x) := by
+    intro n
+    obtain ⟨k, hkN, hk⟩ := hN n
+    have hex : ∃ j, 0 ≤ j ∧ j < 0 + (N + 1) ∧
+        decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x)) = true :=
+      ⟨k, Nat.zero_le k, by omega, by rw [decide_eq_true_eq]; exact hk⟩
+    obtain ⟨htrue, hlt⟩ :=
+      boundedSearch_correct (fun j => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x))) (N + 1) 0 hex
+    refine ⟨?_, of_decide_eq_true htrue⟩
+    show boundedSearch (fun j => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x))) 0 (N + 1) ≤ N
+    omega
+  obtain ⟨a, b, hab, hbN, hgab⟩ := pigeonhole em N rep (fun i _ => (hrep i).1)
+  have hcol : S.bisimilar (iterate S.projection a x) (iterate S.projection b x) := by
+    have hga := (hrep a).2
+    have hgb := (hrep b).2
+    rw [show rep a = rep b from hgab] at hga
+    exact htrans _ _ _ hga (hsymm _ _ hgb)
+  -- propagate the collision to a period: ∀ n, ρ^(n+a) x ≈ ρ^(n+b) x (period b−a, onset a)
+  refine ⟨a, b, hab, fun n => ?_⟩
+  rw [← iterate_compose S.projection n a x, ← iterate_compose S.projection n b x]
+  exact bisimilar_iterate S hcol n
+
 end R2_3
 
 section R2_3_axiom_audit
@@ -2421,6 +2507,8 @@ section R2_3_axiom_audit
 #print axioms omegaLimit_of_convergent
 #print axioms persistentEquivalence_trans
 #print axioms persistentEquivalence_of_convergent
+#print axioms satisfiesSC1_imp_satisfiesSC4
+#print axioms satisfiesSC4_eventually_periodic
 end R2_3_axiom_audit
 
 /- ## R2 — deferred-item registry (audit trail)
@@ -3197,15 +3285,6 @@ def OrbitTrace (S : ProjectionOperator Carrier) (x : Carrier) : Nat → Carrier 
 def SameOrbitTrace (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
   ∀ n, S.bisimilar (OrbitTrace S x n) (OrbitTrace S y n)
 
-/-- Bisimulation-equivariance (C2, R1.8.D1) lifts along iteration: bisimilar seeds stay bisimilar at
-    every step of the projection orbit. -/
-theorem bisimilar_iterate (S : ProjectionOperator Carrier) {x y : Carrier}
-    (h : S.bisimilar x y) : ∀ n, S.bisimilar (iterate S.projection n x) (iterate S.projection n y) := by
-  intro n
-  induction n with
-  | zero => exact h
-  | succ k ih => exact S.equivariance _ _ ih
-
 /-- **R5.1.T1 (`AOI1-BisInv`)** — the orbit trace is invariant under bisimilarity: `x ≈ y ⟹ OT(x) = OT(y)`.
     The proof is C2 (bisimulation-equivariance, R1.8.D1) iterated along the orbit (`bisimilar_iterate`);
     OT is therefore a genuine observational invariant of the persistent aspect. -/
@@ -3409,18 +3488,6 @@ end R5_3_axiom_audit
 
 section R5_3_termination
 variable {Carrier : Type u}
-
-/-- `π^k ∘ π^m = π^(k+m)` — iteration composes additively. -/
-theorem iterate_compose (projection : Carrier → Carrier) (k m : Nat) (x : Carrier) :
-    iterate projection k (iterate projection m x) = iterate projection (k + m) x := by
-  induction k with
-  | zero =>
-    show iterate projection m x = iterate projection (0 + m) x
-    rw [Nat.zero_add]
-  | succ j ih =>
-    rw [show j + 1 + m = (j + m) + 1 from by omega]
-    show projection (iterate projection j (iterate projection m x)) = projection (iterate projection (j + m) x)
-    rw [ih]
 
 /-- **R5.3.T18 (`AOI-ω`), AOI₁ clause / R5.3.T20(c)** — AOI₁ is shift-invariant: every shift of the orbit
     has a tail-equivalent trace, so `AOI₁(ρ_M^n(x)) = AOI₁(x)` for all m, n.  The AOI hierarchy's level-1

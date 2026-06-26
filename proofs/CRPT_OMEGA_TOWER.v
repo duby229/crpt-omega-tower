@@ -56,6 +56,28 @@ Proof.
       * apply Nat.ltb_ge in Ea. apply Nat.ltb_ge in Eb. lia.
 Qed.
 
+(* Bounded linear search: boundedSearch P start fuel = the least k >= start with P k = true within fuel
+   steps, else start+fuel.  With a decidable predicate this computes a witness without choice (SC4-EP). *)
+Fixpoint boundedSearch (P : nat -> bool) (start fuel : nat) : nat :=
+  match fuel with
+  | O => start
+  | S f => if P start then start else boundedSearch P (S start) f
+  end.
+
+Theorem boundedSearch_correct (P : nat -> bool) :
+  forall fuel start, (exists k, start <= k /\ k < start + fuel /\ P k = true) ->
+    P (boundedSearch P start fuel) = true /\ boundedSearch P start fuel < start + fuel.
+Proof.
+  induction fuel as [| f ih]; intros start [k [hsk [hkf hpk]]].
+  - exfalso. lia.
+  - simpl. destruct (P start) eqn:Eps.
+    + split; [ exact Eps | lia ].
+    + assert (hne : start <> k) by (intro he; subst k; rewrite Eps in hpk; discriminate).
+      destruct (ih (S start)) as [hp hlt].
+      * exists k. split; [ lia | split; [ lia | exact hpk ] ].
+      * split; [ exact hp | lia ].
+Qed.
+
 (* ═══ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ═══ *)
 
 (* ── R0.1 — Projection Systems and Fibers ──
@@ -2188,10 +2210,70 @@ Proof.
   - exists N. split; [ lia | apply hN; exact hge ].
 Qed.
 
+(* Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
+   lifts along iteration. *)
+Lemma bisimilar_iterate (S : ProjectionOperator) (x y : Carrier) (h : po_bisimilar S x y) :
+  forall n, po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) n y).
+Proof.
+  induction n as [| k ih]; simpl.
+  - exact h.
+  - apply (po_equivariance S). exact ih.
+Qed.
+
+(* Generic helper (first used by SC4-EP below; reused at R5): π^k ∘ π^m = π^(k+m). *)
+Lemma iterate_compose (projection : Carrier -> Carrier) (k m : nat) (x : Carrier) :
+  iterate projection k (iterate projection m x) = iterate projection (k + m) x.
+Proof.
+  induction k as [| j ih]; simpl.
+  - reflexivity.
+  - rewrite ih. reflexivity.
+Qed.
+
+(* R2.3.T1 (SC4-EP): a finite symbolic orbit is eventually periodic.  Decidable ≈ gives the
+   representative-index map rep n (least k <= N with ρ^n x ≈ ρ^k x) by bounded search; pigeonhole on rep
+   over {0..N+1} yields a collision ρ^a x ≈ ρ^b x (a<b<=N+1), and C2-equivariance propagates it to a
+   period p = b - a from index a.  em + decidable ≈ = the constructive form of the classical pigeonhole. *)
+Theorem satisfiesSC4_eventually_periodic (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (x : Carrier) (h : satisfiesSC4 S x) :
+  exists a b, a < b /\
+    forall n, po_bisimilar S (iterate (po_projection S) (n + a) x) (iterate (po_projection S) (n + b) x).
+Proof.
+  destruct h as [N hN].
+  pose (bb := fun n k => if decBisim (iterate (po_projection S) n x) (iterate (po_projection S) k x) then true else false).
+  pose (rep := fun n => boundedSearch (bb n) 0 (N + 1)).
+  assert (bb_of : forall n k, po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) k x) -> bb n k = true).
+  { intros n k hb. unfold bb.
+    destruct (decBisim (iterate (po_projection S) n x) (iterate (po_projection S) k x)) as [hy | hno];
+      [ reflexivity | exfalso; exact (hno hb) ]. }
+  assert (bb_true : forall n k, bb n k = true -> po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) k x)).
+  { intros n k hbk. unfold bb in hbk.
+    destruct (decBisim (iterate (po_projection S) n x) (iterate (po_projection S) k x)) as [hy | hno];
+      [ exact hy | discriminate hbk ]. }
+  assert (hrep : forall n, rep n <= N /\ po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) (rep n) x)).
+  { intro n. destruct (hN n) as [k [hkN hk]].
+    assert (hex : exists j, 0 <= j /\ j < 0 + (N + 1) /\ bb n j = true)
+      by (exists k; split; [ lia | split; [ lia | exact (bb_of n k hk) ] ]).
+    destruct (boundedSearch_correct (bb n) (N + 1) 0 hex) as [htrue hlt].
+    split; [ unfold rep; lia | exact (bb_true n (rep n) htrue) ]. }
+  destruct (pigeonhole em N rep (fun i _ => proj1 (hrep i))) as [a [b [hab [hbN hgab]]]].
+  assert (hcol : po_bisimilar S (iterate (po_projection S) a x) (iterate (po_projection S) b x)).
+  { apply (htrans _ (iterate (po_projection S) (rep a) x) _).
+    - exact (proj2 (hrep a)).
+    - rewrite hgab. apply hsymm. exact (proj2 (hrep b)). }
+  exists a, b. split; [ exact hab | intro n ].
+  rewrite <- (iterate_compose (po_projection S) n a x).
+  rewrite <- (iterate_compose (po_projection S) n b x).
+  exact (bisimilar_iterate S _ _ hcol n).
+Qed.
+
 End R2_3.
 
 Print Assumptions iterate_const_after_fixpoint.
 Print Assumptions omegaLimit_of_convergent.
+Print Assumptions satisfiesSC4_eventually_periodic.
 Print Assumptions persistentEquivalence_trans.
 Print Assumptions persistentEquivalence_of_convergent.
 
@@ -2816,15 +2898,6 @@ Definition orbitTrace (S : ProjectionOperator) (x : Carrier) (n : nat) : Carrier
 Definition sameOrbitTrace (S : ProjectionOperator) (x y : Carrier) : Prop :=
   forall n, po_bisimilar S (orbitTrace S x n) (orbitTrace S y n).
 
-(* Bisimulation-equivariance (C2, R1.8.D1) lifts along iteration. *)
-Lemma bisimilar_iterate (S : ProjectionOperator) (x y : Carrier) (h : po_bisimilar S x y) :
-  forall n, po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) n y).
-Proof.
-  induction n as [| k ih]; simpl.
-  - exact h.
-  - apply (po_equivariance S). exact ih.
-Qed.
-
 (* R5.1.T1 (AOI1-BisInv): the orbit trace is invariant under bisimilarity, x ≈ y => OT(x)=OT(y).
    Proof = C2 (bisimulation-equivariance, R1.8.D1) iterated along the orbit. *)
 Theorem orbitTrace_bisimulation_invariant (S : ProjectionOperator) (x y : Carrier)
@@ -2996,15 +3069,6 @@ Print Assumptions aoi1_bisimulation_invariant.
 
 Section R5_3_termination.
 Context {Carrier : Type}.
-
-(* π^k ∘ π^m = π^(k+m): iteration composes additively. *)
-Lemma iterate_compose (projection : Carrier -> Carrier) (k m : nat) (x : Carrier) :
-  iterate projection k (iterate projection m x) = iterate projection (k + m) x.
-Proof.
-  induction k as [| j ih]; simpl.
-  - reflexivity.
-  - rewrite ih. reflexivity.
-Qed.
 
 (* R5.3.T18 (AOI-ω), AOI₁ clause / R5.3.T20(c): AOI₁ is shift-invariant — every shift of the orbit has a
    tail-equivalent trace, so AOI₁(ρ_M^n(x)) = AOI₁(x).  (AOI₂/AOI₃ stabilisation clauses defer.) *)
