@@ -2394,6 +2394,26 @@ theorem persistentEquivalence_of_convergent {projection : Carrier → Carrier} {
     PersistentEquivalence projection x y :=
   fun _p => (omegaLimit_of_convergent hx).trans (omegaLimit_of_convergent hy).symm
 
+/-- **R2.3.D2 (`SC-1`)** — ω-limit bisimulation fixation: from some index `N` on, every iterate is
+    bisimilar to the iterate at `N` — the orbit trace is eventually class-constant (ω-limit a singleton). -/
+def SatisfiesSC1 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  ∃ N, ∀ n, N ≤ n → S.bisimilar (iterate S.projection n x) (iterate S.projection N x)
+
+/-- **R2.3.D5 (`SC-4`)** — finite symbolic orbit (`|{[ρ_M^n(x)]_≈}| < ∞`): every iterate is bisimilar to
+    one of the first `N+1` iterates. -/
+def SatisfiesSC4 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  ∃ N, ∀ n, ∃ k, k ≤ N ∧ S.bisimilar (iterate S.projection n x) (iterate S.projection k x)
+
+/-- **R2.3 (`SC-1 ⟹ SC-4`, a fortiori)** — an eventually class-constant orbit visits finitely many
+    classes: each iterate is bisimilar to itself (within the prefix) or to the fixation iterate at `N`. -/
+theorem satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator Carrier)
+    (hrefl : ∀ a, S.bisimilar a a) {x : Carrier} (h : SatisfiesSC1 S x) : SatisfiesSC4 S x := by
+  obtain ⟨N, hN⟩ := h
+  refine ⟨N, fun n => ?_⟩
+  rcases Nat.le_total n N with hle | hge
+  · exact ⟨n, hle, hrefl _⟩
+  · exact ⟨N, Nat.le_refl N, hN n hge⟩
+
 end R2_3
 
 section R2_3_axiom_audit
@@ -3193,11 +3213,6 @@ theorem orbitTrace_bisimulation_invariant (S : ProjectionOperator Carrier) {x y 
     (h : S.bisimilar x y) : SameOrbitTrace S x y :=
   fun n => bisimilar_iterate S h n
 
-/-- **R2.3.D2 (`SC-1`)** ω-limit bisimulation fixation, on the trace: from some index `N` on, every iterate
-    is bisimilar to the iterate at `N` — the orbit trace is eventually class-constant. -/
-def SatisfiesSC1 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
-  ∃ N, ∀ n, N ≤ n → S.bisimilar (iterate S.projection n x) (iterate S.projection N x)
-
 /-- **R5.1.T2 (`AOI3-Ext`)** — under SC-1 the orbit trace is eventually constant in a **single, well-defined**
     bisimulation class: any two iterates beyond the fixation index are bisimilar.  `SatisfiesSC1` already says
     the trace is eventually class-constant (anchored at `N`); this discharges well-definedness of the eventual
@@ -3231,11 +3246,6 @@ represented within a bounded orbit prefix", equivalent to `|{[ρ_M^n(x)]_≈}| <
 section R5_2
 variable {Carrier : Type u}
 
-/-- **R2.3.D5 (`SC-4`)**, list-free form: the orbit visits only finitely many bisimulation classes —
-    every iterate is bisimilar to one of the first `N+1` iterates (`|{[ρ_M^n(x)]_≈}| < ∞`). -/
-def SatisfiesSC4 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
-  ∃ N, ∀ n, ∃ k, k ≤ N ∧ S.bisimilar (iterate S.projection n x) (iterate S.projection k x)
-
 /-- **R5.2.D1 (`OTC`), Type P (Periodic / eventually class-constant)** — `x` has orbit type Periodic iff
     SC-1 holds (`CNF∞_M` is well-defined here). -/
 def OrbitTypePeriodic (S : ProjectionOperator Carrier) (x : Carrier) : Prop := SatisfiesSC1 S x
@@ -3248,16 +3258,6 @@ def OrbitTypeEventuallyPeriodic (S : ProjectionOperator Carrier) (x : Carrier) :
 /-- **R5.2.D1 (`OTC`), Type AP (Aperiodic)** — the orbit visits infinitely many distinct classes: SC-4
     fails.  No finite classification applies; only the orbit-trace invariants (R5.1) survive. -/
 def OrbitTypeAperiodic (S : ProjectionOperator Carrier) (x : Carrier) : Prop := ¬ SatisfiesSC4 S x
-
-/-- SC-1 ⟹ SC-4 ("a fortiori"): an eventually class-constant orbit visits finitely many classes — every
-    iterate is bisimilar either to itself (within the prefix) or to the fixation iterate at `N`. -/
-theorem satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator Carrier)
-    (hrefl : ∀ a, S.bisimilar a a) {x : Carrier} (h : SatisfiesSC1 S x) : SatisfiesSC4 S x := by
-  obtain ⟨N, hN⟩ := h
-  refine ⟨N, fun n => ?_⟩
-  rcases Nat.le_total n N with hle | hge
-  · exact ⟨n, hle, hrefl _⟩
-  · exact ⟨N, Nat.le_refl N, hN n hge⟩
 
 /-- **R5.2.T1 (`OT-Part`), exhaustiveness** — every element has at least one orbit type. -/
 theorem orbitType_partition_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)

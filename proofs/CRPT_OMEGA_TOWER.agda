@@ -2065,6 +2065,37 @@ persistentEquivalence-of-convergent projection x y f hx hy p =
   ( (λ h → snd (omegaLimit-of-convergent projection y f p hy) (fst (omegaLimit-of-convergent projection x f p hx) h))
   , (λ h → snd (omegaLimit-of-convergent projection x f p hx) (fst (omegaLimit-of-convergent projection y f p hy) h)) )
 
+-- R2.3.D2 (SC-1): ω-limit bisimulation fixation — from some N on, every iterate is bisimilar to the
+-- iterate at N (orbit trace eventually class-constant; ω-limit a singleton).
+satisfies-SC1 : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Set
+satisfies-SC1 S x =
+  Σ Nat (λ N → (n : Nat) → N ≤ n → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) N x))
+
+-- R2.3.D5 (SC-4): finite symbolic orbit (|{[ρ_M^n(x)]_≈}| < ∞) — every iterate is bisimilar to one of
+-- the first N+1 iterates.
+satisfies-SC4 : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Set
+satisfies-SC4 S x =
+  Σ Nat (λ N → (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x)))
+
+-- le-totality on Nat (generic helper for SC-1 ⟹ SC-4).
+≤-total : (a b : Nat) → (a ≤ b) ⊎ (b ≤ a)
+≤-total zero    b       = inl z≤n
+≤-total (suc a) zero    = inr z≤n
+≤-total (suc a) (suc b) with ≤-total a b
+... | inl a≤b = inl (s≤s a≤b)
+... | inr b≤a = inr (s≤s b≤a)
+
+-- R2.3 (SC-1 ⟹ SC-4, a fortiori): eventually class-constant ⟹ finitely many classes.
+satisfiesSC1-imp-satisfiesSC4 : {Carrier : Set} (S : ProjectionOperator Carrier)
+  → ((a : Carrier) → po-bisimilar S a a)
+  → {x : Carrier} → satisfies-SC1 S x → satisfies-SC4 S x
+satisfiesSC1-imp-satisfiesSC4 S hrefl {x} (N , hN) = N , go
+  where
+    go : (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x))
+    go n with ≤-total n N
+    ... | inl n≤N = n , (n≤N , hrefl _)
+    ... | inr N≤n = N , (≤-refl N , hN n N≤n)
+
 -- ## R2 — deferred-item registry (audit trail).
 -- Every R2 item is formalized above or deferred-by-nature (instance bridge discharged by
 -- instantiation, or cross-rank topology/bisimulation/quotient/tower dependency); none is stubbed.
@@ -2608,12 +2639,6 @@ module R5-1 {Carrier : Set} where
     → po-bisimilar S x y → same-orbit-trace S x y
   orbit-trace-bisimulation-invariant S h n = bisimilar-iterate S h n
 
-  -- R2.3.D2 (SC-1) ω-limit bisimulation fixation, on the trace: from some N on, every iterate is
-  -- bisimilar to the iterate at N — the orbit trace is eventually class-constant.
-  satisfies-SC1 : ProjectionOperator Carrier → Carrier → Set
-  satisfies-SC1 S x =
-    Σ Nat (λ N → (n : Nat) → N ≤ n → po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) N x))
-
   -- R5.1.T2 (AOI3-Ext): under SC-1 the orbit trace is eventually constant in a single, well-defined
   -- bisimulation class (the stable class, named CNF∞_M(x) in R2.3 — identification deferred there): any two
   -- iterates beyond the fixation index are bisimilar.  Uses symmetry/transitivity of ≈ (R1.1.L2).
@@ -2635,45 +2660,22 @@ module R5-1 {Carrier : Set} where
 
 module R5-2 {Carrier : Set} where
 
-  -- le-totality on Nat (local; ≤-refl is from R0.8).
-  ≤-total : (a b : Nat) → (a ≤ b) ⊎ (b ≤ a)
-  ≤-total zero    b       = inl z≤n
-  ≤-total (suc a) zero    = inr z≤n
-  ≤-total (suc a) (suc b) with ≤-total a b
-  ... | inl a≤b = inl (s≤s a≤b)
-  ... | inr b≤a = inr (s≤s b≤a)
-
-  -- R2.3.D5 (SC-4), list-free: every iterate is bisimilar to one of the first N+1 iterates.
-  satisfies-SC4 : ProjectionOperator Carrier → Carrier → Set
-  satisfies-SC4 S x =
-    Σ Nat (λ N → (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x)))
-
   -- R5.2.D1 (OTC): the three orbit types.
   orbit-type-periodic : ProjectionOperator Carrier → Carrier → Set
-  orbit-type-periodic S x = R5-1.satisfies-SC1 S x
+  orbit-type-periodic S x = satisfies-SC1 S x
 
   orbit-type-eventually-periodic : ProjectionOperator Carrier → Carrier → Set
-  orbit-type-eventually-periodic S x = satisfies-SC4 S x × ¬ R5-1.satisfies-SC1 S x
+  orbit-type-eventually-periodic S x = satisfies-SC4 S x × ¬ satisfies-SC1 S x
 
   orbit-type-aperiodic : ProjectionOperator Carrier → Carrier → Set
   orbit-type-aperiodic S x = ¬ satisfies-SC4 S x
-
-  -- SC-1 → SC-4 (a fortiori): eventually class-constant → finitely many classes.
-  satisfiesSC1-imp-satisfiesSC4 : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
-    → {x : Carrier} → R5-1.satisfies-SC1 S x → satisfies-SC4 S x
-  satisfiesSC1-imp-satisfiesSC4 S hrefl {x} (N , hN) = N , go
-    where
-      go : (n : Nat) → Σ Nat (λ k → (k ≤ N) × po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) k x))
-      go n with ≤-total n N
-      ... | inl n≤N = n , (n≤N , hrefl _)
-      ... | inr N≤n = N , (≤-refl N , hN n N≤n)
 
   -- R5.2.T1 (OT-Part), exhaustiveness.
   orbitType-partition-exhaustive : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier) (x : Carrier)
     → orbit-type-periodic S x ⊎ (orbit-type-eventually-periodic S x ⊎ orbit-type-aperiodic S x)
   orbitType-partition-exhaustive em S x with em (satisfies-SC4 S x)
   ... | inr hnsc4 = inr (inr hnsc4)
-  ... | inl hsc4 with em (R5-1.satisfies-SC1 S x)
+  ... | inl hsc4 with em (satisfies-SC1 S x)
   ...   | inl hsc1  = inl hsc1
   ...   | inr hnsc1 = inr (inl (hsc4 , hnsc1))
 
@@ -2877,7 +2879,7 @@ module R5-4 {Carrier : Set} where
 
   -- R5.4.D3 (H_O*): NWF depth co-horizon — CPD(x)=1, i.e. SC-1 (period-1 stable tail).
   nwf-depth-horizon : ProjectionOperator Carrier → Carrier → Set
-  nwf-depth-horizon S x = R5-1.satisfies-SC1 S x
+  nwf-depth-horizon S x = satisfies-SC1 S x
 
   -- R5.4.T1 (NWF-6P), exhaustiveness: A*-F* (truth-combinations of (H_O*,H_S*,H_I*) with H_I* → H_S*)
   -- cover ∞_M.  H_I* is abstracted by the property it supplies to the partition.

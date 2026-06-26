@@ -2168,6 +2168,26 @@ Proof.
   - apply (proj2 (omegaLimit_of_convergent projection x f p hx)). exact (proj1 (omegaLimit_of_convergent projection y f p hy) h).
 Qed.
 
+(* R2.3.D2 (SC-1): ω-limit bisimulation fixation — from some N on, every iterate is bisimilar to the
+   iterate at N (orbit trace eventually class-constant; ω-limit a singleton). *)
+Definition satisfiesSC1 (S : ProjectionOperator) (x : Carrier) : Prop :=
+  exists N, forall n, N <= n -> po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) N x).
+
+(* R2.3.D5 (SC-4): finite symbolic orbit (|{[ρ_M^n(x)]_≈}| < ∞) — every iterate is bisimilar to one of
+   the first N+1 iterates. *)
+Definition satisfiesSC4 (S : ProjectionOperator) (x : Carrier) : Prop :=
+  exists N, forall n, exists k, k <= N /\ po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) k x).
+
+(* R2.3 (SC-1 => SC-4, a fortiori): eventually class-constant => finitely many classes. *)
+Lemma satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a)
+  (x : Carrier) (h : satisfiesSC1 S x) : satisfiesSC4 S x.
+Proof.
+  destruct h as [N hN]. exists N. intro n.
+  assert (n <= N \/ N <= n) as [hle | hge] by lia.
+  - exists n. split; [ exact hle | apply hrefl ].
+  - exists N. split; [ lia | apply hN; exact hge ].
+Qed.
+
 End R2_3.
 
 Print Assumptions iterate_const_after_fixpoint.
@@ -2811,11 +2831,6 @@ Theorem orbitTrace_bisimulation_invariant (S : ProjectionOperator) (x y : Carrie
   (h : po_bisimilar S x y) : sameOrbitTrace S x y.
 Proof. intro n. apply bisimilar_iterate. exact h. Qed.
 
-(* R2.3.D2 (SC-1) ω-limit bisimulation fixation, on the trace: from some N on, every iterate is
-   bisimilar to the iterate at N — the orbit trace is eventually class-constant. *)
-Definition satisfiesSC1 (S : ProjectionOperator) (x : Carrier) : Prop :=
-  exists N, forall n, N <= n -> po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) N x).
-
 (* R5.1.T2 (AOI3-Ext): under SC-1 the orbit trace is eventually constant in a single, well-defined
    bisimulation class (the stable class, named CNF∞_M(x) in R2.3 — identification deferred there): any two
    iterates beyond the fixation index are bisimilar.  Uses symmetry/transitivity of ≈ (R1.1.L2). *)
@@ -2847,25 +2862,11 @@ Print Assumptions orbitTrace_eventually_single_class.
 Section R5_2.
 Context {Carrier : Type}.
 
-(* R2.3.D5 (SC-4), list-free: every iterate is bisimilar to one of the first N+1 iterates. *)
-Definition satisfiesSC4 (S : ProjectionOperator) (x : Carrier) : Prop :=
-  exists N, forall n, exists k, k <= N /\ po_bisimilar S (iterate (po_projection S) n x) (iterate (po_projection S) k x).
-
 (* R5.2.D1 (OTC): the three orbit types. *)
 Definition orbitTypePeriodic (S : ProjectionOperator) (x : Carrier) : Prop := satisfiesSC1 S x.
 Definition orbitTypeEventuallyPeriodic (S : ProjectionOperator) (x : Carrier) : Prop :=
   satisfiesSC4 S x /\ ~ satisfiesSC1 S x.
 Definition orbitTypeAperiodic (S : ProjectionOperator) (x : Carrier) : Prop := ~ satisfiesSC4 S x.
-
-(* SC-1 => SC-4 (a fortiori): eventually class-constant => finitely many classes. *)
-Lemma satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator) (hrefl : forall a, po_bisimilar S a a)
-  (x : Carrier) (h : satisfiesSC1 S x) : satisfiesSC4 S x.
-Proof.
-  destruct h as [N hN]. exists N. intro n.
-  assert (n <= N \/ N <= n) as [hle | hge] by lia.
-  - exists n. split; [ exact hle | apply hrefl ].
-  - exists N. split; [ lia | apply hN; exact hge ].
-Qed.
 
 (* R5.2.T1 (OT-Part), exhaustiveness. *)
 Theorem orbitType_partition_exhaustive (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator) (x : Carrier) :
