@@ -2550,7 +2550,8 @@ Print Assumptions tpers_greatest.
    (kernelHorizon_iff_nonunique_preimage).  PD4/IH (T1/T2, corrected): beyond the horizon the orbit
    collapses x's fiber — inversionHorizon_preimage_subset (⊆ NFC_M(CFix x)) + fiber_eventually_collapsed
    (every fiber-mate identified once j passes both depths — exhaustion / the real non-injectivity).
-   CPD (D1)/CPD-Fin (T3)/CIH (T4) are persistent-aspect period notions (bisimulation + SC-4, R2.3) deferred. *)
+   CPD (D1, minimal eventual period)/CPD-Fin (T3, finite under SC-4 via SC4-EP + well-ordering)/CIH (T4,
+   periodic from the onset) follow. *)
 Section R3_5.
 Context {Carrier : Type}.
 
@@ -2579,11 +2580,58 @@ Proof.
   rewrite hjx, hjy. reflexivity.
 Qed.
 
+(* p >= 1 is an eventual period of the persistent orbit of x: from some onset a on,
+   ρ^(n+a) x ≈ ρ^(n+a+p) x. *)
+Definition IsEventualPeriod (S : ProjectionOperator) (x : Carrier) (p : nat) : Prop :=
+  1 <= p /\ exists a, forall n,
+    po_bisimilar S (iterate (po_projection S) (n + a) x) (iterate (po_projection S) (n + a + p) x).
+
+(* R3.5.D1 (CPD): the co-projection depth (canonical period) — the minimal eventual period. *)
+Definition IsCoProjectionDepth (S : ProjectionOperator) (x : Carrier) (p : nat) : Prop :=
+  IsEventualPeriod S x p /\ forall q, IsEventualPeriod S x q -> p <= q.
+
+(* R3.5.T3 (CPD-Fin): under SC-4, CPD exists — SC4-EP gives a period; well-ordering gives the least. *)
+Theorem coProjectionDepth_exists (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (x : Carrier) (h : satisfiesSC4 S x) : exists p, IsCoProjectionDepth S x p.
+Proof.
+  assert (hper : exists p, IsEventualPeriod S x p).
+  { destruct (satisfiesSC4_eventually_periodic em S decBisim htrans hsymm x h) as [a [b [hab hb]]].
+    exists (b - a). split; [ lia | exists a; intro n ].
+    replace (n + a + (b - a)) with (n + b) by lia. exact (hb n). }
+  destruct (natWellOrder em (IsEventualPeriod S x) hper) as [m [hm hmin]].
+  exists m. split; [ exact hm | intros q hq ].
+  assert (m <= q \/ q < m) as [hle | hlt] by lia.
+  - exact hle.
+  - exfalso. exact (hmin q hlt hq).
+Qed.
+
+(* R3.5.T4 (CIH): co-inversion horizon — onset N + period CPD; periodic from N
+   (∀ n, ρ^(n+N) x ≈ ρ^(n+N+p) x). *)
+Theorem coInversionHorizon (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (x : Carrier) (h : satisfiesSC4 S x) :
+  exists N p, IsCoProjectionDepth S x p /\
+    forall n, po_bisimilar S (iterate (po_projection S) (n + N) x) (iterate (po_projection S) (n + N + p) x).
+Proof.
+  destruct (coProjectionDepth_exists em S decBisim htrans hsymm x h) as [p hcpd].
+  destruct hcpd as [hep hmin]. destruct hep as [hp1 [a ha]].
+  exists a, p. split.
+  - split; [ split; [ exact hp1 | exists a; exact ha ] | exact hmin ].
+  - exact ha.
+Qed.
+
 End R3_5.
 
 Print Assumptions kernelHorizon_iff_nonunique_preimage.
 Print Assumptions inversionHorizon_preimage_subset.
 Print Assumptions fiber_eventually_collapsed.
+Print Assumptions coProjectionDepth_exists.
+Print Assumptions coInversionHorizon.
 
 (* ## R3.6 — Self-Projection (π := ρ_M, WF core).
    SP1 (R3.6.T1, WF closure / Case 1): iterating ρ_M keeps a convergent element convergent

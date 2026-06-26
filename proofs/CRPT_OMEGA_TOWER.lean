@@ -2844,8 +2844,8 @@ ambiguity (`kernelHorizon_iff_nonunique_preimage`).  **PD4/IH** (R3.5.T1/T2, inv
 the horizon the orbit collapses x's fiber.  As audited, the j-step coincidence set is only the part of
 the NFC class converged by step j — `inversionHorizon_preimage_subset` (the ⊆ into `NFC_M(CFix x)`) and
 `fiber_eventually_collapsed` (every fiber-mate is identified once j passes both depths — the exhaustion /
-the real non-injectivity).  The co-projection depth `CPD` (D1), `CPD-Fin` (T3) and `CIH` (T4) are the
-persistent-aspect period notions (bisimulation quotient + SC-4, R2.3/R1.6) and are deferred there. -/
+the real non-injectivity).  The co-projection depth `CPD` (D1, the minimal eventual period), `CPD-Fin`
+(T3, CPD finite under SC-4 via SC4-EP + well-ordering) and `CIH` (T4, periodic from the onset) follow. -/
 section R3_5
 variable {Carrier : Type u}
 
@@ -2878,12 +2878,57 @@ theorem fiber_eventually_collapsed {projection : Carrier → Carrier} {x y f : C
     iterate_const_after_fixpoint hf hdy j (Nat.le_trans (Nat.le_add_left dy dx) hj)
   rw [hjx, hjy]
 
+/-- `p ≥ 1` is an eventual period of the persistent orbit of `x`: from some onset `a` on, every iterate
+    is bisimilar to the one `p` steps later (`ρ^(n+a) x ≈ ρ^(n+a+p) x`). -/
+def IsEventualPeriod (S : ProjectionOperator Carrier) (x : Carrier) (p : Nat) : Prop :=
+  1 ≤ p ∧ ∃ a, ∀ n, S.bisimilar (iterate S.projection (n + a) x) (iterate S.projection (n + a + p) x)
+
+/-- **R3.5.D1 (`CPD`)** — the co-projection depth (canonical period) of `x`: the minimal eventual period,
+    `CPD(x) = min{ p ≥ 1 | [ρ^{N+p}(x)]_≈ = [ρ^N(x)]_≈ }`, the persistent-aspect dual of `d_M`. -/
+def IsCoProjectionDepth (S : ProjectionOperator Carrier) (x : Carrier) (p : Nat) : Prop :=
+  IsEventualPeriod S x p ∧ ∀ q, IsEventualPeriod S x q → p ≤ q
+
+/-- **R3.5.T3 (`CPD-Fin`)** — under SC-4 the co-projection depth is finite (exists): SC4-EP gives an
+    eventual period, and the well-ordering principle extracts the minimal one.  `em` + decidable ≈ are the
+    SC4-EP hypotheses (the constructive form of the spec's classical argument). -/
+theorem coProjectionDepth_exists (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    {x : Carrier} (h : SatisfiesSC4 S x) : ∃ p, IsCoProjectionDepth S x p := by
+  have hper : ∃ p, IsEventualPeriod S x p := by
+    obtain ⟨a, b, hab, hb⟩ := satisfiesSC4_eventually_periodic em S decBisim htrans hsymm h
+    refine ⟨b - a, by omega, a, fun n => ?_⟩
+    have hbn := hb n
+    rwa [show n + a + (b - a) = n + b from by omega]
+  obtain ⟨m, hm, hmin⟩ := natWellOrder em (IsEventualPeriod S x) hper
+  refine ⟨m, hm, fun q hq => ?_⟩
+  rcases Nat.lt_or_ge q m with hlt | hge
+  · exact absurd hq (hmin q hlt)
+  · exact hge
+
+/-- **R3.5.T4 (`CIH`)** — the co-inversion horizon: under SC-4 there is an onset `N` and the canonical
+    period `p = CPD(x)` with the orbit periodic from `N` on — for every offset `n`,
+    `ρ^(n+N) x ≈ ρ^(n+N+p) x` (i.e. every index `≥ N` is bisimilar to the one `p` steps later). -/
+theorem coInversionHorizon (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    {x : Carrier} (h : SatisfiesSC4 S x) :
+    ∃ N p, IsCoProjectionDepth S x p ∧
+      ∀ n, S.bisimilar (iterate S.projection (n + N) x) (iterate S.projection (n + N + p) x) := by
+  obtain ⟨p, hcpd⟩ := coProjectionDepth_exists em S decBisim htrans hsymm h
+  obtain ⟨a, ha⟩ := hcpd.1.2
+  exact ⟨a, p, hcpd, ha⟩
+
 end R3_5
 
 section R3_5_axiom_audit
 #print axioms kernelHorizon_iff_nonunique_preimage
 #print axioms inversionHorizon_preimage_subset
 #print axioms fiber_eventually_collapsed
+#print axioms coProjectionDepth_exists
+#print axioms coInversionHorizon
 end R3_5_axiom_audit
 
 /-! ## R3.6 — Self-Projection (π := ρ_M, WF core)

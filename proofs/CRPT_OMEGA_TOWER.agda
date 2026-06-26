@@ -184,6 +184,13 @@ natWellOrder em P (n0 , hn0) = H n0 n0 (Pigeon.≤-refl n0) hn0
     ... | inl (k , (hkb , hk)) = H b k hkb hk
     ... | inr hnk = (n , (hn , λ k hk hpk → hnk (k , (Pigeon.≤-unsuc (Pigeon.≤-trans hk hnb) , hpk))))
 
+-- a least witness m bounds every witness q from below.
+min-le : {P : Nat → Set} {m : Nat} → ((k : Nat) → k < m → ¬ P k) → (q : Nat) → P q → m ≤ q
+min-le {P} {m} hmin q hq with <-trichotomy q m
+... | inl q<m       = ⊥-elim (hmin q q<m hq)
+... | inr (inl q≡m) = subst (λ z → m ≤ z) (sym q≡m) (Pigeon.≤-refl m)
+... | inr (inr m<q) = Pigeon.≤-trans (Pigeon.n≤sucn m) m<q
+
 -- ════════ RANK R0 — THE UNIVERSAL PROJECTION FRAMEWORK ════════
 
 -- ── R0.1 — Projection Systems and Fibers ──
@@ -2135,6 +2142,15 @@ add-suc-shift : (a b : Nat) → a + suc b ≡ suc a + b
 add-suc-shift zero    b = refl
 add-suc-shift (suc a) b = cong suc (add-suc-shift a b)
 
+-- difference witnesses (no subtraction / no +-comm): a ≤ b gives the gap as a sum.
+≤→diff : {a b : Nat} → a ≤ b → Σ Nat (λ d → b ≡ a + d)
+≤→diff {zero} {b} z≤n = (b , refl)
+≤→diff (s≤s h) = let (d , hd) = ≤→diff h in (d , cong suc hd)
+
+<→diff : {a b : Nat} → a < b → Σ Nat (λ p → (1 ≤ p) × (b ≡ a + p))
+<→diff {a} {b} hab with ≤→diff hab
+... | (d , hd) = (suc d , (s≤s z≤n , trans hd (sym (add-suc-shift a d))))
+
 ≤≠→< : {a b : Nat} → a ≤ b → ¬ (a ≡ b) → suc a ≤ b
 ≤≠→< {a} {b} hab hne with <-trichotomy a b
 ... | inl a<b       = a<b
@@ -2455,6 +2471,43 @@ fiber-eventually-collapsed projection x y f (hf , (dx , hdx)) (_ , (dy , hdy)) =
   (dx + dy , λ j hj →
     trans (iterate-const-after-fixpoint projection x f dx hf hdx j (≤-trans (≤-add-r dx dy) hj))
           (sym (iterate-const-after-fixpoint projection y f dy hf hdy j (≤-trans (≤-add-l dx dy) hj))))
+
+-- p ≥ 1 is an eventual period of the persistent orbit of x: from some onset a on, ρ^(n+a) x ≈ ρ^(n+a+p) x.
+IsEventualPeriod : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Nat → Set
+IsEventualPeriod S x p = (1 ≤ p)
+  × Σ Nat (λ a → (n : Nat) → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) (n + a + p) x))
+
+-- R3.5.D1 (CPD): the co-projection depth (canonical period) — the minimal eventual period.
+IsCoProjectionDepth : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Nat → Set
+IsCoProjectionDepth S x p = IsEventualPeriod S x p × ((q : Nat) → IsEventualPeriod S x q → p ≤ q)
+
+-- R3.5.T3 (CPD-Fin): under SC-4, CPD exists — SC4-EP gives a period; well-ordering gives the least.
+coProjectionDepth-exists : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+  → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+  → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+  → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+  → {x : Carrier} → satisfies-SC4 S x → Σ Nat (λ p → IsCoProjectionDepth S x p)
+coProjectionDepth-exists em S decBisim htrans hsymm {x} h
+  with satisfiesSC4-eventually-periodic em S decBisim htrans hsymm h
+... | (a , (b , (hab , hb))) =
+  let (p , (hp1 , hbap)) = <→diff hab
+      per = λ n → subst (λ z → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) z x))
+                    (trans (cong (λ z → n + z) hbap) (sym (+-assoc n a p))) (hb n)
+      (m , (hm , hmin)) = natWellOrder em (IsEventualPeriod S x) (p , (hp1 , (a , per)))
+  in (m , (hm , λ q hq → min-le hmin q hq))
+
+-- R3.5.T4 (CIH): co-inversion horizon — onset N + period CPD; periodic from N (∀ n, ρ^(n+N) ≈ ρ^(n+N+p)).
+coInversionHorizon : {Carrier : Set} (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+  → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+  → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+  → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+  → {x : Carrier} → satisfies-SC4 S x
+  → Σ Nat (λ N → Σ Nat (λ p → IsCoProjectionDepth S x p
+      × ((n : Nat) → po-bisimilar S (iterate (po-projection S) (n + N) x) (iterate (po-projection S) (n + N + p) x))))
+coInversionHorizon em S decBisim htrans hsymm {x} h =
+  let (p , hcpd) = coProjectionDepth-exists em S decBisim htrans hsymm h
+      (a , ha) = snd (fst hcpd)
+  in (a , (p , (hcpd , ha)))
 
 -- ════════ R3.6 — Self-Projection (π := ρ_M, WF core) ════════
 -- SP1 (R3.6.T1, WF closure / Case 1): iterating ρ_M keeps a convergent element convergent
