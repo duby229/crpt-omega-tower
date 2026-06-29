@@ -2983,10 +2983,56 @@ Proof.
   - apply hsymm. apply hN. exact hn.
 Qed.
 
+(* R2.3.D1 (ω-Lim), AOI form (ω_≈): the ω-limit in the bisimulation quotient — the class C is visited
+   infinitely often along the orbit of x up to bisimilarity.  The persistent-aspect ω-limit, distinct
+   from the discrete equality shadow InOmegaLimit (R2.3). *)
+Definition InOmegaLimitBisim (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  forall N, exists n, N <= n /\ po_bisimilar S (iterate (po_projection S) n x) C.
+
+(* R2.3.D7 (≃∞), AOI form: persistent orbit equivalence in the bisimulation quotient. *)
+Definition PersistentEquivalenceBisim (S : ProjectionOperator) (x y : Carrier) : Prop :=
+  forall C, InOmegaLimitBisim S x C <-> InOmegaLimitBisim S y C.
+
+Lemma persistentEquivalenceBisim_refl : forall (S : ProjectionOperator) (x : Carrier),
+  PersistentEquivalenceBisim S x x.
+Proof. intros S x C. reflexivity. Qed.
+
+Lemma persistentEquivalenceBisim_symm : forall (S : ProjectionOperator) (x y : Carrier),
+  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y x.
+Proof. intros S x y h C. symmetry. apply h. Qed.
+
+Lemma persistentEquivalenceBisim_trans : forall (S : ProjectionOperator) (x y z : Carrier),
+  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y z ->
+  PersistentEquivalenceBisim S x z.
+Proof. intros S x y z hxy hyz C. rewrite (hxy C). apply hyz. Qed.
+
+Lemma iterate_projection_swap : forall (S : ProjectionOperator) (n : nat) (x : Carrier),
+  iterate (po_projection S) n (po_projection S x) = iterate (po_projection S) (n + 1) x.
+Proof.
+  intros S n x. induction n as [| k ih]; simpl.
+  - reflexivity.
+  - rewrite ih. reflexivity.
+Qed.
+
+(* the AOI ω-limit is shift-invariant: ρ_M(x) ≃∞ x — places the cycle point in its own co-kernel. *)
+Lemma inOmegaLimitBisim_shift : forall (S : ProjectionOperator) (x C : Carrier),
+  InOmegaLimitBisim S (po_projection S x) C <-> InOmegaLimitBisim S x C.
+Proof.
+  intros S x C. split.
+  - intros h N. destruct (h N) as [n [hn hb]]. exists (n + 1). split.
+    + lia.
+    + rewrite <- iterate_projection_swap. exact hb.
+  - intros h N. destruct (h (N + 1)) as [m [hm hb]]. exists (m - 1). split.
+    + lia.
+    + rewrite iterate_projection_swap. replace (m - 1 + 1) with m by lia. exact hb.
+Qed.
+
 End R5_1.
 
 Print Assumptions orbitTrace_bisimulation_invariant.
 Print Assumptions orbitTrace_eventually_single_class.
+Print Assumptions persistentEquivalenceBisim_trans.
+Print Assumptions inOmegaLimitBisim_shift.
 
 (* ## R5.2 — Orbit-Type Classification of ∞_M.
    An unconditional partition of the persistent aspect (PA-NWF + PA-Bisim only — no scope condition, no
@@ -3212,9 +3258,11 @@ Print Assumptions orbitSpectrum_bisimulation_invariant.
 Section R5_4.
 Context {Carrier : Type}.
 
-(* R5.4.D1 H_S* : NWF structural co-horizon. *)
+(* R5.4.D1 H_S* : NWF structural co-horizon.  The ≃∞ is the bisimulation-quotient ω-limit equivalence
+   (PersistentEquivalenceBisim, AOI form, R5.1) — the persistent theory compares ≈-classes visited
+   infinitely often, not the discrete equality shadow of R2.3. *)
 Definition nwfStructuralHorizon (S : ProjectionOperator) (x : Carrier) : Prop :=
-  exists y, ~ po_bisimilar S y x /\ PersistentEquivalence (po_projection S) (po_projection S y) (po_projection S x).
+  exists y, ~ po_bisimilar S y x /\ PersistentEquivalenceBisim S (po_projection S y) (po_projection S x).
 
 (* R5.4.D3 H_O* : NWF depth co-horizon — CPD(x)=1, i.e. SC-1 (period-1 stable tail). *)
 Definition nwfDepthHorizon (S : ProjectionOperator) (x : Carrier) : Prop := satisfiesSC1 S x.

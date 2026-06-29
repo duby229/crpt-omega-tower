@@ -2077,6 +2077,48 @@ persistentEquivalence-trans : {Carrier : Set} (projection : Carrier → Carrier)
 persistentEquivalence-trans projection x y z hxy hyz p =
   ((λ h → fst (hyz p) (fst (hxy p) h)) , (λ h → snd (hxy p) (snd (hyz p) h)))
 
+-- R2.3.D1 (ω-Lim), AOI form (ω_≈): the ω-limit in the bisimulation quotient 𝒰/≈ — class C visited
+-- infinitely often along the orbit of x up to bisimilarity.  The persistent-aspect ω-limit, distinct
+-- from the discrete equality shadow InOmegaLimit: convergent orbits reach an actual fixpoint, persistent
+-- ones only ever reach classes.
+InOmegaLimitBisim : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Carrier → Set
+InOmegaLimitBisim S x C = (N : Nat) → Σ Nat (λ n → (N ≤ n) × po-bisimilar S (iterate (po-projection S) n x) C)
+
+-- R2.3.D7 (≃∞), AOI form: persistent orbit equivalence in the bisimulation quotient.
+PersistentEquivalenceBisim : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Carrier → Set
+PersistentEquivalenceBisim S x y = (C : _) → (InOmegaLimitBisim S x C ↔ InOmegaLimitBisim S y C)
+
+persistentEquivalenceBisim-refl : {Carrier : Set} (S : ProjectionOperator Carrier) (x : Carrier)
+  → PersistentEquivalenceBisim S x x
+persistentEquivalenceBisim-refl S x C = ((λ h → h) , (λ h → h))
+persistentEquivalenceBisim-symm : {Carrier : Set} (S : ProjectionOperator Carrier) (x y : Carrier)
+  → PersistentEquivalenceBisim S x y → PersistentEquivalenceBisim S y x
+persistentEquivalenceBisim-symm S x y h C = (snd (h C) , fst (h C))
+persistentEquivalenceBisim-trans : {Carrier : Set} (S : ProjectionOperator Carrier) (x y z : Carrier)
+  → PersistentEquivalenceBisim S x y → PersistentEquivalenceBisim S y z → PersistentEquivalenceBisim S x z
+persistentEquivalenceBisim-trans S x y z hxy hyz C =
+  ((λ h → fst (hyz C) (fst (hxy C) h)) , (λ h → snd (hxy C) (snd (hyz C) h)))
+
+-- iterating from ρ_M(x) is iterating one step further from x.
+iterate-projection-swap : {Carrier : Set} (S : ProjectionOperator Carrier) (n : Nat) (x : Carrier)
+  → iterate (po-projection S) n (po-projection S x) ≡ iterate (po-projection S) (suc n) x
+iterate-projection-swap S zero    x = refl
+iterate-projection-swap S (suc k) x = cong (po-projection S) (iterate-projection-swap S k x)
+
+-- the AOI ω-limit is shift-invariant: ρ_M(x) ≃∞ x — places the cycle point in its own co-kernel (R5.4).
+inOmegaLimitBisim-shift : {Carrier : Set} (S : ProjectionOperator Carrier) (x C : Carrier)
+  → InOmegaLimitBisim S (po-projection S x) C ↔ InOmegaLimitBisim S x C
+inOmegaLimitBisim-shift S x C = (fwd , bwd)
+  where
+    fwd : InOmegaLimitBisim S (po-projection S x) C → InOmegaLimitBisim S x C
+    fwd h N with h N
+    ... | (n , (hn , hb)) =
+      (suc n , (Pigeon.≤-trans hn (Pigeon.n≤sucn n) , subst (λ z → po-bisimilar S z C) (iterate-projection-swap S n x) hb))
+    bwd : InOmegaLimitBisim S x C → InOmegaLimitBisim S (po-projection S x) C
+    bwd h N with h (suc N)
+    ... | (suc m , (s≤s hm , hb)) =
+      (m , (hm , subst (λ z → po-bisimilar S z C) (sym (iterate-projection-swap S m x)) hb))
+
 -- R2.3.D7 (≃∞), ↓_M coincidence: convergent elements reaching the same fixpoint are ≃∞.
 persistentEquivalence-of-convergent : {Carrier : Set} (projection : Carrier → Carrier) (x y f : Carrier)
   → ReachesFixpoint projection x f → ReachesFixpoint projection y f → PersistentEquivalence projection x y
@@ -3025,10 +3067,11 @@ module R5-3-spectrum {Carrier : Set} where
 
 module R5-4 {Carrier : Set} where
 
-  -- R5.4.D1 (H_S*): NWF structural co-horizon.
+  -- R5.4.D1 (H_S*): NWF structural co-horizon.  The ≃∞ is the bisimulation-quotient ω-limit equivalence
+  -- (PersistentEquivalenceBisim, AOI form) — ≈-classes visited infinitely often, not the equality shadow.
   nwf-structural-horizon : ProjectionOperator Carrier → Carrier → Set
   nwf-structural-horizon S x =
-    Σ Carrier (λ y → (¬ po-bisimilar S y x) × PersistentEquivalence (po-projection S) (po-projection S y) (po-projection S x))
+    Σ Carrier (λ y → (¬ po-bisimilar S y x) × PersistentEquivalenceBisim S (po-projection S y) (po-projection S x))
 
   -- R5.4.D3 (H_O*): NWF depth co-horizon — CPD(x)=1, i.e. SC-1 (period-1 stable tail).
   nwf-depth-horizon : ProjectionOperator Carrier → Carrier → Set

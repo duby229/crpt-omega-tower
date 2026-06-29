@@ -3367,11 +3367,60 @@ theorem orbitTrace_eventually_single_class (S : ProjectionOperator Carrier) {x :
   intro m n hm hn
   exact htrans _ _ _ (hN m hm) (hsymm _ _ (hN n hn))
 
+/-- **R2.3.D1 (`ω-Lim`), AOI form (`ω_≈`)** — the ω-limit *in the bisimulation quotient* `𝒰/≈`: the
+    class `C` is visited infinitely often along the orbit of `x` **up to bisimilarity** (for every horizon
+    `N` some later iterate is `≈ C`).  This is the persistent-aspect ω-limit `ω_≈(x)`, the genuine
+    quotient notion the AOI/NWF theory needs — distinct from the discrete *equality* shadow `InOmegaLimit`
+    (R2.3.D1): a convergent orbit reaches an actual fixpoint, a persistent one only ever reaches classes. -/
+def InOmegaLimitBisim (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∀ N, ∃ n, N ≤ n ∧ S.bisimilar (iterate S.projection n x) C
+
+/-- **R2.3.D7 (`≃∞`), AOI form** — persistent orbit equivalence in the bisimulation quotient: `x` and `y`
+    visit the same `≈`-classes infinitely often.  This is the `≃∞` of the persistent/NWF theory (R5.4),
+    home of the co-sibling relation `ρ_M(y) ≃∞ ρ_M(x)`. -/
+def PersistentEquivalenceBisim (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
+  ∀ C, InOmegaLimitBisim S x C ↔ InOmegaLimitBisim S y C
+
+/-- **R2.3.T5 (`≃∞-Eq`), AOI form** — reflexivity. -/
+theorem persistentEquivalenceBisim_refl (S : ProjectionOperator Carrier) (x : Carrier) :
+    PersistentEquivalenceBisim S x x := fun _ => Iff.rfl
+/-- symmetry. -/
+theorem persistentEquivalenceBisim_symm (S : ProjectionOperator Carrier) {x y : Carrier}
+    (h : PersistentEquivalenceBisim S x y) : PersistentEquivalenceBisim S y x :=
+  fun C => (h C).symm
+/-- transitivity. -/
+theorem persistentEquivalenceBisim_trans (S : ProjectionOperator Carrier) {x y z : Carrier}
+    (hxy : PersistentEquivalenceBisim S x y) (hyz : PersistentEquivalenceBisim S y z) :
+    PersistentEquivalenceBisim S x z := fun C => (hxy C).trans (hyz C)
+
+/-- iterating from `ρ_M(x)` is iterating one step further from `x`. -/
+theorem iterate_projection_swap (S : ProjectionOperator Carrier) (n : Nat) (x : Carrier) :
+    iterate S.projection n (S.projection x) = iterate S.projection (n + 1) x := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [iterate, ih]
+
+/-- the AOI ω-limit is **shift-invariant**: the orbit of `ρ_M(x)` is the orbit of `x` shifted by one,
+    so it visits the same `≈`-classes infinitely often.  Hence `ρ_M(x) ≃∞ x`, the key fact placing the
+    cycle point of a persistent orbit in its own co-kernel (R5.4). -/
+theorem inOmegaLimitBisim_shift (S : ProjectionOperator Carrier) (x C : Carrier) :
+    InOmegaLimitBisim S (S.projection x) C ↔ InOmegaLimitBisim S x C := by
+  constructor
+  · intro h N
+    obtain ⟨n, hn, hb⟩ := h N
+    exact ⟨n + 1, by omega, by rw [← iterate_projection_swap]; exact hb⟩
+  · intro h N
+    obtain ⟨m, hm, hb⟩ := h (N + 1)
+    refine ⟨m - 1, by omega, ?_⟩
+    rw [iterate_projection_swap, show m - 1 + 1 = m from by omega]; exact hb
+
 end R5_1
 
 section R5_1_axiom_audit
 #print axioms orbitTrace_bisimulation_invariant
 #print axioms orbitTrace_eventually_single_class
+#print axioms persistentEquivalenceBisim_trans
+#print axioms inOmegaLimitBisim_shift
 end R5_1_axiom_audit
 
 /- ## R5.2 — Orbit-Type Classification of ∞_M
@@ -3655,9 +3704,11 @@ section R5_4
 variable {Carrier : Type u}
 
 /-- **R5.4.D1 (`H_S*`)** — NWF structural co-horizon: x has an asymptotic co-sibling, a non-bisimilar `y`
-    whose one-step image shares x's persistent orbit class ≃∞. -/
+    whose one-step image shares x's persistent orbit class `≃∞`.  The `≃∞` is the **bisimulation-quotient**
+    ω-limit equivalence (`PersistentEquivalenceBisim`, the AOI form, R5.1) — the persistent theory compares
+    `≈`-classes visited infinitely often, not the discrete equality shadow of R2.3. -/
 def NwfStructuralHorizon (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
-  ∃ y, ¬ S.bisimilar y x ∧ PersistentEquivalence S.projection (S.projection y) (S.projection x)
+  ∃ y, ¬ S.bisimilar y x ∧ PersistentEquivalenceBisim S (S.projection y) (S.projection x)
 
 /-- **R5.4.D3 (`H_O*`)** — NWF depth co-horizon: x is a period-1 co-fixpoint, `CPD(x) = 1` — i.e. the
     stable tail is a single bisimulation class, which is exactly SC-1. -/
