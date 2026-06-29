@@ -3061,9 +3061,9 @@ module R5-3-spectrum {Carrier : Set} where
 
 -- ## R5.4 — NWF Horizon Partition.
 -- The convergent six-class stratification (R0.4/R2.2) dualized to ∞_M.  H_S* uses only asymptotic
--- invariants (≈ and ≃∞ = PersistentEquivalence); H_O* = (CPD = 1) is exactly SC-1 (period-1 stable tail).
--- H_I* (via sig_M* = (H_S*, CPD)) and Class-F* emptiness need full CPD (R3.5, deferred); the partition is
--- proved over H_S*/H_O* concrete with H_I* abstracted by the property it supplies, H_I* → H_S*.
+-- invariants (≈ and ≃∞ = PersistentEquivalenceBisim, the bisimulation-quotient ω-limit); H_O* = (CPD = 1)
+-- is exactly SC-1 (period-1 stable tail).  H_I* is sig_M* = (H_S*, d*) uniformity over the co-kernel, with
+-- d* = co-derivation-height (the d_M-dual); Class-F* is provably empty (classFstar-empty).
 
 module R5-4 {Carrier : Set} where
 
@@ -3099,12 +3099,100 @@ module R5-4 {Carrier : Set} where
   ... | inr hO | inr hS | inl hI = ⊥-elim (hS (hImpS x hI))
   ... | inr hO | inr hS | inr hI = inl (hO , (hS , hI))
 
--- ## R5.4 — deferred-item registry.
---   R5.4.D2 H_I* — invariant co-horizon via sig_M* = (H_S*, CPD); needs full CPD (R3.5.D1, deferred).
---                  In nwfSixClass-exhaustive H_I* is abstracted by H_I* → H_S*.
---   R5.4.D4 A*-F* (concrete) — named classes instantiate the partition once H_I* is concrete (CPD).
---   R5.4.T1 NWF-6P, F*-empty — Class F* empty by the co-fixpoint dual of classF-empty (R0.4); needs CPD /
---                  co-fixpoint depth-grading (R3.5).  Disjointness of A*-F* is immediate (distinct combos).
+  -- R5.4 (co-fixpoint): dual of IsFixpoint — x is bisimilar to its own one-step image.
+  IsCoFixpoint : ProjectionOperator Carrier → Carrier → Set
+  IsCoFixpoint S x = po-bisimilar S (po-projection S x) x
+
+  -- R5.4 (co-derivation-height d*): the exact dual of IsOrbitDepth — least n reaching a co-fixpoint.
+  -- Total on period-1 orbits, undefined on period ≥ 2 (as d_M is undefined on ∞_M): keeps C* occupied, F* empty.
+  IsCoDerivationHeight : ProjectionOperator Carrier → Carrier → Nat → Set
+  IsCoDerivationHeight S x n =
+    IsCoFixpoint S (iterate (po-projection S) n x)
+    × ((m : Nat) → m < n → ¬ IsCoFixpoint S (iterate (po-projection S) m x))
+
+  -- R5.4.D2 (sig_M* equality): same structural co-horizon and same co-derivation-height d*.
+  SameNwfSignature : ProjectionOperator Carrier → Carrier → Carrier → Set
+  SameNwfSignature S x y =
+    (nwf-structural-horizon S x ↔ nwf-structural-horizon S y)
+    × ((n : Nat) → IsCoDerivationHeight S x n ↔ IsCoDerivationHeight S y n)
+
+  -- R5.4.D2 H_I* : NWF invariant co-horizon over the whole co-kernel {y : ρ_M(y) ≃∞ ρ_M(x)} (contains x).
+  nwf-invariant-horizon : ProjectionOperator Carrier → Carrier → Set
+  nwf-invariant-horizon S x =
+    nwf-structural-horizon S x
+    × ((y : Carrier) → PersistentEquivalenceBisim S (po-projection S y) (po-projection S x) → SameNwfSignature S x y)
+
+  -- a co-fixpoint's orbit is class-constant: every iterate is bisimilar to x.
+  coFixpoint-orbit-const : (S : ProjectionOperator Carrier)
+    → (hrefl : (a : Carrier) → po-bisimilar S a a)
+    → (htrans : (a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier} → IsCoFixpoint S x → (k : Nat) → po-bisimilar S (iterate (po-projection S) k x) x
+  coFixpoint-orbit-const S hrefl htrans {x} h zero    = hrefl x
+  coFixpoint-orbit-const S hrefl htrans {x} h (suc j) =
+    htrans _ _ _ (po-equivariance S _ _ (coFixpoint-orbit-const S hrefl htrans h j)) h
+
+  -- for a co-fixpoint the AOI ω-limit is exactly its own class: C ∈ ω_≈(x) ↔ x ≈ C.
+  coFixpoint-omegaLimit : (S : ProjectionOperator Carrier)
+    → (hrefl : (a : Carrier) → po-bisimilar S a a)
+    → (hsymm : (a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → (htrans : (a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier} → IsCoFixpoint S x → (C : Carrier)
+    → InOmegaLimitBisim S x C ↔ po-bisimilar S x C
+  coFixpoint-omegaLimit S hrefl hsymm htrans {x} h C =
+    ( (λ hlim → let (n , (_ , hb)) = hlim 0
+                in htrans _ _ _ (hsymm _ _ (coFixpoint-orbit-const S hrefl htrans h n)) hb)
+    , (λ hxC N → (N , (Pigeon.≤-refl N , htrans _ _ _ (coFixpoint-orbit-const S hrefl htrans h N) hxC))) )
+
+  -- every orbit point is ≃∞ its origin: ρ_M^k(x) ≃∞ x.
+  persistentEquivalenceBisim-iterate : (S : ProjectionOperator Carrier) (x : Carrier) (k : Nat)
+    → PersistentEquivalenceBisim S (iterate (po-projection S) k x) x
+  persistentEquivalenceBisim-iterate S x zero    C = persistentEquivalenceBisim-refl S x C
+  persistentEquivalenceBisim-iterate S x (suc j) C =
+    let ih = persistentEquivalenceBisim-iterate S x j
+        sh = inOmegaLimitBisim-shift S (iterate (po-projection S) j x) C
+    in ( (λ hh → fst (ih C) (fst sh hh)) , (λ hh → snd sh (snd (ih C) hh)) )
+
+  -- R5.4.T1 (NWF-6P), F*-empty: Class F* (period-1 co-fixpoint with full co-horizon) is empty in every
+  -- projection system — the co-fixpoint dual of classF-empty (R0.4).
+  classFstar-empty : (S : ProjectionOperator Carrier)
+    → (hrefl : (a : Carrier) → po-bisimilar S a a)
+    → (hsymm : (a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → (htrans : (a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier}
+    → ¬ (nwf-depth-horizon S x × (nwf-structural-horizon S x × nwf-invariant-horizon S x))
+  classFstar-empty S hrefl hsymm htrans {x} (hO , (_ , hI)) =
+    let (N0 , hN0) = hO
+        hpcofix = hN0 (suc N0) (Pigeon.n≤sucn N0)
+        hpck = persistentEquivalenceBisim-trans S (iterate (po-projection S) (suc N0) x) x (iterate (po-projection S) 1 x)
+                 (persistentEquivalenceBisim-iterate S x (suc N0))
+                 (persistentEquivalenceBisim-symm S (iterate (po-projection S) 1 x) x (persistentEquivalenceBisim-iterate S x 1))
+        hxcofix = fst (snd ((snd (snd hI (iterate (po-projection S) N0 x) hpck)) 0) (hpcofix , λ m ()))
+        (w , (hwx , hwck)) = fst hI
+        hwcofix = fst (fst ((snd (snd hI w hwck)) 0) (hxcofix , λ m ()))
+    in hwx (fst (coFixpoint-omegaLimit S hrefl hsymm htrans hwcofix x)
+              (fst (inOmegaLimitBisim-shift S w x)
+                (snd (hwck x)
+                  (snd (inOmegaLimitBisim-shift S x x)
+                    (snd (coFixpoint-omegaLimit S hrefl hsymm htrans hxcofix x) (hrefl x))))))
+
+  -- R5.4.T1 (NWF-6P), concrete: the partition at the genuine H_I* (nwf-invariant-horizon), whose defining
+  -- H_I* → H_S* discharges the abstract hypothesis.
+  nwfSixClass-exhaustive-concrete : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier) (x : Carrier)
+    → ((¬ nwf-depth-horizon S x) × ((¬ nwf-structural-horizon S x) × (¬ nwf-invariant-horizon S x)))
+    ⊎ (((¬ nwf-depth-horizon S x) × (nwf-structural-horizon S x × (¬ nwf-invariant-horizon S x)))
+    ⊎ (((¬ nwf-depth-horizon S x) × (nwf-structural-horizon S x × nwf-invariant-horizon S x))
+    ⊎ ((nwf-depth-horizon S x × ((¬ nwf-structural-horizon S x) × (¬ nwf-invariant-horizon S x)))
+    ⊎ ((nwf-depth-horizon S x × (nwf-structural-horizon S x × (¬ nwf-invariant-horizon S x)))
+    ⊎ (nwf-depth-horizon S x × (nwf-structural-horizon S x × nwf-invariant-horizon S x))))))
+  nwfSixClass-exhaustive-concrete em S x =
+    nwfSixClass-exhaustive em S (nwf-invariant-horizon S) (λ z h → fst h) x
+
+-- ## R5.4 — status.
+--   R5.4.D2 H_I* — nwf-invariant-horizon: sig_M* = (H_S*, d*) with d* = IsCoDerivationHeight, uniform over
+--                  the co-kernel.  Concrete.
+--   R5.4.D4 A*-F* (concrete) — nwfSixClass-exhaustive-concrete: the partition at the genuine H_I*.
+--   R5.4.T1 NWF-6P, F*-empty — classFstar-empty: Class F* empty in every projection system (co-fixpoint
+--                  dual of classF-empty, R0.4).  Disjointness of A*-F* is immediate (distinct combos).
 
 -- ## R5.5 — Aspect-Type Determinacy.
 -- A substrate's aspect type — WF (∞_M=∅), NWF (↓_M=∅), Mixed (both non-empty) — is a structural

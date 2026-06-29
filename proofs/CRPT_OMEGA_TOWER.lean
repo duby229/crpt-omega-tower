@@ -3743,21 +3743,118 @@ theorem nwfSixClass_exhaustive (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOp
       · exact absurd (hInvImpStruct x hI) hS
       · exact Or.inl ⟨hO, hS, hI⟩
 
+/-- **R5.4 (`co-fixpoint`)** — the persistent-aspect dual of `IsFixpoint` (R0.1): `x` is bisimilar to its
+    own one-step image, a period-1 recurrent point (the boundary of a co-orbit). -/
+def IsCoFixpoint (S : ProjectionOperator Carrier) (x : Carrier) : Prop := S.bisimilar (S.projection x) x
+
+/-- **R5.4 (`co-derivation-height`, `d*`)** — the exact dual of the convergent `IsOrbitDepth` (R1.10):
+    `n` is the least number of steps after which the orbit of `x` reaches a co-fixpoint.  Like `d_M` (total
+    on ↓_M, undefined on ∞_M) it is total on period-1 orbits and undefined on period ≥ 2 — that asymmetry
+    is what keeps Class C* occupied yet makes Class F* empty. -/
+def IsCoDerivationHeight (S : ProjectionOperator Carrier) (x : Carrier) (n : Nat) : Prop :=
+  IsCoFixpoint S (iterate S.projection n x) ∧ ∀ m, m < n → ¬ IsCoFixpoint S (iterate S.projection m x)
+
+/-- **R5.4.D2 (`sig_M*` equality)** — two persistent elements carry the same NWF orbit signature
+    `sig_M* = (H_S*, d*)`: the same structural co-horizon and the same co-derivation-height `d*` (the
+    `d_M`-dual; `CIH = d* + CPD` agrees with `d*` on a co-kernel, where `CPD` is constant). -/
+def SameNwfSignature (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
+  (NwfStructuralHorizon S x ↔ NwfStructuralHorizon S y) ∧
+    (∀ n, IsCoDerivationHeight S x n ↔ IsCoDerivationHeight S y n)
+
+/-- **R5.4.D2 (`H_I*`)** — NWF invariant co-horizon: `x` has the structural co-horizon and every member of
+    its co-kernel `{y : ρ_M(y) ≃∞ ρ_M(x)}` carries the same `sig_M*`.  The uniformity quantifier ranges over
+    the whole co-kernel (which contains `x`), exactly as the convergent `InvariantHorizon` (R2.1.D2) ranges
+    over the kernel `ker_M(x)`; `H_S*` supplies the off-`x` witness. -/
+def NwfInvariantHorizon (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  NwfStructuralHorizon S x ∧
+    ∀ y, PersistentEquivalenceBisim S (S.projection y) (S.projection x) → SameNwfSignature S x y
+
+/-- a co-fixpoint's orbit is class-constant: every iterate is bisimilar to `x` (C2-equivariance iterated
+    against `ρ_M(x) ≈ x`). -/
+theorem coFixpoint_orbit_const (S : ProjectionOperator Carrier) (hrefl : ∀ a, S.bisimilar a a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (h : IsCoFixpoint S x) : ∀ k, S.bisimilar (iterate S.projection k x) x := by
+  intro k
+  induction k with
+  | zero => exact hrefl x
+  | succ j ih => exact htrans _ _ _ (S.equivariance _ _ ih) h
+
+/-- for a co-fixpoint the AOI ω-limit is exactly its own class: `C ∈ ω_≈(x) ⟺ x ≈ C`. -/
+theorem coFixpoint_omegaLimit (S : ProjectionOperator Carrier) (hrefl : ∀ a, S.bisimilar a a)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (h : IsCoFixpoint S x) (C : Carrier) :
+    InOmegaLimitBisim S x C ↔ S.bisimilar x C := by
+  constructor
+  · intro hlim
+    obtain ⟨n, _, hb⟩ := hlim 0
+    exact htrans _ _ _ (hsymm _ _ (coFixpoint_orbit_const S hrefl htrans h n)) hb
+  · intro hxC N
+    exact ⟨N, Nat.le_refl N, htrans _ _ _ (coFixpoint_orbit_const S hrefl htrans h N) hxC⟩
+
+/-- every orbit point is `≃∞` its origin: `ρ_M^k(x) ≃∞ x` (shift-invariance iterated). -/
+theorem persistentEquivalenceBisim_iterate (S : ProjectionOperator Carrier) (x : Carrier) :
+    ∀ k, PersistentEquivalenceBisim S (iterate S.projection k x) x := by
+  intro k
+  induction k with
+  | zero => exact persistentEquivalenceBisim_refl S x
+  | succ j ih => exact fun C => (inOmegaLimitBisim_shift S (iterate S.projection j x) C).trans (ih C)
+
+/-- **R5.4.T1 (`NWF-6P`), `F*`-empty** — Class F* (period-1 co-fixpoint with full co-horizon) is empty in
+    every projection system: the dual of `classF_empty` (R0.4).  A co-fixpoint `x` (`H_O*`, here via SC-1)
+    has, in its co-kernel, both the cycle point at co-derivation-height 0 and — once `H_S*` supplies an
+    off-`x` co-sibling `w` — a member with a different `sig_M*`; uniformity (`H_I*`) then forces `w ≈ x`,
+    contradicting `w ≉ x`. -/
+theorem classFstar_empty (S : ProjectionOperator Carrier) (hrefl : ∀ a, S.bisimilar a a)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} :
+    ¬ (NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ NwfInvariantHorizon S x) := by
+  rintro ⟨hO, _hS, hI⟩
+  obtain ⟨N0, hN0⟩ := hO
+  have hpcofix : IsCoFixpoint S (iterate S.projection N0 x) := hN0 (N0 + 1) (by omega)
+  have hpck : PersistentEquivalenceBisim S (S.projection (iterate S.projection N0 x)) (S.projection x) :=
+    persistentEquivalenceBisim_trans S (persistentEquivalenceBisim_iterate S x (N0 + 1))
+      (persistentEquivalenceBisim_symm S (persistentEquivalenceBisim_iterate S x 1))
+  have hxcofix : IsCoFixpoint S x :=
+    ((hI.2 (iterate S.projection N0 x) hpck).2 0).mpr
+      ⟨hpcofix, fun m hm => absurd hm (Nat.not_lt_zero m)⟩ |>.1
+  obtain ⟨w, hwx, hwck⟩ := hI.1
+  have hwcofix : IsCoFixpoint S w :=
+    ((hI.2 w hwck).2 0).mp ⟨hxcofix, fun m hm => absurd hm (Nat.not_lt_zero m)⟩ |>.1
+  apply hwx
+  refine (coFixpoint_omegaLimit S hrefl hsymm htrans hwcofix x).mp ?_
+  exact (inOmegaLimitBisim_shift S w x).mp ((hwck x).mpr
+    ((inOmegaLimitBisim_shift S x x).mpr ((coFixpoint_omegaLimit S hrefl hsymm htrans hxcofix x).mpr (hrefl x))))
+
+/-- **R5.4.T1 (`NWF-6P`), concrete** — the six-class partition instantiated at the genuine `H_I*`
+    (`NwfInvariantHorizon`), whose defining `H_I* ⟹ H_S*` discharges the abstract hypothesis. -/
+theorem nwfSixClass_exhaustive_concrete (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (x : Carrier) :
+    (¬ NwfDepthHorizon S x ∧ ¬ NwfStructuralHorizon S x ∧ ¬ NwfInvariantHorizon S x) ∨
+    (¬ NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ ¬ NwfInvariantHorizon S x) ∨
+    (¬ NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ NwfInvariantHorizon S x) ∨
+    (NwfDepthHorizon S x ∧ ¬ NwfStructuralHorizon S x ∧ ¬ NwfInvariantHorizon S x) ∨
+    (NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ ¬ NwfInvariantHorizon S x) ∨
+    (NwfDepthHorizon S x ∧ NwfStructuralHorizon S x ∧ NwfInvariantHorizon S x) :=
+  nwfSixClass_exhaustive em S (NwfInvariantHorizon S) (fun _ h => h.1) x
+
 end R5_4
 
 section R5_4_axiom_audit
 #print axioms NwfStructuralHorizon
 #print axioms nwfSixClass_exhaustive
+#print axioms classFstar_empty
+#print axioms nwfSixClass_exhaustive_concrete
 end R5_4_axiom_audit
 
-/- ## R5.4 — deferred-item registry
-  R5.4.D2 H_I*               — invariant co-horizon via sig_M* = (H_S*, CPD); needs the full co-projection
-                              depth CPD (R3.5.D1, deferred).  In `nwfSixClass_exhaustive` H_I* is abstracted
-                              by the property it actually supplies to the partition, H_I* ⟹ H_S*.
-  R5.4.D4 A*-F* (concrete)   — the named classes instantiate the partition once H_I* is concrete (CPD).
-  R5.4.T1 NWF-6P, F*-empty   — Class F* (period-1 co-fixpoint with full co-horizon) is empty by the
-                              co-fixpoint dual of `classF_empty` (R0.4); needs CPD / co-fixpoint depth-
-                              grading (R3.5).  Disjointness of A*–F* is immediate (distinct truth combos).
+/- ## R5.4 — status
+  R5.4.D2 H_I*               — `NwfInvariantHorizon`: sig_M* = (H_S*, d*) with d* = `IsCoDerivationHeight`
+                              (the d_M-dual), uniform over the co-kernel.  Concrete.
+  R5.4.D4 A*-F* (concrete)   — `nwfSixClass_exhaustive_concrete`: the partition at the genuine H_I*.
+  R5.4.T1 NWF-6P, F*-empty   — `classFstar_empty`: Class F* (period-1 co-fixpoint with full co-horizon) is
+                              empty in every projection system (co-fixpoint dual of `classF_empty`, R0.4).
+                              Disjointness of A*–F* is immediate (distinct truth combos).
 -/
 
 /- ## R5.5 — Aspect-Type Determinacy
