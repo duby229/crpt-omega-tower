@@ -2131,7 +2131,7 @@ H_S*(x) :⟺ ∃y ∈ ∞_M : y ≉ x ∧ ρ_M(y) ≃∞ ρ_M(x)
 
 *Novelty Note.* **Basis (credited):** [`H_I` (R2.1.D2)](CRPT_OMEGA_TOWER_R2.md#invariant-horizon--kernel-congruence-predicate-h_i) + [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon). **New:** The NWF Invariant Horizon H_I*(x) detects asymptotic-fiber uniformity for persistent elements: H_I*(x) = ⊤ when all asymptotic co-siblings of x (non-bisimilar elements whose one-step image shares x's ≃∞ class) carry the same persistent orbit signature sig_M*. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
-Writing the persistent orbit signature sig_M*(x) := (H_S*(x), CIH(x)) ([`CIH` (R3.5.T4)](CRPT_OMEGA_TOWER_R3.md#cih-1-co-inversion-horizon)) — the co-inversion horizon CIH(x) = N(x) + CPD(x) is the persistent-aspect dual of the derivation height d_M, and unlike the period CPD (which is constant across a ≃∞-class) it varies across the co-kernel, so it is what sig_M* must record:
+Writing the persistent orbit signature sig_M*(x) := (H_S*(x), d*_M(x)), where the **co-derivation-height** d*_M(x) is the exact persistent-aspect dual of the derivation height d_M ([`d_M` (R1.10.D2)](CRPT_OMEGA_TOWER_R1.md#derivation-height-d_m)): the least n such that ρ_M^n(x) is a **co-fixpoint** (ρ_M(ρ_M^n(x)) ≈ ρ_M^n(x), a period-1 recurrent point), with d_M's fixpoint replaced by its asymptotic dual the co-fixpoint. Like d_M (total on ↓_M, undefined on ∞_M) it is total on period-1 orbits and undefined on period ≥ 2 — that asymmetry is exactly what records depth across a co-kernel (the period CPD is constant across a ≃∞-class and so cannot), and it is what keeps Class C* occupied while making Class F* empty:
 ```
 H_I*(x) :⟺ H_S*(x) ∧ ∀y : ρ_M(y) ≃∞ ρ_M(x) ⟹ sig_M*(y) = sig_M*(x)
 ```
@@ -2156,7 +2156,7 @@ i.e. [ρ_M^{N(x)+1}(x)]_≈ = [ρ_M^{N(x)}(x)]_≈ ([`CPD` (R3.5.D1)](CRPT_OMEGA
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.4.D4 | `A*-F*` | A*–F* | **Novel** | ∅ |
-**Synopsis:** The NWF Six-Class Partition A*–F* classifies elements of ∞_M by their NWF horizon predicates (H_O*, H_S*, H_I*). Class A*: all three ⊥. Class B*: H_O* ⊥, H_S* ⊤, H_I* ⊥. Class C*: H_O* ⊥, H_S* ⊤, H_I* ⊤. Class D*: H_O* ⊤, H_S* ⊥. Class E*: H_O* ⊤, H_S* ⊤, H_I* ⊥. Class F*: H_O* ⊤, H_S* ⊤, H_I* ⊤ (provably empty, by the co-kernel CIH-grading — the dual of Class F's kernel depth-grading).
+**Synopsis:** The NWF Six-Class Partition A*–F* classifies elements of ∞_M by their NWF horizon predicates (H_O*, H_S*, H_I*). Class A*: all three ⊥. Class B*: H_O* ⊥, H_S* ⊤, H_I* ⊥. Class C*: H_O* ⊥, H_S* ⊤, H_I* ⊤. Class D*: H_O* ⊤, H_S* ⊥. Class E*: H_O* ⊤, H_S* ⊤, H_I* ⊥. Class F*: H_O* ⊤, H_S* ⊤, H_I* ⊤ (provably empty, by the co-kernel co-derivation-height grading — the dual of Class F's kernel depth-grading).
 
 **Source:** CRPT; from [`H_S*` (R5.4.D1)](CRPT_OMEGA_TOWER_R5.md#h_s--structural-co-horizon) + [`H_I*` (R5.4.D2)](CRPT_OMEGA_TOWER_R5.md#h_i--invariant-co-horizon) + [`H_O*` (R5.4.D3)](CRPT_OMEGA_TOWER_R5.md#h_o--depth-co-horizon).
 
