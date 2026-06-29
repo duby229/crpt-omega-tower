@@ -3774,6 +3774,28 @@ theorem orbitSpectrum_concentration_other (S : ProjectionOperator Carrier)
     simp only [Nat.mul_one, Nat.one_mul, Nat.zero_mul, Nat.zero_add]; omega
   · simp only [Nat.zero_mul]; exact Nat.zero_le _
 
+/-- **R5.3.D6 (`Spec-Def`)** — spectrum-definiteness: every visited bisimulation class has a defined
+    asymptotic frequency.  Existence, not normalisation — no sum condition is imposed (cf. `Freq-Sum`,
+    which adds `∑ = 1` only when the visited-class set is finite). -/
+def SpectrumDefinite (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x : Carrier) : Prop :=
+  ∀ C, (∃ n, S.bisimilar (iterate S.projection n x) C) → ∃ p q, OrbitSpectrumValue S decBisim x C p q
+
+/-- under SC-1 every orbit is spectrum-definite: each visited class is either the stable class (frequency
+    `1`) or a transient one (frequency `0`), and both limits exist. -/
+theorem satisfiesSC1_spectrumDefinite (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (h : SatisfiesSC1 S x) : SpectrumDefinite S decBisim x := by
+  obtain ⟨N, hN⟩ := h
+  intro C _hvisited
+  rcases em (S.bisimilar (iterate S.projection N x) C) with hstab | hns
+  · exact ⟨1, 1, orbitSpectrum_concentration_stable S decBisim
+      (N := N) (fun j hj => htrans _ _ _ (hN j hj) hstab)⟩
+  · exact ⟨0, 1, orbitSpectrum_concentration_other S decBisim
+      (N := N) (fun j hj hjc => hns (htrans _ _ _ (hsymm _ _ (hN j hj)) hjc))⟩
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -3781,6 +3803,7 @@ section R5_3_spectrum_audit
 #print axioms orbitSpectrumValue_bisimulation_invariant
 #print axioms orbitSpectrum_concentration_stable
 #print axioms orbitSpectrum_concentration_other
+#print axioms satisfiesSC1_spectrumDefinite
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -3793,8 +3816,10 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               limit value OS_M(x)(C) = p/q, ℚ-free two-sided ε=1/k criterion),
                               `orbitSpectrumValue_bisimulation_invariant` (T7/R5.1.T3 at the limit level),
                               `orbitSpectrum_concentration_stable`/`_other` (periodic ⟹ point mass on CNF∞).
-  R5.3.D6 Spec-Def; L2 Freq-Sum (∑=1 on finite B̃, measure theory); L3 Spec-Shift; R3 OS-Push (5-class
-                              push-forward); general-SC-4 existence (Birkhoff period-average) — remain.
+  R5.3.D6 Spec-Def — DONE: `SpectrumDefinite` + `satisfiesSC1_spectrumDefinite` (SC-1 ⟹ every visited
+                              class has a frequency).  L2 Freq-Sum (∑=1 on finite B̃, measure theory);
+                              L3 Spec-Shift; R3 OS-Push (5-class push-forward); general-SC-4 existence
+                              (Birkhoff period-average) — remain.
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
                               (descriptive set theory).

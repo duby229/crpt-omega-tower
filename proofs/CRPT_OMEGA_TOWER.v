@@ -3350,8 +3350,32 @@ Proof.
   split; nia.
 Qed.
 
+(* R5.3.D6 (Spec-Def): spectrum-definiteness -- every visited bisimulation class has a defined asymptotic
+   frequency.  Existence, not normalisation (no sum condition; cf. Freq-Sum). *)
+Definition SpectrumDefinite (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier) : Prop :=
+  forall C, (exists n, po_bisimilar S (iterate (po_projection S) n x) C) ->
+    exists p q, OrbitSpectrumValue S decBisim x C p q.
+
+(* under SC-1 every orbit is spectrum-definite: each visited class is the stable class (frequency 1) or a
+   transient one (frequency 0), and both limits exist. *)
+Theorem satisfiesSC1_spectrumDefinite : forall (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator) decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x : Carrier), satisfiesSC1 S x -> SpectrumDefinite S decBisim x.
+Proof.
+  intros em S decBisim hsymm htrans x h C _hvisited.
+  destruct h as [N hN].
+  destruct (em (po_bisimilar S (iterate (po_projection S) N x) C)) as [hstab | hns].
+  - exists 1, 1. apply (orbitSpectrum_concentration_stable S decBisim x C N).
+    intros j hj. exact (htrans _ _ _ (hN j hj) hstab).
+  - exists 0, 1. apply (orbitSpectrum_concentration_other S decBisim x C N).
+    intros j hj hjc. exact (hns (htrans _ _ _ (hsymm _ _ (hN j hj)) hjc)).
+Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
+Print Assumptions satisfiesSC1_spectrumDefinite.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
 Print Assumptions orbitSpectrum_concentration_stable.
 Print Assumptions orbitSpectrum_concentration_other.
@@ -3362,8 +3386,9 @@ Print Assumptions orbitSpectrum_concentration_other.
    rank), or on deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
      R5.3.D4 Freq / D5 OS / T7 OS-BisInv / T8-T9 periodic-spectrum — DONE: OrbitSpectrumValue (Cesàro limit
        OS_M(x)(C)=p/q, two-sided eps=1/k), orbitSpectrumValue_bisimulation_invariant, and
-       orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def / L2 Freq-Sum (sum=1)
-       / L3 / R3 OS-Push / general-SC-4 existence (Birkhoff) remain.
+       orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
+       (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum (sum=1) / L3 / R3 OS-Push /
+       general-SC-4 existence (Birkhoff) remain.
      R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
