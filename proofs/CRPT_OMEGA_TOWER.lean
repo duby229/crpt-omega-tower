@@ -3657,10 +3657,130 @@ theorem orbitSpectrum_bisimulation_invariant (S : ProjectionOperator Carrier)
     · exact absurd (htrans _ _ _ (hsymm _ _ hk) htx) hfy
     · rfl
 
+/-- one step adds at most one to the visit count. -/
+theorem visitCount_succ_le (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) :
+    visitCount S decBisim x C (k + 1) ≤ visitCount S decBisim x C k + 1 := by
+  simp only [visitCount]
+  rcases decBisim (iterate S.projection k x) C with hf | ht <;> simp
+
+/-- at most `n` of the first `n` positions are counted. -/
+theorem visitCount_le_self (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) : ∀ n, visitCount S decBisim x C n ≤ n
+  | 0 => Nat.le_refl 0
+  | k + 1 => Nat.le_trans (visitCount_succ_le S decBisim x C k) (by have := visitCount_le_self S decBisim x C k; omega)
+
+/-- a counted step increments the count by exactly one. -/
+theorem visitCount_succ_of_bisim (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) (h : S.bisimilar (iterate S.projection k x) C) :
+    visitCount S decBisim x C (k + 1) = visitCount S decBisim x C k + 1 := by
+  simp only [visitCount]
+  rcases decBisim (iterate S.projection k x) C with hf | ht
+  · exact absurd h hf
+  · rfl
+
+/-- an uncounted step leaves the count fixed. -/
+theorem visitCount_succ_of_not_bisim (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) (h : ¬ S.bisimilar (iterate S.projection k x) C) :
+    visitCount S decBisim x C (k + 1) = visitCount S decBisim x C k := by
+  simp only [visitCount]
+  rcases decBisim (iterate S.projection k x) C with hf | ht
+  · simp
+  · exact absurd ht h
+
+/-- if every position from `N` on lands in class `C`, at least `n - N` of the first `n` are counted. -/
+theorem visitCount_ge_sub (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    {x C : Carrier} {N : Nat} (hstab : ∀ j, N ≤ j → S.bisimilar (iterate S.projection j x) C) :
+    ∀ n, N ≤ n → n - N ≤ visitCount S decBisim x C n
+  | 0 => fun _ => by omega
+  | k + 1 => fun _ => by
+      rcases Nat.lt_or_ge k N with hk | hk
+      · omega
+      · rw [visitCount_succ_of_bisim S decBisim x C k (hstab k hk)]
+        have := visitCount_ge_sub S decBisim hstab k hk; omega
+
+/-- if no position from `N` on lands in class `C`, the count never exceeds `N`. -/
+theorem visitCount_le_const (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    {x C : Carrier} {N : Nat} (hns : ∀ j, N ≤ j → ¬ S.bisimilar (iterate S.projection j x) C) :
+    ∀ n, visitCount S decBisim x C n ≤ N
+  | 0 => Nat.zero_le _
+  | k + 1 => by
+      rcases Nat.lt_or_ge k N with hk | hk
+      · have h1 := visitCount_succ_le S decBisim x C k
+        have h2 := visitCount_le_self S decBisim x C k; omega
+      · rw [visitCount_succ_of_not_bisim S decBisim x C k (hns k hk)]
+        exact visitCount_le_const S decBisim hns k
+
+/-- **R5.1.D2 (`OS`)** — the orbit spectrum value: `OS_M(x)(C) = p/q` iff the empirical frequency
+    `visitCount/n` Cesàro-converges to the rational `p/q`.  Stated `ℚ`-free over `ℕ` by the two-sided
+    cross-multiplied `ε = 1/k` criterion: for every tolerance `1/k`, beyond some horizon `M` the empirical
+    frequency stays within `1/k` of `p/q`.  When the limits exist (SC-4) `OS_M(x)` is a probability measure
+    on the six-class partition. -/
+def OrbitSpectrumValue (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (p q : Nat) : Prop :=
+  1 ≤ q ∧ ∀ k, 1 ≤ k → ∃ M, ∀ n, M ≤ n →
+    visitCount S decBisim x C n * q * k ≤ p * n * k + n * q ∧
+    p * n * k ≤ visitCount S decBisim x C n * q * k + n * q
+
+/-- **R5.1.T3 (`AOI5-Spec`)** — the orbit spectrum is bisimulation-invariant at the level of the Cesàro
+    limit itself: bisimilar orbits assign every class the same spectrum value (their visit counts agree at
+    every horizon, so the convergence criteria coincide). -/
+theorem orbitSpectrumValue_bisimulation_invariant (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x y : Carrier} (hxy : SameOrbitTrace S x y) (C : Carrier) (p q : Nat) :
+    OrbitSpectrumValue S decBisim x C p q ↔ OrbitSpectrumValue S decBisim y C p q := by
+  have hvc : ∀ n, visitCount S decBisim x C n = visitCount S decBisim y C n :=
+    orbitSpectrum_bisimulation_invariant S decBisim hsymm htrans hxy C
+  unfold OrbitSpectrumValue
+  constructor
+  · rintro ⟨hq, h⟩
+    refine ⟨hq, fun k hk => ?_⟩
+    obtain ⟨M, hM⟩ := h k hk
+    exact ⟨M, fun n hn => by rw [← hvc n]; exact hM n hn⟩
+  · rintro ⟨hq, h⟩
+    refine ⟨hq, fun k hk => ?_⟩
+    obtain ⟨M, hM⟩ := h k hk
+    exact ⟨M, fun n hn => by rw [hvc n]; exact hM n hn⟩
+
+/-- **R5.1.T3 (`AOI5-Spec`), periodic concentration** — under SC-1 the spectrum is a point mass on the
+    stable class: the class `C` that every late iterate is `≈` gets frequency `1/1`. -/
+theorem orbitSpectrum_concentration_stable (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x C : Carrier} {N : Nat}
+    (hstab : ∀ j, N ≤ j → S.bisimilar (iterate S.projection j x) C) :
+    OrbitSpectrumValue S decBisim x C 1 1 := by
+  refine ⟨Nat.le_refl 1, fun k hk => ⟨N * k + N, fun n hn => ?_⟩⟩
+  have hge : n - N ≤ visitCount S decBisim x C n := visitCount_ge_sub S decBisim hstab n (by omega)
+  have hle : visitCount S decBisim x C n ≤ n := visitCount_le_self S decBisim x C n
+  refine ⟨?_, ?_⟩
+  · have hm : visitCount S decBisim x C n * k ≤ n * k := Nat.mul_le_mul hle (Nat.le_refl k)
+    simp only [Nat.mul_one, Nat.one_mul]; omega
+  · have hm : (n - N) * k ≤ visitCount S decBisim x C n * k := Nat.mul_le_mul hge (Nat.le_refl k)
+    have e : n * k = (n - N) * k + N * k := by rw [← Nat.add_mul]; congr 1; omega
+    simp only [Nat.mul_one, Nat.one_mul]; omega
+
+/-- **R5.1.T3 (`AOI5-Spec`), periodic concentration** — under SC-1 every class `C` that no late iterate is
+    `≈` gets frequency `0/1`; together with `orbitSpectrum_concentration_stable` the spectrum is the point
+    mass on `CNF∞_M(x)`. -/
+theorem orbitSpectrum_concentration_other (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x C : Carrier} {N : Nat}
+    (hns : ∀ j, N ≤ j → ¬ S.bisimilar (iterate S.projection j x) C) :
+    OrbitSpectrumValue S decBisim x C 0 1 := by
+  refine ⟨Nat.le_refl 1, fun k hk => ⟨N * k + N, fun n hn => ?_⟩⟩
+  have hle : visitCount S decBisim x C n ≤ N := visitCount_le_const S decBisim hns n
+  refine ⟨?_, ?_⟩
+  · have hm : visitCount S decBisim x C n * k ≤ N * k := Nat.mul_le_mul hle (Nat.le_refl k)
+    simp only [Nat.mul_one, Nat.one_mul, Nat.zero_mul, Nat.zero_add]; omega
+  · simp only [Nat.zero_mul]; exact Nat.zero_le _
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
 #print axioms orbitSpectrum_bisimulation_invariant
+#print axioms orbitSpectrumValue_bisimulation_invariant
+#print axioms orbitSpectrum_concentration_stable
+#print axioms orbitSpectrum_concentration_other
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -3669,10 +3789,12 @@ Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining 
 real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
 rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
 
-  R5.3.D4/D5/D6 Freq/OS/Spec-Def; L2 Freq-Sum; L3 Spec-Shift; T7 OS-BisInv; T8/T9 periodic-spectrum;
-                              R3/R4 examples — Level 2 orbit spectrum: asymptotic visit frequencies are
-                              Cesàro limits / a probability measure on 𝒰_M/≈ (Birkhoff); need real analysis
-                              + a decidable bisimulation quotient.
+  R5.3.D4 Freq / D5 OS / T7 OS-BisInv / T8-T9 periodic-spectrum — DONE: `OrbitSpectrumValue` (the Cesàro
+                              limit value OS_M(x)(C) = p/q, ℚ-free two-sided ε=1/k criterion),
+                              `orbitSpectrumValue_bisimulation_invariant` (T7/R5.1.T3 at the limit level),
+                              `orbitSpectrum_concentration_stable`/`_other` (periodic ⟹ point mass on CNF∞).
+  R5.3.D6 Spec-Def; L2 Freq-Sum (∑=1 on finite B̃, measure theory); L3 Spec-Shift; R3 OS-Push (5-class
+                              push-forward); general-SC-4 existence (Birkhoff period-average) — remain.
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
                               (descriptive set theory).
