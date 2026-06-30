@@ -4038,6 +4038,76 @@ theorem satisfiesSC4_spectrumDefinite (em : ∀ P : Prop, P ∨ ¬ P) (S : Proje
   have hBk : (a + p) * p * k ≤ n * p := by omega
   refine ⟨by omega, by omega⟩
 
+/-! **R5.3.L3 (`Spec-Shift`)** — orbit spectrum shift-invariance `OS_M(ρ_M(x)) = OS_M(x)`: the first
+orbit element has zero asymptotic weight.  The visit counts of `x` and `ρ_M(x)` differ by at most one,
+so their Cesàro limits coincide (an ε/2 argument: the `+1` perturbation contributes `O(1/n) → 0`). -/
+
+/-- the orbit of `ρ_M(x)` for `n` steps, plus the dropped first element, is the orbit of `x` for `n+1`. -/
+theorem visitCount_shift_eq (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) : ∀ n,
+    visitCount S decBisim (S.projection x) C n + indStep S decBisim x C = visitCount S decBisim x C (n + 1)
+  | 0 => by rw [visitCount_succ_eq S decBisim x C 0]; simp [visitCount, iterate]
+  | n + 1 => by
+      rw [visitCount_succ_eq S decBisim (S.projection x) C n, iterate_projection_swap S n x,
+          visitCount_succ_eq S decBisim x C (n + 1)]
+      have := visitCount_shift_eq S decBisim x C n
+      omega
+
+/-- the shifted visit count is at most one more than the original. -/
+theorem visitCount_shift_le (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (n : Nat) :
+    visitCount S decBisim (S.projection x) C n ≤ visitCount S decBisim x C n + 1 := by
+  have he := visitCount_shift_eq S decBisim x C n
+  have hs := visitCount_succ_eq S decBisim x C n
+  have hi := indStep_le_one S decBisim (iterate S.projection n x) C
+  omega
+
+/-- the original visit count is at most one more than the shifted one. -/
+theorem visitCount_shift_ge (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (n : Nat) :
+    visitCount S decBisim x C n ≤ visitCount S decBisim (S.projection x) C n + 1 := by
+  have he := visitCount_shift_eq S decBisim x C n
+  have hs := visitCount_succ_eq S decBisim x C n
+  have hi := indStep_le_one S decBisim x C
+  omega
+
+/-- **R5.3.L3 (`Spec-Shift`)** — the orbit spectrum is shift-invariant: `x` and `ρ_M(x)` assign every
+    class the same spectrum value. -/
+theorem orbitSpectrumValue_shift (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    {x C : Carrier} {p q : Nat} :
+    OrbitSpectrumValue S decBisim (S.projection x) C p q ↔ OrbitSpectrumValue S decBisim x C p q := by
+  have dir : ∀ (vcA vcB : Nat → Nat), (∀ m, vcA m ≤ vcB m + 1) → (∀ m, vcB m ≤ vcA m + 1) →
+      (∀ k, 1 ≤ k → ∃ M, ∀ n, M ≤ n → vcB n * q * k ≤ p * n * k + n * q ∧ p * n * k ≤ vcB n * q * k + n * q) →
+      ∀ k, 1 ≤ k → ∃ M, ∀ n, M ≤ n → vcA n * q * k ≤ p * n * k + n * q ∧ p * n * k ≤ vcA n * q * k + n * q := by
+    intro vcA vcB hAB hBA hB k hk
+    obtain ⟨M, hM⟩ := hB (k + k) (by omega)
+    refine ⟨max M (k + k), fun n hn => ?_⟩
+    obtain ⟨hB1, hB2⟩ := hM n (by omega)
+    have e1 : vcB n * q * (k + k) = vcB n * q * k + vcB n * q * k := by rw [Nat.mul_add]
+    have e2 : p * n * (k + k) = p * n * k + p * n * k := by rw [Nat.mul_add]
+    rw [e1, e2] at hB1 hB2
+    have hABmul : vcA n * q * k ≤ vcB n * q * k + q * k := by
+      have h := Nat.mul_le_mul (Nat.mul_le_mul (hAB n) (Nat.le_refl q)) (Nat.le_refl k)
+      have e : (vcB n + 1) * q * k = vcB n * q * k + q * k := by rw [Nat.add_mul, Nat.one_mul, Nat.add_mul]
+      omega
+    have hBAmul : vcB n * q * k ≤ vcA n * q * k + q * k := by
+      have h := Nat.mul_le_mul (Nat.mul_le_mul (hBA n) (Nat.le_refl q)) (Nat.le_refl k)
+      have e : (vcA n + 1) * q * k = vcA n * q * k + q * k := by rw [Nat.add_mul, Nat.one_mul, Nat.add_mul]
+      omega
+    have hqk : q * k + q * k ≤ n * q := by
+      have e : q * k + q * k = q * (k + k) := by rw [Nat.mul_add]
+      have h : q * (k + k) ≤ q * n := Nat.mul_le_mul (Nat.le_refl q) (by omega)
+      rw [Nat.mul_comm q n] at h
+      omega
+    exact ⟨by omega, by omega⟩
+  constructor
+  · rintro ⟨hq, hB⟩
+    exact ⟨hq, dir (visitCount S decBisim x C) (visitCount S decBisim (S.projection x) C)
+      (fun m => visitCount_shift_ge S decBisim x C m) (fun m => visitCount_shift_le S decBisim x C m) hB⟩
+  · rintro ⟨hq, hB⟩
+    exact ⟨hq, dir (visitCount S decBisim (S.projection x) C) (visitCount S decBisim x C)
+      (fun m => visitCount_shift_le S decBisim x C m) (fun m => visitCount_shift_ge S decBisim x C m) hB⟩
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -4050,6 +4120,7 @@ section R5_3_spectrum_audit
 #print axioms sumVisitCount_bisimulation_invariant
 #print axioms visitCount_period
 #print axioms satisfiesSC4_spectrumDefinite
+#print axioms orbitSpectrumValue_shift
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -4066,10 +4137,11 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               class has a frequency).  L2 Freq-Sum — DONE: `sumVisitCount_eq` (per-horizon
                               partition identity ∑_{C∈Cs} visitCount(x,C,n) = n; its Cesàro limit is the
                               spec's ∑=1 on finite B̃).  R3 OS-Push — DONE: `sumVisitCount_bisimulation_
-                              invariant` (the 5-class push-forward inherits OS-BisInv).  L3 Spec-Shift;
+                              invariant` (the 5-class push-forward inherits OS-BisInv).
                               general-SC-4 existence — DONE: `satisfiesSC4_spectrumDefinite` (Birkhoff
                               period-average: SC4-EP ⟹ eventually periodic ⟹ visitCount/n → pv/p, via the
-                              period-structure + the fuel-recursion Cesàro bound).  L3 Spec-Shift remains.
+                              period-structure + the fuel-recursion Cesàro bound).  L3 Spec-Shift — DONE:
+                              `orbitSpectrumValue_shift` (OS_M(ρ_M x) = OS_M(x), ε/2 bounded-difference).
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
                               (descriptive set theory).

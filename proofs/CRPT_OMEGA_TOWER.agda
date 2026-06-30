@@ -3090,6 +3090,44 @@ one-* (suc a) = cong suc (one-* a)
 swap-mid : (x y z : Nat) → (x + y) + z ≡ (x + z) + y
 swap-mid x y z = trans (+-assoc x y z) (trans (cong (x +_) (+-comm y z)) (sym (+-assoc x z y)))
 
+*-zero-r : (a : Nat) → a * 0 ≡ 0
+*-zero-r zero    = refl
+*-zero-r (suc a) = *-zero-r a
+
+*-suc-r : (a b : Nat) → a * suc b ≡ a + a * b
+*-suc-r zero    b = refl
+*-suc-r (suc a) b =
+  trans (cong (λ z → suc b + z) (*-suc-r a b))
+        (cong suc (trans (sym (+-assoc b a (a * b))) (trans (cong (_+ (a * b)) (+-comm b a)) (+-assoc a b (a * b)))))
+
+*-comm : (a b : Nat) → a * b ≡ b * a
+*-comm a zero    = *-zero-r a
+*-comm a (suc b) = trans (*-suc-r a b) (cong (a +_) (*-comm a b))
+
+-- halving: a+a ≤ b+b ⟹ a ≤ b (the cancellation behind the ε/2 argument).
+≤-half : {a b : Nat} → a + a ≤ b + b → a ≤ b
+≤-half {zero}  {b}     _ = z≤n
+≤-half {suc a} {zero}  ()
+≤-half {suc a} {suc b} h =
+  s≤s (≤-half (Pigeon.≤-unsuc (Pigeon.≤-unsuc
+    (subst (λ z → z ≤ suc (suc (b + b))) (cong suc (+-suc a a))
+      (subst (λ z → suc a + suc a ≤ z) (cong suc (+-suc b b)) h)))))
+
+-- ε/2 combinators: a +1-bounded perturbation of a Cesàro-convergent sequence keeps the same limit.
+eps2 : {X Y Z c w : Nat} → X ≤ Y + c → Y + Y ≤ (Z + Z) + w → c + c ≤ w → X ≤ Z + w
+eps2 {X} {Y} {Z} {c} {w} hXY hYZ hcw =
+  ≤-half (Pigeon.≤-trans (+-mono hXY hXY)
+    (Pigeon.≤-trans (≤-of-≡ (+-rearrange Y c Y c))
+      (Pigeon.≤-trans (+-mono hYZ hcw)
+        (≤-of-≡ (trans (+-assoc (Z + Z) w w) (+-rearrange Z Z w w))))))
+
+eps2' : {X Y Z c w : Nat} → X + X ≤ (Y + Y) + w → Y ≤ Z + c → c + c ≤ w → X ≤ Z + w
+eps2' {X} {Y} {Z} {c} {w} hXY hYZ hcw =
+  ≤-half (Pigeon.≤-trans hXY
+    (Pigeon.≤-trans (+-mono (Pigeon.≤-trans (+-mono hYZ hYZ) (≤-of-≡ (+-rearrange Z c Z c))) (Pigeon.≤-refl w))
+      (Pigeon.≤-trans (+-mono (+-mono-l (Z + Z) hcw) (Pigeon.≤-refl w))
+        (≤-of-≡ (trans (+-assoc (Z + Z) w w) (+-rearrange Z Z w w))))))
+
 -- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
 -- OS_M(x)(C) is the Cesàro limit of visit-count/n; its bisimulation-invariance is exact finite
 -- combinatorics (equal traces → equal visit counts).  Decidability of ≈ (instance-level) is a hypothesis.
@@ -3541,6 +3579,90 @@ module R5-3-spectrum {Carrier : Set} where
       hper j hj with ≤→diff hj
       ... | (d , refl) rewrite +-comm a d | trans (+-assoc d a p) (cong (d +_) (sym hbap)) = hb d
 
+  -- R5.3.L3 (Spec-Shift): orbit spectrum shift-invariance OS_M(ρ_M(x)) = OS_M(x).  The visit counts of x
+  -- and ρ_M(x) differ by at most one, so their Cesàro limits coincide (an ε/2 argument).
+
+  visitCount-shift-eq : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (n : Nat)
+    → visit-count S decBisim (po-projection S x) C n + indStep S decBisim x C ≡ visit-count S decBisim x C (suc n)
+  visitCount-shift-eq S decBisim x C zero with decBisim x C
+  ... | inl _ = refl
+  ... | inr _ = refl
+  visitCount-shift-eq S decBisim x C (suc n)
+    rewrite visitCount-succ-eq S decBisim (po-projection S x) C n
+          | iterate-projection-swap S n x
+          | visitCount-succ-eq S decBisim x C (suc n)
+    = trans (swap-mid (visit-count S decBisim (po-projection S x) C n)
+                      (indStep S decBisim (iterate (po-projection S) (suc n) x) C)
+                      (indStep S decBisim x C))
+            (cong (λ z → z + indStep S decBisim (iterate (po-projection S) (suc n) x) C)
+                  (visitCount-shift-eq S decBisim x C n))
+
+  visitCount-shift-le : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (n : Nat)
+    → visit-count S decBisim (po-projection S x) C n ≤ visit-count S decBisim x C n + 1
+  visitCount-shift-le S decBisim x C n =
+    Pigeon.≤-trans (≤-plus-r (visit-count S decBisim (po-projection S x) C n) (indStep S decBisim x C))
+      (Pigeon.≤-trans (≤-of-≡ (visitCount-shift-eq S decBisim x C n))
+        (Pigeon.≤-trans (≤-of-≡ (visitCount-succ-eq S decBisim x C n))
+          (+-mono-l (visit-count S decBisim x C n) (indStep-le-one S decBisim (iterate (po-projection S) n x) C))))
+
+  visitCount-shift-ge : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (n : Nat)
+    → visit-count S decBisim x C n ≤ visit-count S decBisim (po-projection S x) C n + 1
+  visitCount-shift-ge S decBisim x C n =
+    Pigeon.≤-trans (≤-plus-r (visit-count S decBisim x C n) (indStep S decBisim (iterate (po-projection S) n x) C))
+      (Pigeon.≤-trans (≤-of-≡ (sym (visitCount-succ-eq S decBisim x C n)))
+        (Pigeon.≤-trans (≤-of-≡ (sym (visitCount-shift-eq S decBisim x C n)))
+          (+-mono-l (visit-count S decBisim (po-projection S x) C n) (indStep-le-one S decBisim x C))))
+
+  -- R5.3.L3 (Spec-Shift): the orbit spectrum is shift-invariant.
+  orbitSpectrumValue-shift : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → {x C : Carrier} {p q : Nat}
+    → OrbitSpectrumValue S decBisim (po-projection S x) C p q ↔ OrbitSpectrumValue S decBisim x C p q
+  orbitSpectrumValue-shift S decBisim {x} {C} {p} {q} = (fwd , bwd)
+    where
+      dir : (vcA vcB : Nat → Nat) → ((m : Nat) → vcA m ≤ vcB m + 1) → ((m : Nat) → vcB m ≤ vcA m + 1)
+          → ((k : Nat) → 1 ≤ k → Σ Nat (λ M → (n : Nat) → M ≤ n
+              → (vcB n * q * k ≤ p * n * k + n * q) × (p * n * k ≤ vcB n * q * k + n * q)))
+          → (k : Nat) → 1 ≤ k → Σ Nat (λ M → (n : Nat) → M ≤ n
+              → (vcA n * q * k ≤ p * n * k + n * q) × (p * n * k ≤ vcA n * q * k + n * q))
+      dir vcA vcB hAB hBA hB k hk with hB (k + k) (Pigeon.≤-trans hk (≤-plus-r k k))
+      ... | (M , hM) = (M + (k + k) , λ n hn →
+        let hMn : M ≤ n
+            hMn = Pigeon.≤-trans (≤-plus-r M (k + k)) hn
+            hkkn : k + k ≤ n
+            hkkn = Pigeon.≤-trans (≤-plus-l M) hn
+            hB12 = hM n hMn
+            eqAB : (vcB n + 1) * q * k ≡ vcB n * q * k + q * k
+            eqAB = trans (cong (λ z → z * k) (trans (*-distrib-r (vcB n) 1 q) (cong (λ z → vcB n * q + z) (one-* q))))
+                         (*-distrib-r (vcB n * q) q k)
+            eqBA : (vcA n + 1) * q * k ≡ vcA n * q * k + q * k
+            eqBA = trans (cong (λ z → z * k) (trans (*-distrib-r (vcA n) 1 q) (cong (λ z → vcA n * q + z) (one-* q))))
+                         (*-distrib-r (vcA n * q) q k)
+            hABmul : vcA n * q * k ≤ vcB n * q * k + q * k
+            hABmul = subst (λ z → vcA n * q * k ≤ z) eqAB (*-mono-r (*-mono-r (hAB n) q) k)
+            hBAmul : vcB n * q * k ≤ vcA n * q * k + q * k
+            hBAmul = subst (λ z → vcB n * q * k ≤ z) eqBA (*-mono-r (*-mono-r (hBA n) q) k)
+            hqk : q * k + q * k ≤ n * q
+            hqk = subst (λ z → q * k + q * k ≤ z) (*-comm q n)
+                    (subst (λ z → z ≤ q * n) (*-distrib-l q k k) (*-mono-l q hkkn))
+            hB1' : vcB n * q * k + vcB n * q * k ≤ (p * n * k + p * n * k) + n * q
+            hB1' = subst (λ z → vcB n * q * k + vcB n * q * k ≤ z + n * q) (*-distrib-l (p * n) k k)
+                     (subst (λ z → z ≤ p * n * (k + k) + n * q) (*-distrib-l (vcB n * q) k k) (fst hB12))
+            hB2' : (p * n * k + p * n * k) ≤ (vcB n * q * k + vcB n * q * k) + n * q
+            hB2' = subst (λ z → p * n * k + p * n * k ≤ z + n * q) (*-distrib-l (vcB n * q) k k)
+                     (subst (λ z → z ≤ vcB n * q * (k + k) + n * q) (*-distrib-l (p * n) k k) (snd hB12))
+        in ( eps2 {vcA n * q * k} {vcB n * q * k} {p * n * k} {q * k} {n * q} hABmul hB1' hqk
+           , eps2' {p * n * k} {vcB n * q * k} {vcA n * q * k} {q * k} {n * q} hB2' hBAmul hqk ))
+      fwd : OrbitSpectrumValue S decBisim (po-projection S x) C p q → OrbitSpectrumValue S decBisim x C p q
+      fwd (hq , hB) = (hq , dir (visit-count S decBisim x C) (visit-count S decBisim (po-projection S x) C)
+        (visitCount-shift-ge S decBisim x C) (visitCount-shift-le S decBisim x C) hB)
+      bwd : OrbitSpectrumValue S decBisim x C p q → OrbitSpectrumValue S decBisim (po-projection S x) C p q
+      bwd (hq , hB) = (hq , dir (visit-count S decBisim (po-projection S x) C) (visit-count S decBisim x C)
+        (visitCount-shift-le S decBisim x C) (visitCount-shift-ge S decBisim x C) hB)
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3549,7 +3671,7 @@ module R5-3-spectrum {Carrier : Set} where
 --     OS_M(x)(C)=p/q, two-sided ε=1/k), orbitSpectrumValue-bisimulation-invariant, and
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
 --     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
---     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  general-SC-4 existence DONE (satisfiesSC4-spectrumDefinite: Birkhoff period-average via fuel-recursion Cesàro bound).  L3 remains.
+--     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  general-SC-4 existence DONE (satisfiesSC4-spectrumDefinite: Birkhoff period-average via fuel-recursion Cesàro bound).  L3 Spec-Shift DONE (orbitSpectrumValue-shift).
 --   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
