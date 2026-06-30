@@ -447,7 +447,7 @@ module R0-1 {Carrier : Set} where
   kernelHorizon-imp-structuralHorizon : (projection : Carrier → Carrier) (x : Carrier) → IsConvergent projection x → KernelHorizon projection x → StructuralHorizon projection x
   kernelHorizon-imp-structuralHorizon projection x hx (z , (hxz , hzx)) = (z , (inKernel-imp-inFiber projection x z hx hxz , hzx))
 
-  -- R0.3.T3(a) (corrected): H_S^π is ORBIT-INVARIANT for x ∈ IsConvergent(π).
+  -- R0.3.T3(a): H_S^π is ORBIT-INVARIANT for x ∈ IsConvergent(π).
   structuralHorizon-orbit-invariant : ((P : Set) → P ⊎ ¬ P) → (projection : Carrier → Carrier) (x : Carrier) → IsConvergent projection x
                      → (StructuralHorizon projection x → StructuralHorizon projection (projection x)) × (StructuralHorizon projection (projection x) → StructuralHorizon projection x)
   structuralHorizon-orbit-invariant em projection x (f , hf) = (fwd , bwd)
@@ -961,7 +961,7 @@ staticDuality-independence-witness = ( (Pf , (reachesFixpoint-Pa , reachesFixpoi
 -- R0.7.T1 (SOL-Nec-U), T2 (Finite-Collapse), T3 (CRPT-SOL): metatheorems on FOL/SOL
 -- expressiveness over the instance class + an R4 bridge (imports as in the spec).  Recorded
 -- by object-level carriers + structural facts; meta-claims documented:
---   invariantHorizon-false-on-fixpoint : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
+--   invariantHorizon-false-on-fixpoint : H_I^π is ⊥ on fixpoints (SOL-Nec-U trigger; = F=∅ content);
 --   convergent-iff-reachesFixpoint  : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier;
 --   persistent-iff-forall : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier.
 
@@ -2206,18 +2206,18 @@ boundedSearchD dec start (suc f) with dec start
 ... | inl _ = start
 ... | inr _ = boundedSearchD dec (suc start) f
 
-boundedSearchD-correct : {Q : Nat → Set} (dec : (k : Nat) → Q k ⊎ ¬ Q k) (fuel start : Nat)
+boundedSearchD-finds : {Q : Nat → Set} (dec : (k : Nat) → Q k ⊎ ¬ Q k) (fuel start : Nat)
   → Σ Nat (λ k → (start ≤ k) × ((k < start + fuel) × Q k))
   → Q (boundedSearchD dec start fuel) × (boundedSearchD dec start fuel < start + fuel)
-boundedSearchD-correct dec zero start (k , (hsk , (hkf , _))) =
+boundedSearchD-finds dec zero start (k , (hsk , (hkf , _))) =
   ⊥-elim (Pigeon.n≮n k (Pigeon.≤-trans (subst (λ z → k < z) (plus0 start) hkf) hsk))
-boundedSearchD-correct {Q} dec (suc f) start (k , (hsk , (hkf , hqk))) with dec start
+boundedSearchD-finds {Q} dec (suc f) start (k , (hsk , (hkf , hqk))) with dec start
 ... | inl qs  = (qs , <-add-suc start f)
 ... | inr nqs =
   ( fst rec , subst (λ z → boundedSearchD dec (suc start) f < z) (sym (add-suc-shift start f)) (snd rec) )
   where
     rec : Q (boundedSearchD dec (suc start) f) × (boundedSearchD dec (suc start) f < suc start + f)
-    rec = boundedSearchD-correct dec f (suc start)
+    rec = boundedSearchD-finds dec f (suc start)
             (k , (≤≠→< hsk (λ he → nqs (subst Q (sym he) hqk))
                  , (subst (λ z → k < z) (add-suc-shift start f) hkf , hqk)))
 
@@ -2250,7 +2250,7 @@ satisfiesSC4-eventually-periodic {Carrier} em S decBisim htrans hsymm {x} (N , h
       where
         cor : po-bisimilar S (iterate (po-projection S) n x) (iterate (po-projection S) (rep n) x)
             × (rep n < 0 + (N + 1))
-        cor = boundedSearchD-correct (decn n) (N + 1) 0
+        cor = boundedSearchD-finds (decn n) (N + 1) 0
                 (k , (z≤n , (subst (λ z → k < z) (sym (+1≡suc N)) (s≤s hkN) , hk)))
     helper : Σ Nat (λ a → Σ Nat (λ b → (a < b) × ((b ≤ suc N) × (rep a ≡ rep b))))
            → Σ Nat (λ a → Σ Nat (λ b → (a < b)
@@ -2483,7 +2483,7 @@ tpers-greatest {Carrier} projection {X} h x hx = snd (persistent-iff-forall proj
 -- ════════ R3.5 — Projection Depth and Inversion Horizon (π := ρ_M, WF core) ════════
 -- PD3 (R3.5.C1, d_M decrement) = R1.10.T2 orbitDepth-step; IH1.1 (C2, finite) = d_M Nat-valued.
 -- IH1.2 (C3): H_S = one-step inversion ambiguity (kernelHorizon-iff-nonunique-preimage).
--- PD4/IH (T1/T2, corrected): beyond the horizon the orbit collapses x's fiber —
+-- PD4/IH (T1/T2): beyond the horizon the orbit collapses x's fiber —
 -- inversionHorizon-preimage-subset (⊆ NFC_M(CFix x)) + fiber-eventually-collapsed (every fiber-mate
 -- identified once j passes both depths — exhaustion / the real non-injectivity).  CPD/CPD-Fin/CIH
 -- (D1/T3/T4) are persistent-aspect period notions (bisimulation + SC-4, R2.3) deferred.

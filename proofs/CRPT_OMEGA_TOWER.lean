@@ -71,8 +71,8 @@ def boundedSearch (P : Nat → Bool) : (start fuel : Nat) → Nat
   | start, 0 => start
   | start, fuel + 1 => if P start then start else boundedSearch P (start + 1) fuel
 
-/-- search correctness: a witness in `[start, start+fuel)` makes the search land on one (in range, true). -/
-theorem boundedSearch_correct (P : Nat → Bool) :
+/-- a witness in `[start, start+fuel)` makes the search land on one — in range and satisfying `P`. -/
+theorem boundedSearch_finds (P : Nat → Bool) :
     ∀ (fuel start : Nat), (∃ k, start ≤ k ∧ k < start + fuel ∧ P k = true) →
       P (boundedSearch P start fuel) = true ∧ boundedSearch P start fuel < start + fuel := by
   intro fuel
@@ -1012,7 +1012,7 @@ are recorded by their object-level *carriers* and *structural facts*, the meta-c
     (Source 1 = the closure projection*/`IsPersistent`; Source 2 = the ω-witness and the greatest-fixpoint
     bisimulation);
   • the SOL detector H_I^π is positive only at **non-fixpoints** (Class C) — `invariantHorizon_false_on_fixpoint`
-    proves H_I^π is ⊥ on Fix(π), matching R0.3.T4 (`InvariantHorizon-SOL`) and the corrected R0.7.T1 trigger;
+    proves H_I^π is ⊥ on Fix(π), matching R0.3.T4 (`InvariantHorizon-SOL`) and the R0.7.T1 trigger;
   • R0.7.T2 (Finite-Collapse): on a finite instance the reach `∃ n` is a bounded search
     (pigeonhole), so the SOL constructs are decidable (imported BFS/partition refinement);
     R0.7.T3 (CRPT-SOL): the T_CRPT SOL-assumption census → R4 bridge. -/
@@ -2489,21 +2489,37 @@ theorem satisfiesSC4_eventually_periodic (em : ∀ P : Prop, P ∨ ¬ P) (S : Pr
     ∃ a b, a < b ∧
       ∀ n, S.bisimilar (iterate S.projection (n + a) x) (iterate S.projection (n + b) x) := by
   obtain ⟨N, hN⟩ := h
-  haveI dB : ∀ a b, Decidable (S.bisimilar a b) := decBisim
-  -- rep n : a representative index ≤ N with ρ^n x ≈ ρ^(rep n) x, found by bounded search over [0,N+1)
+  -- a Bool equality test built by CASE ANALYSIS on the given `decBisim` (mirrors the spec's
+  -- `if decBisim … then true else false`).  No `Decidable` instance is ever *synthesized*, so the
+  -- search is genuinely choice-free — nothing falls back to `Classical.propDecidable`.
+  let bb : Carrier → Carrier → Bool :=
+    fun u v => match decBisim u v with | isTrue _ => true | isFalse _ => false
+  have bb_of : ∀ u v, S.bisimilar u v → bb u v = true := by
+    intro u v hb
+    show (match decBisim u v with | isTrue _ => true | isFalse _ => false) = true
+    cases decBisim u v with
+    | isTrue _ => rfl
+    | isFalse hn => exact absurd hb hn
+  have bb_true : ∀ u v, bb u v = true → S.bisimilar u v := by
+    intro u v hbt
+    have hbt' : (match decBisim u v with | isTrue _ => true | isFalse _ => false) = true := hbt
+    cases hd : decBisim u v with
+    | isTrue hp => exact hp
+    | isFalse hn => rw [hd] at hbt'; exact Bool.noConfusion hbt'
   let rep : Nat → Nat :=
-    fun n => boundedSearch (fun k => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection k x))) 0 (N + 1)
+    fun n => boundedSearch (fun k => bb (iterate S.projection n x) (iterate S.projection k x)) 0 (N + 1)
   have hrep : ∀ n, rep n ≤ N ∧ S.bisimilar (iterate S.projection n x) (iterate S.projection (rep n) x) := by
     intro n
     obtain ⟨k, hkN, hk⟩ := hN n
     have hex : ∃ j, 0 ≤ j ∧ j < 0 + (N + 1) ∧
-        decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x)) = true :=
-      ⟨k, Nat.zero_le k, by omega, by rw [decide_eq_true_eq]; exact hk⟩
+        bb (iterate S.projection n x) (iterate S.projection j x) = true :=
+      ⟨k, Nat.zero_le k, by omega, bb_of _ _ hk⟩
     obtain ⟨htrue, hlt⟩ :=
-      boundedSearch_correct (fun j => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x))) (N + 1) 0 hex
-    refine ⟨?_, of_decide_eq_true htrue⟩
-    show boundedSearch (fun j => decide (S.bisimilar (iterate S.projection n x) (iterate S.projection j x))) 0 (N + 1) ≤ N
-    omega
+      boundedSearch_finds (fun j => bb (iterate S.projection n x) (iterate S.projection j x)) (N + 1) 0 hex
+    -- close `rep n ≤ N` WITHOUT `omega`: omega would try to unfold the recursive `boundedSearch` atom
+    -- and pull `Classical.choice`.  `Nat.le_of_lt_succ` keeps `boundedSearch` opaque ⟹ choice-free.
+    rw [Nat.zero_add] at hlt
+    exact ⟨Nat.le_of_lt_succ hlt, bb_true _ _ htrue⟩
   obtain ⟨a, b, hab, hbN, hgab⟩ := pigeonhole em N rep (fun i _ => (hrep i).1)
   have hcol : S.bisimilar (iterate S.projection a x) (iterate S.projection b x) := by
     have hga := (hrep a).2

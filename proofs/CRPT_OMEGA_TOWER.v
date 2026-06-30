@@ -64,7 +64,7 @@ Fixpoint boundedSearch (P : nat -> bool) (start fuel : nat) : nat :=
   | S f => if P start then start else boundedSearch P (S start) f
   end.
 
-Theorem boundedSearch_correct (P : nat -> bool) :
+Theorem boundedSearch_finds (P : nat -> bool) :
   forall fuel start, (exists k, start <= k /\ k < start + fuel /\ P k = true) ->
     P (boundedSearch P start fuel) = true /\ boundedSearch P start fuel < start + fuel.
 Proof.
@@ -410,7 +410,7 @@ Proof.
   exists z. split. exact (inKernel_imp_inFiber projection x z hx hxz). exact hzx.
 Qed.
 
-(* R0.3.T3(a) (corrected): H_S^π is ORBIT-INVARIANT for x ∈ IsConvergent(π). *)
+(* R0.3.T3(a): H_S^π is ORBIT-INVARIANT for x ∈ IsConvergent(π). *)
 Lemma structuralHorizon_orbit_invariant : (forall P : Prop, P \/ ~ P) ->
   forall (projection : Carrier -> Carrier) (x : Carrier), IsConvergent projection x -> (StructuralHorizon projection x <-> StructuralHorizon projection (projection x)).
 Proof.
@@ -950,7 +950,7 @@ Print Assumptions staticDuality_independence_witness.
    closure ∉ FOL; Knaster–Tarski/Park/Milner — greatest-fixpoint bisimulation = SOL;
    Cormen/Hopcroft — finite decidability).  Recorded by object-level carriers + structural
    facts, meta-claims documented:
-     invariantHorizon_false_on_fixpoint    : H_I^π is ⊥ on fixpoints (corrected SOL-Nec-U trigger; = F=∅ content);
+     invariantHorizon_false_on_fixpoint    : H_I^π is ⊥ on fixpoints (SOL-Nec-U trigger; = F=∅ content);
      convergent_iff_reachesFixpoint     : reach = Σ⁰₁ (∃ n, π^n x ∈ Fix) — Source 1 carrier (π*/closure);
      persistent_iff_forall    : persistence = Π⁰₁ (∀ n, π^n x ∉ Fix) — Source 2 carrier (ω-witness). *)
 Section R0_7.
@@ -2271,7 +2271,7 @@ Proof.
   { intro n. destruct (hN n) as [k [hkN hk]].
     assert (hex : exists j, 0 <= j /\ j < 0 + (N + 1) /\ bb n j = true)
       by (exists k; split; [ lia | split; [ lia | exact (bb_of n k hk) ] ]).
-    destruct (boundedSearch_correct (bb n) (N + 1) 0 hex) as [htrue hlt].
+    destruct (boundedSearch_finds (bb n) (N + 1) 0 hex) as [htrue hlt].
     split; [ unfold rep; lia | exact (bb_true n (rep n) htrue) ]. }
   destruct (pigeonhole em N rep (fun i _ => proj1 (hrep i))) as [a [b [hab [hbN hgab]]]].
   assert (hcol : po_bisimilar S (iterate (po_projection S) a x) (iterate (po_projection S) b x)).
@@ -2547,7 +2547,7 @@ Print Assumptions tpers_greatest.
 (* ## R3.5 — Projection Depth and Inversion Horizon (π := ρ_M, WF core).
    PD3 (R3.5.C1, d_M decrement) = R1.10.T2 orbitDepth_step/derivationHeight_step; IH1.1 (C2, finite) =
    d_M Nat-valued (R1.10.T1).  IH1.2 (C3): H_S = one-step inversion ambiguity
-   (kernelHorizon_iff_nonunique_preimage).  PD4/IH (T1/T2, corrected): beyond the horizon the orbit
+   (kernelHorizon_iff_nonunique_preimage).  PD4/IH (T1/T2): beyond the horizon the orbit
    collapses x's fiber — inversionHorizon_preimage_subset (⊆ NFC_M(CFix x)) + fiber_eventually_collapsed
    (every fiber-mate identified once j passes both depths — exhaustion / the real non-injectivity).
    CPD (D1, minimal eventual period)/CPD-Fin (T3, finite under SC-4 via SC4-EP + well-ordering)/CIH (T4,
