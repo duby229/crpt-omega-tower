@@ -62,7 +62,7 @@ constant with eventual value CNF∞_M(x). ∎
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.1.D2 | `OS` | OS_M(x) | **Novel** | ∅ |
-**Synopsis:** The orbit spectrum OS_M(x) is the asymptotic frequency distribution over bisimulation classes: OS_M(x)(C) = lim_{n→∞} (1/n)|{k < n | [ρ_M^k(x)]_≈ ∈ C}| for each six-class C. When these limits exist (SC-4 condition), OS_M(x) is a probability measure on the six-class partition. OS_M captures the long-run statistical behavior of the orbit.
+**Synopsis:** The orbit spectrum OS_M(x) is the asymptotic frequency distribution over bisimulation classes: OS_M(x)(C) = lim_{n→∞} (1/n)|{k < n | [ρ_M^k(x)]_≈ ∈ C}| for each six-class C. When these limits exist — the spectrum-definite orbits (`Spec-Def` (R5.3.D6)); SC-4 is sufficient (finitely many classes forces eventual periodicity by SC4-EP, hence convergence) but not necessary, as the aperiodic infinite-B̃ Champernowne stream shows — OS_M(x) pushes forward to a probability measure on the six-class partition. OS_M captures the long-run statistical behavior of the orbit.
 
 **Source:** CRPT; from [`OT` (R5.1.D1)](CRPT_OMEGA_TOWER_R5.md#orbit-trace-otx) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set).
 
@@ -1180,7 +1180,7 @@ to all eventually periodic orbits (including those with period p > 1 visiting
 multiple distinct classes).
 
 ### Champernowne Stream
-**Example.** An orbit whose class-visit sequence encodes the Champernowne word. This SC-4 orbit has uniform spectrum but high AOI₁ complexity — aperiodic with Borel rank ω in the orbit complexity measure (illustrates the orbit spectrum [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum); Champernowne normality is standard).
+**Example.** An orbit whose class-visit sequence encodes the Champernowne word. This orbit is aperiodic — hence ¬SC-4 (infinite B̃; an SC-4 orbit would be eventually periodic by SC4-EP, R2.3.T1) — yet spectrum-definite ([`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit)) with a well-defined spectrum but high AOI₁ complexity (Borel rank ω in the orbit complexity measure) — illustrating the orbit spectrum [`OS-21B` (R5.3.D5)](CRPT_OMEGA_TOWER_R5.md#orbit-spectrum) beyond SC-4; Champernowne normality is standard.
 
 
 Let σ_C = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 0, 1, 1, 1, 2, ...) — the
@@ -1500,11 +1500,11 @@ Tails(x) is again a finite set (at most N + p distinct tails). ρ(x) = 0. ✓ �
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R5.3.T13 | `Aper-Spec-Defi` | | **Novel** | ∅ |
-**Synopsis:** For AP orbits satisfying SC-4, the orbit spectrum OS_M is genuinely non-trivial — a proper probability distribution assigning positive frequency to at least two distinct classes, not a degenerate Dirac measure.
+**Synopsis:** For AP orbits that are spectrum-definite (`Spec-Def` (R5.3.D6); AP = ¬SC-4, so these are the aperiodic infinite-B̃ orbits whose frequencies nonetheless converge, e.g. the Champernowne stream), the orbit spectrum OS_M is genuinely non-trivial — a proper probability distribution assigning positive frequency to at least two distinct classes, not a degenerate Dirac measure.
 
 **Source:** CRPT; from [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit).
 
-*Novelty Note.* **Basis (credited):** [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit). **New:** For AP orbits satisfying SC-4, the orbit spectrum OS_M is genuinely non-trivial — a proper probability distribution assigning positive frequency to at least two distinct classes, not a degenerate Dirac measure. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`OC-21B` (R5.3.D9)](CRPT_OMEGA_TOWER_R5.md#orbit-complexity) + [`Spec-Def` (R5.3.D6)](CRPT_OMEGA_TOWER_R5.md#spectrum-definite-orbit). **New:** For AP orbits that are spectrum-definite (`Spec-Def` (R5.3.D6); AP = ¬SC-4, so these are the aperiodic infinite-B̃ orbits whose frequencies nonetheless converge, e.g. the Champernowne stream), the orbit spectrum OS_M is genuinely non-trivial — a proper probability distribution assigning positive frequency to at least two distinct classes, not a degenerate Dirac measure. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 
 For x ∈ ∞_M with aperiodic, spectrum-definite orbit (e.g., Champernowne):
@@ -1782,11 +1782,11 @@ periodic orbits under SC-1. We extend HTT to all SC-∞ orbits.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R5.3.D12 | `SC-k` | SC-k | **Novel** | ∅ |
-**Synopsis:** The scope condition family SC-k (k ∈ {1,2,3,4,∞}) collected as a single graded definition, each member defined at its home label: SC-1 = eventually class-constant tail (singleton ω-limit set in 𝒰_M/≈ — not general eventual periodicity, which is SC-4 territory); SC-2 = stable horizon-signature period; SC-3 = stable valuation; SC-4 = convergent asymptotic frequencies; SC-∞ = all AOI components well-defined. The accompanying AOI-hierarchy clause expresses what the family grades: the depth at which the orbit's asymptotic invariant data stabilises.
+**Synopsis:** The scope condition family SC-k (k ∈ {1,2,3,4,∞}) collected as a single graded definition, each member defined at its home label: SC-1 = eventually class-constant tail (singleton ω-limit set in 𝒰_M/≈ — not general eventual periodicity, which is SC-4 territory); SC-2 = stable horizon-signature period; SC-3 = stable valuation; SC-4 = finitely many visited classes (bounded ω-limit set) — which forces eventual periodicity (SC4-EP) and hence convergent frequencies, though convergent frequencies proper (compatible with an aperiodic infinite-B̃ orbit) is the broader spectrum-definiteness (R5.3.D6); SC-∞ = all AOI components well-defined. The accompanying AOI-hierarchy clause expresses what the family grades: the depth at which the orbit's asymptotic invariant data stabilises.
 
 **Source:** CRPT; from [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation)–[`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set) + [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation).
 
-*Novelty Note.* **Basis (credited):** [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set) + [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation). **New:** The scope condition family SC-k (k ∈ {1,2,3,4,∞}) collected as a single graded definition, each member defined at its home label: SC-1 = eventually class-constant tail (singleton ω-limit set in 𝒰_M/≈ — not general eventual periodicity, which is SC-4 territory); SC-2 = stable horizon-signature period; SC-3 = stable valuation; SC-4 = convergent asymptotic frequencies; SC-∞ = all AOI components well-defined. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation) + [`SC-4-Def` (R2.3.D5)](CRPT_OMEGA_TOWER_R2.md#sc-4-finite-symbolic-orbit-bounded-ω-limit-set) + [`SC-∞` (R5.3.D11)](CRPT_OMEGA_TOWER_R5.md#sc--asymptotic-stabilisation). **New:** The scope condition family SC-k (k ∈ {1,2,3,4,∞}) collected as a single graded definition, each member defined at its home label: SC-1 = eventually class-constant tail (singleton ω-limit set in 𝒰_M/≈ — not general eventual periodicity, which is SC-4 territory); SC-2 = stable horizon-signature period; SC-3 = stable valuation; SC-4 = finitely many visited classes (bounded ω-limit set) — which forces eventual periodicity (SC4-EP) and hence convergent frequencies, though convergent frequencies proper (compatible with an aperiodic infinite-B̃ orbit) is the broader spectrum-definiteness (R5.3.D6); SC-∞ = all AOI components well-defined. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 
 The *scope condition family* collects the graded conditions on a persistent orbit:
@@ -1795,7 +1795,7 @@ The *scope condition family* collects the graded conditions on a persistent orbi
 SC-1(x)  — the tail is class-constant: ω_≈(x) is a singleton (`SC-1` (R2.3.D2))
 SC-2(x)  — the horizon-signature sequence is eventually periodic with stable period (`SC-2` (R2.3.D3))
 SC-3(x)  — the valuation sequence stabilises (`SC-3` (R2.3.D4))
-SC-4(x)  — all visit frequencies converge (`SC-4-Def` (R2.3.D5))
+SC-4(x)  — finitely many visited bisimulation classes / bounded ω-limit set (`SC-4-Def` (R2.3.D5)); via SC4-EP (R2.3.T1) this forces eventual periodicity, hence convergent frequencies — convergent frequencies in general (without finiteness) is the broader spectrum-definiteness (`Spec-Def` (R5.3.D6))
 SC-∞(x)  — AOI₁ is well-defined and the orbit is spectrum-definite (`SC-∞` (R5.3.D11))
 ```
 
