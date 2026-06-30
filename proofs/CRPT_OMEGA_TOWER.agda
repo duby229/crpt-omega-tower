@@ -3663,6 +3663,97 @@ module R5-3-spectrum {Carrier : Set} where
       bwd (hq , hB) = (hq , dir (visit-count S decBisim (po-projection S x) C) (visit-count S decBisim x C)
         (visitCount-shift-le S decBisim x C) (visitCount-shift-ge S decBisim x C) hB)
 
+  -- ===== R5.3 Level 3 — orbit complexity =====
+  -- OC_M(x) = (κ(x), ρ(x)) pairs a finite complexity class κ ∈ {0,1,2,ω} with the ordinal
+  -- Cantor–Bendixson rank ρ.  Here: the recurrence taxonomy (Rec-Set, Rec-Type) and the complexity
+  -- class κ, read off the tail via the scope conditions (B̃ finite ⟺ SC-4 by SC4-EP; singleton tail
+  -- ⟺ SC-1; aperiodic orbits split by spectrum-definiteness).
+
+  -- R5.3.D7 (Rec-Set): the recurrence set Rec_x(C) = { n | iterateⁿ x ≈ C }.
+  RecurrenceSet : (S : ProjectionOperator Carrier) → Carrier → Carrier → Nat → Set
+  RecurrenceSet S x C n = po-bisimilar S (iterate (po-projection S) n x) C
+
+  -- R5.3.D8 (Rec-Type), transient: C visited only finitely often.
+  TransientClass : (S : ProjectionOperator Carrier) → Carrier → Carrier → Set
+  TransientClass S x C =
+    Σ Nat (λ N → (n : Nat) → N ≤ n → ¬ po-bisimilar S (iterate (po-projection S) n x) C)
+
+  -- R5.3.D8 (Rec-Type), recurrence dichotomy: every class is recurrent (in the AOI ω-limit) or transient.
+  recurrent-or-transient : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier) (x C : Carrier)
+    → InOmegaLimitBisim S x C ⊎ TransientClass S x C
+  recurrent-or-transient em S x C with em (InOmegaLimitBisim S x C)
+  ... | inl h = inl h
+  ... | inr h with em (TransientClass S x C)
+  ...   | inl ht = inr ht
+  ...   | inr ht = ⊥-elim (h (λ N → notTrans→omega N))
+        where
+          notTrans→omega : (N : Nat)
+            → Σ Nat (λ n → (N ≤ n) × po-bisimilar S (iterate (po-projection S) n x) C)
+          notTrans→omega N with em (Σ Nat (λ n → (N ≤ n) × po-bisimilar S (iterate (po-projection S) n x) C))
+          ... | inl hn = hn
+          ... | inr hn = ⊥-elim (ht (N , (λ n hnle hb → hn (n , (hnle , hb)))))
+
+  -- the four complexity classes κ ∈ {0,1,2,ω} of R5.3.D9 (OC-21B).
+  data ComplexityClass : Set where
+    k0 k1 k2 komega : ComplexityClass
+
+  -- R5.3.D9 (OC-21B), complexity class κ(x): k0 SC-1 (singleton tail); k1 eventually periodic period > 1
+  -- (B̃ finite, tail not singleton); k2 aperiodic yet spectrum-definite; komega aperiodic, not
+  -- spectrum-definite.  B̃ finite ⟺ SC-4 (by SC4-EP); singleton tail ⟺ SC-1.
+  hasComplexityClass : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → Carrier → ComplexityClass → Set
+  hasComplexityClass S decBisim x k0     = satisfies-SC1 S x
+  hasComplexityClass S decBisim x k1     = satisfies-SC4 S x × (¬ satisfies-SC1 S x)
+  hasComplexityClass S decBisim x k2     = (¬ satisfies-SC4 S x) × SpectrumDefinite S decBisim x
+  hasComplexityClass S decBisim x komega = (¬ satisfies-SC4 S x) × (¬ SpectrumDefinite S decBisim x)
+
+  -- R5.3.T10 (OC-WD), existence: every persistent orbit has a complexity class.
+  orbitComplexity-classified : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) (x : Carrier)
+    → Σ ComplexityClass (λ k → hasComplexityClass S decBisim x k)
+  orbitComplexity-classified em S decBisim x with em (satisfies-SC4 S x)
+  ... | inl h4 with em (satisfies-SC1 S x)
+  ...   | inl h1 = (k0 , h1)
+  ...   | inr h1 = (k1 , (h4 , h1))
+  orbitComplexity-classified em S decBisim x | inr h4 with em (SpectrumDefinite S decBisim x)
+  ...   | inl hs = (k2 , (h4 , hs))
+  ...   | inr hs = (komega , (h4 , hs))
+
+  -- R5.3.T10 (OC-WD), uniqueness: the complexity class is uniquely determined (SC-1 ⟹ SC-4 removes the
+  -- only potential overlap), so κ(x) is well-defined.
+  orbitComplexity-unique : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a : Carrier) → po-bisimilar S a a) → {x : Carrier} {k k' : ComplexityClass}
+    → hasComplexityClass S decBisim x k → hasComplexityClass S decBisim x k' → k ≡ k'
+  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k0}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k1}     h h' = ⊥-elim (snd h' h)
+  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k2}     h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
+  orbitComplexity-unique S decBisim hrefl {x} {k0}     {komega} h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
+  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k0}     h h' = ⊥-elim (snd h h')
+  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k1}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k2}     h h' = ⊥-elim (fst h' (fst h))
+  orbitComplexity-unique S decBisim hrefl {x} {k1}     {komega} h h' = ⊥-elim (fst h' (fst h))
+  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k0}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
+  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k1}     h h' = ⊥-elim (fst h (fst h'))
+  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k2}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {k2}     {komega} h h' = ⊥-elim (snd h' (snd h))
+  orbitComplexity-unique S decBisim hrefl {x} {komega} {k0}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
+  orbitComplexity-unique S decBisim hrefl {x} {komega} {k1}     h h' = ⊥-elim (fst h (fst h'))
+  orbitComplexity-unique S decBisim hrefl {x} {komega} {k2}     h h' = ⊥-elim (snd h (snd h'))
+  orbitComplexity-unique S decBisim hrefl {x} {komega} {komega} h h' = refl
+
+  -- R5.3.T11 (OC-Per): a periodic orbit (SC-1: singleton tail) has complexity class κ = 0.
+  orbitComplexity-periodic : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) (x : Carrier)
+    → satisfies-SC1 S x → hasComplexityClass S decBisim x k0
+  orbitComplexity-periodic S decBisim x h = h
+
+  -- R5.3.T12 (OC-EP): an eventually periodic orbit with period > 1 (SC-4 but not SC-1) has κ = 1.
+  orbitComplexity-eventuallyPeriodic : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) (x : Carrier)
+    → satisfies-SC4 S x → ¬ satisfies-SC1 S x → hasComplexityClass S decBisim x k1
+  orbitComplexity-eventuallyPeriodic S decBisim x h4 h1 = (h4 , h1)
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3672,7 +3763,11 @@ module R5-3-spectrum {Carrier : Set} where
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
 --     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
 --     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  general-SC-4 existence DONE (satisfiesSC4-spectrumDefinite: Birkhoff period-average via fuel-recursion Cesàro bound).  L3 Spec-Shift DONE (orbitSpectrumValue-shift).
---   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
+--   R5.3.D7/D8/D9; T10/T11/T12 — Level 3 orbit complexity, class part DONE: RecurrenceSet, TransientClass
+--     + recurrent-or-transient, complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
+--     orbitComplexity-classified (existence) + orbitComplexity-unique (well-defined, SC-1⟹SC-4) +
+--     orbitComplexity-periodic (κ=0) / -eventuallyPeriodic (κ=1).  The recurrence RANK ρ(x) =
+--     CB-rank(Tails(x)) (D9b) and T13 — the Cantor–Bendixson/Borel ordinal (descriptive set theory) — remain.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
 --   R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.

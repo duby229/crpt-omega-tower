@@ -4108,6 +4108,95 @@ theorem orbitSpectrumValue_shift (S : ProjectionOperator Carrier) (decBisim : �
     exact ⟨hq, dir (visitCount S decBisim (S.projection x) C) (visitCount S decBisim x C)
       (fun m => visitCount_shift_le S decBisim x C m) (fun m => visitCount_shift_ge S decBisim x C m) hB⟩
 
+/-! ### R5.3 Level 3 — orbit complexity.
+
+The orbit complexity `OC_M(x) = (κ(x), ρ(x))` pairs a finite **complexity class** `κ ∈ {0,1,2,ω}`
+with the ordinal-valued **Cantor–Bendixson rank** `ρ`.  Here we formalize the recurrence taxonomy
+(`Rec-Set`, `Rec-Type`) and the complexity class `κ`, which read off the asymptotic (tail) structure
+via the already-developed scope conditions: `B̃(x)` is finite iff SC-4 holds (by SC4-EP), `B̃_∞(x)`
+is a singleton iff SC-1 holds, and aperiodic orbits split by spectrum-definiteness. -/
+
+/-- **R5.3.D7 (`Rec-Set`)** — the recurrence set of a class `C` along the orbit of `x`:
+    `Rec_x(C) = { n | [ρ_M^n(x)]_≈ = C }`, the set of times the orbit visits `C`. -/
+def RecurrenceSet (S : ProjectionOperator Carrier) (x C : Carrier) (n : Nat) : Prop :=
+  S.bisimilar (iterate S.projection n x) C
+
+/-- **R5.3.D8 (`Rec-Type`), transient** — `C` is visited only finitely often: from some point on,
+    the orbit never returns to `C`. -/
+def TransientClass (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∃ N, ∀ n, N ≤ n → ¬ S.bisimilar (iterate S.projection n x) C
+
+/-- **R5.3.D8 (`Rec-Type`), recurrence dichotomy** — every class along an orbit is either *recurrent*
+    (visited infinitely often, i.e. lies in the AOI ω-limit `InOmegaLimitBisim`) or *transient*. -/
+theorem recurrent_or_transient (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (x C : Carrier) : InOmegaLimitBisim S x C ∨ TransientClass S x C := by
+  rcases em (InOmegaLimitBisim S x C) with h | h
+  · exact Or.inl h
+  · refine Or.inr ?_
+    rcases em (TransientClass S x C) with ht | ht
+    · exact ht
+    · exfalso; apply h; intro N
+      rcases em (∃ n, N ≤ n ∧ S.bisimilar (iterate S.projection n x) C) with hn | hn
+      · exact hn
+      · exact absurd ⟨N, fun n hnle hb => hn ⟨n, hnle, hb⟩⟩ ht
+
+/-- the four complexity classes `κ ∈ {0,1,2,ω}` of **R5.3.D9 (`OC-21B`)**. -/
+inductive ComplexityClass : Type
+  | k0 | k1 | k2 | komega
+
+/-- **R5.3.D9 (`OC-21B`), complexity class κ(x)** — read off the tail:
+    `κ=0` SC-1 (singleton tail, any transient prefix); `κ=1` eventually periodic with period `>1`
+    (`B̃` finite but tail not singleton); `κ=2` aperiodic (`B̃` infinite) yet spectrum-definite;
+    `κ=ω` aperiodic and not spectrum-definite.  `B̃` finite ⟺ SC-4 (by SC4-EP); singleton tail ⟺ SC-1. -/
+def hasComplexityClass (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) (x : Carrier) : ComplexityClass → Prop
+  | .k0 => SatisfiesSC1 S x
+  | .k1 => SatisfiesSC4 S x ∧ ¬ SatisfiesSC1 S x
+  | .k2 => ¬ SatisfiesSC4 S x ∧ SpectrumDefinite S decBisim x
+  | .komega => ¬ SatisfiesSC4 S x ∧ ¬ SpectrumDefinite S decBisim x
+
+/-- **R5.3.T10 (`OC-WD`), existence** — every persistent orbit has a complexity class. -/
+theorem orbitComplexity_classified (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) (x : Carrier) :
+    ∃ κ, hasComplexityClass S decBisim x κ := by
+  rcases em (SatisfiesSC4 S x) with h4 | h4
+  · rcases em (SatisfiesSC1 S x) with h1 | h1
+    · exact ⟨.k0, h1⟩
+    · exact ⟨.k1, h4, h1⟩
+  · rcases em (SpectrumDefinite S decBisim x) with hs | hs
+    · exact ⟨.k2, h4, hs⟩
+    · exact ⟨.komega, h4, hs⟩
+
+/-- **R5.3.T10 (`OC-WD`), uniqueness** — the complexity class is uniquely determined, so `κ(x)` is
+    well-defined.  (SC-1 ⟹ SC-4 collapses the only potential overlap between the finite and infinite tiers.) -/
+theorem orbitComplexity_unique (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) (hrefl : ∀ a, S.bisimilar a a) {x : Carrier}
+    {κ κ' : ComplexityClass} (h : hasComplexityClass S decBisim x κ)
+    (h' : hasComplexityClass S decBisim x κ') : κ = κ' := by
+  have sc14 : SatisfiesSC1 S x → SatisfiesSC4 S x := satisfiesSC1_imp_satisfiesSC4 S hrefl
+  cases κ <;> cases κ' <;> simp only [hasComplexityClass] at h h' <;>
+    first
+    | rfl
+    | exact absurd h h'.2
+    | exact absurd h' h.2
+    | exact absurd (sc14 h) h'.1
+    | exact absurd (sc14 h') h.1
+    | exact absurd h.1 h'.1
+    | exact absurd h'.1 h.1
+    | exact absurd h.2 h'.2
+    | exact absurd h'.2 h.2
+
+/-- **R5.3.T11 (`OC-Per`)** — a periodic orbit (SC-1: singleton tail) has complexity class `κ=0`. -/
+theorem orbitComplexity_periodic (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier} (h : SatisfiesSC1 S x) :
+    hasComplexityClass S decBisim x .k0 := h
+
+/-- **R5.3.T12 (`OC-EP`)** — an eventually periodic orbit with period `> 1` (SC-4 but not SC-1) has
+    complexity class `κ=1`. -/
+theorem orbitComplexity_eventuallyPeriodic (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier} (h4 : SatisfiesSC4 S x)
+    (h1 : ¬ SatisfiesSC1 S x) : hasComplexityClass S decBisim x .k1 := ⟨h4, h1⟩
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -4121,6 +4210,11 @@ section R5_3_spectrum_audit
 #print axioms visitCount_period
 #print axioms satisfiesSC4_spectrumDefinite
 #print axioms orbitSpectrumValue_shift
+#print axioms recurrent_or_transient
+#print axioms orbitComplexity_classified
+#print axioms orbitComplexity_unique
+#print axioms orbitComplexity_periodic
+#print axioms orbitComplexity_eventuallyPeriodic
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -4142,9 +4236,13 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               period-average: SC4-EP ⟹ eventually periodic ⟹ visitCount/n → pv/p, via the
                               period-structure + the fuel-recursion Cesàro bound).  L3 Spec-Shift — DONE:
                               `orbitSpectrumValue_shift` (OS_M(ρ_M x) = OS_M(x), ε/2 bounded-difference).
-  R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
-                              complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
-                              (descriptive set theory).
+  R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11/T12 OC-Per/EP — Level 3 orbit complexity, class
+                              part DONE: RecurrenceSet, TransientClass + recurrent_or_transient dichotomy,
+                              the complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
+                              orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined,
+                              SC-1⟹SC-4) + orbitComplexity_periodic (κ=0) / _eventuallyPeriodic (κ=1).
+                              The recurrence RANK ρ(x) = CB-rank(Tails(x)) (R5.3.D9b) and T13 — the
+                              Cantor–Bendixson/Borel ordinal of the tail space (descriptive set theory) — remain.
   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — AOI₁ determines CNF∞ on SC-1 orbits; needs CNF∞ (R2.3, deferred).
   R5.3.T5 AOI-Const          — computability of AOI₁ from finite prefixes (Π⁰₂ / arithmetic-hierarchy
                               metatheorem).

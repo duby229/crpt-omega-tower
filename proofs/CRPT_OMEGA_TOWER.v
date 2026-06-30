@@ -3670,12 +3670,109 @@ Proof.
       (visitCount_shift_le S decBisim x C) (visitCount_shift_ge S decBisim x C) hB).
 Qed.
 
+(* ===== R5.3 Level 3 — orbit complexity =====
+   OC_M(x) = (kappa(x), rho(x)) pairs a finite complexity class kappa in {0,1,2,omega} with the
+   ordinal Cantor-Bendixson rank rho.  Here: the recurrence taxonomy (Rec-Set, Rec-Type) and the
+   complexity class kappa, read off the tail via the scope conditions (B~ finite <-> SC-4 by SC4-EP;
+   singleton tail <-> SC-1; aperiodic orbits split by spectrum-definiteness). *)
+
+(* R5.3.D7 (Rec-Set): the recurrence set Rec_x(C) = { n | iterate^n x ~ C }. *)
+Definition RecurrenceSet (S : ProjectionOperator) (x C : Carrier) (n : nat) : Prop :=
+  po_bisimilar S (iterate (po_projection S) n x) C.
+
+(* R5.3.D8 (Rec-Type), transient: C visited only finitely often. *)
+Definition TransientClass (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  exists N, forall n, N <= n -> ~ po_bisimilar S (iterate (po_projection S) n x) C.
+
+(* R5.3.D8 (Rec-Type), recurrence dichotomy: every class is recurrent (in the AOI omega-limit) or transient. *)
+Lemma recurrent_or_transient (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator) (x C : Carrier) :
+  InOmegaLimitBisim S x C \/ TransientClass S x C.
+Proof.
+  destruct (em (InOmegaLimitBisim S x C)) as [h | h].
+  - left; exact h.
+  - right. destruct (em (TransientClass S x C)) as [ht | ht].
+    + exact ht.
+    + exfalso; apply h; intro N.
+      destruct (em (exists n, N <= n /\ po_bisimilar S (iterate (po_projection S) n x) C)) as [hn | hn].
+      * exact hn.
+      * exfalso; apply ht. exists N. intros n hnle hb. apply hn. exists n. split; [ exact hnle | exact hb ].
+Qed.
+
+(* the four complexity classes kappa in {0,1,2,omega} of R5.3.D9 (OC-21B). *)
+Inductive ComplexityClass : Type := k0 | k1 | k2 | komega.
+
+(* R5.3.D9 (OC-21B), complexity class kappa(x): k0 SC-1 (singleton tail); k1 eventually periodic
+   period > 1 (B~ finite, tail not singleton); k2 aperiodic yet spectrum-definite; komega aperiodic
+   and not spectrum-definite.  B~ finite <-> SC-4 (by SC4-EP); singleton tail <-> SC-1. *)
+Definition hasComplexityClass (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
+  (k : ComplexityClass) : Prop :=
+  match k with
+  | k0 => satisfiesSC1 S x
+  | k1 => satisfiesSC4 S x /\ ~ satisfiesSC1 S x
+  | k2 => ~ satisfiesSC4 S x /\ SpectrumDefinite S decBisim x
+  | komega => ~ satisfiesSC4 S x /\ ~ SpectrumDefinite S decBisim x
+  end.
+
+(* R5.3.T10 (OC-WD), existence: every persistent orbit has a complexity class. *)
+Lemma orbitComplexity_classified (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier) :
+  exists k, hasComplexityClass S decBisim x k.
+Proof.
+  destruct (em (satisfiesSC4 S x)) as [h4 | h4].
+  - destruct (em (satisfiesSC1 S x)) as [h1 | h1].
+    + exists k0; exact h1.
+    + exists k1; split; [ exact h4 | exact h1 ].
+  - destruct (em (SpectrumDefinite S decBisim x)) as [hs | hs].
+    + exists k2; split; [ exact h4 | exact hs ].
+    + exists komega; split; [ exact h4 | exact hs ].
+Qed.
+
+(* R5.3.T10 (OC-WD), uniqueness: the complexity class is uniquely determined (SC-1 => SC-4 removes the
+   only potential overlap), so kappa(x) is well-defined. *)
+Lemma orbitComplexity_unique (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (hrefl : forall a, po_bisimilar S a a) (x : Carrier) (k k' : ComplexityClass)
+  (h : hasComplexityClass S decBisim x k) (h' : hasComplexityClass S decBisim x k') : k = k'.
+Proof.
+  assert (sc14 : satisfiesSC1 S x -> satisfiesSC4 S x).
+  { intro hsc1; exact (satisfiesSC1_imp_satisfiesSC4 S hrefl x hsc1). }
+  destruct k; destruct k'; simpl in h, h';
+    try reflexivity; exfalso;
+    first
+      [ exact ((proj2 h') h)
+      | exact ((proj2 h) h')
+      | exact ((proj1 h') (sc14 h))
+      | exact ((proj1 h) (sc14 h'))
+      | exact ((proj1 h') (proj1 h))
+      | exact ((proj1 h) (proj1 h'))
+      | exact ((proj2 h') (proj2 h))
+      | exact ((proj2 h) (proj2 h')) ].
+Qed.
+
+(* R5.3.T11 (OC-Per): a periodic orbit (SC-1: singleton tail) has complexity class kappa = 0. *)
+Lemma orbitComplexity_periodic (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
+  (h : satisfiesSC1 S x) : hasComplexityClass S decBisim x k0.
+Proof. exact h. Qed.
+
+(* R5.3.T12 (OC-EP): an eventually periodic orbit with period > 1 (SC-4 but not SC-1) has kappa = 1. *)
+Lemma orbitComplexity_eventuallyPeriodic (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
+  (h4 : satisfiesSC4 S x) (h1 : ~ satisfiesSC1 S x) : hasComplexityClass S decBisim x k1.
+Proof. split; [ exact h4 | exact h1 ]. Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
 Print Assumptions visitCount_period.
 Print Assumptions satisfiesSC1_spectrumDefinite.
 Print Assumptions satisfiesSC4_spectrumDefinite.
 Print Assumptions orbitSpectrumValue_shift.
+Print Assumptions recurrent_or_transient.
+Print Assumptions orbitComplexity_classified.
+Print Assumptions orbitComplexity_unique.
+Print Assumptions orbitComplexity_periodic.
+Print Assumptions orbitComplexity_eventuallyPeriodic.
 Print Assumptions sumVisitCount_eq.
 Print Assumptions sumVisitCount_bisimulation_invariant.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
@@ -3691,7 +3788,11 @@ Print Assumptions orbitSpectrum_concentration_other.
        orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
        (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount_eq: per-horizon
        partition identity sum_C visitCount = n).  R3 OS-Push DONE (sumVisitCount_bisimulation_invariant).  general-SC-4 existence DONE (satisfiesSC4_spectrumDefinite: Birkhoff period-average via fuel-recursion Cesaro bound).  L3 Spec-Shift DONE (orbitSpectrumValue_shift).
-     R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
+     R5.3.D7/D8/D9; T10/T11/T12 — Level 3 orbit complexity, class part DONE: RecurrenceSet, TransientClass
+       + recurrent_or_transient, complexity class kappa in {0,1,2,omega} (hasComplexityClass) with
+       orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined, SC-1=>SC-4) +
+       orbitComplexity_periodic (k=0) / _eventuallyPeriodic (k=1).  The recurrence RANK rho(x) =
+       CB-rank(Tails(x)) (D9b) and T13 — the Cantor-Bendixson/Borel ordinal (descriptive set theory) — remain.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
      R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
