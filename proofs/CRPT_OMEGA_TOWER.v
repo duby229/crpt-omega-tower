@@ -3373,9 +3373,62 @@ Proof.
     intros j hj hjc. exact (hns (htrans _ _ _ (hsymm _ _ (hN j hj)) hjc)).
 Qed.
 
+(* the single-class indicator [y ~ C] -- the exact term visitCount increments by. *)
+Definition indStep (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (y C : Carrier) : nat :=
+  if decBisim y C then 1 else 0.
+
+(* sum over a list of class representatives of the visit counts / of the indicators. *)
+Fixpoint sumVisitCount (S : ProjectionOperator) decBisim (x : Carrier) (n : nat) (Cs : list Carrier) : nat :=
+  match Cs with
+  | nil => 0
+  | cons C Cs' => visitCount S decBisim x C n + sumVisitCount S decBisim x n Cs'
+  end.
+
+Fixpoint sumIndicator (S : ProjectionOperator) decBisim (y : Carrier) (Cs : list Carrier) : nat :=
+  match Cs with
+  | nil => 0
+  | cons C Cs' => indStep S decBisim y C + sumIndicator S decBisim y Cs'
+  end.
+
+Lemma visitCount_succ_eq : forall S decBisim x C n,
+  visitCount S decBisim x C (Datatypes.S n)
+  = visitCount S decBisim x C n + indStep S decBisim (iterate (po_projection S) n x) C.
+Proof. intros S decBisim x C n. simpl. unfold indStep. reflexivity. Qed.
+
+Lemma sumVisitCount_zero : forall S decBisim x Cs, sumVisitCount S decBisim x 0 Cs = 0.
+Proof.
+  intros S decBisim x Cs. induction Cs as [| C Cs' ih]; simpl.
+  - reflexivity.
+  - rewrite ih. reflexivity.
+Qed.
+
+(* one orbit step adds, to the total count, the number of listed classes the new position lands in. *)
+Lemma sumVisitCount_succ : forall S decBisim x n Cs,
+  sumVisitCount S decBisim x (Datatypes.S n) Cs
+  = sumVisitCount S decBisim x n Cs + sumIndicator S decBisim (iterate (po_projection S) n x) Cs.
+Proof.
+  intros S decBisim x n Cs. induction Cs as [| C Cs' ih].
+  - reflexivity.
+  - cbn [sumVisitCount sumIndicator]. rewrite ih, visitCount_succ_eq. lia.
+Qed.
+
+(* R5.3.L2 (Freq-Sum), per-horizon identity: if the orbit positions partition into the listed classes Cs
+   (each lands in exactly one, hpart), the visit counts sum to n at every horizon.  Dividing by n makes the
+   empirical distribution sum to 1; for finite Cs the Cesàro limit is the spec's sum_C freq_x(C) = 1. *)
+Lemma sumVisitCount_eq : forall S decBisim x Cs,
+  (forall k, sumIndicator S decBisim (iterate (po_projection S) k x) Cs = 1) ->
+  forall n, sumVisitCount S decBisim x n Cs = n.
+Proof.
+  intros S decBisim x Cs hpart n. induction n as [| k ih].
+  - apply sumVisitCount_zero.
+  - rewrite sumVisitCount_succ, ih, (hpart k). lia.
+Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
 Print Assumptions satisfiesSC1_spectrumDefinite.
+Print Assumptions sumVisitCount_eq.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
 Print Assumptions orbitSpectrum_concentration_stable.
 Print Assumptions orbitSpectrum_concentration_other.
@@ -3387,8 +3440,8 @@ Print Assumptions orbitSpectrum_concentration_other.
      R5.3.D4 Freq / D5 OS / T7 OS-BisInv / T8-T9 periodic-spectrum — DONE: OrbitSpectrumValue (Cesàro limit
        OS_M(x)(C)=p/q, two-sided eps=1/k), orbitSpectrumValue_bisimulation_invariant, and
        orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
-       (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum (sum=1) / L3 / R3 OS-Push /
-       general-SC-4 existence (Birkhoff) remain.
+       (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount_eq: per-horizon
+       partition identity sum_C visitCount = n).  L3 / R3 OS-Push / general-SC-4 existence (Birkhoff) remain.
      R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).

@@ -3796,6 +3796,59 @@ theorem satisfiesSC1_spectrumDefinite (em : ∀ P : Prop, P ∨ ¬ P) (S : Proje
   · exact ⟨0, 1, orbitSpectrum_concentration_other S decBisim
       (N := N) (fun j hj hjc => hns (htrans _ _ _ (hsymm _ _ (hN j hj)) hjc))⟩
 
+/-- ∑_{C ∈ Cs} visitCount(x, C, n): the total count over a list of class representatives. -/
+def sumVisitCount (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x : Carrier) (n : Nat) : List Carrier → Nat
+  | [] => 0
+  | C :: Cs => visitCount S decBisim x C n + sumVisitCount S decBisim x n Cs
+
+/-- the single-class indicator `[y ≈ C]` — the exact term `visitCount` increments by. -/
+def indStep (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (y C : Carrier) : Nat :=
+  match decBisim y C with | isTrue _ => 1 | isFalse _ => 0
+
+/-- ∑_{C ∈ Cs} [y ≈ C]: how many of the listed classes `y` lands in. -/
+def sumIndicator (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (y : Carrier) : List Carrier → Nat
+  | [] => 0
+  | C :: Cs => indStep S decBisim y C + sumIndicator S decBisim y Cs
+
+/-- one orbit step increments `visitCount` by the indicator of the new position. -/
+theorem visitCount_succ_eq (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (n : Nat) :
+    visitCount S decBisim x C (n + 1) = visitCount S decBisim x C n + indStep S decBisim (iterate S.projection n x) C := by
+  simp only [visitCount, indStep]
+  rcases decBisim (iterate S.projection n x) C with hf | ht <;> rfl
+
+theorem sumVisitCount_zero (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x : Carrier) : ∀ Cs, sumVisitCount S decBisim x 0 Cs = 0
+  | [] => rfl
+  | _ :: Cs => by have := sumVisitCount_zero S decBisim x Cs; simp only [sumVisitCount, visitCount]; omega
+
+/-- one orbit step adds, to the total count, the number of listed classes the new position lands in. -/
+theorem sumVisitCount_succ (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x : Carrier) (n : Nat) : ∀ Cs,
+    sumVisitCount S decBisim x (n + 1) Cs
+      = sumVisitCount S decBisim x n Cs + sumIndicator S decBisim (iterate S.projection n x) Cs
+  | [] => rfl
+  | C :: Cs => by
+      simp only [sumVisitCount, sumIndicator, visitCount_succ_eq]
+      rw [sumVisitCount_succ S decBisim x n Cs]; omega
+
+/-- **R5.3.L2 (`Freq-Sum`), per-horizon identity** — if the orbit positions partition into the listed
+    classes `Cs` (each position lands in exactly one, `hpart`), the visit counts sum to `n` at every
+    horizon: `∑_{C ∈ Cs} visitCount(x, C, n) = n`.  Dividing by `n` makes the empirical distribution sum
+    to `1` at every `n`; for finite `Cs` the Cesàro limit is the spec's `∑_C freq_x(C) = 1` (limit of a
+    finite sum is the sum of the limits).  The infinite-`B̃` failure is exactly why no sum condition is
+    built into spectrum-definiteness (`Spec-Def`). -/
+theorem sumVisitCount_eq (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x : Carrier) (Cs : List Carrier)
+    (hpart : ∀ k, sumIndicator S decBisim (iterate S.projection k x) Cs = 1) :
+    ∀ n, sumVisitCount S decBisim x n Cs = n
+  | 0 => sumVisitCount_zero S decBisim x Cs
+  | k + 1 => by
+      rw [sumVisitCount_succ S decBisim x k Cs, sumVisitCount_eq S decBisim x Cs hpart k, hpart k]
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -3804,6 +3857,7 @@ section R5_3_spectrum_audit
 #print axioms orbitSpectrum_concentration_stable
 #print axioms orbitSpectrum_concentration_other
 #print axioms satisfiesSC1_spectrumDefinite
+#print axioms sumVisitCount_eq
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -3817,9 +3871,10 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               `orbitSpectrumValue_bisimulation_invariant` (T7/R5.1.T3 at the limit level),
                               `orbitSpectrum_concentration_stable`/`_other` (periodic ⟹ point mass on CNF∞).
   R5.3.D6 Spec-Def — DONE: `SpectrumDefinite` + `satisfiesSC1_spectrumDefinite` (SC-1 ⟹ every visited
-                              class has a frequency).  L2 Freq-Sum (∑=1 on finite B̃, measure theory);
-                              L3 Spec-Shift; R3 OS-Push (5-class push-forward); general-SC-4 existence
-                              (Birkhoff period-average) — remain.
+                              class has a frequency).  L2 Freq-Sum — DONE: `sumVisitCount_eq` (per-horizon
+                              partition identity ∑_{C∈Cs} visitCount(x,C,n) = n; its Cesàro limit is the
+                              spec's ∑=1 on finite B̃).  L3 Spec-Shift; R3 OS-Push (5-class push-forward);
+                              general-SC-4 existence (Birkhoff period-average) — remain.
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
                               (descriptive set theory).

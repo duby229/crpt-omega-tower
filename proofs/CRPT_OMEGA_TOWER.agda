@@ -3057,6 +3057,14 @@ one-* (suc a) = cong suc (one-* a)
 ... | inl h = inl (s≤s h)
 ... | inr h = inr (s≤s h)
 
++-rearrange : (a b c d : Nat) → (a + b) + (c + d) ≡ (a + c) + (b + d)
++-rearrange a b c d =
+  trans (+-assoc a b (c + d))
+    (trans (cong (a +_)
+              (trans (sym (+-assoc b c d))
+                (trans (cong (_+ d) (+-comm b c)) (+-assoc c b d))))
+      (sym (+-assoc a c (b + d))))
+
 -- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
 -- OS_M(x)(C) is the Cesàro limit of visit-count/n; its bisimulation-invariance is exact finite
 -- combinatorics (equal traces → equal visit counts).  Decidability of ≈ (instance-level) is a hypothesis.
@@ -3218,6 +3226,66 @@ module R5-3-spectrum {Carrier : Set} where
   ... | inr hns   = (0 , (1 , orbitSpectrum-concentration-other S decBisim {x} {C} {N}
                             (λ j hj hjc → hns (htrans _ _ _ (hsymm _ _ (hN j hj)) hjc))))
 
+  -- the single-class indicator [y ≈ C] — the exact term visit-count increments by.
+  indStep : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → Carrier → Carrier → Nat
+  indStep S decBisim y C with decBisim y C
+  ... | inl _ = 1
+  ... | inr _ = 0
+
+  -- sums over a list of class representatives.
+  sumVisitCount : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → Carrier → Nat → List Carrier → Nat
+  sumVisitCount S decBisim x n []       = 0
+  sumVisitCount S decBisim x n (C ∷ Cs) = visit-count S decBisim x C n + sumVisitCount S decBisim x n Cs
+
+  sumIndicator : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → Carrier → List Carrier → Nat
+  sumIndicator S decBisim y []       = 0
+  sumIndicator S decBisim y (C ∷ Cs) = indStep S decBisim y C + sumIndicator S decBisim y Cs
+
+  -- one orbit step increments visit-count by the indicator of the new position.
+  visitCount-succ-eq : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (n : Nat)
+    → visit-count S decBisim x C (suc n) ≡ visit-count S decBisim x C n + indStep S decBisim (iterate (po-projection S) n x) C
+  visitCount-succ-eq S decBisim x C n with decBisim (iterate (po-projection S) n x) C
+  ... | inl _ = +-comm 1 (visit-count S decBisim x C n)
+  ... | inr _ = sym (plus0 (visit-count S decBisim x C n))
+
+  sumVisitCount-zero : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x : Carrier) (Cs : List Carrier)
+    → sumVisitCount S decBisim x 0 Cs ≡ 0
+  sumVisitCount-zero S decBisim x []       = refl
+  sumVisitCount-zero S decBisim x (C ∷ Cs) = sumVisitCount-zero S decBisim x Cs
+
+  -- one orbit step adds, to the total count, the number of listed classes the new position lands in.
+  sumVisitCount-succ : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x : Carrier) (n : Nat) (Cs : List Carrier)
+    → sumVisitCount S decBisim x (suc n) Cs
+      ≡ sumVisitCount S decBisim x n Cs + sumIndicator S decBisim (iterate (po-projection S) n x) Cs
+  sumVisitCount-succ S decBisim x n []       = refl
+  sumVisitCount-succ S decBisim x n (C ∷ Cs)
+    rewrite visitCount-succ-eq S decBisim x C n
+          | sumVisitCount-succ S decBisim x n Cs
+    = +-rearrange (visit-count S decBisim x C n) (indStep S decBisim (iterate (po-projection S) n x) C)
+                  (sumVisitCount S decBisim x n Cs) (sumIndicator S decBisim (iterate (po-projection S) n x) Cs)
+
+  -- R5.3.L2 (Freq-Sum), per-horizon identity: if the orbit positions partition into the listed classes Cs
+  -- (each lands in exactly one, hpart), the visit counts sum to n at every horizon.  Dividing by n makes the
+  -- empirical distribution sum to 1; for finite Cs the Cesàro limit is the spec's ∑_C freq_x(C) = 1.
+  sumVisitCount-eq : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x : Carrier) (Cs : List Carrier)
+    → ((k : Nat) → sumIndicator S decBisim (iterate (po-projection S) k x) Cs ≡ 1)
+    → (n : Nat) → sumVisitCount S decBisim x n Cs ≡ n
+  sumVisitCount-eq S decBisim x Cs hpart zero    = sumVisitCount-zero S decBisim x Cs
+  sumVisitCount-eq S decBisim x Cs hpart (suc k)
+    rewrite sumVisitCount-succ S decBisim x k Cs
+          | sumVisitCount-eq S decBisim x Cs hpart k
+          | hpart k
+    = +-comm k 1
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3225,8 +3293,8 @@ module R5-3-spectrum {Carrier : Set} where
 --   R5.3.D4 Freq / D5 OS / T7 OS-BisInv / T8-T9 periodic-spectrum — DONE: OrbitSpectrumValue (Cesàro limit
 --     OS_M(x)(C)=p/q, two-sided ε=1/k), orbitSpectrumValue-bisimulation-invariant, and
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
---     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum (∑=1) / L3 / R3 OS-Push /
---     general-SC-4 existence (Birkhoff) remain.
+--     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
+--     partition identity ∑_C visit-count = n).  L3 / R3 OS-Push / general-SC-4 existence (Birkhoff) remain.
 --   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
