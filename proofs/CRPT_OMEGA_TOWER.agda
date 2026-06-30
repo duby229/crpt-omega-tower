@@ -3065,6 +3065,10 @@ one-* (suc a) = cong suc (one-* a)
                 (trans (cong (_+ d) (+-comm b c)) (+-assoc c b d))))
       (sym (+-assoc a c (b + d))))
 
++-cancel-l : (c : Nat) {a b : Nat} → c + a ≡ c + b → a ≡ b
++-cancel-l zero    h = h
++-cancel-l (suc c) h = +-cancel-l c (suc-injective h)
+
 -- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
 -- OS_M(x)(C) is the Cesàro limit of visit-count/n; its bisimulation-invariance is exact finite
 -- combinatorics (equal traces → equal visit counts).  Decidability of ≈ (instance-level) is a hypothesis.
@@ -3300,6 +3304,104 @@ module R5-3-spectrum {Carrier : Set} where
     rewrite orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans hxy C n
           | sumVisitCount-bisimulation-invariant S decBisim hsymm htrans hxy n Cs
     = refl
+
+  -- ### SC-4 ⟹ spectrum-definite (period-average / Birkhoff), Stage 1: period structure.
+  -- An SC-4 orbit is eventually periodic (SC4-EP R2.3.T1); its class-C visit count grows by exactly the
+  -- per-period count pv = sumIndStepRange a p each period beyond a.
+
+  -- indStep is bisimulation-invariant in its element argument.
+  indStep-bisim : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → (C : Carrier) {y y' : Carrier} → po-bisimilar S y y' → indStep S decBisim y C ≡ indStep S decBisim y' C
+  indStep-bisim S decBisim hsymm htrans C {y} {y'} h with decBisim y C | decBisim y' C
+  ... | inl _  | inl _  = refl
+  ... | inl hy | inr hy' = ⊥-elim (hy' (htrans _ _ _ (hsymm _ _ h) hy))
+  ... | inr hy | inl hy' = ⊥-elim (hy (htrans _ _ _ h hy'))
+  ... | inr _  | inr _  = refl
+
+  -- window count: number of class-C visits in [k, k+j).
+  sumIndStepRange : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → Carrier → Carrier → Nat → Nat → Nat
+  sumIndStepRange S decBisim x C k zero    = 0
+  sumIndStepRange S decBisim x C k (suc j) =
+    indStep S decBisim (iterate (po-projection S) k x) C + sumIndStepRange S decBisim x C (suc k) j
+
+  sumIndStepRange-succ-r : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (k j : Nat)
+    → sumIndStepRange S decBisim x C k (suc j)
+      ≡ sumIndStepRange S decBisim x C k j + indStep S decBisim (iterate (po-projection S) (k + j) x) C
+  sumIndStepRange-succ-r S decBisim x C k zero rewrite plus0 k = plus0 (indStep S decBisim (iterate (po-projection S) k x) C)
+  sumIndStepRange-succ-r S decBisim x C k (suc j)
+    rewrite sumIndStepRange-succ-r S decBisim x C (suc k) j
+          | +-suc k j
+    = sym (+-assoc (indStep S decBisim (iterate (po-projection S) k x) C)
+                   (sumIndStepRange S decBisim x C (suc k) j)
+                   (indStep S decBisim (iterate (po-projection S) (suc (k + j)) x) C))
+
+  -- the visit count splits at any horizon.
+  visitCount-add : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (k j : Nat)
+    → visit-count S decBisim x C (k + j) ≡ visit-count S decBisim x C k + sumIndStepRange S decBisim x C k j
+  visitCount-add S decBisim x C k zero rewrite plus0 k = sym (plus0 (visit-count S decBisim x C k))
+  visitCount-add S decBisim x C k (suc j)
+    rewrite +-suc k j
+          | visitCount-succ-eq S decBisim x C (k + j)
+          | visitCount-add S decBisim x C k j
+          | sumIndStepRange-succ-r S decBisim x C k j
+    = +-assoc (visit-count S decBisim x C k) (sumIndStepRange S decBisim x C k j)
+              (indStep S decBisim (iterate (po-projection S) (k + j) x) C)
+
+  -- under period-p recurrence from a, sliding the window by one leaves its count unchanged.
+  sumIndStepRange-shift : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x C : Carrier} {a p : Nat}
+    → ((k : Nat) → a ≤ k → po-bisimilar S (iterate (po-projection S) k x) (iterate (po-projection S) (k + p) x))
+    → {k : Nat} → a ≤ k
+    → sumIndStepRange S decBisim x C (suc k) p ≡ sumIndStepRange S decBisim x C k p
+  sumIndStepRange-shift S decBisim hsymm htrans {x} {C} {a} {p} hper {k} hk =
+    +-cancel-l (indStep S decBisim (iterate (po-projection S) k x) C)
+      (trans (sumIndStepRange-succ-r S decBisim x C k p)
+        (trans (cong (sumIndStepRange S decBisim x C k p +_)
+                  (sym (indStep-bisim S decBisim hsymm htrans C (hper k hk))))
+               (+-comm (sumIndStepRange S decBisim x C k p)
+                       (indStep S decBisim (iterate (po-projection S) k x) C))))
+
+  -- under period-p recurrence from a, every later window has the same count as the base window.
+  sumIndStepRange-const : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x C : Carrier} {a p : Nat}
+    → (hper : (k : Nat) → a ≤ k → po-bisimilar S (iterate (po-projection S) k x) (iterate (po-projection S) (k + p) x))
+    → (d : Nat) → sumIndStepRange S decBisim x C (a + d) p ≡ sumIndStepRange S decBisim x C a p
+  sumIndStepRange-const S decBisim hsymm htrans {x} {C} {a} {p} hper zero rewrite plus0 a = refl
+  sumIndStepRange-const S decBisim hsymm htrans {x} {C} {a} {p} hper (suc d)
+    rewrite +-suc a d =
+    trans (sumIndStepRange-shift S decBisim hsymm htrans hper {a + d} (≤-plus-r a d))
+          (sumIndStepRange-const S decBisim hsymm htrans hper d)
+
+  -- period structure (Birkhoff core): the visit count grows by pv = sumIndStepRange a p each period beyond a.
+  visitCount-period : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x C : Carrier} {a p : Nat}
+    → (hper : (k : Nat) → a ≤ k → po-bisimilar S (iterate (po-projection S) k x) (iterate (po-projection S) (k + p) x))
+    → {k : Nat} → a ≤ k
+    → visit-count S decBisim x C (k + p) ≡ visit-count S decBisim x C k + sumIndStepRange S decBisim x C a p
+  visitCount-period S decBisim hsymm htrans {x} {C} {a} {p} hper {k} hk =
+    trans (visitCount-add S decBisim x C k p)
+          (cong (visit-count S decBisim x C k +_) (hconst (≤→diff hk)))
+    where
+      hconst : Σ Nat (λ d → k ≡ a + d)
+             → sumIndStepRange S decBisim x C k p ≡ sumIndStepRange S decBisim x C a p
+      hconst (d , hd) = trans (cong (λ z → sumIndStepRange S decBisim x C z p) hd)
+                              (sumIndStepRange-const S decBisim hsymm htrans hper d)
 
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on

@@ -3866,6 +3866,96 @@ theorem sumVisitCount_bisimulation_invariant (S : ProjectionOperator Carrier)
       rw [orbitSpectrum_bisimulation_invariant S decBisim hsymm htrans hxy C n,
           sumVisitCount_bisimulation_invariant S decBisim hsymm htrans hxy n Cs]
 
+/-! ### R5.3 — SC-4 ⟹ spectrum-definite (period-average / Birkhoff)
+
+An SC-4 orbit is, by `SC4-EP` (R2.3.T1), eventually periodic — period `p`, onset `a`.  Each visited
+class then gets the rational frequency `pv/p` (`pv` = visits in one period), via the Cesàro limit of the
+empirical frequency.  Stage 1 (here): the period-structure — the visit count grows by exactly `pv` per
+period beyond `a`. -/
+
+/-- the single-class indicator is bisimulation-invariant in its element argument. -/
+theorem indStep_bisim (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (C : Carrier) {y y' : Carrier} (h : S.bisimilar y y') :
+    indStep S decBisim y C = indStep S decBisim y' C := by
+  simp only [indStep]
+  rcases decBisim y C with hy | hy <;> rcases decBisim y' C with hy' | hy'
+  · rfl
+  · exact absurd (htrans _ _ _ h hy') hy
+  · exact absurd (htrans _ _ _ (hsymm _ _ h) hy) hy'
+  · rfl
+
+/-- ∑_{i<j} [ρ^{k+i}(x) ≈ C]: the number of class-`C` visits in the window `[k, k+j)`. -/
+def sumIndStepRange (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) : Nat → Nat
+  | 0 => 0
+  | j + 1 => indStep S decBisim (iterate S.projection k x) C + sumIndStepRange S decBisim x C (k + 1) j
+
+/-- window-count, appending at the end. -/
+theorem sumIndStepRange_succ_r (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) : ∀ j,
+    sumIndStepRange S decBisim x C k (j + 1)
+      = sumIndStepRange S decBisim x C k j + indStep S decBisim (iterate S.projection (k + j) x) C
+  | 0 => by simp only [sumIndStepRange, Nat.add_zero]; omega
+  | j + 1 => by
+      show indStep S decBisim (iterate S.projection k x) C + sumIndStepRange S decBisim x C (k + 1) (j + 1) = _
+      rw [sumIndStepRange_succ_r S decBisim x C (k + 1) j, show k + 1 + j = k + (j + 1) from by omega]
+      simp only [sumIndStepRange]; omega
+
+/-- the visit count splits at any horizon: `visitCount(k+j) = visitCount(k) + window-count[k,k+j)`. -/
+theorem visitCount_add (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) : ∀ j,
+    visitCount S decBisim x C (k + j) = visitCount S decBisim x C k + sumIndStepRange S decBisim x C k j
+  | 0 => by simp only [sumIndStepRange, Nat.add_zero]
+  | j + 1 => by
+      rw [show k + (j + 1) = (k + j) + 1 from by omega, visitCount_succ_eq,
+          visitCount_add S decBisim x C k j, sumIndStepRange_succ_r S decBisim x C k j]
+      omega
+
+/-- under period-`p` recurrence from `a`, sliding the window by one leaves its count unchanged. -/
+theorem sumIndStepRange_shift (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x C : Carrier} {a p : Nat}
+    (hper : ∀ k, a ≤ k → S.bisimilar (iterate S.projection k x) (iterate S.projection (k + p) x))
+    {k : Nat} (hk : a ≤ k) :
+    sumIndStepRange S decBisim x C (k + 1) p = sumIndStepRange S decBisim x C k p := by
+  have hfront : sumIndStepRange S decBisim x C k (p + 1)
+      = indStep S decBisim (iterate S.projection k x) C + sumIndStepRange S decBisim x C (k + 1) p := rfl
+  have hback := sumIndStepRange_succ_r S decBisim x C k p
+  have hi : indStep S decBisim (iterate S.projection k x) C
+      = indStep S decBisim (iterate S.projection (k + p) x) C :=
+    indStep_bisim S decBisim hsymm htrans C (hper k hk)
+  omega
+
+/-- under period-`p` recurrence from `a`, every later window has the same count as the base window. -/
+theorem sumIndStepRange_const (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x C : Carrier} {a p : Nat}
+    (hper : ∀ k, a ≤ k → S.bisimilar (iterate S.projection k x) (iterate S.projection (k + p) x)) : ∀ d,
+    sumIndStepRange S decBisim x C (a + d) p = sumIndStepRange S decBisim x C a p
+  | 0 => by rw [Nat.add_zero]
+  | d + 1 => by
+      rw [show a + (d + 1) = (a + d) + 1 from by omega,
+          sumIndStepRange_shift S decBisim hsymm htrans hper (Nat.le_add_right a d),
+          sumIndStepRange_const S decBisim hsymm htrans hper d]
+
+/-- **period-structure (Birkhoff core)** — under period-`p` recurrence from `a`, the class-`C` visit count
+    increases by exactly the per-period count `pv = sumIndStepRange a p` over each period beyond `a`. -/
+theorem visitCount_period (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x C : Carrier} {a p : Nat}
+    (hper : ∀ k, a ≤ k → S.bisimilar (iterate S.projection k x) (iterate S.projection (k + p) x))
+    {k : Nat} (hk : a ≤ k) :
+    visitCount S decBisim x C (k + p)
+      = visitCount S decBisim x C k + sumIndStepRange S decBisim x C a p := by
+  rw [visitCount_add S decBisim x C k p]
+  obtain ⟨d, rfl⟩ := Nat.le.dest hk
+  rw [sumIndStepRange_const S decBisim hsymm htrans hper d]
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -3876,6 +3966,7 @@ section R5_3_spectrum_audit
 #print axioms satisfiesSC1_spectrumDefinite
 #print axioms sumVisitCount_eq
 #print axioms sumVisitCount_bisimulation_invariant
+#print axioms visitCount_period
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)

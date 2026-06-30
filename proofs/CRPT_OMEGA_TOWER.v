@@ -3439,8 +3439,109 @@ Proof.
   - rewrite (orbitSpectrum_bisimulation_invariant S decBisim hsymm htrans x y hxy C n), ih. reflexivity.
 Qed.
 
+(* ### R5.3 — SC-4 => spectrum-definite (period-average / Birkhoff), Stage 1: period structure.
+   An SC-4 orbit is eventually periodic (SC4-EP R2.3.T1); its class-C visit count then grows by exactly
+   the per-period count pv = sumIndStepRange a p each period beyond a. *)
+
+Lemma indStep_bisim : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (C y y' : Carrier), po_bisimilar S y y' -> indStep S decBisim y C = indStep S decBisim y' C.
+Proof.
+  intros S decBisim hsymm htrans C y y' h. unfold indStep.
+  destruct (decBisim y C) as [hy | hy]; destruct (decBisim y' C) as [hy' | hy'].
+  - reflexivity.
+  - exfalso. apply hy'. exact (htrans _ _ _ (hsymm _ _ h) hy).
+  - exfalso. apply hy. exact (htrans _ _ _ h hy').
+  - reflexivity.
+Qed.
+
+(* window count: number of class-C visits in [k, k+j). *)
+Fixpoint sumIndStepRange (S : ProjectionOperator) decBisim (x C : Carrier) (k j : nat) : nat :=
+  match j with
+  | O => 0
+  | Datatypes.S j' => indStep S decBisim (iterate (po_projection S) k x) C
+                      + sumIndStepRange S decBisim x C (Datatypes.S k) j'
+  end.
+
+Lemma sumIndStepRange_front : forall S decBisim x C k j,
+  sumIndStepRange S decBisim x C k (Datatypes.S j)
+  = indStep S decBisim (iterate (po_projection S) k x) C + sumIndStepRange S decBisim x C (Datatypes.S k) j.
+Proof. reflexivity. Qed.
+
+Lemma sumIndStepRange_succ_r : forall S decBisim x C k j,
+  sumIndStepRange S decBisim x C k (Datatypes.S j)
+  = sumIndStepRange S decBisim x C k j + indStep S decBisim (iterate (po_projection S) (k + j) x) C.
+Proof.
+  intros S decBisim x C k j. revert k. induction j as [| j' ih]; intro k.
+  - cbn [sumIndStepRange]. rewrite !Nat.add_0_r. lia.
+  - rewrite (sumIndStepRange_front S decBisim x C k (Datatypes.S j')).
+    rewrite (ih (Datatypes.S k)).
+    rewrite (sumIndStepRange_front S decBisim x C k j').
+    replace (Datatypes.S k + j') with (k + Datatypes.S j') by lia. lia.
+Qed.
+
+Lemma visitCount_add : forall S decBisim x C k j,
+  visitCount S decBisim x C (k + j) = visitCount S decBisim x C k + sumIndStepRange S decBisim x C k j.
+Proof.
+  intros S decBisim x C k j. revert k. induction j as [| j' ih]; intro k.
+  - rewrite Nat.add_0_r. cbn [sumIndStepRange]. lia.
+  - replace (k + Datatypes.S j') with (Datatypes.S (k + j')) by lia.
+    rewrite visitCount_succ_eq, (ih k), sumIndStepRange_succ_r. lia.
+Qed.
+
+Lemma sumIndStepRange_shift : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x C : Carrier) (a p : nat)
+  (hper : forall k, a <= k -> po_bisimilar S (iterate (po_projection S) k x) (iterate (po_projection S) (k + p) x))
+  (k : nat), a <= k ->
+  sumIndStepRange S decBisim x C (Datatypes.S k) p = sumIndStepRange S decBisim x C k p.
+Proof.
+  intros S decBisim hsymm htrans x C a p hper k hk.
+  assert (hfront : sumIndStepRange S decBisim x C k (Datatypes.S p)
+    = indStep S decBisim (iterate (po_projection S) k x) C + sumIndStepRange S decBisim x C (Datatypes.S k) p)
+    by reflexivity.
+  pose proof (sumIndStepRange_succ_r S decBisim x C k p) as hback.
+  pose proof (indStep_bisim S decBisim hsymm htrans C _ _ (hper k hk)) as hi.
+  lia.
+Qed.
+
+Lemma sumIndStepRange_const : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x C : Carrier) (a p : nat)
+  (hper : forall k, a <= k -> po_bisimilar S (iterate (po_projection S) k x) (iterate (po_projection S) (k + p) x))
+  (d : nat),
+  sumIndStepRange S decBisim x C (a + d) p = sumIndStepRange S decBisim x C a p.
+Proof.
+  intros S decBisim hsymm htrans x C a p hper d. induction d as [| d' ih].
+  - rewrite Nat.add_0_r. reflexivity.
+  - replace (a + Datatypes.S d') with (Datatypes.S (a + d')) by lia.
+    rewrite (sumIndStepRange_shift S decBisim hsymm htrans x C a p hper (a + d') (Nat.le_add_r a d')).
+    exact ih.
+Qed.
+
+(* period structure (Birkhoff core): visit count grows by pv = sumIndStepRange a p each period beyond a. *)
+Lemma visitCount_period : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x C : Carrier) (a p : nat)
+  (hper : forall k, a <= k -> po_bisimilar S (iterate (po_projection S) k x) (iterate (po_projection S) (k + p) x))
+  (k : nat), a <= k ->
+  visitCount S decBisim x C (k + p) = visitCount S decBisim x C k + sumIndStepRange S decBisim x C a p.
+Proof.
+  intros S decBisim hsymm htrans x C a p hper k hk.
+  rewrite visitCount_add.
+  assert (heq : sumIndStepRange S decBisim x C k p = sumIndStepRange S decBisim x C a p).
+  { replace k with (a + (k - a)) by lia.
+    apply (sumIndStepRange_const S decBisim hsymm htrans x C a p hper (k - a)). }
+  rewrite heq. reflexivity.
+Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
+Print Assumptions visitCount_period.
 Print Assumptions satisfiesSC1_spectrumDefinite.
 Print Assumptions sumVisitCount_eq.
 Print Assumptions sumVisitCount_bisimulation_invariant.
