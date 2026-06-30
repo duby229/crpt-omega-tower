@@ -1364,18 +1364,22 @@ This makes (𝒰_M/≈)^ω a Polish space (when 𝒰_M/≈ is countable) or at l
 topological space.
 
 The *Cantor-Bendixson derivative* D(S) of a set S ⊆ (𝒰_M/≈)^ω is the set of
-limit points of S. Iterate:
+limit points of S (the points of S not isolated in S). Iterate:
 ```
 Tails⁰(x) = Tails(x)
 Tails^{α+1}(x) = D(Tails^α(x))    (remove isolated points)
 Tails^λ(x) = ⋂_{α<λ} Tails^α(x)  (intersection at limit ordinals)
 ```
 
-The Cantor-Bendixson rank of Tails(x) is the smallest ordinal α such that
-Tails^α(x) = Tails^{α+1}(x) (stabilisation).
+The Cantor-Bendixson rank of Tails(x) is its *height* in this derivative ladder:
+the smallest ordinal α such that D(Tails^α(x)) = Tails^α(x) — the stage at which
+the derivative stops removing points and the perfect kernel is reached (for a
+scattered set, the stage at which Tails^{α+1}(x) = ∅). In particular ρ(x) = 0 iff
+Tails(x) has no limit points (D(Tails(x)) = ∅ — every tail is isolated), and
+ρ(x) ≥ 1 iff D(Tails(x)) ≠ ∅ (some tail is an accumulation point).
 
 ```
-ρ(x) := CB-rank(Tails(x))
+ρ(x) := CB-height(Tails(x))
 ```
 
 ### Orbit Complexity is Well-Defined and Bisimulation-Invariant
