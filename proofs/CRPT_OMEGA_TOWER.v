@@ -3699,19 +3699,19 @@ Proof.
 Qed.
 
 (* the four complexity classes kappa in {0,1,2,omega} of R5.3.D9 (OC-21B). *)
-Inductive ComplexityClass : Type := k0 | k1 | k2 | komega.
+Inductive ComplexityClass : Type := Zero | One | Two | Omega.
 
-(* R5.3.D9 (OC-21B), complexity class kappa(x): k0 SC-1 (singleton tail); k1 eventually periodic
-   period > 1 (B~ finite, tail not singleton); k2 aperiodic yet spectrum-definite; komega aperiodic
+(* R5.3.D9 (OC-21B), complexity class kappa(x): Zero SC-1 (singleton tail); One eventually periodic
+   period > 1 (B~ finite, tail not singleton); Two aperiodic yet spectrum-definite; Omega aperiodic
    and not spectrum-definite.  B~ finite <-> SC-4 (by SC4-EP); singleton tail <-> SC-1. *)
 Definition hasComplexityClass (S : ProjectionOperator)
   (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
   (k : ComplexityClass) : Prop :=
   match k with
-  | k0 => satisfiesSC1 S x
-  | k1 => satisfiesSC4 S x /\ ~ satisfiesSC1 S x
-  | k2 => ~ satisfiesSC4 S x /\ SpectrumDefinite S decBisim x
-  | komega => ~ satisfiesSC4 S x /\ ~ SpectrumDefinite S decBisim x
+  | Zero => satisfiesSC1 S x
+  | One => satisfiesSC4 S x /\ ~ satisfiesSC1 S x
+  | Two => ~ satisfiesSC4 S x /\ SpectrumDefinite S decBisim x
+  | Omega => ~ satisfiesSC4 S x /\ ~ SpectrumDefinite S decBisim x
   end.
 
 (* R5.3.T10 (OC-WD), existence: every persistent orbit has a complexity class. *)
@@ -3721,11 +3721,11 @@ Lemma orbitComplexity_classified (em : forall P : Prop, P \/ ~ P) (S : Projectio
 Proof.
   destruct (em (satisfiesSC4 S x)) as [h4 | h4].
   - destruct (em (satisfiesSC1 S x)) as [h1 | h1].
-    + exists k0; exact h1.
-    + exists k1; split; [ exact h4 | exact h1 ].
+    + exists Zero; exact h1.
+    + exists One; split; [ exact h4 | exact h1 ].
   - destruct (em (SpectrumDefinite S decBisim x)) as [hs | hs].
-    + exists k2; split; [ exact h4 | exact hs ].
-    + exists komega; split; [ exact h4 | exact hs ].
+    + exists Two; split; [ exact h4 | exact hs ].
+    + exists Omega; split; [ exact h4 | exact hs ].
 Qed.
 
 (* R5.3.T10 (OC-WD), uniqueness: the complexity class is uniquely determined (SC-1 => SC-4 removes the
@@ -3753,13 +3753,13 @@ Qed.
 (* R5.3.T11 (OC-Per): a periodic orbit (SC-1: singleton tail) has complexity class kappa = 0. *)
 Lemma orbitComplexity_periodic (S : ProjectionOperator)
   (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
-  (h : satisfiesSC1 S x) : hasComplexityClass S decBisim x k0.
+  (h : satisfiesSC1 S x) : hasComplexityClass S decBisim x Zero.
 Proof. exact h. Qed.
 
 (* R5.3.T12 (OC-EP): an eventually periodic orbit with period > 1 (SC-4 but not SC-1) has kappa = 1. *)
 Lemma orbitComplexity_eventuallyPeriodic (S : ProjectionOperator)
   (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
-  (h4 : satisfiesSC4 S x) (h1 : ~ satisfiesSC1 S x) : hasComplexityClass S decBisim x k1.
+  (h4 : satisfiesSC4 S x) (h1 : ~ satisfiesSC1 S x) : hasComplexityClass S decBisim x One.
 Proof. split; [ exact h4 | exact h1 ]. Qed.
 
 (* ===== R5.3.D9b — recurrence rank rho(x) = Cantor-Bendixson height of the tail space =====
@@ -3842,7 +3842,7 @@ Lemma orbitComplexity_aperiodic_spectrumDefinite (S : ProjectionOperator)
   (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
   (h4 : ~ satisfiesSC4 S x) (hsd : SpectrumDefinite S decBisim x)
   (N : nat) (hLP : TailLimitPoint S x N) :
-  hasComplexityClass S decBisim x k2 /\ ~ CBRankZero S x.
+  hasComplexityClass S decBisim x Two /\ ~ CBRankZero S x.
 Proof. split; [ split; [ exact h4 | exact hsd ] | intro hz; exact (hz N hLP) ]. Qed.
 
 End R5_3_spectrum.

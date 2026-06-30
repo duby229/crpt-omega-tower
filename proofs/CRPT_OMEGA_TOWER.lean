@@ -4158,7 +4158,7 @@ theorem recurrent_or_transient (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOp
 
 /-- the four complexity classes `κ ∈ {0,1,2,ω}` of **R5.3.D9 (`OC-21B`)**. -/
 inductive ComplexityClass : Type
-  | k0 | k1 | k2 | komega
+  | Zero | One | Two | Omega
 
 /-- **R5.3.D9 (`OC-21B`), complexity class κ(x)** — read off the tail:
     `κ=0` SC-1 (singleton tail, any transient prefix); `κ=1` eventually periodic with period `>1`
@@ -4166,10 +4166,10 @@ inductive ComplexityClass : Type
     `κ=ω` aperiodic and not spectrum-definite.  `B̃` finite ⟺ SC-4 (by SC4-EP); singleton tail ⟺ SC-1. -/
 def hasComplexityClass (S : ProjectionOperator Carrier)
     (decBisim : ∀ a b, Decidable (S.bisimilar a b)) (x : Carrier) : ComplexityClass → Prop
-  | .k0 => SatisfiesSC1 S x
-  | .k1 => SatisfiesSC4 S x ∧ ¬ SatisfiesSC1 S x
-  | .k2 => ¬ SatisfiesSC4 S x ∧ SpectrumDefinite S decBisim x
-  | .komega => ¬ SatisfiesSC4 S x ∧ ¬ SpectrumDefinite S decBisim x
+  | .Zero => SatisfiesSC1 S x
+  | .One => SatisfiesSC4 S x ∧ ¬ SatisfiesSC1 S x
+  | .Two => ¬ SatisfiesSC4 S x ∧ SpectrumDefinite S decBisim x
+  | .Omega => ¬ SatisfiesSC4 S x ∧ ¬ SpectrumDefinite S decBisim x
 
 /-- **R5.3.T10 (`OC-WD`), existence** — every persistent orbit has a complexity class. -/
 theorem orbitComplexity_classified (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
@@ -4177,11 +4177,11 @@ theorem orbitComplexity_classified (em : ∀ P : Prop, P ∨ ¬ P) (S : Projecti
     ∃ κ, hasComplexityClass S decBisim x κ := by
   rcases em (SatisfiesSC4 S x) with h4 | h4
   · rcases em (SatisfiesSC1 S x) with h1 | h1
-    · exact ⟨.k0, h1⟩
-    · exact ⟨.k1, h4, h1⟩
+    · exact ⟨.Zero, h1⟩
+    · exact ⟨.One, h4, h1⟩
   · rcases em (SpectrumDefinite S decBisim x) with hs | hs
-    · exact ⟨.k2, h4, hs⟩
-    · exact ⟨.komega, h4, hs⟩
+    · exact ⟨.Two, h4, hs⟩
+    · exact ⟨.Omega, h4, hs⟩
 
 /-- **R5.3.T10 (`OC-WD`), uniqueness** — the complexity class is uniquely determined, so `κ(x)` is
     well-defined.  (SC-1 ⟹ SC-4 collapses the only potential overlap between the finite and infinite tiers.) -/
@@ -4205,13 +4205,13 @@ theorem orbitComplexity_unique (S : ProjectionOperator Carrier)
 /-- **R5.3.T11 (`OC-Per`)** — a periodic orbit (SC-1: singleton tail) has complexity class `κ=0`. -/
 theorem orbitComplexity_periodic (S : ProjectionOperator Carrier)
     (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier} (h : SatisfiesSC1 S x) :
-    hasComplexityClass S decBisim x .k0 := h
+    hasComplexityClass S decBisim x .Zero := h
 
 /-- **R5.3.T12 (`OC-EP`)** — an eventually periodic orbit with period `> 1` (SC-4 but not SC-1) has
     complexity class `κ=1`. -/
 theorem orbitComplexity_eventuallyPeriodic (S : ProjectionOperator Carrier)
     (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier} (h4 : SatisfiesSC4 S x)
-    (h1 : ¬ SatisfiesSC1 S x) : hasComplexityClass S decBisim x .k1 := ⟨h4, h1⟩
+    (h1 : ¬ SatisfiesSC1 S x) : hasComplexityClass S decBisim x .One := ⟨h4, h1⟩
 
 /-! #### R5.3.D9b — the recurrence rank `ρ(x)` (Cantor–Bendixson height of the tail space).
 
@@ -4300,7 +4300,7 @@ theorem orbitComplexity_aperiodic_spectrumDefinite (S : ProjectionOperator Carri
     (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier}
     (h4 : ¬ SatisfiesSC4 S x) (hsd : SpectrumDefinite S decBisim x)
     {N : Nat} (hLP : TailLimitPoint S x N) :
-    hasComplexityClass S decBisim x .k2 ∧ ¬ CBRankZero S x :=
+    hasComplexityClass S decBisim x .Two ∧ ¬ CBRankZero S x :=
   ⟨⟨h4, hsd⟩, fun hz => hz N hLP⟩
 
 end R5_3_spectrum

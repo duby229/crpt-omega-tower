@@ -1016,14 +1016,14 @@ eventuallyConstant-implies-convergent projection x (N , (v , hv)) = (v , (hfix ,
 persistent-not-eventuallyConstant : {Carrier : Set} (projection : Carrier → Carrier) (x : Carrier) → IsPersistent projection x → ¬ EventuallyConstant projection x
 persistent-not-eventuallyConstant projection x hp h = hp (conv→convN projection x (eventuallyConstant-implies-convergent projection x h))
 
-data Two : Set where
-  t0 t1 : Two
+data TwoPt : Set where
+  t0 t1 : TwoPt
 
-swap : Two → Two
+swap : TwoPt → TwoPt
 swap t0 = t1
 swap t1 = t0
 
-swap-no-fixpoint : (b : Two) → ¬ IsFixpoint swap b
+swap-no-fixpoint : (b : TwoPt) → ¬ IsFixpoint swap b
 swap-no-fixpoint t0 ()
 swap-no-fixpoint t1 ()
 
@@ -1482,28 +1482,28 @@ scope-sufficiency projection reduction hSC x (n , hn) =
 -- the full Ax-Ind metatheorem + No-Split (R1.6.R1) are at their home ranks.
 
 -- M_WN (PA-WN independence) — the two-element ≈-cycle a →_ρ b →_ρ a has no normal form.
-mWN-reduction : Two → Two → Set
+mWN-reduction : TwoPt → TwoPt → Set
 mWN-reduction a b = b ≡ swap a
 mWN-not-weakNormalization : ¬ WeakNormalization mWN-reduction
 mWN-not-weakNormalization h with h t0
 ... | (y , (_ , hy)) = hy (swap y , refl)
 
 -- M_NWF (PA-NWF independence) — a finite pure-WF system has no persistent element.
-mNWF-projection : Two → Two
+mNWF-projection : TwoPt → TwoPt
 mNWF-projection _ = t0
 mNWF-not-nonWellFounded : ¬ NonWellFounded mNWF-projection
 mNWF-not-nonWellFounded (x , hx) = hx (1 , refl)
 
 -- M_Fix (PA-FixNF independence) — a non-normal self-loop a →_ρ a with ρ_M(a) = a.
-mFix-reduction : Two → Two → Set
+mFix-reduction : TwoPt → TwoPt → Set
 mFix-reduction a b = (a ≡ t0) × (b ≡ t0)
 mFix-not-fixpointsAreNormalForms : ¬ FixpointsAreNormalForms (λ x → x) mFix-reduction
 mFix-not-fixpointsAreNormalForms h = fst (h t0) refl (t0 , (refl , refl))
 
 -- M_Prod (PA-Prod independence) — a non-fixpoint whose ρ_M-successor carries no observable content.
-mProd-projection : Two → Two
+mProd-projection : TwoPt → TwoPt
 mProd-projection _ = t0
-mProd-observable : Two → Two
+mProd-observable : TwoPt → TwoPt
 mProd-observable _ = t0
 mProd-not-productivity : ¬ Productivity mProd-projection mProd-observable t0
 mProd-not-productivity h = h t1 (λ ()) refl
@@ -3695,17 +3695,17 @@ module R5-3-spectrum {Carrier : Set} where
 
   -- the four complexity classes κ ∈ {0,1,2,ω} of R5.3.D9 (OC-21B).
   data ComplexityClass : Set where
-    k0 k1 k2 komega : ComplexityClass
+    Zero One Two Omega : ComplexityClass
 
-  -- R5.3.D9 (OC-21B), complexity class κ(x): k0 SC-1 (singleton tail); k1 eventually periodic period > 1
-  -- (B̃ finite, tail not singleton); k2 aperiodic yet spectrum-definite; komega aperiodic, not
+  -- R5.3.D9 (OC-21B), complexity class κ(x): Zero SC-1 (singleton tail); One eventually periodic period > 1
+  -- (B̃ finite, tail not singleton); Two aperiodic yet spectrum-definite; Omega aperiodic, not
   -- spectrum-definite.  B̃ finite ⟺ SC-4 (by SC4-EP); singleton tail ⟺ SC-1.
   hasComplexityClass : (S : ProjectionOperator Carrier)
     → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → Carrier → ComplexityClass → Set
-  hasComplexityClass S decBisim x k0     = satisfies-SC1 S x
-  hasComplexityClass S decBisim x k1     = satisfies-SC4 S x × (¬ satisfies-SC1 S x)
-  hasComplexityClass S decBisim x k2     = (¬ satisfies-SC4 S x) × SpectrumDefinite S decBisim x
-  hasComplexityClass S decBisim x komega = (¬ satisfies-SC4 S x) × (¬ SpectrumDefinite S decBisim x)
+  hasComplexityClass S decBisim x Zero     = satisfies-SC1 S x
+  hasComplexityClass S decBisim x One     = satisfies-SC4 S x × (¬ satisfies-SC1 S x)
+  hasComplexityClass S decBisim x Two     = (¬ satisfies-SC4 S x) × SpectrumDefinite S decBisim x
+  hasComplexityClass S decBisim x Omega = (¬ satisfies-SC4 S x) × (¬ SpectrumDefinite S decBisim x)
 
   -- R5.3.T10 (OC-WD), existence: every persistent orbit has a complexity class.
   orbitComplexity-classified : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
@@ -3713,11 +3713,11 @@ module R5-3-spectrum {Carrier : Set} where
     → Σ ComplexityClass (λ k → hasComplexityClass S decBisim x k)
   orbitComplexity-classified em S decBisim x with em (satisfies-SC4 S x)
   ... | inl h4 with em (satisfies-SC1 S x)
-  ...   | inl h1 = (k0 , h1)
-  ...   | inr h1 = (k1 , (h4 , h1))
+  ...   | inl h1 = (Zero , h1)
+  ...   | inr h1 = (One , (h4 , h1))
   orbitComplexity-classified em S decBisim x | inr h4 with em (SpectrumDefinite S decBisim x)
-  ...   | inl hs = (k2 , (h4 , hs))
-  ...   | inr hs = (komega , (h4 , hs))
+  ...   | inl hs = (Two , (h4 , hs))
+  ...   | inr hs = (Omega , (h4 , hs))
 
   -- R5.3.T10 (OC-WD), uniqueness: the complexity class is uniquely determined (SC-1 ⟹ SC-4 removes the
   -- only potential overlap), so κ(x) is well-defined.
@@ -3725,33 +3725,33 @@ module R5-3-spectrum {Carrier : Set} where
     → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
     → ((a : Carrier) → po-bisimilar S a a) → {x : Carrier} {k k' : ComplexityClass}
     → hasComplexityClass S decBisim x k → hasComplexityClass S decBisim x k' → k ≡ k'
-  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k0}     h h' = refl
-  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k1}     h h' = ⊥-elim (snd h' h)
-  orbitComplexity-unique S decBisim hrefl {x} {k0}     {k2}     h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
-  orbitComplexity-unique S decBisim hrefl {x} {k0}     {komega} h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
-  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k0}     h h' = ⊥-elim (snd h h')
-  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k1}     h h' = refl
-  orbitComplexity-unique S decBisim hrefl {x} {k1}     {k2}     h h' = ⊥-elim (fst h' (fst h))
-  orbitComplexity-unique S decBisim hrefl {x} {k1}     {komega} h h' = ⊥-elim (fst h' (fst h))
-  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k0}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
-  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k1}     h h' = ⊥-elim (fst h (fst h'))
-  orbitComplexity-unique S decBisim hrefl {x} {k2}     {k2}     h h' = refl
-  orbitComplexity-unique S decBisim hrefl {x} {k2}     {komega} h h' = ⊥-elim (snd h' (snd h))
-  orbitComplexity-unique S decBisim hrefl {x} {komega} {k0}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
-  orbitComplexity-unique S decBisim hrefl {x} {komega} {k1}     h h' = ⊥-elim (fst h (fst h'))
-  orbitComplexity-unique S decBisim hrefl {x} {komega} {k2}     h h' = ⊥-elim (snd h (snd h'))
-  orbitComplexity-unique S decBisim hrefl {x} {komega} {komega} h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {Zero}     {Zero}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {Zero}     {One}     h h' = ⊥-elim (snd h' h)
+  orbitComplexity-unique S decBisim hrefl {x} {Zero}     {Two}     h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
+  orbitComplexity-unique S decBisim hrefl {x} {Zero}     {Omega} h h' = ⊥-elim (fst h' (satisfiesSC1-imp-satisfiesSC4 S hrefl h))
+  orbitComplexity-unique S decBisim hrefl {x} {One}     {Zero}     h h' = ⊥-elim (snd h h')
+  orbitComplexity-unique S decBisim hrefl {x} {One}     {One}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {One}     {Two}     h h' = ⊥-elim (fst h' (fst h))
+  orbitComplexity-unique S decBisim hrefl {x} {One}     {Omega} h h' = ⊥-elim (fst h' (fst h))
+  orbitComplexity-unique S decBisim hrefl {x} {Two}     {Zero}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
+  orbitComplexity-unique S decBisim hrefl {x} {Two}     {One}     h h' = ⊥-elim (fst h (fst h'))
+  orbitComplexity-unique S decBisim hrefl {x} {Two}     {Two}     h h' = refl
+  orbitComplexity-unique S decBisim hrefl {x} {Two}     {Omega} h h' = ⊥-elim (snd h' (snd h))
+  orbitComplexity-unique S decBisim hrefl {x} {Omega} {Zero}     h h' = ⊥-elim (fst h (satisfiesSC1-imp-satisfiesSC4 S hrefl h'))
+  orbitComplexity-unique S decBisim hrefl {x} {Omega} {One}     h h' = ⊥-elim (fst h (fst h'))
+  orbitComplexity-unique S decBisim hrefl {x} {Omega} {Two}     h h' = ⊥-elim (snd h (snd h'))
+  orbitComplexity-unique S decBisim hrefl {x} {Omega} {Omega} h h' = refl
 
   -- R5.3.T11 (OC-Per): a periodic orbit (SC-1: singleton tail) has complexity class κ = 0.
   orbitComplexity-periodic : (S : ProjectionOperator Carrier)
     → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) (x : Carrier)
-    → satisfies-SC1 S x → hasComplexityClass S decBisim x k0
+    → satisfies-SC1 S x → hasComplexityClass S decBisim x Zero
   orbitComplexity-periodic S decBisim x h = h
 
   -- R5.3.T12 (OC-EP): an eventually periodic orbit with period > 1 (SC-4 but not SC-1) has κ = 1.
   orbitComplexity-eventuallyPeriodic : (S : ProjectionOperator Carrier)
     → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) (x : Carrier)
-    → satisfies-SC4 S x → ¬ satisfies-SC1 S x → hasComplexityClass S decBisim x k1
+    → satisfies-SC4 S x → ¬ satisfies-SC1 S x → hasComplexityClass S decBisim x One
   orbitComplexity-eventuallyPeriodic S decBisim x h4 h1 = (h4 , h1)
 
   -- ===== R5.3.D9b — recurrence rank ρ(x) = Cantor–Bendixson height of the tail space =====
@@ -3840,7 +3840,7 @@ module R5-3-spectrum {Carrier : Set} where
     → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) {x : Carrier}
     → ¬ satisfies-SC4 S x → SpectrumDefinite S decBisim x
     → {N : Nat} → TailLimitPoint S x N
-    → hasComplexityClass S decBisim x k2 × (¬ CBRankZero S x)
+    → hasComplexityClass S decBisim x Two × (¬ CBRankZero S x)
   orbitComplexity-aperiodic-spectrumDefinite S decBisim {x} h4 hsd {N} hLP =
     ((h4 , hsd) , (λ hz → hz N hLP))
 
