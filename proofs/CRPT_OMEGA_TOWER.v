@@ -3762,6 +3762,89 @@ Lemma orbitComplexity_eventuallyPeriodic (S : ProjectionOperator)
   (h4 : satisfiesSC4 S x) (h1 : ~ satisfiesSC1 S x) : hasComplexityClass S decBisim x k1.
 Proof. split; [ exact h4 | exact h1 ]. Qed.
 
+(* ===== R5.3.D9b — recurrence rank rho(x) = Cantor-Bendixson height of the tail space =====
+   Tails(x) = { OT_M(rho^n x) | n } as streams; rho(x) is the CB-height: rho=0 <-> D(Tails)=∅
+   (no limit points), rho>=1 <-> D(Tails)<>∅.  Stated theorems assert only rho=0 (T11/T12, finite
+   tails) or rho>=1 (T13, an accumulating tail); the exact ordinal for rho>=1 is instance-dependent. *)
+
+(* the n-th orbit tail as a stream: OT_M(rho^n x) at position m is rho^{n+m}(x). *)
+Definition tailStream (S : ProjectionOperator) (x : Carrier) (n m : nat) : Carrier :=
+  iterate (po_projection S) (n + m) x.
+
+(* R5.3.D9 (OC-21B), CB-derivative: the N-th tail is a limit point of Tails(x). *)
+Definition TailLimitPoint (S : ProjectionOperator) (x : Carrier) (N : nat) : Prop :=
+  forall k, exists n,
+    (forall i, i < k -> po_bisimilar S (tailStream S x n i) (tailStream S x N i)) /\
+    ~ (forall m, po_bisimilar S (tailStream S x n m) (tailStream S x N m)).
+
+(* R5.3.D9b (OC-21B), recurrence rank zero: rho(x)=0, D(Tails(x))=∅ (every tail isolated). *)
+Definition CBRankZero (S : ProjectionOperator) (x : Carrier) : Prop :=
+  forall N, ~ TailLimitPoint S x N.
+
+(* an eventually periodic orbit (pre-period N0, period p>=1) has rho=0: uniform isolating prefix N0+p,
+   agreement there forces full stream equality by stepping back through the period. *)
+Lemma eventuallyPeriodic_cbRankZero (S : ProjectionOperator)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x : Carrier) (N0 p : nat) (hp : 1 <= p)
+  (hper : forall j, N0 <= j ->
+     po_bisimilar S (iterate (po_projection S) (j + p) x) (iterate (po_projection S) j x)) :
+  CBRankZero S x.
+Proof.
+  intros N hLP.
+  destruct (hLP (N0 + p)) as [n [hagree hnsame]].
+  unfold tailStream in hagree, hnsame.
+  apply hnsame.
+  assert (key : forall d m, m < N0 + p + d ->
+    po_bisimilar S (iterate (po_projection S) (n + m) x) (iterate (po_projection S) (N + m) x)).
+  { induction d as [| d ih]; intros m hm.
+    - apply hagree. lia.
+    - destruct (Nat.lt_ge_cases m (N0 + p + d)) as [hlt | hge].
+      + apply ih. exact hlt.
+      + assert (hL := hper (n + (m - p)) ltac:(lia)).
+        assert (hR := hper (N + (m - p)) ltac:(lia)).
+        replace (n + (m - p) + p) with (n + m) in hL by lia.
+        replace (N + (m - p) + p) with (N + m) in hR by lia.
+        apply (htrans _ _ _ hL).
+        apply (htrans _ _ _ (ih (m - p) ltac:(lia))).
+        apply hsymm. exact hR. }
+  intro m. unfold tailStream. exact (key (m + 1) m ltac:(lia)).
+Qed.
+
+(* R5.3.T11/T12 (OC-Per/OC-EP), rank component: an SC-4 orbit (finite B~, hence eventually periodic)
+   has rho(x)=0.  With the class computations this gives OC=(0,0) for SC-1 and OC=(1,0) for period>1. *)
+Lemma satisfiesSC4_cbRankZero (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (x : Carrier) (h : satisfiesSC4 S x) : CBRankZero S x.
+Proof.
+  destruct (satisfiesSC4_eventually_periodic em S decBisim htrans hsymm x h) as [a [b [hab hb]]].
+  apply (eventuallyPeriodic_cbRankZero S hsymm htrans x a (b - a) ltac:(lia)).
+  intros j hj.
+  assert (hbj := hb (j - a)).
+  replace (j - a + a) with j in hbj by lia.
+  replace (j - a + b) with (j + (b - a)) in hbj by lia.
+  apply hsymm. exact hbj.
+Qed.
+
+(* R5.3.T13 (Aper-Spec-Defi), structural direction: a limit point forces aperiodicity (rho>=1 ⟹ ¬SC-4). *)
+Lemma tailLimitPoint_imp_not_satisfiesSC4 (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b})
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (x : Carrier) (N : nat) (hLP : TailLimitPoint S x N) : ~ satisfiesSC4 S x.
+Proof. intro h. exact (satisfiesSC4_cbRankZero em S decBisim htrans hsymm x h N hLP). Qed.
+
+(* R5.3.T13 (Aper-Spec-Defi): an aperiodic, spectrum-definite orbit with an accumulating tail (a limit
+   point, e.g. Champernowne) has kappa=2 and rho(x)>=1 (¬CBRankZero): OC=(2,rho) with rho>=1. *)
+Lemma orbitComplexity_aperiodic_spectrumDefinite (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x : Carrier)
+  (h4 : ~ satisfiesSC4 S x) (hsd : SpectrumDefinite S decBisim x)
+  (N : nat) (hLP : TailLimitPoint S x N) :
+  hasComplexityClass S decBisim x k2 /\ ~ CBRankZero S x.
+Proof. split; [ split; [ exact h4 | exact hsd ] | intro hz; exact (hz N hLP) ]. Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
 Print Assumptions visitCount_period.
@@ -3773,6 +3856,10 @@ Print Assumptions orbitComplexity_classified.
 Print Assumptions orbitComplexity_unique.
 Print Assumptions orbitComplexity_periodic.
 Print Assumptions orbitComplexity_eventuallyPeriodic.
+Print Assumptions eventuallyPeriodic_cbRankZero.
+Print Assumptions satisfiesSC4_cbRankZero.
+Print Assumptions tailLimitPoint_imp_not_satisfiesSC4.
+Print Assumptions orbitComplexity_aperiodic_spectrumDefinite.
 Print Assumptions sumVisitCount_eq.
 Print Assumptions sumVisitCount_bisimulation_invariant.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
@@ -3792,7 +3879,10 @@ Print Assumptions orbitSpectrum_concentration_other.
        + recurrent_or_transient, complexity class kappa in {0,1,2,omega} (hasComplexityClass) with
        orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined, SC-1=>SC-4) +
        orbitComplexity_periodic (k=0) / _eventuallyPeriodic (k=1).  The recurrence RANK rho(x) =
-       CB-rank(Tails(x)) (D9b) and T13 — the Cantor-Bendixson/Borel ordinal (descriptive set theory) — remain.
+       CB-height(Tails(x)) (D9b) DONE: tailStream, TailLimitPoint (CB-derivative D), CBRankZero
+       (rho=0 <-> D(Tails)=∅), eventuallyPeriodic_cbRankZero + satisfiesSC4_cbRankZero (T11/T12 rho=0),
+       tailLimitPoint_imp_not_satisfiesSC4 + orbitComplexity_aperiodic_spectrumDefinite (T13: k=2 /\ rho>=1).
+       The exact ordinal value for rho>=1 (Champernowne) is instance-dependent.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
      R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.

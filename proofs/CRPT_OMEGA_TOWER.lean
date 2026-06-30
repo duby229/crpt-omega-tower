@@ -4197,6 +4197,96 @@ theorem orbitComplexity_eventuallyPeriodic (S : ProjectionOperator Carrier)
     (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier} (h4 : SatisfiesSC4 S x)
     (h1 : ¬ SatisfiesSC1 S x) : hasComplexityClass S decBisim x .k1 := ⟨h4, h1⟩
 
+/-! #### R5.3.D9b — the recurrence rank `ρ(x)` (Cantor–Bendixson height of the tail space).
+
+`Tails(x) = { OT_M(ρ_M^n x) | n }` is the set of orbit tails as streams in `(𝒰_M/≈)^ω`; `ρ(x)` is its
+Cantor–Bendixson height, with `ρ(x)=0 ⟺ D(Tails(x))=∅` (no limit points, every tail isolated) and
+`ρ(x)≥1 ⟺ D(Tails(x))≠∅`.  The full ordinal value for `ρ≥1` is instance-dependent; the stated theorems
+only assert `ρ=0` (T11/T12, finite tails) or `ρ≥1` (T13, an accumulating tail). -/
+
+/-- the `n`-th orbit tail as a stream: `OT_M(ρ_M^n x)` at position `m` is `ρ_M^{n+m}(x)`. -/
+def tailStream (S : ProjectionOperator Carrier) (x : Carrier) (n m : Nat) : Carrier :=
+  iterate S.projection (n + m) x
+
+/-- **R5.3.D9 (`OC-21B`), Cantor–Bendixson derivative** — the `N`-th tail is a *limit point* of
+    `Tails(x)`: every finite prefix is matched by some genuinely different tail.  `D(Tails(x))` is the
+    set of `N` with this property. -/
+def TailLimitPoint (S : ProjectionOperator Carrier) (x : Carrier) (N : Nat) : Prop :=
+  ∀ k, ∃ n, (∀ i, i < k → S.bisimilar (tailStream S x n i) (tailStream S x N i)) ∧
+    ¬ (∀ m, S.bisimilar (tailStream S x n m) (tailStream S x N m))
+
+/-- **R5.3.D9b (`OC-21B`), recurrence rank zero** — `ρ(x) = 0`: `Tails(x)` has no limit points
+    (`D(Tails(x)) = ∅`, every tail isolated). -/
+def CBRankZero (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
+  ∀ N, ¬ TailLimitPoint S x N
+
+/-- an eventually periodic orbit (pre-period `N0`, period `p ≥ 1`) has `ρ = 0`: its finitely-many
+    distinct tails are isolated.  The uniform isolating prefix is `N0 + p` — agreement there forces full
+    stream equality, by stepping back through the period. -/
+theorem eventuallyPeriodic_cbRankZero (S : ProjectionOperator Carrier)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} {N0 p : Nat} (hp : 1 ≤ p)
+    (hper : ∀ j, N0 ≤ j → S.bisimilar (iterate S.projection (j + p) x) (iterate S.projection j x)) :
+    CBRankZero S x := by
+  intro N hLP
+  obtain ⟨n, hagree, hnsame⟩ := hLP (N0 + p)
+  apply hnsame
+  have key : ∀ d m, m < N0 + p + d →
+      S.bisimilar (iterate S.projection (n + m) x) (iterate S.projection (N + m) x) := by
+    intro d
+    induction d with
+    | zero => intro m hm; exact hagree m (by omega)
+    | succ d ih =>
+      intro m hm
+      rcases Nat.lt_or_ge m (N0 + p + d) with hlt | hge
+      · exact ih m hlt
+      · have hL := hper (n + (m - p)) (by omega)
+        have hR := hper (N + (m - p)) (by omega)
+        have e1 : (n + (m - p)) + p = n + m := by omega
+        have e2 : (N + (m - p)) + p = N + m := by omega
+        rw [e1] at hL
+        rw [e2] at hR
+        exact htrans _ _ _ hL (htrans _ _ _ (ih (m - p) (by omega)) (hsymm _ _ hR))
+  intro m
+  exact key (m + 1) m (by omega)
+
+/-- **R5.3.T11/T12 (`OC-Per`/`OC-EP`), rank component** — an SC-4 orbit (finite `B̃`, hence eventually
+    periodic) has recurrence rank `ρ(x) = 0`.  Combined with the class computations this gives
+    `OC = (0,0)` for SC-1 (T11) and `OC = (1,0)` for eventually periodic with period `> 1` (T12). -/
+theorem satisfiesSC4_cbRankZero (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    {x : Carrier} (h : SatisfiesSC4 S x) : CBRankZero S x := by
+  obtain ⟨a, b, hab, hb⟩ := satisfiesSC4_eventually_periodic em S decBisim htrans hsymm h
+  refine eventuallyPeriodic_cbRankZero S hsymm htrans (N0 := a) (p := b - a) (by omega) ?_
+  intro j hj
+  have hbj := hb (j - a)
+  have e1 : (j - a) + a = j := by omega
+  have e2 : (j - a) + b = j + (b - a) := by omega
+  rw [e1, e2] at hbj
+  exact hsymm _ _ hbj
+
+/-- **R5.3.T13 (`Aper-Spec-Defi`), structural direction** — a limit point in `Tails(x)` forces the orbit
+    aperiodic: `ρ(x) ≥ 1 ⟹ ¬SC-4` (the contrapositive of T11/T12). -/
+theorem tailLimitPoint_imp_not_satisfiesSC4 (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    {x : Carrier} {N : Nat} (hLP : TailLimitPoint S x N) : ¬ SatisfiesSC4 S x :=
+  fun h => satisfiesSC4_cbRankZero em S decBisim htrans hsymm h N hLP
+
+/-- **R5.3.T13 (`Aper-Spec-Defi`)** — an aperiodic, spectrum-definite orbit with an accumulating tail
+    (a limit point, e.g. the Champernowne orbit) has complexity class `κ = 2` and recurrence rank
+    `ρ(x) ≥ 1` (`¬CBRankZero`): `OC = (2, ρ)` with `ρ ≥ 1`. -/
+theorem orbitComplexity_aperiodic_spectrumDefinite (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b)) {x : Carrier}
+    (h4 : ¬ SatisfiesSC4 S x) (hsd : SpectrumDefinite S decBisim x)
+    {N : Nat} (hLP : TailLimitPoint S x N) :
+    hasComplexityClass S decBisim x .k2 ∧ ¬ CBRankZero S x :=
+  ⟨⟨h4, hsd⟩, fun hz => hz N hLP⟩
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -4215,6 +4305,10 @@ section R5_3_spectrum_audit
 #print axioms orbitComplexity_unique
 #print axioms orbitComplexity_periodic
 #print axioms orbitComplexity_eventuallyPeriodic
+#print axioms eventuallyPeriodic_cbRankZero
+#print axioms satisfiesSC4_cbRankZero
+#print axioms tailLimitPoint_imp_not_satisfiesSC4
+#print axioms orbitComplexity_aperiodic_spectrumDefinite
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -4241,8 +4335,12 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               the complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
                               orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined,
                               SC-1⟹SC-4) + orbitComplexity_periodic (κ=0) / _eventuallyPeriodic (κ=1).
-                              The recurrence RANK ρ(x) = CB-rank(Tails(x)) (R5.3.D9b) and T13 — the
-                              Cantor–Bendixson/Borel ordinal of the tail space (descriptive set theory) — remain.
+                              The recurrence RANK ρ(x) = CB-height(Tails(x)) (R5.3.D9b) DONE: tailStream,
+                              TailLimitPoint (CB-derivative D), CBRankZero (ρ=0 ⟺ D(Tails)=∅),
+                              eventuallyPeriodic_cbRankZero + satisfiesSC4_cbRankZero (T11/T12 ρ=0, uniform
+                              isolating prefix), tailLimitPoint_imp_not_satisfiesSC4 +
+                              orbitComplexity_aperiodic_spectrumDefinite (T13: κ=2 ∧ ρ≥1).  The exact ordinal
+                              value for ρ≥1 (Champernowne) is instance-dependent (spec: instance witness).
   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — AOI₁ determines CNF∞ on SC-1 orbits; needs CNF∞ (R2.3, deferred).
   R5.3.T5 AOI-Const          — computability of AOI₁ from finite prefixes (Π⁰₂ / arithmetic-hierarchy
                               metatheorem).

@@ -3754,6 +3754,96 @@ module R5-3-spectrum {Carrier : Set} where
     → satisfies-SC4 S x → ¬ satisfies-SC1 S x → hasComplexityClass S decBisim x k1
   orbitComplexity-eventuallyPeriodic S decBisim x h4 h1 = (h4 , h1)
 
+  -- ===== R5.3.D9b — recurrence rank ρ(x) = Cantor–Bendixson height of the tail space =====
+  -- Tails(x) = { OT_M(ρ^n x) | n } as streams; ρ(x) is the CB-height: ρ=0 ⟺ D(Tails)=∅ (no limit
+  -- points), ρ≥1 ⟺ D(Tails)≠∅.  Stated theorems assert only ρ=0 (T11/T12, finite tails) or ρ≥1
+  -- (T13, an accumulating tail); the exact ordinal for ρ≥1 is instance-dependent.
+
+  -- the n-th orbit tail as a stream: OT_M(ρ^n x) at position m is ρ^{n+m}(x).
+  tailStream : (S : ProjectionOperator Carrier) → Carrier → Nat → Nat → Carrier
+  tailStream S x n m = iterate (po-projection S) (n + m) x
+
+  -- R5.3.D9 (OC-21B), CB-derivative: the N-th tail is a limit point of Tails(x).
+  TailLimitPoint : (S : ProjectionOperator Carrier) → Carrier → Nat → Set
+  TailLimitPoint S x N =
+    (k : Nat) → Σ Nat (λ n →
+      ((i : Nat) → i < k → po-bisimilar S (tailStream S x n i) (tailStream S x N i)) ×
+      (¬ ((m : Nat) → po-bisimilar S (tailStream S x n m) (tailStream S x N m))))
+
+  -- R5.3.D9b (OC-21B), recurrence rank zero: ρ(x)=0, D(Tails(x))=∅ (every tail isolated).
+  CBRankZero : (S : ProjectionOperator Carrier) → Carrier → Set
+  CBRankZero S x = (N : Nat) → ¬ TailLimitPoint S x N
+
+  -- an eventually periodic orbit (pre-period a, period b−a from a<b) has ρ=0: uniform isolating prefix
+  -- b, agreement there forces full stream equality by stepping each index b+d down to a+d via hb.
+  eventuallyPeriodic-cbRankZero : (S : ProjectionOperator Carrier)
+    → ((u v : Carrier) → po-bisimilar S u v → po-bisimilar S v u)
+    → ((u v w : Carrier) → po-bisimilar S u v → po-bisimilar S v w → po-bisimilar S u w)
+    → {x : Carrier} {a b : Nat} → a < b
+    → ((n : Nat) → po-bisimilar S (iterate (po-projection S) (n + a) x) (iterate (po-projection S) (n + b) x))
+    → CBRankZero S x
+  eventuallyPeriodic-cbRankZero S hsymm htrans {x} {a} {b} a<b hb N hLP with hLP b
+  ... | (n , hagree , hnsame) = hnsame (λ m → key (suc m) m (≤-plus-l b {suc m}))
+    where
+      P : Nat → Set
+      P m = po-bisimilar S (iterate (po-projection S) (n + m) x) (iterate (po-projection S) (N + m) x)
+      key : (d m : Nat) → m < b + d → P m
+      key zero m hm = hagree m (subst (λ z → suc m ≤ z) (plus0 b) hm)
+      key (suc d) m hm with <-trichotomy m (b + d)
+      ... | inl m<bd     = key d m m<bd
+      ... | inr (inr bd<m) =
+              ⊥-elim (Pigeon.n≮n (b + d)
+                (Pigeon.≤-trans bd<m (Pigeon.≤-unsuc (subst (λ z → suc m ≤ z) (+-suc b d) hm))))
+      ... | inr (inl m≡bd) = subst P (sym m≡bd) Pbd
+        where
+          e1 : (n + d) + a ≡ n + (a + d)
+          e1 = trans (swap-mid n d a) (+-assoc n a d)
+          e2 : (n + d) + b ≡ n + (b + d)
+          e2 = trans (swap-mid n d b) (+-assoc n b d)
+          f1 : (N + d) + a ≡ N + (a + d)
+          f1 = trans (swap-mid N d a) (+-assoc N a d)
+          f2 : (N + d) + b ≡ N + (b + d)
+          f2 = trans (swap-mid N d b) (+-assoc N b d)
+          hLfwd : po-bisimilar S (iterate (po-projection S) (n + (a + d)) x) (iterate (po-projection S) (n + (b + d)) x)
+          hLfwd = subst (λ z → po-bisimilar S (iterate (po-projection S) (n + (a + d)) x) (iterate (po-projection S) z x)) e2
+                    (subst (λ z → po-bisimilar S (iterate (po-projection S) z x) (iterate (po-projection S) ((n + d) + b) x)) e1 (hb (n + d)))
+          hRfwd : po-bisimilar S (iterate (po-projection S) (N + (a + d)) x) (iterate (po-projection S) (N + (b + d)) x)
+          hRfwd = subst (λ z → po-bisimilar S (iterate (po-projection S) (N + (a + d)) x) (iterate (po-projection S) z x)) f2
+                    (subst (λ z → po-bisimilar S (iterate (po-projection S) z x) (iterate (po-projection S) ((N + d) + b) x)) f1 (hb (N + d)))
+          Pad : P (a + d)
+          Pad = key d (a + d) (+-mono-r a<b d)
+          Pbd : P (b + d)
+          Pbd = htrans _ _ _ (hsymm _ _ hLfwd) (htrans _ _ _ Pad hRfwd)
+
+  -- R5.3.T11/T12 (OC-Per/OC-EP), rank component: an SC-4 orbit (finite B~, hence eventually periodic)
+  -- has ρ(x)=0.  With the class computations this gives OC=(0,0) for SC-1 and OC=(1,0) for period>1.
+  satisfiesSC4-cbRankZero : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → {x : Carrier} → satisfies-SC4 S x → CBRankZero S x
+  satisfiesSC4-cbRankZero em S decBisim htrans hsymm {x} h with satisfiesSC4-eventually-periodic em S decBisim htrans hsymm h
+  ... | (a , b , a<b , hb) = eventuallyPeriodic-cbRankZero S hsymm htrans {x} {a} {b} a<b hb
+
+  -- R5.3.T13 (Aper-Spec-Defi), structural direction: a limit point forces aperiodicity (ρ≥1 ⟹ ¬SC-4).
+  tailLimitPoint-imp-not-satisfiesSC4 : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → {x : Carrier} {N : Nat} → TailLimitPoint S x N → ¬ satisfies-SC4 S x
+  tailLimitPoint-imp-not-satisfiesSC4 em S decBisim htrans hsymm {x} {N} hLP h =
+    satisfiesSC4-cbRankZero em S decBisim htrans hsymm h N hLP
+
+  -- R5.3.T13 (Aper-Spec-Defi): an aperiodic, spectrum-definite orbit with an accumulating tail (a limit
+  -- point, e.g. Champernowne) has κ=2 and ρ(x)≥1 (¬CBRankZero): OC=(2,ρ) with ρ≥1.
+  orbitComplexity-aperiodic-spectrumDefinite : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) {x : Carrier}
+    → ¬ satisfies-SC4 S x → SpectrumDefinite S decBisim x
+    → {N : Nat} → TailLimitPoint S x N
+    → hasComplexityClass S decBisim x k2 × (¬ CBRankZero S x)
+  orbitComplexity-aperiodic-spectrumDefinite S decBisim {x} h4 hsd {N} hLP =
+    ((h4 , hsd) , (λ hz → hz N hLP))
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3767,7 +3857,10 @@ module R5-3-spectrum {Carrier : Set} where
 --     + recurrent-or-transient, complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
 --     orbitComplexity-classified (existence) + orbitComplexity-unique (well-defined, SC-1⟹SC-4) +
 --     orbitComplexity-periodic (κ=0) / -eventuallyPeriodic (κ=1).  The recurrence RANK ρ(x) =
---     CB-rank(Tails(x)) (D9b) and T13 — the Cantor–Bendixson/Borel ordinal (descriptive set theory) — remain.
+--     CB-height(Tails(x)) (D9b) DONE: tailStream, TailLimitPoint (CB-derivative D), CBRankZero
+--     (ρ=0 ⟺ D(Tails)=∅), eventuallyPeriodic-cbRankZero + satisfiesSC4-cbRankZero (T11/T12 ρ=0),
+--     tailLimitPoint-imp-not-satisfiesSC4 + orbitComplexity-aperiodic-spectrumDefinite (T13: κ=2 ∧ ρ≥1).
+--     The exact ordinal value for ρ≥1 (Champernowne) is instance-dependent.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
 --   R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
