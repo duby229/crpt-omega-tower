@@ -3956,6 +3956,88 @@ theorem visitCount_period (S : ProjectionOperator Carrier) (decBisim : ∀ a b, 
   obtain ⟨d, rfl⟩ := Nat.le.dest hk
   rw [sumIndStepRange_const S decBisim hsymm htrans hper d]
 
+/-! Stage 2: the Cesàro bound `|visitCount(C,n)·p − pv·n| ≤ (a+p)·p` (period-reduction recursion) → the
+spectrum value `pv/p`, hence `SatisfiesSC4 ⟹ SpectrumDefinite`. -/
+
+theorem indStep_le_one (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (y C : Carrier) : indStep S decBisim y C ≤ 1 := by
+  simp only [indStep]; rcases decBisim y C with h | h <;> simp
+
+theorem sumIndStepRange_le (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) (k : Nat) : ∀ j, sumIndStepRange S decBisim x C k j ≤ j
+  | 0 => Nat.le_refl 0
+  | j + 1 => by
+      simp only [sumIndStepRange]
+      have := indStep_le_one S decBisim (iterate S.projection k x) C
+      have := sumIndStepRange_le S decBisim x C (k + 1) j
+      omega
+
+/-- the base window `[a, a+p)` satisfies the bound (the `pv/p` deviation is `≤ (a+p)·p`). -/
+theorem visitCount_bound_base (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) {a p n : Nat} (hn : a ≤ n) (hlt : n < a + p) :
+    visitCount S decBisim x C n * p ≤ sumIndStepRange S decBisim x C a p * n + (a + p) * p ∧
+    sumIndStepRange S decBisim x C a p * n ≤ visitCount S decBisim x C n * p + (a + p) * p := by
+  have hvc : visitCount S decBisim x C n ≤ n := visitCount_le_self S decBisim x C n
+  have hpv : sumIndStepRange S decBisim x C a p ≤ p := sumIndStepRange_le S decBisim x C a p
+  have hUB : visitCount S decBisim x C n * p ≤ (a + p) * p := Nat.mul_le_mul (by omega) (Nat.le_refl p)
+  have hLB : sumIndStepRange S decBisim x C a p * n ≤ (a + p) * p := by
+    have h := Nat.mul_le_mul hpv (show n ≤ a + p by omega); rwa [Nat.mul_comm p (a + p)] at h
+  exact ⟨by omega, by omega⟩
+
+/-- the Cesàro bound, by recursion on a fuel ≥ n with period-reduction (`n ≥ a+p` reduces to `n−p`). -/
+theorem visitCount_bound_fuel (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    (x C : Carrier) {a p : Nat} (hp : 1 ≤ p)
+    (hper : ∀ k, a ≤ k → S.bisimilar (iterate S.projection k x) (iterate S.projection (k + p) x)) :
+    ∀ fuel n, n ≤ fuel → a ≤ n →
+      visitCount S decBisim x C n * p ≤ sumIndStepRange S decBisim x C a p * n + (a + p) * p ∧
+      sumIndStepRange S decBisim x C a p * n ≤ visitCount S decBisim x C n * p + (a + p) * p
+  | 0, n, hf, hn => visitCount_bound_base S decBisim x C hn (by omega)
+  | fuel + 1, n, hf, hn => by
+      rcases Nat.lt_or_ge n (a + p) with hlt | hge
+      · exact visitCount_bound_base S decBisim x C hn hlt
+      · have hrec := visitCount_period S decBisim hsymm htrans (x := x) (C := C) hper (show a ≤ n - p by omega)
+        rw [show n - p + p = n from by omega] at hrec
+        obtain ⟨hU, hL⟩ := visitCount_bound_fuel S decBisim hsymm htrans x C hp hper fuel (n - p) (by omega) (by omega)
+        have hd : visitCount S decBisim x C n * p
+            = visitCount S decBisim x C (n - p) * p + sumIndStepRange S decBisim x C a p * p := by
+          rw [hrec, Nat.add_mul]
+        have he : sumIndStepRange S decBisim x C a p * (n - p) + sumIndStepRange S decBisim x C a p * p
+            = sumIndStepRange S decBisim x C a p * n := by rw [← Nat.mul_add]; congr 1; omega
+        exact ⟨by omega, by omega⟩
+
+/-- **R5.1.D2 / R5.3.D6 (SC-4 ⟹ spectrum-definite)** — under SC-4 every visited class has a defined
+    asymptotic frequency: the orbit is eventually periodic (SC4-EP, R2.3.T1), and each class then gets the
+    rational period-average frequency `pv/p` (`pv` visits per period `p`).  This is the Birkhoff/period-
+    average existence that makes R5.1.D2's "where the limits exist (SC-4)" a theorem. -/
+theorem satisfiesSC4_spectrumDefinite (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x : Carrier} (h : SatisfiesSC4 S x) : SpectrumDefinite S decBisim x := by
+  obtain ⟨a, b, hab, hb⟩ := satisfiesSC4_eventually_periodic em S decBisim htrans hsymm h
+  obtain ⟨p, hp, hper⟩ : ∃ p, 1 ≤ p ∧
+      ∀ j, a ≤ j → S.bisimilar (iterate S.projection j x) (iterate S.projection (j + p) x) := by
+    refine ⟨b - a, by omega, fun j hj => ?_⟩
+    obtain ⟨d, rfl⟩ := Nat.le.dest hj
+    have hbd := hb d
+    rw [show d + a = a + d from by omega, show d + b = a + d + (b - a) from by omega] at hbd
+    exact hbd
+  refine fun C _hvis => ⟨sumIndStepRange S decBisim x C a p, p, hp, fun k hk => ⟨a + (a + p) * p * k, fun n hn => ?_⟩⟩
+  obtain ⟨hU, hL⟩ := visitCount_bound_fuel S decBisim hsymm htrans x C hp hper n n (Nat.le_refl n) (by omega)
+  have hmU := Nat.mul_le_mul hU (Nat.le_refl k)
+  have hmL := Nat.mul_le_mul hL (Nat.le_refl k)
+  have hdU : (sumIndStepRange S decBisim x C a p * n + (a + p) * p) * k
+      = sumIndStepRange S decBisim x C a p * n * k + (a + p) * p * k := by rw [Nat.add_mul]
+  have hdL : (visitCount S decBisim x C n * p + (a + p) * p) * k
+      = visitCount S decBisim x C n * p * k + (a + p) * p * k := by rw [Nat.add_mul]
+  have hnp : n ≤ n * p := by
+    have hh : n * 1 ≤ n * p := Nat.mul_le_mul (Nat.le_refl n) hp
+    rwa [Nat.mul_one] at hh
+  have hBk : (a + p) * p * k ≤ n * p := by omega
+  refine ⟨by omega, by omega⟩
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -3967,6 +4049,7 @@ section R5_3_spectrum_audit
 #print axioms sumVisitCount_eq
 #print axioms sumVisitCount_bisimulation_invariant
 #print axioms visitCount_period
+#print axioms satisfiesSC4_spectrumDefinite
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -3984,7 +4067,9 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               partition identity ∑_{C∈Cs} visitCount(x,C,n) = n; its Cesàro limit is the
                               spec's ∑=1 on finite B̃).  R3 OS-Push — DONE: `sumVisitCount_bisimulation_
                               invariant` (the 5-class push-forward inherits OS-BisInv).  L3 Spec-Shift;
-                              general-SC-4 existence (Birkhoff period-average) — remain.
+                              general-SC-4 existence — DONE: `satisfiesSC4_spectrumDefinite` (Birkhoff
+                              period-average: SC4-EP ⟹ eventually periodic ⟹ visitCount/n → pv/p, via the
+                              period-structure + the fuel-recursion Cesàro bound).  L3 Spec-Shift remains.
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
                               (descriptive set theory).

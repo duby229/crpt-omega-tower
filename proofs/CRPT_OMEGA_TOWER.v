@@ -3539,10 +3539,84 @@ Proof.
   rewrite heq. reflexivity.
 Qed.
 
+(* Stage 2: the Cesàro bound |visitCount(C,n)*p - pv*n| <= (a+p)*p (period-reduction on fuel) => the
+   spectrum value pv/p, hence SatisfiesSC4 => SpectrumDefinite. *)
+
+Lemma indStep_le_one : forall S decBisim (y C : Carrier), indStep S decBisim y C <= 1.
+Proof. intros S decBisim y C. unfold indStep. destruct (decBisim y C); lia. Qed.
+
+Lemma sumIndStepRange_le : forall S decBisim x C k j, sumIndStepRange S decBisim x C k j <= j.
+Proof.
+  intros S decBisim x C k j. revert k. induction j as [| j' ih]; intro k.
+  - cbn [sumIndStepRange]. lia.
+  - cbn [sumIndStepRange].
+    pose proof (indStep_le_one S decBisim (iterate (po_projection S) k x) C).
+    pose proof (ih (Datatypes.S k)). lia.
+Qed.
+
+Lemma visitCount_bound_base : forall S decBisim (x C : Carrier) (a p n : nat),
+  a <= n -> n < a + p ->
+  visitCount S decBisim x C n * p <= sumIndStepRange S decBisim x C a p * n + (a + p) * p /\
+  sumIndStepRange S decBisim x C a p * n <= visitCount S decBisim x C n * p + (a + p) * p.
+Proof.
+  intros S decBisim x C a p n hn hlt.
+  pose proof (visitCount_le_self S decBisim x C n) as hvc.
+  pose proof (sumIndStepRange_le S decBisim x C a p) as hpv.
+  split; nia.
+Qed.
+
+Lemma visitCount_bound_fuel : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x C : Carrier) (a p : nat), 1 <= p ->
+  (forall k, a <= k -> po_bisimilar S (iterate (po_projection S) k x) (iterate (po_projection S) (k + p) x)) ->
+  forall fuel n, n <= fuel -> a <= n ->
+  visitCount S decBisim x C n * p <= sumIndStepRange S decBisim x C a p * n + (a + p) * p /\
+  sumIndStepRange S decBisim x C a p * n <= visitCount S decBisim x C n * p + (a + p) * p.
+Proof.
+  intros S decBisim hsymm htrans x C a p hp hper fuel.
+  induction fuel as [| fuel ih]; intros n hf hn.
+  - apply (visitCount_bound_base S decBisim x C a p n hn). lia.
+  - destruct (Nat.lt_ge_cases n (a + p)) as [hlt | hge].
+    + apply (visitCount_bound_base S decBisim x C a p n hn hlt).
+    + pose proof (visitCount_period S decBisim hsymm htrans x C a p hper (n - p) ltac:(lia)) as hrec.
+      replace (n - p + p) with n in hrec by lia.
+      destruct (ih (n - p) ltac:(lia) ltac:(lia)) as [hU hL].
+      nia.
+Qed.
+
+(* R5.1.D2 / R5.3.D6 (SC-4 => spectrum-definite): under SC-4 every visited class has a defined asymptotic
+   frequency -- the orbit is eventually periodic (SC4-EP) and each class gets the period-average pv/p. *)
+Theorem satisfiesSC4_spectrumDefinite : forall (em : forall P : Prop, P \/ ~ P) S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x : Carrier), satisfiesSC4 S x -> SpectrumDefinite S decBisim x.
+Proof.
+  intros em S decBisim hsymm htrans x h.
+  destruct (satisfiesSC4_eventually_periodic em S decBisim htrans hsymm x h) as [a [b [hab hb]]].
+  intros C _hvis.
+  assert (hp : 1 <= b - a) by lia.
+  assert (hper : forall j, a <= j ->
+    po_bisimilar S (iterate (po_projection S) j x) (iterate (po_projection S) (j + (b - a)) x)).
+  { intros j hj.
+    assert (exists d, j = a + d) as [d hd] by (exists (j - a); lia). subst j.
+    pose proof (hb d) as hbd.
+    replace (d + a) with (a + d) in hbd by lia.
+    replace (d + b) with (a + d + (b - a)) in hbd by lia.
+    exact hbd. }
+  exists (sumIndStepRange S decBisim x C a (b - a)), (b - a).
+  split; [ exact hp | ].
+  intros k hk. exists (a + (a + (b - a)) * (b - a) * k). intros n hn.
+  destruct (visitCount_bound_fuel S decBisim hsymm htrans x C a (b - a) hp hper n n (le_n n) ltac:(lia)) as [hU hL].
+  assert (hnp : n <= n * (b - a)) by nia.
+  split; nia.
+Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
 Print Assumptions visitCount_period.
 Print Assumptions satisfiesSC1_spectrumDefinite.
+Print Assumptions satisfiesSC4_spectrumDefinite.
 Print Assumptions sumVisitCount_eq.
 Print Assumptions sumVisitCount_bisimulation_invariant.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
@@ -3557,7 +3631,7 @@ Print Assumptions orbitSpectrum_concentration_other.
        OS_M(x)(C)=p/q, two-sided eps=1/k), orbitSpectrumValue_bisimulation_invariant, and
        orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
        (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount_eq: per-horizon
-       partition identity sum_C visitCount = n).  R3 OS-Push DONE (sumVisitCount_bisimulation_invariant).  L3 / general-SC-4 existence (Birkhoff) remain.
+       partition identity sum_C visitCount = n).  R3 OS-Push DONE (sumVisitCount_bisimulation_invariant).  general-SC-4 existence DONE (satisfiesSC4_spectrumDefinite: Birkhoff period-average via fuel-recursion Cesaro bound).  L3 remains.
      R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).

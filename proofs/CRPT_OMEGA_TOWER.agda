@@ -3034,6 +3034,9 @@ module R5-3 {Carrier : Set} where
 +-mono-r {a} {b} z≤n c = ≤-plus-l b
 +-mono-r (s≤s h) c = s≤s (+-mono-r h c)
 
++-mono : {a b c d : Nat} → a ≤ b → c ≤ d → a + c ≤ b + d
++-mono {a} {b} {c} {d} hab hcd = Pigeon.≤-trans (+-mono-r hab c) (+-mono-l b hcd)
+
 *-mono-r : {a b : Nat} → a ≤ b → (k : Nat) → a * k ≤ b * k
 *-mono-r z≤n     k = z≤n
 *-mono-r (s≤s h) k = +-mono-l k (*-mono-r h k)
@@ -3068,6 +3071,24 @@ one-* (suc a) = cong suc (one-* a)
 +-cancel-l : (c : Nat) {a b : Nat} → c + a ≡ c + b → a ≡ b
 +-cancel-l zero    h = h
 +-cancel-l (suc c) h = +-cancel-l c (suc-injective h)
+
+*-mono-l : (k : Nat) {a b : Nat} → a ≤ b → k * a ≤ k * b
+*-mono-l zero    h = z≤n
+*-mono-l (suc k) h = +-mono h (*-mono-l k h)
+
+*-mono : {a b c d : Nat} → a ≤ b → c ≤ d → a * c ≤ b * d
+*-mono {a} {b} {c} {d} hab hcd = Pigeon.≤-trans (*-mono-r hab c) (*-mono-l b hcd)
+
+*-distrib-l : (k a b : Nat) → k * (a + b) ≡ k * a + k * b
+*-distrib-l zero    a b = refl
+*-distrib-l (suc k) a b =
+  trans (cong (λ z → (a + b) + z) (*-distrib-l k a b)) (+-rearrange a b (k * a) (k * b))
+
+≤-of-≡ : {a b : Nat} → a ≡ b → a ≤ b
+≤-of-≡ {a} refl = Pigeon.≤-refl a
+
+swap-mid : (x y z : Nat) → (x + y) + z ≡ (x + z) + y
+swap-mid x y z = trans (+-assoc x y z) (trans (cong (x +_) (+-comm y z)) (sym (+-assoc x z y)))
 
 -- ## R5.3 — Level 2 (orbit spectrum): visit counts + AOI5-Spec bisimulation-invariance.
 -- OS_M(x)(C) is the Cesàro limit of visit-count/n; its bisimulation-invariance is exact finite
@@ -3403,6 +3424,123 @@ module R5-3-spectrum {Carrier : Set} where
       hconst (d , hd) = trans (cong (λ z → sumIndStepRange S decBisim x C z p) hd)
                               (sumIndStepRange-const S decBisim hsymm htrans hper d)
 
+  -- Stage 2: the Cesàro bound (period-reduction on fuel) ⟹ the spectrum value pv/p.
+
+  indStep-le-one : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (y C : Carrier)
+    → indStep S decBisim y C ≤ 1
+  indStep-le-one S decBisim y C with decBisim y C
+  ... | inl _ = s≤s z≤n
+  ... | inr _ = z≤n
+
+  sumIndStepRange-le : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → (x C : Carrier) (k j : Nat)
+    → sumIndStepRange S decBisim x C k j ≤ j
+  sumIndStepRange-le S decBisim x C k zero    = z≤n
+  sumIndStepRange-le S decBisim x C k (suc j) =
+    +-mono (indStep-le-one S decBisim (iterate (po-projection S) k x) C) (sumIndStepRange-le S decBisim x C (suc k) j)
+
+  -- the base window [a, a+p) satisfies the bound (deviation ≤ (a+p)²).
+  visitCount-bound-base : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → (x C : Carrier) {a p n : Nat} → a ≤ n → suc n ≤ a + p
+    → (visit-count S decBisim x C n * p ≤ sumIndStepRange S decBisim x C a p * n + (a + p) * (a + p))
+    × (sumIndStepRange S decBisim x C a p * n ≤ visit-count S decBisim x C n * p + (a + p) * (a + p))
+  visitCount-bound-base S decBisim x C {a} {p} {n} hn hlt =
+    ( Pigeon.≤-trans (*-mono (Pigeon.≤-trans (visit-count-le-self S decBisim x C n) n≤ap) p≤ap)
+                     (≤-plus-l (sumIndStepRange S decBisim x C a p * n))
+    , Pigeon.≤-trans (*-mono (Pigeon.≤-trans (sumIndStepRange-le S decBisim x C a p) p≤ap) n≤ap)
+                     (≤-plus-l (visit-count S decBisim x C n * p)) )
+    where
+      n≤ap : n ≤ a + p
+      n≤ap = Pigeon.≤-trans (Pigeon.n≤sucn n) hlt
+      p≤ap : p ≤ a + p
+      p≤ap = ≤-plus-l a
+
+  -- the Cesàro bound, by recursion on a fuel ≥ n with period-reduction (n ≥ a+p reduces to n−p ≡ a+d).
+  visitCount-bound-fuel : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → (x C : Carrier) {a p : Nat} → 1 ≤ p
+    → ((k : Nat) → a ≤ k → po-bisimilar S (iterate (po-projection S) k x) (iterate (po-projection S) (k + p) x))
+    → (fuel n : Nat) → n ≤ fuel → a ≤ n
+    → (visit-count S decBisim x C n * p ≤ sumIndStepRange S decBisim x C a p * n + (a + p) * (a + p))
+    × (sumIndStepRange S decBisim x C a p * n ≤ visit-count S decBisim x C n * p + (a + p) * (a + p))
+  visitCount-bound-fuel S decBisim hsymm htrans x C {a} {p} hp hper zero n hf hn =
+    visitCount-bound-base S decBisim x C hn n<ap
+    where
+      n<ap : suc n ≤ a + p
+      n<ap with Pigeon.≤0→≡0 hf
+      ... | refl with Pigeon.≤0→≡0 hn
+      ...   | refl = hp
+  visitCount-bound-fuel S decBisim hsymm htrans x C {a} {p} hp hper (suc fuel) n hf hn with ≤?-split (a + p) n
+  ... | inr hlt = visitCount-bound-base S decBisim x C hn hlt
+  ... | inl hge with ≤→diff hge
+  ...   | (d , hd) =
+    ( Pigeon.≤-trans (≤-of-≡ heqU) (Pigeon.≤-trans (+-mono (fst ih) (Pigeon.≤-refl (pv * p))) (≤-of-≡ heqU2))
+    , Pigeon.≤-trans (≤-of-≡ heqL) (Pigeon.≤-trans (+-mono (snd ih) (Pigeon.≤-refl (pv * p))) (≤-of-≡ heqL2)) )
+    where
+      m : Nat
+      m = a + d
+      pv : Nat
+      pv = sumIndStepRange S decBisim x C a p
+      hmpn : m + p ≡ n
+      hmpn = trans (+-assoc a d p) (trans (cong (a +_) (+-comm d p)) (trans (sym (+-assoc a p d)) (sym hd)))
+      hrec : visit-count S decBisim x C n ≡ visit-count S decBisim x C m + pv
+      hrec = trans (cong (λ z → visit-count S decBisim x C z) (sym hmpn))
+                   (visitCount-period S decBisim hsymm htrans hper (≤-plus-r a d))
+      hmfuel : m ≤ fuel
+      hmfuel = Pigeon.≤-unsuc (subst (λ z → z ≤ suc fuel) (+-comm m 1)
+                 (Pigeon.≤-trans (+-mono-l m hp) (subst (λ z → z ≤ suc fuel) (sym hmpn) hf)))
+      ih : (visit-count S decBisim x C m * p ≤ pv * m + (a + p) * (a + p))
+         × (pv * m ≤ visit-count S decBisim x C m * p + (a + p) * (a + p))
+      ih = visitCount-bound-fuel S decBisim hsymm htrans x C hp hper fuel m hmfuel (≤-plus-r a d)
+      heqU : visit-count S decBisim x C n * p ≡ visit-count S decBisim x C m * p + pv * p
+      heqU = trans (cong (λ z → z * p) hrec) (*-distrib-r (visit-count S decBisim x C m) pv p)
+      heqU2 : (pv * m + (a + p) * (a + p)) + pv * p ≡ pv * n + (a + p) * (a + p)
+      heqU2 = trans (swap-mid (pv * m) ((a + p) * (a + p)) (pv * p))
+                    (cong (λ z → z + (a + p) * (a + p)) (trans (sym (*-distrib-l pv m p)) (cong (λ z → pv * z) hmpn)))
+      heqL : pv * n ≡ pv * m + pv * p
+      heqL = trans (cong (λ z → pv * z) (sym hmpn)) (*-distrib-l pv m p)
+      heqL2 : (visit-count S decBisim x C m * p + (a + p) * (a + p)) + pv * p
+            ≡ visit-count S decBisim x C n * p + (a + p) * (a + p)
+      heqL2 = trans (swap-mid (visit-count S decBisim x C m * p) ((a + p) * (a + p)) (pv * p))
+                    (cong (λ z → z + (a + p) * (a + p)) (sym heqU))
+
+  -- R5.1.D2 / R5.3.D6 (SC-4 ⟹ spectrum-definite): under SC-4 every visited class has a defined asymptotic
+  -- frequency -- the orbit is eventually periodic (SC4-EP) and each class gets the period-average pv/p.
+  satisfiesSC4-spectrumDefinite : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x : Carrier} → satisfies-SC4 S x → SpectrumDefinite S decBisim x
+  satisfiesSC4-spectrumDefinite em S decBisim hsymm htrans {x} h C _hvis
+    with satisfiesSC4-eventually-periodic em S decBisim htrans hsymm h
+  ... | (a , (b , (hab , hb))) with <→diff hab
+  ...   | (p , (hp , hbap)) =
+    ( sumIndStepRange S decBisim x C a p
+    , (p , (hp , λ k hk → (a + (a + p) * (a + p) * k , λ n hn →
+        let han : a ≤ n
+            han = Pigeon.≤-trans (≤-plus-r a ((a + p) * (a + p) * k)) hn
+            bf = visitCount-bound-fuel S decBisim hsymm htrans x C hp hper n n (Pigeon.≤-refl n) han
+            hnp : n ≤ n * p
+            hnp = subst (λ z → z ≤ n * p) (*-one n) (*-mono-l n hp)
+            hBknp : (a + p) * (a + p) * k ≤ n * p
+            hBknp = Pigeon.≤-trans (Pigeon.≤-trans (≤-plus-l a) hn) hnp
+        in ( Pigeon.≤-trans
+               (Pigeon.≤-trans (*-mono-r (fst bf) k)
+                 (≤-of-≡ (*-distrib-r (sumIndStepRange S decBisim x C a p * n) ((a + p) * (a + p)) k)))
+               (+-mono-l (sumIndStepRange S decBisim x C a p * n * k) hBknp)
+           , Pigeon.≤-trans
+               (Pigeon.≤-trans (*-mono-r (snd bf) k)
+                 (≤-of-≡ (*-distrib-r (visit-count S decBisim x C n * p) ((a + p) * (a + p)) k)))
+               (+-mono-l (visit-count S decBisim x C n * p * k) hBknp) ))) ) )
+    where
+      hper : (j : Nat) → a ≤ j → po-bisimilar S (iterate (po-projection S) j x) (iterate (po-projection S) (j + p) x)
+      hper j hj with ≤→diff hj
+      ... | (d , refl) rewrite +-comm a d | trans (+-assoc d a p) (cong (d +_) (sym hbap)) = hb d
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3411,7 +3549,7 @@ module R5-3-spectrum {Carrier : Set} where
 --     OS_M(x)(C)=p/q, two-sided ε=1/k), orbitSpectrumValue-bisimulation-invariant, and
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
 --     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
---     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  L3 / general-SC-4 existence (Birkhoff) remain.
+--     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  general-SC-4 existence DONE (satisfiesSC4-spectrumDefinite: Birkhoff period-average via fuel-recursion Cesàro bound).  L3 remains.
 --   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
