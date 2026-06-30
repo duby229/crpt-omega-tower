@@ -3286,6 +3286,21 @@ module R5-3-spectrum {Carrier : Set} where
           | hpart k
     = +-comm k 1
 
+  -- R5.3.R3 (OS-Push): the horizon-class (five-class) spectrum is the push-forward of the ≈-class spectrum
+  -- along cl : 𝒰_M/≈ → {A,B,C,D,E} (cl_*(OS)(K) = ∑_{cl(C)=K} OS(C)); it inherits bisimulation-invariance
+  -- from OS-BisInv — the push-forward count over any list of class reps is bisim-invariant.
+  sumVisitCount-bisimulation-invariant : (S : ProjectionOperator Carrier)
+    → (decBisim : (a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x y : Carrier} → R5-1.same-orbit-trace S x y → (n : Nat) (Cs : List Carrier)
+    → sumVisitCount S decBisim x n Cs ≡ sumVisitCount S decBisim y n Cs
+  sumVisitCount-bisimulation-invariant S decBisim hsymm htrans hxy n []       = refl
+  sumVisitCount-bisimulation-invariant S decBisim hsymm htrans {x} {y} hxy n (C ∷ Cs)
+    rewrite orbit-spectrum-bisimulation-invariant S decBisim hsymm htrans hxy C n
+          | sumVisitCount-bisimulation-invariant S decBisim hsymm htrans hxy n Cs
+    = refl
+
 -- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
 -- Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
 -- real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
@@ -3294,7 +3309,7 @@ module R5-3-spectrum {Carrier : Set} where
 --     OS_M(x)(C)=p/q, two-sided ε=1/k), orbitSpectrumValue-bisimulation-invariant, and
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
 --     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
---     partition identity ∑_C visit-count = n).  L3 / R3 OS-Push / general-SC-4 existence (Birkhoff) remain.
+--     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  L3 / general-SC-4 existence (Birkhoff) remain.
 --   R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
 --   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).

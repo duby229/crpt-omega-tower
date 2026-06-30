@@ -3425,10 +3425,25 @@ Proof.
   - rewrite sumVisitCount_succ, ih, (hpart k). lia.
 Qed.
 
+(* R5.3.R3 (OS-Push): the horizon-class (five-class) spectrum is the push-forward of the ~-class spectrum
+   along cl : U_M/~ -> {A,B,C,D,E} (cl_*(OS)(K) = sum over cl(C)=K of OS(C)); it inherits bisimulation-
+   invariance from OS-BisInv -- the push-forward count over any list of class reps is bisim-invariant. *)
+Lemma sumVisitCount_bisimulation_invariant : forall S decBisim
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x y : Carrier), sameOrbitTrace S x y -> forall n Cs,
+  sumVisitCount S decBisim x n Cs = sumVisitCount S decBisim y n Cs.
+Proof.
+  intros S decBisim hsymm htrans x y hxy n Cs. induction Cs as [| C Cs' ih]; simpl.
+  - reflexivity.
+  - rewrite (orbitSpectrum_bisimulation_invariant S decBisim hsymm htrans x y hxy C n), ih. reflexivity.
+Qed.
+
 End R5_3_spectrum.
 Print Assumptions orbitSpectrum_bisimulation_invariant.
 Print Assumptions satisfiesSC1_spectrumDefinite.
 Print Assumptions sumVisitCount_eq.
+Print Assumptions sumVisitCount_bisimulation_invariant.
 Print Assumptions orbitSpectrumValue_bisimulation_invariant.
 Print Assumptions orbitSpectrum_concentration_stable.
 Print Assumptions orbitSpectrum_concentration_other.
@@ -3441,7 +3456,7 @@ Print Assumptions orbitSpectrum_concentration_other.
        OS_M(x)(C)=p/q, two-sided eps=1/k), orbitSpectrumValue_bisimulation_invariant, and
        orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
        (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount_eq: per-horizon
-       partition identity sum_C visitCount = n).  L3 / R3 OS-Push / general-SC-4 existence (Birkhoff) remain.
+       partition identity sum_C visitCount = n).  R3 OS-Push DONE (sumVisitCount_bisimulation_invariant).  L3 / general-SC-4 existence (Birkhoff) remain.
      R5.3.D7/D8/D9; T10/T11/T12/T13 — Level 3 orbit complexity: Cantor–Bendixson rank / Borel hierarchy.
      R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).

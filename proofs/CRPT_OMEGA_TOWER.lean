@@ -3849,6 +3849,23 @@ theorem sumVisitCount_eq (S : ProjectionOperator Carrier) (decBisim : ∀ a b, D
   | k + 1 => by
       rw [sumVisitCount_succ S decBisim x k Cs, sumVisitCount_eq S decBisim x Cs hpart k, hpart k]
 
+/-- **R5.3.R3 (`OS-Push`)** — the horizon-class (five-class) spectrum is the push-forward of the ≈-class
+    spectrum along the classification map `cl : 𝒰_M/≈ → {A,B,C,D,E}`: `cl_*(OS)(K) = ∑_{cl(C)=K} OS(C)`,
+    the sum of the ≈-class frequencies over a horizon class.  It is a derived, coarser summary that
+    **inherits** bisimulation-invariance from `OS-BisInv` (R5.3.T7): the push-forward count over any list
+    `Cs` of class representatives is itself bisimulation-invariant (a sum of invariant `≈`-class counts). -/
+theorem sumVisitCount_bisimulation_invariant (S : ProjectionOperator Carrier)
+    (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x y : Carrier} (hxy : SameOrbitTrace S x y) (n : Nat) :
+    ∀ Cs, sumVisitCount S decBisim x n Cs = sumVisitCount S decBisim y n Cs
+  | [] => rfl
+  | C :: Cs => by
+      simp only [sumVisitCount]
+      rw [orbitSpectrum_bisimulation_invariant S decBisim hsymm htrans hxy C n,
+          sumVisitCount_bisimulation_invariant S decBisim hsymm htrans hxy n Cs]
+
 end R5_3_spectrum
 
 section R5_3_spectrum_audit
@@ -3858,6 +3875,7 @@ section R5_3_spectrum_audit
 #print axioms orbitSpectrum_concentration_other
 #print axioms satisfiesSC1_spectrumDefinite
 #print axioms sumVisitCount_eq
+#print axioms sumVisitCount_bisimulation_invariant
 end R5_3_spectrum_audit
 
 /- ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy)
@@ -3873,7 +3891,8 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
   R5.3.D6 Spec-Def — DONE: `SpectrumDefinite` + `satisfiesSC1_spectrumDefinite` (SC-1 ⟹ every visited
                               class has a frequency).  L2 Freq-Sum — DONE: `sumVisitCount_eq` (per-horizon
                               partition identity ∑_{C∈Cs} visitCount(x,C,n) = n; its Cesàro limit is the
-                              spec's ∑=1 on finite B̃).  L3 Spec-Shift; R3 OS-Push (5-class push-forward);
+                              spec's ∑=1 on finite B̃).  R3 OS-Push — DONE: `sumVisitCount_bisimulation_
+                              invariant` (the 5-class push-forward inherits OS-BisInv).  L3 Spec-Shift;
                               general-SC-4 existence (Birkhoff period-average) — remain.
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11-T13 OC-Per/EP/AP; R-table — Level 3 orbit
                               complexity: Cantor–Bendixson rank of the tail space / Borel hierarchy
