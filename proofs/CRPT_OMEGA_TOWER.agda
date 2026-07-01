@@ -2486,7 +2486,7 @@ tpers-greatest {Carrier} projection {X} h x hx = snd (persistent-iff-forall proj
 -- PD4/IH (T1/T2): beyond the horizon the orbit collapses x's fiber —
 -- inversionHorizon-preimage-subset (⊆ NFC_M(CFix x)) + fiber-eventually-collapsed (every fiber-mate
 -- identified once j passes both depths — exhaustion / the real non-injectivity).  CPD/CPD-Fin/CIH
--- (D1/T3/T4) are persistent-aspect period notions (bisimulation + SC-4, R2.3) deferred.
+-- (D1/T3/T4) are DONE below: IsCoProjectionDepth / coProjectionDepth-exists / coInversionHorizon.
 
 -- small Nat facts (z≤n/s≤s order):
 ≤-trans : {a b c : Nat} → a ≤ b → b ≤ c → a ≤ c
@@ -2615,7 +2615,8 @@ isPerturbation-trans {Carrier} projection projection' projection'' (l1 , h1) (l2
 --   R3.1.R1 Prod-Conn; R2 Coal-Term            — commentary.
 --   R3.3.D3 FRH + sum-PV1; D5 IRH-x; D6 PV∞; T2 PV2 — non-det history tree / topologised limit → R2.3.
 --   R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP; DU-4/DU-5 — duality narrative on μ/ν core.
---   R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — persistent period (bisimulation + SC-4) → R2.3.
+--   R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — DONE: IsCoProjectionDepth / coProjectionDepth-exists /
+--                                                coInversionHorizon (persistent period via SC4-EP).
 --   R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
 --   R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) → R2.3/R5.
 
@@ -2894,8 +2895,8 @@ module R5-2 {Carrier : Set} where
   orbitType-eventuallyPeriodic-not-aperiodic S (h4 , _) hAP = hAP h4
 
 -- ## R5.1 / R5.2 — deferred-item registry.
---   R5.1.D2 OS / T3 AOI5-Spec — orbit spectrum: Cesàro/measure frequencies; need real analysis + decidable ≈.
---   R5.1.D3 OC                — orbit complexity: Borel rank in Q_M^ω (descriptive set theory).
+--   R5.1.D2 OS / T3 AOI5-Spec — DONE at its R5.3 home: OrbitSpectrumValue (Cesàro p/q) + bisim-invariance.
+--   R5.1.D3 OC                — DONE at its R5.3 home: ComplexityClass/hasComplexityClass (κ) + CBRankZero (ρ).
 --   R5.1.T4 AOI-Mast          — master theorem; OT clauses = orbit-trace-bisimulation-invariant (T1) +
 --                               orbit-trace-eventually-single-class (T2); OS/OC clauses defer.
 --   R5.2.D2 3-Tier / T2 Tier-Compat / R1 NonConv-Answer / R2 ThreeTier-Rel — organizational schema over
@@ -3892,8 +3893,9 @@ module R5-3-spectrum {Carrier : Set} where
 --     orbitSpectrum-concentration-stable/-other (periodic ⟹ point mass).  D6 Spec-Def DONE
 --     (SpectrumDefinite + satisfiesSC1-spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount-eq: per-horizon
 --     partition identity ∑_C visit-count = n).  R3 OS-Push DONE (sumVisitCount-bisimulation-invariant).  general-SC-4 existence DONE (satisfiesSC4-spectrumDefinite: Birkhoff period-average via fuel-recursion Cesàro bound).  L3 Spec-Shift DONE (orbitSpectrumValue-shift).
---   R5.3.D7/D8/D9; T10/T11/T12 — Level 3 orbit complexity, class part DONE: RecurrenceSet, TransientClass
---     + recurrent-or-transient, complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
+--   R5.3.D7/D8/D9; T10/T11/T12 — DONE: RecurrenceSet (D7), the full Rec-Type taxonomy (D8: Transient/
+--     Recurrent/Periodic/Syndetic/Dense/Thick + recurrent-or-transient and syndetic/thick⟹recurrent),
+--     complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
 --     orbitComplexity-classified (existence) + orbitComplexity-unique (well-defined, SC-1⟹SC-4) +
 --     orbitComplexity-periodic (κ=0) / -eventuallyPeriodic (κ=1).  The recurrence RANK ρ(x) =
 --     CB-height(Tails(x)) (D9b) DONE: tailStream, TailLimitPoint (CB-derivative D), CBRankZero
@@ -4086,9 +4088,22 @@ module R5-5 {Carrier : Set} where
     → aspect-type-NWF projection → aspect-type-Mixed projection → ⊥
   aspectType-NWF-not-Mixed projection hNWF ((x , hcx) , _) = hNWF x hcx
 
+  -- R5.5.T1 (ATD-Det): the aspect type is determined by the substrate — the predicates are functions of
+  -- projection alone (no PA-* axiom), and on a non-empty substrate exactly one holds (total + single-valued).
+  aspectType-determined : (em : (P : Set) → P ⊎ ¬ P) (projection : Carrier → Carrier) (x0 : Carrier)
+    → (aspect-type-WF projection ⊎ (aspect-type-NWF projection ⊎ aspect-type-Mixed projection))
+      × ((¬ (aspect-type-WF projection × aspect-type-NWF projection))
+      × ((¬ (aspect-type-WF projection × aspect-type-Mixed projection))
+      × (¬ (aspect-type-NWF projection × aspect-type-Mixed projection))))
+  aspectType-determined em projection x0 =
+    ( aspectType-trichotomy-exhaustive em projection
+    , ( (λ { (hWF , hNWF) → aspectType-WF-not-NWF projection x0 hWF hNWF })
+      , ( (λ { (hWF , hMixed) → aspectType-WF-not-Mixed projection hWF hMixed })
+        , (λ { (hNWF , hMixed) → aspectType-NWF-not-Mixed projection hNWF hMixed }) )))
+
 -- ## R5.5 — deferred-item registry.
---   R5.5.T1 ATD-Det — substrate-determined; holds by construction (WF/NWF/Mixed are predicates of
---                     projection alone, before any axiom).
+--   R5.5.T1 ATD-Det — DONE (aspectType-determined): substrate-determined — WF/NWF/Mixed are predicates of
+--                     projection alone (before any axiom), total + single-valued on a non-empty substrate.
 --   R5.5.T2 ATD-Dec — decidable on finite substrates (bounded orbit + pigeonhole); needs finiteness model.
 --   R5.5.T3 ATD-Und — undecidable in general (Rice): computability metatheorem.
 --   R5.5.T4 ATD-NI  — non-internalisability: meta-language schema over all substrates (and Enc, R3.6).

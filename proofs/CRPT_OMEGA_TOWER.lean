@@ -501,7 +501,7 @@ end R0_3
 /- R0.3.R1 (`BdyLayer-HO`, remark): H_O^π(x) := d_π(x)=1 IS the boundary layer; the fixpoint-
    ramification region Fix∧H_S^π (classes E/F) is a class-coordinate combination, not a horizon.
    R0.3.T1(b)(c)(d): definitional unfoldings of DepthHorizon / InvariantHorizon.
-   R0.3.T2 (`InvariantHorizon-WD-U`): InvariantHorizon well-defined (constant on kernels) — next increment.
+   R0.3.T2 (`InvariantHorizon-WD-U`): InvariantHorizon well-defined (constant on kernels) — DONE (`invariantHorizon_well_defined`).
    R0.3.T3(b): H_I^π orbit-non-invariant — the concrete spec counterexample
      ({a,b,c,f}, a,b↦c↦f) — next increment.
    R0.3.T4 (`InvariantHorizon-SOL`): metatheorem (FOL/SOL expressiveness) — kernel + doc, with R0.7.
@@ -3058,7 +3058,8 @@ commentary, with its home.  None is stubbed.
                                                limit valuation → additive semiring + topology (R2.3).
   R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP conventions; DU-4/DU-5 — order-duality
                                                narrative on the μ/ν core (Asp-FP); PV∞ → R3.3; OT → R5.1.
-  R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — persistent-aspect period (bisimulation quotient + SC-4) → R2.3.
+  R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — DONE: `IsCoProjectionDepth` / `coProjectionDepth_exists` /
+                                               `coInversionHorizon` (persistent period via SC4-EP; the bisimulation-quotient reading).
   R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full 4-case/NWF SP1 — term-encoding + lattice projection-operator metatheory.
   R3.7.D2 CPEP; T1 CPEP-Ind; D3 Refl-Abs-D; T2 Refl-Abs-T — CNF∞ perturbation-stability (persistent) → R2.3/R5.
 -/
@@ -3498,9 +3499,10 @@ section R5_2_axiom_audit
 end R5_2_axiom_audit
 
 /- ## R5.1 / R5.2 — deferred-item registry
-  R5.1.D2 OS / T3 AOI5-Spec  — orbit spectrum: asymptotic visit frequencies are Cesàro limits / a
-                              probability measure on 𝒰_M/≈; need real analysis + a decidable ≈ quotient.
-  R5.1.D3 OC                 — orbit complexity: Borel rank of {OT(x)} in Q_M^ω (descriptive set theory).
+  R5.1.D2 OS / T3 AOI5-Spec  — DONE at its R5.3 home: `OrbitSpectrumValue` (Cesàro limit p/q, ℚ-free) +
+                              `orbitSpectrumValue_bisimulation_invariant` (R5.3.D5/T7).
+  R5.1.D3 OC                 — DONE at its R5.3 home: `ComplexityClass`/`hasComplexityClass` (κ) + the
+                              Cantor–Bendixson height `CBRankZero` (ρ) (R5.3.D9); Borel-rank reading via the tail space.
   R5.1.T4 AOI-Mast           — AOI master theorem: minimality/completeness of the three-level hierarchy;
                               its OT clauses are `orbitTrace_bisimulation_invariant` (T1) +
                               `orbitTrace_eventually_single_class` (T2), the OS/OC clauses defer.
@@ -4390,8 +4392,9 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               period-structure + the fuel-recursion Cesàro bound).  L3 Spec-Shift — DONE:
                               `orbitSpectrumValue_shift` (OS_M(ρ_M x) = OS_M(x), ε/2 bounded-difference).
   R5.3.D7/D8/D9 Rec-Set/Rec-Type/OC-21B; T10 OC-WD; T11/T12 OC-Per/EP — Level 3 orbit complexity, class
-                              part DONE: RecurrenceSet, TransientClass + recurrent_or_transient dichotomy,
-                              the complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
+                              DONE: RecurrenceSet (D7), the full Rec-Type taxonomy (D8: Transient/Recurrent/
+                              Periodic/Syndetic/Dense/Thick + recurrent_or_transient and the syndetic/thick⟹recurrent
+                              containments), the complexity class κ ∈ {0,1,2,ω} (hasComplexityClass) with
                               orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined,
                               SC-1⟹SC-4) + orbitComplexity_periodic (κ=0) / _eventuallyPeriodic (κ=1).
                               The recurrence RANK ρ(x) = CB-height(Tails(x)) (R5.3.D9b) DONE: tailStream,
@@ -4585,8 +4588,9 @@ end R5_4_axiom_audit
 
 A substrate's aspect type — WF (∞_M = ∅), NWF (↓_M = ∅), or Mixed (both non-empty) — is a structural
 consequence of its projection operator.  The three types are predicates of `projection` alone
-(`ConvergentInSteps`/`IsPersistent` are defined from it), so **ATD-Det (T1)** holds by construction (no
-axiom enters the definitions).  The trichotomy (T5) is proved here.  Decidability on finite substrates
+(`ConvergentInSteps`/`IsPersistent` are defined from it), so **ATD-Det (T1)** — the aspect type is read
+off `ρ_M` before any axiom — is proved as `aspectType_determined` (total + single-valued on a non-empty
+substrate).  The trichotomy (T5) is proved here.  Decidability on finite substrates
 (`ATD-Dec` T2), undecidability in general (`ATD-Und` T3, Rice's theorem) and non-internalisability
 (`ATD-NI` T4, a meta-language schema over all substrates / `Enc`) are computability/meta-level theorems and
 are deferred (see the registry below). -/
@@ -4631,16 +4635,31 @@ theorem aspectType_nwf_not_mixed (projection : Carrier → Carrier)
   obtain ⟨x, hcx⟩ := hMixed.1
   exact hNWF x hcx
 
+/-- **R5.5.T1 (`ATD-Det`)** — the aspect type is determined by the substrate.  The predicates
+    `AspectTypeWF/NWF/Mixed` are functions of `projection` alone (they mention no PA-* axiom), and on a
+    non-empty substrate exactly one holds: total (`aspectType_trichotomy_exhaustive`) and single-valued
+    (the pairwise-exclusivity lemmas).  So the aspect type is read off `ρ_M` before any axiom is imposed. -/
+theorem aspectType_determined (em : ∀ P : Prop, P ∨ ¬ P) (projection : Carrier → Carrier) (x0 : Carrier) :
+    (AspectTypeWF projection ∨ AspectTypeNWF projection ∨ AspectTypeMixed projection)
+    ∧ ¬ (AspectTypeWF projection ∧ AspectTypeNWF projection)
+    ∧ ¬ (AspectTypeWF projection ∧ AspectTypeMixed projection)
+    ∧ ¬ (AspectTypeNWF projection ∧ AspectTypeMixed projection) :=
+  ⟨aspectType_trichotomy_exhaustive em projection,
+   fun ⟨hWF, hNWF⟩ => aspectType_wf_not_nwf projection x0 hWF hNWF,
+   fun ⟨hWF, hMixed⟩ => aspectType_wf_not_mixed projection hWF hMixed,
+   fun ⟨hNWF, hMixed⟩ => aspectType_nwf_not_mixed projection hNWF hMixed⟩
+
 end R5_5
 
 section R5_5_axiom_audit
 #print axioms aspectType_trichotomy_exhaustive
 #print axioms aspectType_wf_not_nwf
+#print axioms aspectType_determined
 end R5_5_axiom_audit
 
 /- ## R5.5 — deferred-item registry
-  R5.5.T1 ATD-Det  — aspect type is substrate-determined; holds by construction (WF/NWF/Mixed are
-                     predicates of `projection` alone, computed before any axiom).
+  R5.5.T1 ATD-Det  — DONE (`aspectType_determined`): aspect type substrate-determined — WF/NWF/Mixed are
+                     predicates of `projection` alone (before any axiom), total + single-valued on a non-empty substrate.
   R5.5.T2 ATD-Dec  — decidable on finite substrates (bounded orbit exploration + pigeonhole); needs a
                      finiteness/decidable-equality model.
   R5.5.T3 ATD-Und  — undecidable in general (Rice's theorem): computability metatheorem.
