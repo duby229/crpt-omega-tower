@@ -3209,11 +3209,70 @@ Theorem aoi1_bisimulation_invariant (S : ProjectionOperator) (x y : Carrier) (h 
   sameAOI1 S x y.
 Proof. exists 0, 0. intro k. apply (bisimilar_iterate S x y h). Qed.
 
+(* R5.3.T4 (AOI-CNF∞): AOI₁ extends CNF∞ — for SC-1 elements x, y with the same AOI₁ (tail-equivalent
+   traces), their persistent canonical forms coincide, CNF∞(x) ≈ CNF∞(y). *)
+Theorem aoi1_determines_cnfInfinity (S : ProjectionOperator)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x y c c' : Carrier) (hx : satisfiesSC1 S x) (hy : satisfiesSC1 S y)
+  (htail : sameAOI1 S x y)
+  (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S y c') :
+  po_bisimilar S c c'.
+Proof.
+  destruct hx as [Nx hNx]. destruct hy as [Ny hNy].
+  unfold sameAOI1, tailEquivalentTrace in htail. destruct htail as [m [n htk]].
+  assert (hstabx : IsCanonicalOrbitInvariant S x (iterate (po_projection S) Nx x)).
+  { intro N'. exists (Nx + N'). split; [ lia | apply hNx; lia ]. }
+  assert (hstaby : IsCanonicalOrbitInvariant S y (iterate (po_projection S) Ny y)).
+  { intro N'. exists (Ny + N'). split; [ lia | apply hNy; lia ]. }
+  assert (hcx : po_bisimilar S c (iterate (po_projection S) Nx x)).
+  { apply (canonicalOrbitInvariant_unique S hsymm htrans x c (iterate (po_projection S) Nx x));
+      [ exists Nx; exact hNx | exact hc | exact hstabx ]. }
+  assert (hcy : po_bisimilar S c' (iterate (po_projection S) Ny y)).
+  { apply (canonicalOrbitInvariant_unique S hsymm htrans y c' (iterate (po_projection S) Ny y));
+      [ exists Ny; exact hNy | exact hc' | exact hstaby ]. }
+  assert (hstab : po_bisimilar S (iterate (po_projection S) Nx x) (iterate (po_projection S) Ny y)).
+  { apply (htrans _ (iterate (po_projection S) (m + (Nx + Ny)) x) _).
+    - apply hsymm. apply hNx. lia.
+    - apply (htrans _ (iterate (po_projection S) (n + (Nx + Ny)) y) _); [ apply htk | apply hNy; lia ]. }
+  apply (htrans _ (iterate (po_projection S) Nx x) _); [ exact hcx | ].
+  apply (htrans _ (iterate (po_projection S) Ny y) _); [ exact hstab | apply hsymm; exact hcy ].
+Qed.
+
+(* R5.3.C1 (CNF∞⊂AOI₁), well-definedness: the converse — SC-1 elements with the same CNF∞ have the same
+   AOI₁; with aoi1_determines_cnfInfinity (injectivity) this makes ι : CNF∞ ↪ AOI₁ a well-defined embedding. *)
+Theorem cnfInfinity_determines_aoi1 (S : ProjectionOperator)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x y c c' : Carrier) (hx : satisfiesSC1 S x) (hy : satisfiesSC1 S y)
+  (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S y c')
+  (hcc : po_bisimilar S c c') : sameAOI1 S x y.
+Proof.
+  destruct hx as [Nx hNx]. destruct hy as [Ny hNy].
+  assert (hstabx : IsCanonicalOrbitInvariant S x (iterate (po_projection S) Nx x)).
+  { intro N'. exists (Nx + N'). split; [ lia | apply hNx; lia ]. }
+  assert (hstaby : IsCanonicalOrbitInvariant S y (iterate (po_projection S) Ny y)).
+  { intro N'. exists (Ny + N'). split; [ lia | apply hNy; lia ]. }
+  assert (hcx : po_bisimilar S c (iterate (po_projection S) Nx x)).
+  { apply (canonicalOrbitInvariant_unique S hsymm htrans x c (iterate (po_projection S) Nx x));
+      [ exists Nx; exact hNx | exact hc | exact hstabx ]. }
+  assert (hcy : po_bisimilar S c' (iterate (po_projection S) Ny y)).
+  { apply (canonicalOrbitInvariant_unique S hsymm htrans y c' (iterate (po_projection S) Ny y));
+      [ exists Ny; exact hNy | exact hc' | exact hstaby ]. }
+  assert (hxy : po_bisimilar S (iterate (po_projection S) Nx x) (iterate (po_projection S) Ny y)).
+  { apply (htrans _ c _); [ apply hsymm; exact hcx | apply (htrans _ c' _); [ exact hcc | exact hcy ] ]. }
+  unfold sameAOI1, tailEquivalentTrace. exists Nx, Ny. intro k.
+  apply (htrans _ (iterate (po_projection S) Nx x) _); [ apply hNx; lia | ].
+  apply (htrans _ (iterate (po_projection S) Ny y) _); [ exact hxy | apply hsymm; apply hNy; lia ].
+Qed.
+
 End R5_3.
 
 Print Assumptions no_singleClass_for_aperiodic.
 Print Assumptions tailEquivalentTrace_trans.
 Print Assumptions aoi1_bisimulation_invariant.
+Print Assumptions aoi1_determines_cnfInfinity.
+Print Assumptions cnfInfinity_determines_aoi1.
 
 Section R5_3_termination.
 Context {Carrier : Type}.
@@ -3963,7 +4022,7 @@ Print Assumptions orbitSpectrum_concentration_other.
        (rho=0 <-> D(Tails)=∅), eventuallyPeriodic_cbRankZero + satisfiesSC4_cbRankZero (T11/T12 rho=0),
        tailLimitPoint_imp_not_satisfiesSC4 + orbitComplexity_aperiodic_spectrumDefinite (T13: k=2 /\ rho>=1).
        The exact ordinal value for rho>=1 (Champernowne) is instance-dependent.
-     R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
+     R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — DONE: aoi1_determines_cnfInfinity + cnfInfinity_determines_aoi1 (SC-1).
      R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
      R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
      R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — AOI₁ clauses discharged (T3 / R5.1.T2 / T18);

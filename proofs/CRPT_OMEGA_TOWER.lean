@@ -3645,12 +3645,64 @@ theorem aoi1_bisimulation_invariant (S : ProjectionOperator Carrier) {x y : Carr
     (h : S.bisimilar x y) : SameAOI1 S x y :=
   ⟨0, 0, fun k => by rw [Nat.zero_add]; exact bisimilar_iterate S h k⟩
 
+/-- **R5.3.T4 (`AOI-CNF∞`)** — AOI₁ extends CNF∞: for SC-1 elements `x, y` with the same AOI₁ (tail-equivalent
+    orbit traces), their persistent canonical forms coincide, `CNF∞(x) ≈ CNF∞(y)`.  So AOI₁ determines CNF∞ on
+    the SC-1 stratum (and is strictly finer on aperiodic orbits, where CNF∞ is undefined). -/
+theorem aoi1_determines_cnfInfinity (S : ProjectionOperator Carrier)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x y c c' : Carrier} (hx : SatisfiesSC1 S x) (hy : SatisfiesSC1 S y)
+    (htail : SameAOI1 S x y)
+    (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S y c') :
+    S.bisimilar c c' := by
+  obtain ⟨Nx, hNx⟩ := hx
+  obtain ⟨Ny, hNy⟩ := hy
+  obtain ⟨m, n, htk⟩ := htail
+  have hstabx : IsCanonicalOrbitInvariant S x (iterate S.projection Nx x) := by
+    intro N'; exact ⟨Nx + N', by omega, hNx (Nx + N') (by omega)⟩
+  have hstaby : IsCanonicalOrbitInvariant S y (iterate S.projection Ny y) := by
+    intro N'; exact ⟨Ny + N', by omega, hNy (Ny + N') (by omega)⟩
+  have hcx : S.bisimilar c (iterate S.projection Nx x) :=
+    canonicalOrbitInvariant_unique S hsymm htrans ⟨Nx, hNx⟩ hc hstabx
+  have hcy : S.bisimilar c' (iterate S.projection Ny y) :=
+    canonicalOrbitInvariant_unique S hsymm htrans ⟨Ny, hNy⟩ hc' hstaby
+  have hstab : S.bisimilar (iterate S.projection Nx x) (iterate S.projection Ny y) :=
+    htrans _ _ _ (hsymm _ _ (hNx (m + (Nx + Ny)) (by omega)))
+      (htrans _ _ _ (htk (Nx + Ny)) (hNy (n + (Nx + Ny)) (by omega)))
+  exact htrans _ _ _ hcx (htrans _ _ _ hstab (hsymm _ _ hcy))
+
+/-- **R5.3.C1 (`CNF∞⊂AOI₁`), well-definedness** — the converse: SC-1 elements with the same persistent
+    canonical form (`CNF∞(x) ≈ CNF∞(y)`) have the same AOI₁ (tail-equivalent traces).  With
+    `aoi1_determines_cnfInfinity` (injectivity) this makes `ι : CNF∞ ↪ AOI₁` a well-defined embedding. -/
+theorem cnfInfinity_determines_aoi1 (S : ProjectionOperator Carrier)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x y c c' : Carrier} (hx : SatisfiesSC1 S x) (hy : SatisfiesSC1 S y)
+    (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S y c')
+    (hcc : S.bisimilar c c') : SameAOI1 S x y := by
+  obtain ⟨Nx, hNx⟩ := hx
+  obtain ⟨Ny, hNy⟩ := hy
+  have hstabx : IsCanonicalOrbitInvariant S x (iterate S.projection Nx x) := by
+    intro N'; exact ⟨Nx + N', by omega, hNx (Nx + N') (by omega)⟩
+  have hstaby : IsCanonicalOrbitInvariant S y (iterate S.projection Ny y) := by
+    intro N'; exact ⟨Ny + N', by omega, hNy (Ny + N') (by omega)⟩
+  have hcx : S.bisimilar c (iterate S.projection Nx x) :=
+    canonicalOrbitInvariant_unique S hsymm htrans ⟨Nx, hNx⟩ hc hstabx
+  have hcy : S.bisimilar c' (iterate S.projection Ny y) :=
+    canonicalOrbitInvariant_unique S hsymm htrans ⟨Ny, hNy⟩ hc' hstaby
+  have hxy : S.bisimilar (iterate S.projection Nx x) (iterate S.projection Ny y) :=
+    htrans _ _ _ (hsymm _ _ hcx) (htrans _ _ _ hcc hcy)
+  exact ⟨Nx, Ny, fun k => htrans _ _ _ (hNx (Nx + k) (by omega))
+    (htrans _ _ _ hxy (hsymm _ _ (hNy (Ny + k) (by omega))))⟩
+
 end R5_3
 
 section R5_3_axiom_audit
 #print axioms no_singleClass_for_aperiodic
 #print axioms tailEquivalentTrace_trans
 #print axioms aoi1_bisimulation_invariant
+#print axioms aoi1_determines_cnfInfinity
+#print axioms cnfInfinity_determines_aoi1
 end R5_3_axiom_audit
 
 section R5_3_termination
@@ -4443,7 +4495,8 @@ rank), or on the deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
                               isolating prefix), tailLimitPoint_imp_not_satisfiesSC4 +
                               orbitComplexity_aperiodic_spectrumDefinite (T13: κ=2 ∧ ρ≥1).  The exact ordinal
                               value for ρ≥1 (Champernowne) is instance-dependent (spec: instance witness).
-  R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — AOI₁ determines CNF∞ on SC-1 orbits; needs CNF∞ (R2.3, deferred).
+  R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — DONE: `aoi1_determines_cnfInfinity` (AOI₁(x)=AOI₁(y) ⟹ CNF∞(x)≈CNF∞(y)) +
+                                    `cnfInfinity_determines_aoi1` (converse, well-defined embedding ι) on SC-1 orbits.
   R5.3.T5 AOI-Const          — computability of AOI₁ from finite prefixes (Π⁰₂ / arithmetic-hierarchy
                               metatheorem).
   R5.3.T6 AOI₁>CNF∞          — strict refinement witness over a concrete stream instance.

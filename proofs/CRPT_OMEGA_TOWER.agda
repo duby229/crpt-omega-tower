@@ -3040,6 +3040,53 @@ module R5-3 {Carrier : Set} where
     → po-bisimilar S x y → same-AOI1 S x y
   aoi1-bisimulation-invariant S {x} {y} h = 0 , (0 , λ k → bisimilar-iterate S h k)
 
+  -- R5.3.T4 (AOI-CNF∞): AOI₁ extends CNF∞ — for SC-1 elements x, y with the same AOI₁ (tail-equivalent
+  -- traces), their persistent canonical forms coincide, CNF∞(x) ≈ CNF∞(y).
+  aoi1-determines-cnfInfinity : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x y c c' : Carrier} → satisfies-SC1 S x → satisfies-SC1 S y
+    → same-AOI1 S x y
+    → IsCanonicalOrbitInvariant S x c → IsCanonicalOrbitInvariant S y c' → po-bisimilar S c c'
+  aoi1-determines-cnfInfinity S hsymm htrans {x} {y} {c} {c'} (Nx , hNx) (Ny , hNy) (m , (n , htk)) hc hc' =
+    htrans _ _ _ hcx (htrans _ _ _ hstab (hsymm _ _ hcy))
+    where
+      hstabx : IsCanonicalOrbitInvariant S x (iterate (po-projection S) Nx x)
+      hstabx N' = (Nx + N' , (m≤n+m Nx N' , hNx (Nx + N') (n≤n+m Nx N')))
+      hstaby : IsCanonicalOrbitInvariant S y (iterate (po-projection S) Ny y)
+      hstaby N' = (Ny + N' , (m≤n+m Ny N' , hNy (Ny + N') (n≤n+m Ny N')))
+      hcx : po-bisimilar S c (iterate (po-projection S) Nx x)
+      hcx = canonicalOrbitInvariant-unique S hsymm htrans (Nx , hNx) hc hstabx
+      hcy : po-bisimilar S c' (iterate (po-projection S) Ny y)
+      hcy = canonicalOrbitInvariant-unique S hsymm htrans (Ny , hNy) hc' hstaby
+      hstab : po-bisimilar S (iterate (po-projection S) Nx x) (iterate (po-projection S) Ny y)
+      hstab = htrans _ _ _
+                (hsymm _ _ (hNx (m + (Nx + Ny)) (Pigeon.≤-trans (n≤n+m Nx Ny) (m≤n+m m (Nx + Ny)))))
+                (htrans _ _ _ (htk (Nx + Ny)) (hNy (n + (Nx + Ny)) (Pigeon.≤-trans (m≤n+m Nx Ny) (m≤n+m n (Nx + Ny)))))
+
+  -- R5.3.C1 (CNF∞⊂AOI₁), well-definedness: SC-1 elements with the same CNF∞ have the same AOI₁ — with
+  -- aoi1-determines-cnfInfinity (injectivity) this makes ι : CNF∞ ↪ AOI₁ a well-defined embedding.
+  cnfInfinity-determines-aoi1 : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+    → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+    → {x y c c' : Carrier} → satisfies-SC1 S x → satisfies-SC1 S y
+    → IsCanonicalOrbitInvariant S x c → IsCanonicalOrbitInvariant S y c'
+    → po-bisimilar S c c' → same-AOI1 S x y
+  cnfInfinity-determines-aoi1 S hsymm htrans {x} {y} {c} {c'} (Nx , hNx) (Ny , hNy) hc hc' hcc =
+    ( Nx , (Ny , λ k → htrans _ _ _ (hNx (Nx + k) (n≤n+m Nx k))
+      (htrans _ _ _ hxy (hsymm _ _ (hNy (Ny + k) (n≤n+m Ny k)))) ) )
+    where
+      hstabx : IsCanonicalOrbitInvariant S x (iterate (po-projection S) Nx x)
+      hstabx N' = (Nx + N' , (m≤n+m Nx N' , hNx (Nx + N') (n≤n+m Nx N')))
+      hstaby : IsCanonicalOrbitInvariant S y (iterate (po-projection S) Ny y)
+      hstaby N' = (Ny + N' , (m≤n+m Ny N' , hNy (Ny + N') (n≤n+m Ny N')))
+      hcx : po-bisimilar S c (iterate (po-projection S) Nx x)
+      hcx = canonicalOrbitInvariant-unique S hsymm htrans (Nx , hNx) hc hstabx
+      hcy : po-bisimilar S c' (iterate (po-projection S) Ny y)
+      hcy = canonicalOrbitInvariant-unique S hsymm htrans (Ny , hNy) hc' hstaby
+      hxy : po-bisimilar S (iterate (po-projection S) Nx x) (iterate (po-projection S) Ny y)
+      hxy = htrans _ _ _ (hsymm _ _ hcx) (htrans _ _ _ hcc hcy)
+
   -- R5.3.T18 (AOI-ω), AOI₁ clause / R5.3.T20(c): AOI₁ is shift-invariant — every shift of the orbit has a
   -- tail-equivalent trace, so AOI₁(ρ_M^n(x)) = AOI₁(x).  (AOI₂/AOI₃ stabilisation clauses defer.)
   aoi1-shift-invariant : (S : ProjectionOperator Carrier) → ((a : Carrier) → po-bisimilar S a a)
@@ -3941,7 +3988,7 @@ module R5-3-spectrum {Carrier : Set} where
 --     (ρ=0 ⟺ D(Tails)=∅), eventuallyPeriodic-cbRankZero + satisfiesSC4-cbRankZero (T11/T12 ρ=0),
 --     tailLimitPoint-imp-not-satisfiesSC4 + orbitComplexity-aperiodic-spectrumDefinite (T13: κ=2 ∧ ρ≥1).
 --     The exact ordinal value for ρ≥1 (Champernowne) is instance-dependent.
---   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — needs CNF∞ (R2.3, deferred).
+--   R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — DONE: aoi1-determines-cnfInfinity + cnfInfinity-determines-aoi1 (SC-1).
 --   R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
 --   R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
 --   R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — AOI₁ clauses discharged (T3 / R5.1.T2 / T18);
