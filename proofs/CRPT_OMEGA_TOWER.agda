@@ -2157,6 +2157,43 @@ satisfiesSC1-imp-satisfiesSC4 S hrefl {x} (N , hN) = N , go
     ... | inl n≤N = n , (n≤N , hrefl _)
     ... | inr N≤n = N , (≤-refl N , hN n N≤n)
 
+-- additive ≤ helpers (local — the R5.3 nat kit is defined later; these keep CNF∞ at its R2.3 home).
+n≤n+m : (n m : Nat) → n ≤ n + m
+n≤n+m zero    m = z≤n
+n≤n+m (suc n) m = s≤s (n≤n+m n m)
+
+m≤n+m : (n m : Nat) → m ≤ n + m
+m≤n+m zero    m = ≤-refl m
+m≤n+m (suc n) m = Pigeon.≤-trans (m≤n+m n m) (Pigeon.n≤sucn (n + m))
+
+-- R2.3.D6 (CNF∞-Def): the persistent canonical form for SC-1 elements — the unique bisimulation class in
+-- the ω-limit ω_≈(x).  c is the CNF∞ candidate iff it lies in the AOI ω-limit (InOmegaLimitBisim); under
+-- SC-1 this class is unique (T4) and a ρ̄_M-fixpoint (T3).
+IsCanonicalOrbitInvariant : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Carrier → Set
+IsCanonicalOrbitInvariant S x c = InOmegaLimitBisim S x c
+
+-- R2.3.T3 (CNF∞-Ex): every SC-1 element has a CNF∞ class — the eventual stable class [ρ_M^N(x)]_≈, in the
+-- ω-limit and a ρ̄_M-fixpoint (ρ_M(c) ≈ c).
+satisfiesSC1-canonicalOrbitInvariant-exists : {Carrier : Set} (S : ProjectionOperator Carrier) {x : Carrier}
+  → satisfies-SC1 S x
+  → Σ Carrier (λ c → IsCanonicalOrbitInvariant S x c × po-bisimilar S (po-projection S c) c)
+satisfiesSC1-canonicalOrbitInvariant-exists S {x} (N , hN) =
+  ( iterate (po-projection S) N x
+  , ( (λ N' → (N + N' , (m≤n+m N N' , hN (N + N') (n≤n+m N N'))))
+    , hN (suc N) (Pigeon.n≤sucn N) ) )
+
+-- R2.3.T4 (CNF∞-Uniq): under SC-1 any two ω-limit classes coincide up to bisimilarity, so CNF∞ is unique.
+canonicalOrbitInvariant-unique : {Carrier : Set} (S : ProjectionOperator Carrier)
+  → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+  → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+  → {x c c' : Carrier} → satisfies-SC1 S x
+  → IsCanonicalOrbitInvariant S x c → IsCanonicalOrbitInvariant S x c' → po-bisimilar S c c'
+canonicalOrbitInvariant-unique S hsymm htrans {x} {c} {c'} (N , hN) hc hc' with hc N | hc' N
+... | (n , (hn , hbn)) | (m , (hm , hbm)) =
+  htrans c (iterate (po-projection S) N x) c'
+    (htrans c (iterate (po-projection S) n x) (iterate (po-projection S) N x) (hsymm _ _ hbn) (hN n hn))
+    (htrans (iterate (po-projection S) N x) (iterate (po-projection S) m x) c' (hsymm _ _ (hN m hm)) hbm)
+
 -- Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
 -- lifts along iteration.
 bisimilar-iterate : {Carrier : Set} (S : ProjectionOperator Carrier) {x y : Carrier}
@@ -2276,7 +2313,9 @@ satisfiesSC4-eventually-periodic {Carrier} em S decBisim htrans hsymm {x} (N , h
 --   R2.1.D5  sig_M native form           — (H_K,d) core = SameStructuralSignature; ∞-form (trace tail) → R5.
 --   R2.1.D6  HP horizon profile          — components done; packaged profile → R3.1 observer triple.
 --   R2.3.D2–D5 SC-1..SC-4                 — stabilisation conditions; bisimulation/topology → R1.3/R1.6/R1.7.
---   R2.3.D6/T3/T4 CNF∞ Ex/Uniq           — persistent canonical form on SC-1 orbits → topology tier.
+--   R2.3.D6/T3/T4 CNF∞-Def/Ex/Uniq       — DONE: IsCanonicalOrbitInvariant (the ω-limit class) +
+--                                          satisfiesSC1-canonicalOrbitInvariant-exists (T3) +
+--                                          canonicalOrbitInvariant-unique (T4), on SC-1 orbits.
 --   R2.3.D8  Q∞_M                        — persistent quotient → quotient construction (R3/R4).
 --   R2.3.D10 n_M reachability depth      — persistent depth → R1.10.R2 dM-Domain.
 --   R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality → R5.4.

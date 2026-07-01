@@ -2383,9 +2383,18 @@ section R2_3
 variable {Carrier : Type u}
 
 /-- **R2.3.D1 (`ω-Lim`)** — the discrete ω-limit: `p` is visited infinitely often along the orbit of
-    `x` (for every horizon `N` there is a later step landing on `p`). -/
+    `x` (for every horizon `N` there is a later step landing on `p`).  This is the *equality* shadow, exact
+    on the convergent aspect (where the orbit reaches an actual fixpoint). -/
 def InOmegaLimit (projection : Carrier → Carrier) (x p : Carrier) : Prop :=
   ∀ N, ∃ n, N ≤ n ∧ iterate projection n x = p
+
+/-- **R2.3.D1 (`ω-Lim`), AOI form (`ω_≈`)** — the ω-limit *in the bisimulation quotient* `𝒰/≈`: the
+    class `C` is visited infinitely often along the orbit of `x` **up to bisimilarity** (for every horizon
+    `N` some later iterate is `≈ C`).  This is the persistent-aspect ω-limit `ω_≈(x)`, the genuine
+    quotient notion the AOI/NWF theory needs — a persistent orbit only ever reaches classes, never a
+    single fixpoint, so the equality shadow above is inadequate for `∞_M`. -/
+def InOmegaLimitBisim (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∀ N, ∃ n, N ≤ n ∧ S.bisimilar (iterate S.projection n x) C
 
 /-- the orbit stabilises at its fixpoint: if `iterate k x = f` with `f` a fixpoint, every later
     iterate equals `f`. -/
@@ -2434,6 +2443,45 @@ theorem persistentEquivalence_of_convergent {projection : Carrier → Carrier} {
     PersistentEquivalence projection x y :=
   fun _p => (omegaLimit_of_convergent hx).trans (omegaLimit_of_convergent hy).symm
 
+/-- **R2.3.D7 (`≃∞`), AOI form** — persistent orbit equivalence in the bisimulation quotient: `x` and `y`
+    visit the same `≈`-classes infinitely often.  This is the `≃∞` of the persistent/NWF theory (R5.4),
+    home of the co-sibling relation `ρ_M(y) ≃∞ ρ_M(x)`. -/
+def PersistentEquivalenceBisim (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
+  ∀ C, InOmegaLimitBisim S x C ↔ InOmegaLimitBisim S y C
+
+/-- **R2.3.T5 (`≃∞-Eq`), AOI form** — reflexivity. -/
+theorem persistentEquivalenceBisim_refl (S : ProjectionOperator Carrier) (x : Carrier) :
+    PersistentEquivalenceBisim S x x := fun _ => Iff.rfl
+/-- symmetry. -/
+theorem persistentEquivalenceBisim_symm (S : ProjectionOperator Carrier) {x y : Carrier}
+    (h : PersistentEquivalenceBisim S x y) : PersistentEquivalenceBisim S y x :=
+  fun C => (h C).symm
+/-- transitivity. -/
+theorem persistentEquivalenceBisim_trans (S : ProjectionOperator Carrier) {x y z : Carrier}
+    (hxy : PersistentEquivalenceBisim S x y) (hyz : PersistentEquivalenceBisim S y z) :
+    PersistentEquivalenceBisim S x z := fun C => (hxy C).trans (hyz C)
+
+/-- iterating from `ρ_M(x)` is iterating one step further from `x`. -/
+theorem iterate_projection_swap (S : ProjectionOperator Carrier) (n : Nat) (x : Carrier) :
+    iterate S.projection n (S.projection x) = iterate S.projection (n + 1) x := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [iterate, ih]
+
+/-- the AOI ω-limit is **shift-invariant**: the orbit of `ρ_M(x)` is the orbit of `x` shifted by one,
+    so it visits the same `≈`-classes infinitely often.  Hence `ρ_M(x) ≃∞ x`, the key fact placing the
+    cycle point of a persistent orbit in its own co-kernel (R5.4). -/
+theorem inOmegaLimitBisim_shift (S : ProjectionOperator Carrier) (x C : Carrier) :
+    InOmegaLimitBisim S (S.projection x) C ↔ InOmegaLimitBisim S x C := by
+  constructor
+  · intro h N
+    obtain ⟨n, hn, hb⟩ := h N
+    exact ⟨n + 1, by omega, by rw [← iterate_projection_swap]; exact hb⟩
+  · intro h N
+    obtain ⟨m, hm, hb⟩ := h (N + 1)
+    refine ⟨m - 1, by omega, ?_⟩
+    rw [iterate_projection_swap, show m - 1 + 1 = m from by omega]; exact hb
+
 /-- **R2.3.D2 (`SC-1`)** — ω-limit bisimulation fixation: from some index `N` on, every iterate is
     bisimilar to the iterate at `N` — the orbit trace is eventually class-constant (ω-limit a singleton). -/
 def SatisfiesSC1 (S : ProjectionOperator Carrier) (x : Carrier) : Prop :=
@@ -2453,6 +2501,41 @@ theorem satisfiesSC1_imp_satisfiesSC4 (S : ProjectionOperator Carrier)
   rcases Nat.le_total n N with hle | hge
   · exact ⟨n, hle, hrefl _⟩
   · exact ⟨N, Nat.le_refl N, hN n hge⟩
+
+/-- **R2.3.D6 (`CNF∞-Def`)** — the persistent canonical form for SC-1 elements: the unique bisimulation
+    class in the ω-limit `ω_≈(x)`.  A class `c` is the CNF∞ candidate iff it lies in the AOI ω-limit
+    (`InOmegaLimitBisim`); under SC-1 (period 1 in classes, `CPD = 1`) this class is unique (T4) and a
+    fixpoint of the induced quotient map `ρ̄_M` (T3). -/
+def IsCanonicalOrbitInvariant (S : ProjectionOperator Carrier) (x c : Carrier) : Prop :=
+  InOmegaLimitBisim S x c
+
+/-- **R2.3.T3 (`CNF∞-Ex`)** — persistent canonical form existence: every SC-1 element has a CNF∞ class —
+    the eventual stable class `[ρ_M^N(x)]_≈`, which lies in the ω-limit and is a `ρ̄_M`-fixpoint
+    (`ρ_M(c) ≈ c`, since `N+1 ≥ N`). -/
+theorem satisfiesSC1_canonicalOrbitInvariant_exists (S : ProjectionOperator Carrier) {x : Carrier}
+    (h : SatisfiesSC1 S x) :
+    ∃ c, IsCanonicalOrbitInvariant S x c ∧ S.bisimilar (S.projection c) c := by
+  obtain ⟨N, hN⟩ := h
+  refine ⟨iterate S.projection N x, ?_, ?_⟩
+  · intro N'
+    exact ⟨N + N', by omega, hN (N + N') (by omega)⟩
+  · exact hN (N + 1) (by omega)
+
+/-- **R2.3.T4 (`CNF∞-Uniq`)** — persistent canonical form uniqueness: under SC-1 any two ω-limit classes
+    coincide up to bisimilarity (both stabilise to the single class `[ρ_M^N(x)]_≈`), so CNF∞ is unique.
+    Uses `≈` symmetry and transitivity (R1.1.L2). -/
+theorem canonicalOrbitInvariant_unique (S : ProjectionOperator Carrier)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x c c' : Carrier} (h : SatisfiesSC1 S x)
+    (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S x c') :
+    S.bisimilar c c' := by
+  obtain ⟨N, hN⟩ := h
+  obtain ⟨n, hn, hbn⟩ := hc N
+  obtain ⟨m, hm, hbm⟩ := hc' N
+  have h1 : S.bisimilar c (iterate S.projection N x) := htrans _ _ _ (hsymm _ _ hbn) (hN n hn)
+  have h2 : S.bisimilar (iterate S.projection N x) c' := htrans _ _ _ (hsymm _ _ (hN m hm)) hbm
+  exact htrans _ _ _ h1 h2
 
 /-- Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
     lifts along iteration — bisimilar seeds stay bisimilar at every step of the projection orbit. -/
@@ -2538,8 +2621,12 @@ section R2_3_axiom_audit
 #print axioms omegaLimit_of_convergent
 #print axioms persistentEquivalence_trans
 #print axioms persistentEquivalence_of_convergent
+#print axioms persistentEquivalenceBisim_trans
+#print axioms inOmegaLimitBisim_shift
 #print axioms satisfiesSC1_imp_satisfiesSC4
 #print axioms satisfiesSC4_eventually_periodic
+#print axioms satisfiesSC1_canonicalOrbitInvariant_exists
+#print axioms canonicalOrbitInvariant_unique
 end R2_3_axiom_audit
 
 /- ## R2 — deferred-item registry (audit trail)
@@ -2556,7 +2643,9 @@ tower) with its home rank.  None is stubbed.
                                            persistent ∞-form (trace tail-class) → R5 (Tail-Eq).
   R2.1.D6  HP (horizon profile)          — components done; the packaged profile feeds R3.1 observer triple.
   R2.3.D2–D5 SC-1..SC-4                   — stabilisation conditions; bisimulation/topology → R1.3/R1.6/R1.7.
-  R2.3.D6/T3/T4 CNF∞ Ex/Uniq             — persistent canonical form on SC-1 orbits → topology tier.
+  R2.3.D6/T3/T4 CNF∞-Def/Ex/Uniq         — DONE: `IsCanonicalOrbitInvariant` (the ω-limit class) +
+                                           `satisfiesSC1_canonicalOrbitInvariant_exists` (T3, ρ̄-fixpoint) +
+                                           `canonicalOrbitInvariant_unique` (T4), on SC-1 orbits.
   R2.3.D8  Q∞_M                          — persistent quotient → quotient construction (R3/R4).
   R2.3.D10 n_M (reachability depth)      — persistent depth → R1.10.R2 dM-Domain.
   R2.3.T9  WF-NWF-Dual                   — graded well-founded/non-well-founded duality → R5.4.
@@ -3372,8 +3461,8 @@ theorem orbitTrace_bisimulation_invariant (S : ProjectionOperator Carrier) {x y 
 /-- **R5.1.T2 (`AOI3-Ext`)** — under SC-1 the orbit trace is eventually constant in a **single, well-defined**
     bisimulation class: any two iterates beyond the fixation index are bisimilar.  `SatisfiesSC1` already says
     the trace is eventually class-constant (anchored at `N`); this discharges well-definedness of the eventual
-    value (the stable class, named `CNF∞_M(x)` in R2.3 — the literal identification is deferred there).  Uses
-    that bisimilarity is symmetric and transitive (R1.1.L2 for the genuine `≈`). -/
+    value — the stable class `CNF∞_M(x)` (R2.3.D6, `IsCanonicalOrbitInvariant`).  Uses that bisimilarity is
+    symmetric and transitive (R1.1.L2 for the genuine `≈`). -/
 theorem orbitTrace_eventually_single_class (S : ProjectionOperator Carrier) {x : Carrier}
     (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
     (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
@@ -3384,60 +3473,11 @@ theorem orbitTrace_eventually_single_class (S : ProjectionOperator Carrier) {x :
   intro m n hm hn
   exact htrans _ _ _ (hN m hm) (hsymm _ _ (hN n hn))
 
-/-- **R2.3.D1 (`ω-Lim`), AOI form (`ω_≈`)** — the ω-limit *in the bisimulation quotient* `𝒰/≈`: the
-    class `C` is visited infinitely often along the orbit of `x` **up to bisimilarity** (for every horizon
-    `N` some later iterate is `≈ C`).  This is the persistent-aspect ω-limit `ω_≈(x)`, the genuine
-    quotient notion the AOI/NWF theory needs — distinct from the discrete *equality* shadow `InOmegaLimit`
-    (R2.3.D1): a convergent orbit reaches an actual fixpoint, a persistent one only ever reaches classes. -/
-def InOmegaLimitBisim (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
-  ∀ N, ∃ n, N ≤ n ∧ S.bisimilar (iterate S.projection n x) C
-
-/-- **R2.3.D7 (`≃∞`), AOI form** — persistent orbit equivalence in the bisimulation quotient: `x` and `y`
-    visit the same `≈`-classes infinitely often.  This is the `≃∞` of the persistent/NWF theory (R5.4),
-    home of the co-sibling relation `ρ_M(y) ≃∞ ρ_M(x)`. -/
-def PersistentEquivalenceBisim (S : ProjectionOperator Carrier) (x y : Carrier) : Prop :=
-  ∀ C, InOmegaLimitBisim S x C ↔ InOmegaLimitBisim S y C
-
-/-- **R2.3.T5 (`≃∞-Eq`), AOI form** — reflexivity. -/
-theorem persistentEquivalenceBisim_refl (S : ProjectionOperator Carrier) (x : Carrier) :
-    PersistentEquivalenceBisim S x x := fun _ => Iff.rfl
-/-- symmetry. -/
-theorem persistentEquivalenceBisim_symm (S : ProjectionOperator Carrier) {x y : Carrier}
-    (h : PersistentEquivalenceBisim S x y) : PersistentEquivalenceBisim S y x :=
-  fun C => (h C).symm
-/-- transitivity. -/
-theorem persistentEquivalenceBisim_trans (S : ProjectionOperator Carrier) {x y z : Carrier}
-    (hxy : PersistentEquivalenceBisim S x y) (hyz : PersistentEquivalenceBisim S y z) :
-    PersistentEquivalenceBisim S x z := fun C => (hxy C).trans (hyz C)
-
-/-- iterating from `ρ_M(x)` is iterating one step further from `x`. -/
-theorem iterate_projection_swap (S : ProjectionOperator Carrier) (n : Nat) (x : Carrier) :
-    iterate S.projection n (S.projection x) = iterate S.projection (n + 1) x := by
-  induction n with
-  | zero => rfl
-  | succ k ih => simp only [iterate, ih]
-
-/-- the AOI ω-limit is **shift-invariant**: the orbit of `ρ_M(x)` is the orbit of `x` shifted by one,
-    so it visits the same `≈`-classes infinitely often.  Hence `ρ_M(x) ≃∞ x`, the key fact placing the
-    cycle point of a persistent orbit in its own co-kernel (R5.4). -/
-theorem inOmegaLimitBisim_shift (S : ProjectionOperator Carrier) (x C : Carrier) :
-    InOmegaLimitBisim S (S.projection x) C ↔ InOmegaLimitBisim S x C := by
-  constructor
-  · intro h N
-    obtain ⟨n, hn, hb⟩ := h N
-    exact ⟨n + 1, by omega, by rw [← iterate_projection_swap]; exact hb⟩
-  · intro h N
-    obtain ⟨m, hm, hb⟩ := h (N + 1)
-    refine ⟨m - 1, by omega, ?_⟩
-    rw [iterate_projection_swap, show m - 1 + 1 = m from by omega]; exact hb
-
 end R5_1
 
 section R5_1_axiom_audit
 #print axioms orbitTrace_bisimulation_invariant
 #print axioms orbitTrace_eventually_single_class
-#print axioms persistentEquivalenceBisim_trans
-#print axioms inOmegaLimitBisim_shift
 end R5_1_axiom_audit
 
 /- ## R5.2 — Orbit-Type Classification of ∞_M

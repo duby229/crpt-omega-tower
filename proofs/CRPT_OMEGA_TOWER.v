@@ -2156,9 +2156,15 @@ Print Assumptions classE_inhabited.
 Section R2_3.
 Context {Carrier : Type}.
 
-(* R2.3.D1 (ω-Lim): p is visited infinitely often along the orbit of x. *)
+(* R2.3.D1 (ω-Lim): p is visited infinitely often along the orbit of x (equality shadow, exact on ↓_M). *)
 Definition InOmegaLimit (projection : Carrier -> Carrier) (x p : Carrier) : Prop :=
   forall N, exists n, N <= n /\ iterate projection n x = p.
+
+(* R2.3.D1 (ω-Lim), AOI form (ω_≈): the ω-limit in the bisimulation quotient — the class C is visited
+   infinitely often along the orbit of x up to bisimilarity.  The persistent-aspect ω-limit, the genuine
+   quotient notion the AOI/NWF theory needs (a persistent orbit only ever reaches classes). *)
+Definition InOmegaLimitBisim (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  forall N, exists n, N <= n /\ po_bisimilar S (iterate (po_projection S) n x) C.
 
 (* the orbit stabilises at its fixpoint: iterate k x = f, f fixed ⇒ every later iterate equals f. *)
 Lemma iterate_const_after_fixpoint : forall (projection : Carrier -> Carrier) (x f : Carrier) (k : nat),
@@ -2205,6 +2211,44 @@ Proof.
   - apply (proj2 (omegaLimit_of_convergent projection x f p hx)). exact (proj1 (omegaLimit_of_convergent projection y f p hy) h).
 Qed.
 
+(* R2.3.D7 (≃∞), AOI form: persistent orbit equivalence in the bisimulation quotient. *)
+Definition PersistentEquivalenceBisim (S : ProjectionOperator) (x y : Carrier) : Prop :=
+  forall C, InOmegaLimitBisim S x C <-> InOmegaLimitBisim S y C.
+
+Lemma persistentEquivalenceBisim_refl : forall (S : ProjectionOperator) (x : Carrier),
+  PersistentEquivalenceBisim S x x.
+Proof. intros S x C. reflexivity. Qed.
+
+Lemma persistentEquivalenceBisim_symm : forall (S : ProjectionOperator) (x y : Carrier),
+  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y x.
+Proof. intros S x y h C. symmetry. apply h. Qed.
+
+Lemma persistentEquivalenceBisim_trans : forall (S : ProjectionOperator) (x y z : Carrier),
+  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y z ->
+  PersistentEquivalenceBisim S x z.
+Proof. intros S x y z hxy hyz C. rewrite (hxy C). apply hyz. Qed.
+
+Lemma iterate_projection_swap : forall (S : ProjectionOperator) (n : nat) (x : Carrier),
+  iterate (po_projection S) n (po_projection S x) = iterate (po_projection S) (n + 1) x.
+Proof.
+  intros S n x. induction n as [| k ih]; simpl.
+  - reflexivity.
+  - rewrite ih. reflexivity.
+Qed.
+
+(* the AOI ω-limit is shift-invariant: ρ_M(x) ≃∞ x — places the cycle point in its own co-kernel. *)
+Lemma inOmegaLimitBisim_shift : forall (S : ProjectionOperator) (x C : Carrier),
+  InOmegaLimitBisim S (po_projection S x) C <-> InOmegaLimitBisim S x C.
+Proof.
+  intros S x C. split.
+  - intros h N. destruct (h N) as [n [hn hb]]. exists (n + 1). split.
+    + lia.
+    + rewrite <- iterate_projection_swap. exact hb.
+  - intros h N. destruct (h (N + 1)) as [m [hm hb]]. exists (m - 1). split.
+    + lia.
+    + rewrite iterate_projection_swap. replace (m - 1 + 1) with m by lia. exact hb.
+Qed.
+
 (* R2.3.D2 (SC-1): ω-limit bisimulation fixation — from some N on, every iterate is bisimilar to the
    iterate at N (orbit trace eventually class-constant; ω-limit a singleton). *)
 Definition satisfiesSC1 (S : ProjectionOperator) (x : Carrier) : Prop :=
@@ -2223,6 +2267,40 @@ Proof.
   assert (n <= N \/ N <= n) as [hle | hge] by lia.
   - exists n. split; [ exact hle | apply hrefl ].
   - exists N. split; [ lia | apply hN; exact hge ].
+Qed.
+
+(* R2.3.D6 (CNF∞-Def): the persistent canonical form for SC-1 elements — the unique bisimulation class in
+   the ω-limit ω_≈(x).  c is the CNF∞ candidate iff it lies in the AOI ω-limit (InOmegaLimitBisim); under
+   SC-1 this class is unique (T4) and a ρ̄_M-fixpoint (T3). *)
+Definition IsCanonicalOrbitInvariant (S : ProjectionOperator) (x c : Carrier) : Prop :=
+  InOmegaLimitBisim S x c.
+
+(* R2.3.T3 (CNF∞-Ex): every SC-1 element has a CNF∞ class — the eventual stable class [ρ_M^N(x)]_≈,
+   which lies in the ω-limit and is a ρ̄_M-fixpoint (ρ_M(c) ≈ c, since N+1 >= N). *)
+Lemma satisfiesSC1_canonicalOrbitInvariant_exists (S : ProjectionOperator) (x : Carrier)
+  (h : satisfiesSC1 S x) :
+  exists c, IsCanonicalOrbitInvariant S x c /\ po_bisimilar S (po_projection S c) c.
+Proof.
+  destruct h as [N hN]. exists (iterate (po_projection S) N x). split.
+  - intros N'. exists (N + N'). split; [ lia | apply hN; lia ].
+  - exact (hN (Datatypes.S N) ltac:(lia)).
+Qed.
+
+(* R2.3.T4 (CNF∞-Uniq): under SC-1 any two ω-limit classes coincide up to bisimilarity (both stabilise to
+   the single class [ρ_M^N(x)]_≈), so CNF∞ is unique. *)
+Lemma canonicalOrbitInvariant_unique (S : ProjectionOperator)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x c c' : Carrier) (h : satisfiesSC1 S x)
+  (hc : IsCanonicalOrbitInvariant S x c) (hc' : IsCanonicalOrbitInvariant S x c') :
+  po_bisimilar S c c'.
+Proof.
+  destruct h as [N hN].
+  destruct (hc N) as [n [hn hbn]].
+  destruct (hc' N) as [m [hm hbm]].
+  apply (htrans _ (iterate (po_projection S) N x) _).
+  - apply (htrans _ (iterate (po_projection S) n x) _); [ apply hsymm; exact hbn | apply hN; exact hn ].
+  - apply (htrans _ (iterate (po_projection S) m x) _); [ apply hsymm; apply hN; exact hm | exact hbm ].
 Qed.
 
 (* Generic helper (first used by SC4-EP below; reused at R5): bisimulation-equivariance (C2, R1.8.D1)
@@ -2291,6 +2369,10 @@ Print Assumptions omegaLimit_of_convergent.
 Print Assumptions satisfiesSC4_eventually_periodic.
 Print Assumptions persistentEquivalence_trans.
 Print Assumptions persistentEquivalence_of_convergent.
+Print Assumptions persistentEquivalenceBisim_trans.
+Print Assumptions inOmegaLimitBisim_shift.
+Print Assumptions satisfiesSC1_canonicalOrbitInvariant_exists.
+Print Assumptions canonicalOrbitInvariant_unique.
 
 (* ## R2 — deferred-item registry (audit trail).
    Every R2 item is formalized above or deferred-by-nature (instance bridge discharged by
@@ -2301,7 +2383,9 @@ Print Assumptions persistentEquivalence_of_convergent.
      R2.1.D5  sig_M native form           — (H_K,d) core = SameStructuralSignature; ∞-form (trace tail) -> R5.
      R2.1.D6  HP horizon profile          — components done; packaged profile -> R3.1 observer triple.
      R2.3.D2–D5 SC-1..SC-4                 — stabilisation conditions; bisimulation/topology -> R1.3/R1.6/R1.7.
-     R2.3.D6/T3/T4 CNF∞ Ex/Uniq           — persistent canonical form on SC-1 orbits -> topology tier.
+     R2.3.D6/T3/T4 CNF∞-Def/Ex/Uniq       — DONE: IsCanonicalOrbitInvariant (the ω-limit class) +
+                                            satisfiesSC1_canonicalOrbitInvariant_exists (T3) +
+                                            canonicalOrbitInvariant_unique (T4), on SC-1 orbits.
      R2.3.D8  Q∞_M                        — persistent quotient -> quotient construction (R3/R4).
      R2.3.D10 n_M reachability depth      — persistent depth -> R1.10.R2 dM-Domain.
      R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality -> R5.4.
@@ -2984,56 +3068,10 @@ Proof.
   - apply hsymm. apply hN. exact hn.
 Qed.
 
-(* R2.3.D1 (ω-Lim), AOI form (ω_≈): the ω-limit in the bisimulation quotient — the class C is visited
-   infinitely often along the orbit of x up to bisimilarity.  The persistent-aspect ω-limit, distinct
-   from the discrete equality shadow InOmegaLimit (R2.3). *)
-Definition InOmegaLimitBisim (S : ProjectionOperator) (x C : Carrier) : Prop :=
-  forall N, exists n, N <= n /\ po_bisimilar S (iterate (po_projection S) n x) C.
-
-(* R2.3.D7 (≃∞), AOI form: persistent orbit equivalence in the bisimulation quotient. *)
-Definition PersistentEquivalenceBisim (S : ProjectionOperator) (x y : Carrier) : Prop :=
-  forall C, InOmegaLimitBisim S x C <-> InOmegaLimitBisim S y C.
-
-Lemma persistentEquivalenceBisim_refl : forall (S : ProjectionOperator) (x : Carrier),
-  PersistentEquivalenceBisim S x x.
-Proof. intros S x C. reflexivity. Qed.
-
-Lemma persistentEquivalenceBisim_symm : forall (S : ProjectionOperator) (x y : Carrier),
-  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y x.
-Proof. intros S x y h C. symmetry. apply h. Qed.
-
-Lemma persistentEquivalenceBisim_trans : forall (S : ProjectionOperator) (x y z : Carrier),
-  PersistentEquivalenceBisim S x y -> PersistentEquivalenceBisim S y z ->
-  PersistentEquivalenceBisim S x z.
-Proof. intros S x y z hxy hyz C. rewrite (hxy C). apply hyz. Qed.
-
-Lemma iterate_projection_swap : forall (S : ProjectionOperator) (n : nat) (x : Carrier),
-  iterate (po_projection S) n (po_projection S x) = iterate (po_projection S) (n + 1) x.
-Proof.
-  intros S n x. induction n as [| k ih]; simpl.
-  - reflexivity.
-  - rewrite ih. reflexivity.
-Qed.
-
-(* the AOI ω-limit is shift-invariant: ρ_M(x) ≃∞ x — places the cycle point in its own co-kernel. *)
-Lemma inOmegaLimitBisim_shift : forall (S : ProjectionOperator) (x C : Carrier),
-  InOmegaLimitBisim S (po_projection S x) C <-> InOmegaLimitBisim S x C.
-Proof.
-  intros S x C. split.
-  - intros h N. destruct (h N) as [n [hn hb]]. exists (n + 1). split.
-    + lia.
-    + rewrite <- iterate_projection_swap. exact hb.
-  - intros h N. destruct (h (N + 1)) as [m [hm hb]]. exists (m - 1). split.
-    + lia.
-    + rewrite iterate_projection_swap. replace (m - 1 + 1) with m by lia. exact hb.
-Qed.
-
 End R5_1.
 
 Print Assumptions orbitTrace_bisimulation_invariant.
 Print Assumptions orbitTrace_eventually_single_class.
-Print Assumptions persistentEquivalenceBisim_trans.
-Print Assumptions inOmegaLimitBisim_shift.
 
 (* ## R5.2 — Orbit-Type Classification of ∞_M.
    An unconditional partition of the persistent aspect (PA-NWF + PA-Bisim only — no scope condition, no
