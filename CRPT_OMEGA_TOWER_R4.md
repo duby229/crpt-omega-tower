@@ -171,11 +171,11 @@ The *zero instance* 𝟘 = (∅, ∅, undefined): M ∩ 𝟘 = 𝟘.
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R4.1.T5 | `CNF∞-BQF` |  | **Novel** | ∅ |
-**Synopsis:** The instance algebra (Inst_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. This places the collection of CRPT instances inside a well-understood algebraic structure, enabling instance-algebraic proofs alongside category-theoretic ones.
+**Synopsis:** Under SC-1, the persistent canonical form CNF∞_M(x) is a fixpoint of the induced bisimulation-quotient map ρ̄_M : 𝒰_M/≈ → 𝒰_M/≈ defined by ρ̄_M([x]_≈) = [ρ_M(x)]_≈. PA-Bisim (C2 bisimulation-equivariance) ensures ρ̄_M is well-defined on classes; SC-1 makes the ω-limit class a fixpoint of it, so CNF∞_M is the persistent-aspect analogue of a projection fixpoint.
 
 **Source:** CRPT; from [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation).
 
-*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation). **New:** The instance algebra (Inst_CRPT, ∘, ∩, ×, /, ∪) satisfies the standard algebraic identities for a distributive lattice with product. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [PA-NWF (R1.2.Ax4)](CRPT_OMEGA_TOWER_R1.md#pa-nwf--non-well-foundedness--divergence-existence) + [PA-Bisim (R1.3.Ax1)](CRPT_OMEGA_TOWER_R1.md#pa-bisim--bisimulation-congruence) + [`SC-1` (R2.3.D2)](CRPT_OMEGA_TOWER_R2.md#sc-1-ω-limit-bisimulation-fixation). **New:** Under SC-1, CNF∞_M(x) is a fixpoint of the induced bisimulation-quotient map ρ̄_M([x]_≈) = [ρ_M(x)]_≈ (well-defined by PA-Bisim). **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 Under PA-NWF + PA-Bisim
 + SC-1: CNF∞_M(x) is a fixpoint of the induced map ρ̄_M : 𝒰_M/≈ → 𝒰_M/≈
