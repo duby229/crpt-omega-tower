@@ -3209,6 +3209,23 @@ theorem prodProjection_assoc (proj₁ : A → A) (proj₂ : B → B) (proj₃ : 
 theorem instanceIntersection_subset_left (U₁ U₂ : A → Prop) (x : A) : U₁ x ∧ U₂ x → U₁ x := And.left
 theorem instanceIntersection_subset_right (U₁ U₂ : A → Prop) (x : A) : U₁ x ∧ U₂ x → U₂ x := And.right
 
+/-- **R4.1.T5 (`CNF∞-BQF`)** — CNF∞ as a bisimulation-quotient fixpoint: under SC-1 the persistent canonical
+    form `CNF∞_M(x)` is a fixpoint of the induced quotient map `ρ̄_M([x]_≈) = [ρ_M(x)]_≈` — i.e.
+    `ρ_M(CNF∞) ≈ CNF∞`.  (ρ̄_M is well-defined on classes by C2 bisimulation-equivariance, `S.equivariance`;
+    SC-1 stabilises the ω-limit class to a fixpoint of it.) -/
+theorem canonicalOrbitInvariant_quotientFixpoint (S : ProjectionOperator A)
+    (hsymm : ∀ a b, S.bisimilar a b → S.bisimilar b a)
+    (htrans : ∀ a b c, S.bisimilar a b → S.bisimilar b c → S.bisimilar a c)
+    {x c : A} (h : SatisfiesSC1 S x) (hc : IsCanonicalOrbitInvariant S x c) :
+    S.bisimilar (S.projection c) c := by
+  obtain ⟨Nx, hNx⟩ := h
+  have hstabx : IsCanonicalOrbitInvariant S x (iterate S.projection Nx x) := by
+    intro N'; exact ⟨Nx + N', by omega, hNx (Nx + N') (by omega)⟩
+  have hcx : S.bisimilar c (iterate S.projection Nx x) :=
+    canonicalOrbitInvariant_unique S hsymm htrans ⟨Nx, hNx⟩ hc hstabx
+  exact htrans _ _ _ (S.equivariance _ _ hcx)
+    (htrans _ _ _ (hNx (Nx + 1) (by omega)) (hsymm _ _ hcx))
+
 end R4_1
 
 section R4_1_axiom_audit
@@ -3217,6 +3234,7 @@ section R4_1_axiom_audit
 #print axioms prodProjection_comm
 #print axioms prodProjection_assoc
 #print axioms instanceIntersection_subset_left
+#print axioms canonicalOrbitInvariant_quotientFixpoint
 end R4_1_axiom_audit
 
 /-! ## R4.2 — Instance Homomorphisms and the category Inst_CRPT

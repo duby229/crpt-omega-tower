@@ -2864,11 +2864,34 @@ Proof. intros A U1 U2 x [h _]. exact h. Qed.
 Lemma instanceIntersection_subset_right : forall {A : Type} (U1 U2 : A -> Prop) (x : A), U1 x /\ U2 x -> U2 x.
 Proof. intros A U1 U2 x [_ h]. exact h. Qed.
 
+(* R4.1.T5 (CNF∞-BQF): CNF∞ as a bisimulation-quotient fixpoint — under SC-1 the persistent canonical form
+   CNF∞_M(x) is a fixpoint of the induced quotient map ρ̄_M([x]_≈) = [ρ_M(x)]_≈, i.e. ρ_M(CNF∞) ≈ CNF∞.
+   (ρ̄_M is well-defined by C2 bisimulation-equivariance po_equivariance; SC-1 stabilises the ω-limit class.) *)
+Theorem canonicalOrbitInvariant_quotientFixpoint {Carrier : Type} (S : @ProjectionOperator Carrier)
+  (hsymm : forall a b, po_bisimilar S a b -> po_bisimilar S b a)
+  (htrans : forall a b c, po_bisimilar S a b -> po_bisimilar S b c -> po_bisimilar S a c)
+  (x c : Carrier) (h : satisfiesSC1 S x) (hc : IsCanonicalOrbitInvariant S x c) :
+  po_bisimilar S (po_projection S c) c.
+Proof.
+  destruct h as [Nx hNx].
+  assert (hstabx : IsCanonicalOrbitInvariant S x (iterate (po_projection S) Nx x)).
+  { intro N'. exists (Nx + N'). split; [ lia | apply hNx; lia ]. }
+  assert (hcx : po_bisimilar S c (iterate (po_projection S) Nx x)).
+  { apply (canonicalOrbitInvariant_unique S hsymm htrans x c (iterate (po_projection S) Nx x));
+      [ exists Nx; exact hNx | exact hc | exact hstabx ]. }
+  apply (htrans _ (po_projection S (iterate (po_projection S) Nx x)) _).
+  - apply (po_equivariance S). exact hcx.
+  - apply (htrans _ (iterate (po_projection S) Nx x) _).
+    + apply (hNx (Datatypes.S Nx)). lia.
+    + apply hsymm. exact hcx.
+Qed.
+
 Print Assumptions prodRel_mono.
 Print Assumptions prodProjection_fst.
 Print Assumptions prodProjection_comm.
 Print Assumptions prodProjection_assoc.
 Print Assumptions instanceIntersection_subset_left.
+Print Assumptions canonicalOrbitInvariant_quotientFixpoint.
 
 (* ## R4.2 — Instance Homomorphisms and the category Inst_CRPT.
    Hom (R4.2.D1; engine Homomorphism) = R0.9 IsProjectionMorphism (Φ_R/Φ_E/Φ_ρ); Φ_LA model-theoretic

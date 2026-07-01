@@ -2707,6 +2707,23 @@ instanceIntersection-subset-left U1 U2 x h = fst h
 instanceIntersection-subset-right : {A : Set} (U1 U2 : A → Set) (x : A) → (U1 x × U2 x) → U2 x
 instanceIntersection-subset-right U1 U2 x h = snd h
 
+-- R4.1.T5 (CNF∞-BQF): CNF∞ as a bisimulation-quotient fixpoint — under SC-1 the persistent canonical form
+-- CNF∞_M(x) is a fixpoint of the induced quotient map ρ̄_M([x]_≈) = [ρ_M(x)]_≈, i.e. ρ_M(CNF∞) ≈ CNF∞.
+-- (ρ̄_M is well-defined by C2 bisimulation-equivariance po-equivariance; SC-1 stabilises the ω-limit class.)
+canonicalOrbitInvariant-quotientFixpoint : {Carrier : Set} (S : ProjectionOperator Carrier)
+  → ((a b : Carrier) → po-bisimilar S a b → po-bisimilar S b a)
+  → ((a b c : Carrier) → po-bisimilar S a b → po-bisimilar S b c → po-bisimilar S a c)
+  → {x c : Carrier} → satisfies-SC1 S x → IsCanonicalOrbitInvariant S x c
+  → po-bisimilar S (po-projection S c) c
+canonicalOrbitInvariant-quotientFixpoint S hsymm htrans {x} {c} (Nx , hNx) hc =
+  htrans _ _ _ (po-equivariance S _ _ hcx)
+    (htrans _ _ _ (hNx (suc Nx) (Pigeon.n≤sucn Nx)) (hsymm _ _ hcx))
+  where
+    hstabx : IsCanonicalOrbitInvariant S x (iterate (po-projection S) Nx x)
+    hstabx N' = (Nx + N' , (m≤n+m Nx N' , hNx (Nx + N') (n≤n+m Nx N')))
+    hcx : po-bisimilar S c (iterate (po-projection S) Nx x)
+    hcx = canonicalOrbitInvariant-unique S hsymm htrans (Nx , hNx) hc hstabx
+
 -- ════════ R4.2 — Instance Homomorphisms and the category Inst_CRPT ════════
 -- Hom (R4.2.D1; engine Homomorphism) = R0.9 IsProjectionMorphism (Φ_R/Φ_E/Φ_ρ); Φ_LA model-theoretic
 -- compatibility (R4.2.R1) deferred.  Inst-Cat (R4.2.T1) = R0.9 category laws (projectionMorphism-id/
