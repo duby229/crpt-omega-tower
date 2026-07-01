@@ -3678,9 +3678,36 @@ module R5-3-spectrum {Carrier : Set} where
   TransientClass S x C =
     Σ Nat (λ N → (n : Nat) → N ≤ n → ¬ po-bisimilar S (iterate (po-projection S) n x) C)
 
+  -- R5.3.D8 (Rec-Type), recurrent: C visited infinitely often (= membership in the AOI ω-limit).
+  RecurrentClass : (S : ProjectionOperator Carrier) → Carrier → Carrier → Set
+  RecurrentClass S x C = InOmegaLimitBisim S x C
+
+  -- R5.3.D8 (Rec-Type), periodic: eventually p-periodic visit pattern (eventual constant gap).
+  PeriodicRecurrence : (S : ProjectionOperator Carrier) → Carrier → Carrier → Set
+  PeriodicRecurrence S x C =
+    Σ Nat (λ N → Σ Nat (λ p → (1 ≤ p)
+      × ((n : Nat) → N ≤ n → (RecurrenceSet S x C n ↔ RecurrenceSet S x C (n + p)))))
+
+  -- R5.3.D8 (Rec-Type), syndetic: bounded return time (a single gap g bounds the wait from every position).
+  SyndeticRecurrence : (S : ProjectionOperator Carrier) → Carrier → Carrier → Set
+  SyndeticRecurrence S x C =
+    Σ Nat (λ g → (n : Nat) → Σ Nat (λ m → (n ≤ m) × ((m ≤ n + g) × RecurrenceSet S x C m)))
+
+  -- R5.3.D8 (Rec-Type), dense: positive upper density (ratio p/q>0 met by visit-count/n infinitely often).
+  DenseRecurrence : (S : ProjectionOperator Carrier)
+    → ((a b : Carrier) → po-bisimilar S a b ⊎ ¬ po-bisimilar S a b) → Carrier → Carrier → Set
+  DenseRecurrence S decBisim x C =
+    Σ Nat (λ p → Σ Nat (λ q → (1 ≤ p) × ((1 ≤ q)
+      × ((N : Nat) → Σ Nat (λ n → (N ≤ n) × ((1 ≤ n) × (p * n ≤ q * visit-count S decBisim x C n)))))))
+
+  -- R5.3.D8 (Rec-Type), thick: arbitrarily long runs of consecutive visit times.
+  ThickRecurrence : (S : ProjectionOperator Carrier) → Carrier → Carrier → Set
+  ThickRecurrence S x C =
+    (L : Nat) → Σ Nat (λ s → (i : Nat) → i < L → RecurrenceSet S x C (s + i))
+
   -- R5.3.D8 (Rec-Type), recurrence dichotomy: every class is recurrent (in the AOI ω-limit) or transient.
   recurrent-or-transient : (em : (P : Set) → P ⊎ ¬ P) (S : ProjectionOperator Carrier) (x C : Carrier)
-    → InOmegaLimitBisim S x C ⊎ TransientClass S x C
+    → RecurrentClass S x C ⊎ TransientClass S x C
   recurrent-or-transient em S x C with em (InOmegaLimitBisim S x C)
   ... | inl h = inl h
   ... | inr h with em (TransientClass S x C)
@@ -3692,6 +3719,18 @@ module R5-3-spectrum {Carrier : Set} where
           notTrans→omega N with em (Σ Nat (λ n → (N ≤ n) × po-bisimilar S (iterate (po-projection S) n x) C))
           ... | inl hn = hn
           ... | inr hn = ⊥-elim (ht (N , (λ n hnle hb → hn (n , (hnle , hb)))))
+
+  -- R5.3.D8 (Rec-Type): syndetic ⟹ recurrent (bounded gaps force infinitely many visits).
+  syndeticRecurrence-imp-recurrent : (S : ProjectionOperator Carrier) {x C : Carrier}
+    → SyndeticRecurrence S x C → RecurrentClass S x C
+  syndeticRecurrence-imp-recurrent S {x} {C} (g , hg) N with hg N
+  ... | (m , (hNm , (_ , hm))) = (m , (hNm , hm))
+
+  -- R5.3.D8 (Rec-Type): thick ⟹ recurrent (arbitrarily long runs force infinitely many visits).
+  thickRecurrence-imp-recurrent : (S : ProjectionOperator Carrier) {x C : Carrier}
+    → ThickRecurrence S x C → RecurrentClass S x C
+  thickRecurrence-imp-recurrent S {x} {C} h N with h (suc N)
+  ... | (s , hs) = (s + N , (≤-plus-l s {N} , hs N (Pigeon.≤-refl (suc N))))
 
   -- the four complexity classes κ ∈ {0,1,2,ω} of R5.3.D9 (OC-21B).
   data ComplexityClass : Set where

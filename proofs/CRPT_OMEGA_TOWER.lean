@@ -4142,10 +4142,36 @@ def RecurrenceSet (S : ProjectionOperator Carrier) (x C : Carrier) (n : Nat) : P
 def TransientClass (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
   ∃ N, ∀ n, N ≤ n → ¬ S.bisimilar (iterate S.projection n x) C
 
+/-- **R5.3.D8 (`Rec-Type`), recurrent** — `C` is visited infinitely often (the recurrence set is
+    infinite): exactly membership in the AOI ω-limit `InOmegaLimitBisim`. -/
+def RecurrentClass (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  InOmegaLimitBisim S x C
+
+/-- **R5.3.D8 (`Rec-Type`), periodic** — the visit pattern is eventually `p`-periodic (eventual
+    constant gap): from some `N` on, `n` is a visit time iff `n + p` is. -/
+def PeriodicRecurrence (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∃ N p, 1 ≤ p ∧ ∀ n, N ≤ n → (RecurrenceSet S x C n ↔ RecurrenceSet S x C (n + p))
+
+/-- **R5.3.D8 (`Rec-Type`), syndetic** — bounded return time: a single gap `g` bounds the wait to the
+    next visit from every position. -/
+def SyndeticRecurrence (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∃ g, ∀ n, ∃ m, n ≤ m ∧ m ≤ n + g ∧ RecurrenceSet S x C m
+
+/-- **R5.3.D8 (`Rec-Type`), dense** — positive upper density: for a fixed ratio `p/q > 0`, infinitely
+    many windows `[0,n)` have visit fraction `visitCount/n ≥ p/q`. -/
+def DenseRecurrence (S : ProjectionOperator Carrier) (decBisim : ∀ a b, Decidable (S.bisimilar a b))
+    (x C : Carrier) : Prop :=
+  ∃ p q, 1 ≤ p ∧ 1 ≤ q ∧ ∀ N, ∃ n, N ≤ n ∧ 1 ≤ n ∧ p * n ≤ q * visitCount S decBisim x C n
+
+/-- **R5.3.D8 (`Rec-Type`), thick** — the recurrence set contains arbitrarily long runs of consecutive
+    visit times. -/
+def ThickRecurrence (S : ProjectionOperator Carrier) (x C : Carrier) : Prop :=
+  ∀ L, ∃ s, ∀ i, i < L → RecurrenceSet S x C (s + i)
+
 /-- **R5.3.D8 (`Rec-Type`), recurrence dichotomy** — every class along an orbit is either *recurrent*
     (visited infinitely often, i.e. lies in the AOI ω-limit `InOmegaLimitBisim`) or *transient*. -/
 theorem recurrent_or_transient (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOperator Carrier)
-    (x C : Carrier) : InOmegaLimitBisim S x C ∨ TransientClass S x C := by
+    (x C : Carrier) : RecurrentClass S x C ∨ TransientClass S x C := by
   rcases em (InOmegaLimitBisim S x C) with h | h
   · exact Or.inl h
   · refine Or.inr ?_
@@ -4155,6 +4181,21 @@ theorem recurrent_or_transient (em : ∀ P : Prop, P ∨ ¬ P) (S : ProjectionOp
       rcases em (∃ n, N ≤ n ∧ S.bisimilar (iterate S.projection n x) C) with hn | hn
       · exact hn
       · exact absurd ⟨N, fun n hnle hb => hn ⟨n, hnle, hb⟩⟩ ht
+
+/-- **R5.3.D8 (`Rec-Type`)** — syndetic ⟹ recurrent: bounded gaps force infinitely many visits. -/
+theorem syndeticRecurrence_imp_recurrent (S : ProjectionOperator Carrier) {x C : Carrier}
+    (h : SyndeticRecurrence S x C) : RecurrentClass S x C := by
+  obtain ⟨g, hg⟩ := h
+  intro N
+  obtain ⟨m, hNm, _, hm⟩ := hg N
+  exact ⟨m, hNm, hm⟩
+
+/-- **R5.3.D8 (`Rec-Type`)** — thick ⟹ recurrent: arbitrarily long runs force infinitely many visits. -/
+theorem thickRecurrence_imp_recurrent (S : ProjectionOperator Carrier) {x C : Carrier}
+    (h : ThickRecurrence S x C) : RecurrentClass S x C := by
+  intro N
+  obtain ⟨s, hs⟩ := h (N + 1)
+  exact ⟨s + N, by omega, hs N (by omega)⟩
 
 /-- the four complexity classes `κ ∈ {0,1,2,ω}` of **R5.3.D9 (`OC-21B`)**. -/
 inductive ComplexityClass : Type
@@ -4317,6 +4358,8 @@ section R5_3_spectrum_audit
 #print axioms satisfiesSC4_spectrumDefinite
 #print axioms orbitSpectrumValue_shift
 #print axioms recurrent_or_transient
+#print axioms syndeticRecurrence_imp_recurrent
+#print axioms thickRecurrence_imp_recurrent
 #print axioms orbitComplexity_classified
 #print axioms orbitComplexity_unique
 #print axioms orbitComplexity_periodic

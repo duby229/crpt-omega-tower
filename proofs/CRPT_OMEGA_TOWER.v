@@ -3684,9 +3684,31 @@ Definition RecurrenceSet (S : ProjectionOperator) (x C : Carrier) (n : nat) : Pr
 Definition TransientClass (S : ProjectionOperator) (x C : Carrier) : Prop :=
   exists N, forall n, N <= n -> ~ po_bisimilar S (iterate (po_projection S) n x) C.
 
+(* R5.3.D8 (Rec-Type), recurrent: C visited infinitely often (= membership in the AOI omega-limit). *)
+Definition RecurrentClass (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  InOmegaLimitBisim S x C.
+
+(* R5.3.D8 (Rec-Type), periodic: eventually p-periodic visit pattern (eventual constant gap). *)
+Definition PeriodicRecurrence (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  exists N p, 1 <= p /\ forall n, N <= n -> (RecurrenceSet S x C n <-> RecurrenceSet S x C (n + p)).
+
+(* R5.3.D8 (Rec-Type), syndetic: bounded return time (a single gap g bounds the wait from every position). *)
+Definition SyndeticRecurrence (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  exists g, forall n, exists m, n <= m /\ m <= n + g /\ RecurrenceSet S x C m.
+
+(* R5.3.D8 (Rec-Type), dense: positive upper density (ratio p/q>0 met by visitCount/n infinitely often). *)
+Definition DenseRecurrence (S : ProjectionOperator)
+  (decBisim : forall a b, {po_bisimilar S a b} + {~ po_bisimilar S a b}) (x C : Carrier) : Prop :=
+  exists p q, 1 <= p /\ 1 <= q /\
+    forall N, exists n, N <= n /\ 1 <= n /\ p * n <= q * visitCount S decBisim x C n.
+
+(* R5.3.D8 (Rec-Type), thick: arbitrarily long runs of consecutive visit times. *)
+Definition ThickRecurrence (S : ProjectionOperator) (x C : Carrier) : Prop :=
+  forall L, exists s, forall i, i < L -> RecurrenceSet S x C (s + i).
+
 (* R5.3.D8 (Rec-Type), recurrence dichotomy: every class is recurrent (in the AOI omega-limit) or transient. *)
 Lemma recurrent_or_transient (em : forall P : Prop, P \/ ~ P) (S : ProjectionOperator) (x C : Carrier) :
-  InOmegaLimitBisim S x C \/ TransientClass S x C.
+  RecurrentClass S x C \/ TransientClass S x C.
 Proof.
   destruct (em (InOmegaLimitBisim S x C)) as [h | h].
   - left; exact h.
@@ -3696,6 +3718,22 @@ Proof.
       destruct (em (exists n, N <= n /\ po_bisimilar S (iterate (po_projection S) n x) C)) as [hn | hn].
       * exact hn.
       * exfalso; apply ht. exists N. intros n hnle hb. apply hn. exists n. split; [ exact hnle | exact hb ].
+Qed.
+
+(* R5.3.D8 (Rec-Type): syndetic ⟹ recurrent (bounded gaps force infinitely many visits). *)
+Lemma syndeticRecurrence_imp_recurrent (S : ProjectionOperator) (x C : Carrier)
+  (h : SyndeticRecurrence S x C) : RecurrentClass S x C.
+Proof.
+  destruct h as [g hg]. unfold RecurrentClass, InOmegaLimitBisim. intro N.
+  destruct (hg N) as [m [hNm [_ hm]]]. exists m. split; [ exact hNm | exact hm ].
+Qed.
+
+(* R5.3.D8 (Rec-Type): thick ⟹ recurrent (arbitrarily long runs force infinitely many visits). *)
+Lemma thickRecurrence_imp_recurrent (S : ProjectionOperator) (x C : Carrier)
+  (h : ThickRecurrence S x C) : RecurrentClass S x C.
+Proof.
+  unfold RecurrentClass, InOmegaLimitBisim. intro N.
+  destruct (h (N + 1)) as [s hs]. exists (s + N). split; [ lia | apply hs; lia ].
 Qed.
 
 (* the four complexity classes kappa in {0,1,2,omega} of R5.3.D9 (OC-21B). *)
@@ -3852,6 +3890,8 @@ Print Assumptions satisfiesSC1_spectrumDefinite.
 Print Assumptions satisfiesSC4_spectrumDefinite.
 Print Assumptions orbitSpectrumValue_shift.
 Print Assumptions recurrent_or_transient.
+Print Assumptions syndeticRecurrence_imp_recurrent.
+Print Assumptions thickRecurrence_imp_recurrent.
 Print Assumptions orbitComplexity_classified.
 Print Assumptions orbitComplexity_unique.
 Print Assumptions orbitComplexity_periodic.
