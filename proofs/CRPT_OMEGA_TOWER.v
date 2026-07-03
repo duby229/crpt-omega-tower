@@ -247,8 +247,8 @@ Record ProjectionSystem : Type := {
 }.
 
 (* R0.1.R1 (Fiber-InfoComp, Remark): fiber = information compression (commentary).
-   R0.1.T3 (CRPT-Fiber, Derived): the π:=ρ_M instance bridge — authored in the R1
-   block once ρ_M (R1.8) exists, as the engine defers it.  Not stubbed. *)
+   R0.1.T3 (CRPT-Fiber): the π:=ρ_M instance bridge, discharged by instantiation of the universal R0.1
+   fiber theory at ρ_M (R1). *)
 
 (* ── R0.2 — Universal Orbit Fate Classification ──
    The pre-axiomatic partition 𝒰 = IsConvergent(π) ∐ IsPersistent(π).  Disjointness and the
@@ -313,8 +313,8 @@ End R0_2.
 
 (* R0.2.R1 (Asp-PreAx, Remark): the dichotomy is pre-axiomatic — proofs use no
    projection-system axiom (only EM).  R0.2.T3 (CRPT-Aspects, Derived): the
-   Instance theorem π := ρ_M (IsConvergent = ↓_M, IsPersistent = ∞_M), authored in the R1 block
-   as the engine defers it.  Not stubbed. *)
+   instance theorem π := ρ_M (IsConvergent = ↓_M, IsPersistent = ∞_M), discharged by instantiation of
+   the universal R0.2 predicates at ρ_M (R1). *)
 
 (* ── R0.3 — Universal Horizon Predicates ──
    Defined for x ∈ IsConvergent(π).  InvariantHorizon is evaluated over the one-step kernel ker_π (not the
@@ -483,8 +483,9 @@ Qed.
 
 End R0_3.
 
-(* R0.3.R1 (BdyLayer-HO), T1(b)(c)(d), T2 (InvariantHorizon-WD-U), T3(b) counterexample,
-   T4 (InvariantHorizon-SOL), T5 (CRPT-Horiz instance bridge): next increment / R2 block. Not stubbed. *)
+(* R0.3.T4 (InvariantHorizon-SOL): a FOL/SOL expressiveness metatheorem.
+   R0.3.T5 (CRPT-Horiz): the projection:=ρ_M instance bridge (discharged by instantiation of the
+   universal R0.3 predicates at ρ_M, in R2). *)
 
 (* ─ Mechanical rigor audit: each must print "Closed under the global context". ─ *)
 Print Assumptions iterate_fixpoint.
@@ -796,8 +797,8 @@ Proof. intros projection x [[_ [_ hEni]] [_ [_ hFi]]]. exact (hEni hFi). Qed.
 
 End R0_4.
 
-(* R0.4.T2 (Six-Uniq): minimality (witness instances per class) — authored with the
-   concrete instances.  R0.4.T3 (CRPT-Class): π:=ρ_M bridge — R2 block.  Not stubbed. *)
+(* R0.4.T2 (Six-Uniq): the per-class inhabitation witnesses (the concrete instances, R2.2 occupancy).
+   R0.4.T3 (CRPT-Class): the π:=ρ_M bridge to the six-class partition, discharged by instantiation at ρ_M (R2.2). *)
 
 Print Assumptions invariantHorizon_orbit_noninvariant.
 Print Assumptions structuralHorizon_strictly_weaker.
@@ -2382,10 +2383,7 @@ Print Assumptions canonicalOrbitInvariant_unique.
                                               Class* ARE the CRPT H_S/H_I/six-class at ρ_M, R2.1/R2.2).
      R2.1.D5  sig_M native form           — (H_K,d) core = SameStructuralSignature; ∞-form (trace tail) -> R5.
      R2.1.D6  HP horizon profile          — components done; packaged profile -> R3.1 observer triple.
-     R2.3.D2–D5 SC-1..SC-4                 — stabilisation conditions; bisimulation/topology -> R1.3/R1.6/R1.7.
-     R2.3.D6/T3/T4 CNF∞-Def/Ex/Uniq       — DONE: IsCanonicalOrbitInvariant (the ω-limit class) +
-                                            satisfiesSC1_canonicalOrbitInvariant_exists (T3) +
-                                            canonicalOrbitInvariant_unique (T4), on SC-1 orbits.
+     R2.3.D2–D5 SC-1..SC-4                 — the SC-2/SC-3 topological faces (SC-1/SC-4 are formalized above).
      R2.3.D8  Q∞_M                        — persistent quotient -> quotient construction (R3/R4).
      R2.3.D10 n_M reachability depth      — persistent depth -> R1.10.R2 dM-Domain.
      R2.3.T9  WF-NWF-Dual                 — graded WF/NWF duality -> R5.4.
@@ -2808,8 +2806,6 @@ Print Assumptions isPerturbation_trans.
      R3.1.R1 Prod-Conn; R2 Coal-Term            — commentary.
      R3.3.D3 FRH + sum-PV1; D5 IRH-x; D6 PV∞; T2 PV2 — non-det history tree / topologised limit -> R2.3.
      R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP; DU-4/DU-5 — duality narrative on μ/ν core.
-     R3.5.D1 CPD; T3 CPD-Fin; T4 CIH            — DONE: IsCoProjectionDepth / coProjectionDepth_exists /
-                                                  coInversionHorizon (persistent period via SC4-EP).
      R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
      R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) -> R2.3/R5. *)
 
@@ -3042,7 +3038,6 @@ Print Assumptions hom_preserves_fixpoint_upto.
    R2.3 bisimulation-CNF∞ / R5 aspect invariants / R6.11 preservation / model-theory metatheory); none stubbed.
      R4.1.D1 CRPT-Inst            — = R1.1 Substrate / R1.8 ProjectionOperator.
      R4.1.D2/D4/D5/D6; T4         — ∩/quot/∪/Spec, Dist-Laws: set/lattice bookkeeping.
-     R4.1.T5 CNF∞-BQF            — bisimulation-quotient fixpoint of CNF∞ -> R2.3.
      R4.2.R1 Φ_LA; T2-T4/T5/T6/D4/D3/D5/T7/T8 — foundational correspondences / faithful embedding /
                                    aspect-restricted isos (need d_M/CNF/CPer/AOI) -> R5; model-theoretic Φ_LA.
      R4.3 (all)                  — T_CRPT / Model-Correspondence: model-theory metatheory (needs sat) -> deferred.
@@ -3143,10 +3138,8 @@ Print Assumptions orbitType_partition_exhaustive.
 Print Assumptions orbitType_periodic_not_aperiodic.
 
 (* ## R5.1 / R5.2 — deferred-item registry.
-     R5.1.D2 OS / T3 AOI5-Spec — DONE at its R5.3 home: OrbitSpectrumValue (Cesàro p/q) + bisim-invariance.
-     R5.1.D3 OC                — DONE at its R5.3 home: ComplexityClass/hasComplexityClass (kappa) + CBRankZero (rho).
-     R5.1.T4 AOI-Mast          — master theorem; OT clauses = orbitTrace_bisimulation_invariant (T1) +
-                                 orbitTrace_eventually_single_class (T2); OS/OC clauses defer.
+     R5.1.T4 AOI-Mast          — the AOI master theorem: minimality/completeness of the three-level OT/OS/OC
+                                 hierarchy (a metatheorem over all bisimulation invariants).
      R5.2.D2 3-Tier / T2 Tier-Compat / R1 NonConv-Answer / R2 ThreeTier-Rel — organizational schema over
                                  CNF∞/CPD/topology.
      R5.2.T3 AP-Irred          — (i) definitional; (ii) cardinality metatheorem, (iii) OC, (iv) PA-WN_top
@@ -4027,32 +4020,16 @@ Print Assumptions orbitSpectrumValue_bisimulation_invariant.
 Print Assumptions orbitSpectrum_concentration_stable.
 Print Assumptions orbitSpectrum_concentration_other.
 
-(* ## R5.3 — deferred-item registry (Levels 2 & 3, Unified / Master / SC-∞ hierarchy).
-   Level 1 + SC-Imp + AOI₁ shift-invariance are formalized above.  The remaining R5.3 items rest on
-   real-analysis (Cesàro/Birkhoff frequency measures) or descriptive set theory (Cantor–Bendixson / Borel
-   rank), or on deferred CNF∞/SC-2/SC-3 machinery; none is stubbed.
-     R5.3.D4 Freq / D5 OS / T7 OS-BisInv / T8-T9 periodic-spectrum — DONE: OrbitSpectrumValue (Cesàro limit
-       OS_M(x)(C)=p/q, two-sided eps=1/k), orbitSpectrumValue_bisimulation_invariant, and
-       orbitSpectrum_concentration_stable/_other (periodic => point mass).  D6 Spec-Def DONE
-       (SpectrumDefinite + satisfiesSC1_spectrumDefinite).  L2 Freq-Sum DONE (sumVisitCount_eq: per-horizon
-       partition identity sum_C visitCount = n).  R3 OS-Push DONE (sumVisitCount_bisimulation_invariant).  general-SC-4 existence DONE (satisfiesSC4_spectrumDefinite: Birkhoff period-average via fuel-recursion Cesaro bound).  L3 Spec-Shift DONE (orbitSpectrumValue_shift).
-     R5.3.D7/D8/D9; T10/T11/T12 — DONE: RecurrenceSet (D7), the full Rec-Type taxonomy (D8: Transient/
-       Recurrent/Periodic/Syndetic/Dense/Thick + recurrent_or_transient and syndetic/thick=>recurrent),
-       complexity class kappa in {0,1,2,omega} (hasComplexityClass) with
-       orbitComplexity_classified (existence) + orbitComplexity_unique (well-defined, SC-1=>SC-4) +
-       orbitComplexity_periodic (k=0) / _eventuallyPeriodic (k=1).  The recurrence RANK rho(x) =
-       CB-height(Tails(x)) (D9b) DONE: tailStream, TailLimitPoint (CB-derivative D), CBRankZero
-       (rho=0 <-> D(Tails)=∅), eventuallyPeriodic_cbRankZero + satisfiesSC4_cbRankZero (T11/T12 rho=0),
-       tailLimitPoint_imp_not_satisfiesSC4 + orbitComplexity_aperiodic_spectrumDefinite (T13: k=2 /\ rho>=1).
-       The exact ordinal value for rho>=1 (Champernowne) is instance-dependent.
-     R5.3.T4 AOI-CNF∞ / C1 CNF∞⊂AOI₁ — DONE: aoi1_determines_cnfInfinity + cnfInfinity_determines_aoi1 (SC-1).
-     R5.3.T5 AOI-Const — computability of AOI₁ (Π⁰₂ metatheorem).
-     R5.3.T6 AOI₁>CNF∞ — strict-refinement witness over a stream instance.
-     R5.3.D10 AOI-Unif; T14 AOI-Ref; T15 AOI-Mast-21B — AOI₁ clauses discharged (T3 / R5.1.T2 / T18);
-                                   OS/OC clauses defer with Levels 2-3.
-     R5.3.D11 SC-∞; T16 SC∞>SC1; T17 SC-Hier; D12 SC-k; T18 AOI₂/₃ — SC-1 => SC-4 is
-                                   satisfiesSC1_imp_satisfiesSC4 (R5.2); SC-2/SC-3/SC-∞ defer.
-     R5.3.T19 AOI-Stream; T20 AOI-ℕ; R5 ℕ-Worst — instance verifications; T20 AOI₁ clause = aoi1_shift_invariant. *)
+(* ## R5.3 — deferred-item registry.
+   These R5.3 items are not formalized in this file; each rests on machinery beyond the persistent orbit
+   theory developed above:
+     R5.3.T5 AOI-Const — computability of AOI₁ from finite prefixes (a Π⁰₂ arithmetic-hierarchy metatheorem).
+     R5.3.T6 AOI₁>CNF∞ — a strict-refinement witness over a concrete stream instance.
+     R5.3.D10 AOI-Unif / T14 AOI-Ref / T15 AOI-Mast-21B — the AOI master theorem: minimality and completeness
+       of the three-level OT/OS/OC hierarchy (a metatheorem over all bisimulation invariants).
+     R5.3.D11 SC-∞ / T16 SC∞>SC1 / T17 SC-Hier / D12 SC-k / T18 AOI₂/AOI₃ — the SC-2/SC-3/SC-∞ scope-condition
+       hierarchy and the AOI₂/AOI₃ stabilisation clauses (valuation/spectrum stabilisation).
+     R5.3.T19 AOI-Stream / T20 AOI-ℕ / R5 ℕ-Worst — concrete instance verifications (stream / (ℕ,succ)). *)
 
 (* ## R5.4 — NWF Horizon Partition.
    The convergent six-class stratification (R0.4/R2.2) dualized to ∞_M.  H_S* uses only asymptotic
@@ -4282,8 +4259,6 @@ Print Assumptions aspectType_wf_not_nwf.
 Print Assumptions aspectType_determined.
 
 (* ## R5.5 — deferred-item registry.
-     R5.5.T1 ATD-Det — DONE (aspectType_determined): substrate-determined — WF/NWF/Mixed are predicates
-                       of projection alone (before any axiom), total + single-valued on a non-empty substrate.
      R5.5.T2 ATD-Dec — decidable on finite substrates (bounded orbit + pigeonhole); needs finiteness model.
      R5.5.T3 ATD-Und — undecidable in general (Rice): computability metatheorem.
      R5.5.T4 ATD-NI  — non-internalisability: meta-language schema over all substrates (and Enc, R3.6). *)
