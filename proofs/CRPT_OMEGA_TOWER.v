@@ -2753,8 +2753,10 @@ Print Assumptions selfProjection_exists.
    A perturbation of ρ_M (R3.7.D1 Perturb) differs from ρ_M at finitely many points (agrees outside a
    finite list).  Its backbone — the finite-support relation is an equivalence (refl/symm/trans:
    nil, same support, lapp l1 l2) — is the "perturbations form a group under composition" content.
-   C1–C2 validity + the CNF∞-stability layer (CPEP R3.7.D2, CPEP-Ind R3.7.T1, Refl-Abs R3.7.D3/T2) are
-   persistent-aspect (CNF∞ R2.3.D6, bisimulation) and deferred; SP3-Enc (R3.6.R1) is encoding commentary. *)
+   The existence layer over CNF∞ (R2.3.D6): CPEP (R3.7.D2), the reflective/absorbing definitions
+   (R3.7.D3), and the dichotomy Refl-Abs-T (R3.7.T2, reflective => CPEP, absorbing => ¬CPEP).  The PA-*
+   independence CPEP-Ind (R3.7.T1) rests on its M_cohere/M_absorb witness instances; SP3-Enc (R3.6.R1)
+   is encoding commentary. *)
 Section R3_7.
 Context {Carrier : Type}.
 
@@ -2793,11 +2795,44 @@ Proof.
   rewrite (h2 x hx2). exact (h1 x hx1).
 Qed.
 
+(* A coherent perturbation of a convergent non-fixpoint x toward x': a perturbed operator S' (agreeing
+   with S off a finite set, same bisimilarity), whose orbit carries x to a persistent x' whose CNF∞_{M'}(x')
+   is bisimilar to x's convergent canonical form CFix_M(x). *)
+Definition CoherentPerturbation (S : ProjectionOperator) (x x' : Carrier) : Prop :=
+  exists S' : ProjectionOperator,
+    IsPerturbation (po_projection S) (po_projection S') /\ (forall a b, po_bisimilar S' a b <-> po_bisimilar S a b) /\
+    (exists n, iterate (po_projection S') n x = x') /\ IsPersistent (po_projection S') x' /\
+    exists c f, IsCanonicalOrbitInvariant S' x' c /\ ReachesFixpoint (po_projection S) x f /\ po_bisimilar S c f.
+
+(* R3.7.D2 (CPEP): the Coherent Perturbation Existence Property — every convergent non-fixpoint element
+   admits a coherent perturbation into the persistent aspect matching its convergent canonical form. *)
+Definition CPEP (S : ProjectionOperator) : Prop :=
+  forall x, IsConvergent (po_projection S) x -> ~ IsFixpoint (po_projection S) x -> exists x', CoherentPerturbation S x x'.
+
+(* R3.7.D3 (Refl-Abs-D), reflective (= CPEP). *)
+Definition Reflective (S : ProjectionOperator) : Prop := CPEP S.
+
+(* R3.7.D3 (Refl-Abs-D), absorbing: no convergent non-fixpoint element admits any such perturbation. *)
+Definition Absorbing (S : ProjectionOperator) : Prop :=
+  forall x, IsConvergent (po_projection S) x -> ~ IsFixpoint (po_projection S) x -> forall x', ~ CoherentPerturbation S x x'.
+
+(* R3.7.T2 (Refl-Abs-T): reflective => CPEP (reflective is CPEP). *)
+Theorem reflective_imp_cpep (S : ProjectionOperator) (h : Reflective S) : CPEP S.
+Proof. exact h. Qed.
+
+(* R3.7.T2 (Refl-Abs-T): absorbing => ¬CPEP (with a convergent non-fixpoint witness x0). *)
+Theorem absorbing_imp_not_cpep (S : ProjectionOperator) (x0 : Carrier)
+  (hconv : IsConvergent (po_projection S) x0) (hnf : ~ IsFixpoint (po_projection S) x0)
+  (h : Absorbing S) : ~ CPEP S.
+Proof. intro hcpep. destruct (hcpep x0 hconv hnf) as [x' hx']. exact (h x0 hconv hnf x' hx'). Qed.
+
 End R3_7.
 
 Print Assumptions isPerturbation_refl.
 Print Assumptions isPerturbation_symm.
 Print Assumptions isPerturbation_trans.
+Print Assumptions reflective_imp_cpep.
+Print Assumptions absorbing_imp_not_cpep.
 
 (* ## R3 — deferred-item registry (audit trail).
    Every R3 item is formalized above or deferred-by-nature (R4 Hom / R2.3 topology+bisimulation+CNF∞ /
@@ -2807,7 +2842,8 @@ Print Assumptions isPerturbation_trans.
      R3.3.D3 FRH + sum-PV1; D5 IRH-x; D6 PV∞; T2 PV2 — non-det history tree / topologised limit -> R2.3.
      R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP; DU-4/DU-5 — duality narrative on μ/ν core.
      R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
-     R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) -> R2.3/R5. *)
+     R3.7.T1 CPEP-Ind — CPEP independence from the PA-* axioms: the M_cohere (CPEP) / M_absorb (¬CPEP)
+     witness instances, each satisfying all PA-*. *)
 
 (* ## R4.1 — Instance Algebra (the CRPT-instance operations).
    Product M₁ × M₂ (R4.1.D3 Inst-×; engine instance_product): projection componentwise (prodProjection),

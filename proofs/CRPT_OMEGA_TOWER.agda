@@ -2613,9 +2613,10 @@ selfProjection-exists projection x (f , (hf , _)) = (f , cong projection hf)
 -- ════════ R3.7 — Coherent Perturbation (π := ρ_M, finite-support core) ════════
 -- A perturbation of ρ_M (R3.7.D1 Perturb) differs from ρ_M at finitely many points (agrees outside a
 -- finite list).  Backbone — the finite-support relation is an equivalence (refl/symm/trans: []/same/++)
--- = the "perturbations form a group under composition" content.  C1–C2 validity + CNF∞-stability layer
--- (CPEP R3.7.D2, CPEP-Ind R3.7.T1, Refl-Abs R3.7.D3/T2) are persistent-aspect (CNF∞ R2.3.D6) deferred;
--- SP3-Enc (R3.6.R1) encoding commentary.
+-- = the "perturbations form a group under composition" content.  The existence layer over CNF∞ (R2.3.D6):
+-- CPEP (R3.7.D2), the reflective/absorbing definitions (R3.7.D3), and the dichotomy Refl-Abs-T (R3.7.T2,
+-- reflective ⟹ CPEP, absorbing ⟹ ¬CPEP).  The PA-* independence CPEP-Ind (R3.7.T1) rests on its
+-- M_cohere/M_absorb witness instances; SP3-Enc (R3.6.R1) encoding commentary.
 
 _++L_ : {A : Set} → List A → List A → List A
 [] ++L ys = ys
@@ -2645,6 +2646,44 @@ isPerturbation-trans {Carrier} projection projection' projection'' (l1 , h1) (l2
     bridge : (x : Carrier) → NotInList x (l1 ++L l2) → projection'' x ≡ projection x
     bridge x hx = let (hx1 , hx2) = notInList-++ x l1 l2 hx in trans (h2 x hx2) (h1 x hx1)
 
+-- A coherent perturbation of a convergent non-fixpoint x toward x': a perturbed operator S' (agreeing with
+-- S off a finite set, same bisimilarity), whose orbit carries x to a persistent x' whose CNF∞_{M'}(x') is
+-- bisimilar to x's convergent canonical form CFix_M(x).
+CoherentPerturbation : {Carrier : Set} → ProjectionOperator Carrier → Carrier → Carrier → Set₁
+CoherentPerturbation {Carrier} S x x' =
+  Σ (ProjectionOperator Carrier) (λ S' →
+    IsPerturbation (po-projection S) (po-projection S')
+    × ((a b : Carrier) → (po-bisimilar S' a b ↔ po-bisimilar S a b))
+    × (Σ Nat (λ n → iterate (po-projection S') n x ≡ x'))
+    × IsPersistent (po-projection S') x'
+    × Σ Carrier (λ c → Σ Carrier (λ f →
+        IsCanonicalOrbitInvariant S' x' c × ReachesFixpoint (po-projection S) x f × po-bisimilar S c f)))
+
+-- R3.7.D2 (CPEP): the Coherent Perturbation Existence Property — every convergent non-fixpoint element
+-- admits a coherent perturbation into the persistent aspect matching its convergent canonical form.
+CPEP : {Carrier : Set} → ProjectionOperator Carrier → Set₁
+CPEP {Carrier} S = (x : Carrier) → IsConvergent (po-projection S) x → ¬ IsFixpoint (po-projection S) x
+  → Σ Carrier (λ x' → CoherentPerturbation S x x')
+
+-- R3.7.D3 (Refl-Abs-D), reflective (= CPEP).
+Reflective : {Carrier : Set} → ProjectionOperator Carrier → Set₁
+Reflective S = CPEP S
+
+-- R3.7.D3 (Refl-Abs-D), absorbing: no convergent non-fixpoint element admits any such perturbation.
+Absorbing : {Carrier : Set} → ProjectionOperator Carrier → Set₁
+Absorbing {Carrier} S = (x : Carrier) → IsConvergent (po-projection S) x → ¬ IsFixpoint (po-projection S) x
+  → (x' : Carrier) → ¬ CoherentPerturbation S x x'
+
+-- R3.7.T2 (Refl-Abs-T): reflective ⟹ CPEP (reflective is CPEP).
+reflective-imp-cpep : {Carrier : Set} (S : ProjectionOperator Carrier) → Reflective S → CPEP S
+reflective-imp-cpep S h = h
+
+-- R3.7.T2 (Refl-Abs-T): absorbing ⟹ ¬CPEP (with a convergent non-fixpoint witness x0).
+absorbing-imp-not-cpep : {Carrier : Set} (S : ProjectionOperator Carrier) {x0 : Carrier}
+  → IsConvergent (po-projection S) x0 → ¬ IsFixpoint (po-projection S) x0 → Absorbing S → ¬ CPEP S
+absorbing-imp-not-cpep S {x0} hconv hnf h hcpep with hcpep x0 hconv hnf
+... | (x' , hx') = h x0 hconv hnf x' hx'
+
 -- ## R3 — deferred-item registry (audit trail).
 -- Every R3 item is formalized above or deferred-by-nature (R4 Hom / R2.3 topology+bisimulation+CNF∞ /
 -- R5 OT / encoding metatheory / commentary); none is stubbed.
@@ -2653,7 +2692,8 @@ isPerturbation-trans {Carrier} projection projection' projection'' (l1 , h1) (l2
 --   R3.3.D3 FRH + sum-PV1; D5 IRH-x; D6 PV∞; T2 PV2 — non-det history tree / topologised limit → R2.3.
 --   R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP; DU-4/DU-5 — duality narrative on μ/ν core.
 --   R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full SP1 — term-encoding + lattice projection-operator metatheory.
---   R3.7.D2 CPEP; T1 CPEP-Ind; D3/T2 Refl-Abs — CNF∞ perturbation-stability (persistent) → R2.3/R5.
+--   R3.7.T1 CPEP-Ind — CPEP independence from the PA-* axioms: the M_cohere (CPEP) / M_absorb (¬CPEP)
+--                      witness instances, each satisfying all PA-*.
 
 -- ════════ R4.1 — Instance Algebra (the CRPT-instance operations) ════════
 -- Product M₁ × M₂ (R4.1.D3 Inst-×): projection componentwise (prodProjection), reduction interleaves

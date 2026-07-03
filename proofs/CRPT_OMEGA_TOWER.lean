@@ -3078,11 +3078,11 @@ A **perturbation** of ρ_M (R3.7.D1 `Perturb`) is an alternative projection map 
 only **finitely many points** (modelled: agreeing outside a finite list `l`).  Its algebraic backbone —
 the finite-support relation is an **equivalence relation** (reflexive, symmetric, transitive: `∅`, same
 support, `l₁ ++ l₂`) — is the "perturbations form a group under composition" content of the stability
-theory.  The C1–C2 validity of the perturbed operator and the observational-stability layer — `CPEP`
-(R3.7.D2), its PA-* independence `CPEP-Ind` (R3.7.T1), and the reflective/absorbing dichotomy
-`Refl-Abs-D`/`Refl-Abs-T` (R3.7.D3/T2) — all concern the persistent canonical form `CNF∞` (R2.3.D6) and
-the bisimulation-quotient orbit tails, and are deferred to that home; `SP3-Enc` (R3.6.R1) is encoding
-commentary. -/
+theory.  The observational-existence layer over the persistent canonical form `CNF∞` (R2.3.D6): `CPEP`
+(R3.7.D2, a convergent non-fixpoint element admits a coherent perturbation into `∞_M` matching `CFix`),
+the reflective/absorbing definitions `Refl-Abs-D` (R3.7.D3), and the dichotomy `Refl-Abs-T` (R3.7.T2,
+reflective ⟹ CPEP, absorbing ⟹ ¬CPEP).  The PA-* independence `CPEP-Ind` (R3.7.T1) rests on its
+`M_cohere`/`M_absorb` witness instances; `SP3-Enc` (R3.6.R1) is encoding commentary. -/
 section R3_7
 variable {Carrier : Type u}
 
@@ -3120,12 +3120,52 @@ theorem isPerturbation_trans {projection projection' projection'' : Carrier → 
   obtain ⟨hx₁, hx₂⟩ := notInList_append l₁ l₂ hx
   exact (hl₂ x hx₂).trans (hl₁ x hx₁)
 
+/-- A **coherent perturbation** of a convergent non-fixpoint `x` toward `x'`: a perturbed projection
+    operator `S'` (agreeing with `S` off a finite set, same bisimilarity `≈`) whose orbit carries `x` to
+    a **persistent** `x'` whose persistent canonical form `CNF∞_{M'}(x')` is bisimilar to `x`'s convergent
+    canonical form `CFix_M(x)`.  (Reachability along `S'`'s orbit is a special case of `→_σ*`, since
+    `→_ρ' ⊆ →_σ`.) -/
+def CoherentPerturbation (S : ProjectionOperator Carrier) (x x' : Carrier) : Prop :=
+  ∃ S' : ProjectionOperator Carrier,
+    IsPerturbation S.projection S'.projection ∧ (∀ a b, S'.bisimilar a b ↔ S.bisimilar a b) ∧
+    (∃ n, iterate S'.projection n x = x') ∧ IsPersistent S'.projection x' ∧
+    ∃ c f, IsCanonicalOrbitInvariant S' x' c ∧ ReachesFixpoint S.projection x f ∧ S.bisimilar c f
+
+/-- **R3.7.D2 (`CPEP`)** — the Coherent Perturbation Existence Property: every convergent non-fixpoint
+    element admits a coherent perturbation into the persistent aspect matching its convergent canonical
+    form.  (Equivalently the substrate is *reflective*, R3.7.D3.) -/
+def CPEP (S : ProjectionOperator Carrier) : Prop :=
+  ∀ x, IsConvergent S.projection x → ¬ IsFixpoint S.projection x → ∃ x', CoherentPerturbation S x x'
+
+/-- **R3.7.D3 (`Refl-Abs-D`), reflective** — every convergent non-fixpoint element admits a coherent
+    perturbation into the persistent aspect matching `CFix`.  This is exactly `CPEP`. -/
+def Reflective (S : ProjectionOperator Carrier) : Prop := CPEP S
+
+/-- **R3.7.D3 (`Refl-Abs-D`), absorbing** — no convergent non-fixpoint element admits any such coherent
+    perturbation (perturbations are absorbed before reaching a stable persistent tail). -/
+def Absorbing (S : ProjectionOperator Carrier) : Prop :=
+  ∀ x, IsConvergent S.projection x → ¬ IsFixpoint S.projection x → ∀ x', ¬ CoherentPerturbation S x x'
+
+/-- **R3.7.T2 (`Refl-Abs-T`)**, reflective ⟹ CPEP — reflective *is* CPEP. -/
+theorem reflective_imp_cpep (S : ProjectionOperator Carrier) (h : Reflective S) : CPEP S := h
+
+/-- **R3.7.T2 (`Refl-Abs-T`)**, absorbing ⟹ ¬CPEP — with a convergent non-fixpoint witness `x0`, an
+    absorbing substrate rules out the coherent perturbation CPEP demands. -/
+theorem absorbing_imp_not_cpep (S : ProjectionOperator Carrier) {x0 : Carrier}
+    (hconv : IsConvergent S.projection x0) (hnf : ¬ IsFixpoint S.projection x0)
+    (h : Absorbing S) : ¬ CPEP S := by
+  intro hcpep
+  obtain ⟨x', hx'⟩ := hcpep x0 hconv hnf
+  exact h x0 hconv hnf x' hx'
+
 end R3_7
 
 section R3_7_axiom_audit
 #print axioms isPerturbation_refl
 #print axioms isPerturbation_symm
 #print axioms isPerturbation_trans
+#print axioms reflective_imp_cpep
+#print axioms absorbing_imp_not_cpep
 end R3_7_axiom_audit
 
 /- ## R3 — deferred-item registry (audit trail)
@@ -3141,7 +3181,8 @@ commentary, with its home.  None is stubbed.
   R3.4.T2 FP-Dual; T4 PV-Dual-14; T5 Fold-Unfold; D3/D4 RP-CP conventions; DU-4/DU-5 — order-duality
                                                narrative on the μ/ν core (Asp-FP); PV∞ → R3.3; OT → R5.1.
   R3.6.D1 Enc; T3 SP3; R1 SP3-Enc; full 4-case/NWF SP1 — term-encoding + lattice projection-operator metatheory.
-  R3.7.D2 CPEP; T1 CPEP-Ind; D3 Refl-Abs-D; T2 Refl-Abs-T — CNF∞ perturbation-stability (persistent) → R2.3/R5.
+  R3.7.T1 CPEP-Ind — CPEP independence from the PA-* axioms: the M_cohere (CPEP) / M_absorb (¬CPEP)
+                     witness instances, each satisfying all PA-*.
 -/
 
 /-! ## R4.1 — Instance Algebra (the CRPT-instance operations)
