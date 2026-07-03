@@ -1184,33 +1184,40 @@ satisfying all PA-* that satisfy CPEP, and others that satisfy all PA-* but fail
 *Proof.* We exhibit two explicit instances of PA-NWF + PA-Bisim + SC-1–SC-4 that
 disagree on CPEP.
 
-**Instance M_cohere (CPEP holds):** Let 𝒰 = ℕ⁺ ∪ {ω·n | n ∈ ℕ⁺} with:
+**Instance M_cohere (CPEP holds):** Let 𝒰 = ℕ⁺ ∪ {ω, ω′} with:
 - ρ(n) = n−1 for n ≥ 2; ρ(1) = 1 (fixpoint). Fix(ρ) = {1}.
-- ρ(ω·n) = ω·n for all n ≥ 1 (persistent elements are ρ-fixpoints).
-- →_σ: n →_σ ω·n (embed each convergent element into the persistent aspect).
-- ≈: ω·m ≈ ω·n iff m = n (each persistent element is its own bisimulation class).
-- CNF(n) = 1 for all n ∈ ℕ⁺. CNF∞(ω·n) = [ω·n]_≈.
+- ρ(ω) = ω′, ρ(ω′) = ω (the persistent aspect is a 2-cycle with no fixpoint, so its ρ-orbit never
+  reaches Fix(ρ); hence ω, ω′ ∈ Pers(ρ) by [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements)).
+- →_σ: n →_σ ω (embed each convergent element into the persistent cycle).
+- ≈: ω ≈ ω′ ≈ 1 (the persistent cycle is bisimilar to the convergent fixpoint); every n ≥ 2 is its
+  own bisimulation class. So [1]_≈ = {1, ω, ω′}.
+- CNF(n) = 1 for all n ∈ ℕ⁺. CNF∞(ω) = [ω]_≈ = [1]_≈.
 
-This satisfies PA-NWF (ω·n has infinite orbit under →_ρ), PA-Bisim (≈ is defined
-above), SC-4 (each orbit visits exactly one bisimulation class: [ω·n]_≈ = {ω·n}).
+This satisfies PA-NWF (ω, ω′ have the non-terminating orbit ω → ω′ → ω → … under →_ρ, never
+reaching Fix(ρ)), PA-Bisim (≈ as defined), SC-1/SC-4 (the persistent orbit visits the single
+bisimulation class [1]_≈).
 
-For any n ≥ 2 with perturbation n →_σ ω·n: CNF∞(ω·n) = [ω·n]_≈, which equals
-[CNF(n)]_≈ = [1]_≈ iff ω·n ≃_M 1. For this instance, set CNF∞(ω·n) = [1]_≈ for
-all n ≥ 1. Then (ω·n / CNF∞) ≃_M CNF(n) = 1. CPEP holds. ✓
+For any n ≥ 2 (convergent, CFix(ρ)(n) = 1) the perturbation ρ′ with ρ′(n) = ω (a →_σ-step, and
+→_ρ ⊆ →_σ) carries n into the persistent cycle: x′ = ω ∈ νT_{ρ,M}, with CNF∞_{M′}(ω) = [ω]_≈ =
+[1]_≈ = [CFix(ρ)(n)]_≈. So every convergent non-fixpoint admits a coherent perturbation.
+CPEP holds. ✓ The substrate is reflective.
 
-The instance satisfies PA-WN (ℕ⁺ part), PA-NWF (ω·n part), PA-Reach (n →_σ ω·n). ✓
+The instance satisfies PA-WN (ℕ⁺ part), PA-NWF (ω, ω′ part), PA-Reach (n →_σ ω). ✓
 
-**Instance M_absorb (CPEP fails):** Let 𝒰 = ℕ⁺ ∪ {α, β} with:
-- ρ(n) = n−1 for n ≥ 2; ρ(1) = 1. ρ(α) = α, ρ(β) = β (two persistent fixpoints).
-- →_σ: n →_σ α for all n ≥ 1 (all convergent elements perturb only into α).
-- ≈: α ≁ β (the two persistent fixpoints are not bisimilar); n ≈ m for all n, m ∈ ℕ⁺.
-- CNF(n) = 1. CNF∞(α) = [α]_≈, CNF∞(β) = [β]_≈.
+**Instance M_absorb (CPEP fails):** Let 𝒰 = ℕ⁺ ∪ {α, α′} with:
+- ρ(n) = n−1 for n ≥ 2; ρ(1) = 1. ρ(α) = α′, ρ(α′) = α (the persistent aspect is a 2-cycle with no
+  fixpoint, so α, α′ ∈ Pers(ρ) by [`Pers` (R0.2.D1)](CRPT_OMEGA_TOWER_R0.md#convergent-and-persistent-elements)).
+- →_σ: n →_σ α for all n ≥ 1 (all convergent elements perturb only into the persistent cycle).
+- ≈: α ≈ α′ (the cycle is a single bisimulation class), but α ≁ 1 (the persistent cycle is not
+  bisimilar to the convergent fixpoint); every n ≥ 2 is its own class.
+- CNF(n) = 1. CNF∞(α) = [α]_≈ ≠ [1]_≈.
 
-For any perturbation n →_σ α: CNF∞(α) = [α]_≈ ≠ [1]_≈ = [CNF(n)]_≈
-(since α ≁ 1: 1 is a convergent fixpoint while α is persistent, with non-isomorphic
-orbit structure). So (α / CNF∞) ≄_M CNF(n) = 1. CPEP fails. ✓
+For any n ≥ 2 the only persistent elements reachable under a perturbation are α, α′, with
+CNF∞_{M′}(α) = [α]_≈ ≠ [1]_≈ = [CFix(ρ)(n)]_≈ (α ≁ 1: the persistent 2-cycle and the convergent
+fixpoint are not bisimilar). So no coherent perturbation exists: (α / CNF∞) ≄_M CNF(n) = 1.
+CPEP fails. ✓ The substrate is absorbing.
 
-The instance satisfies PA-NWF (α, β part), PA-Bisim (≈ as defined), SC-4. ✓
+The instance satisfies PA-NWF (α, α′ part), PA-Bisim (≈ as defined), SC-1/SC-4. ✓
 
 **Single-fixpoint case:** If |Fix(ρ_M)| = 1, then for any x ∈ μT_{ρ,M}, CFix(ρ_M)(x)
 equals the unique fixpoint f. For any perturbation x →_σ* x' ∈ ∞_M, the unique
