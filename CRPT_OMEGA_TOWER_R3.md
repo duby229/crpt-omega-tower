@@ -1154,26 +1154,28 @@ A *perturbation* of ρ_M is a function
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Definition** | R3.7.D2 | `CPEP` | CPEP | **Novel** | ∅ |
-**Synopsis:** A substrate has the Coherent Perturbation Existence Property (CPEP) if every ρ_M-perturbation leaves the persistent canonical orbit invariant CNF∞ unchanged — i.e. no finite perturbation of ρ_M is detectable in the orbit tails of the persistent aspect.
+**Synopsis:** A substrate has the Coherent Perturbation Existence Property (CPEP) if every convergent non-fixpoint element admits a coherent ρ_M-perturbation into the persistent aspect whose persistent canonical orbit invariant CNF∞ matches its convergent canonical form CFix — every convergent element can be coherently continued into a persistent orbit with the same asymptotic destination.
 
 **Source:** CRPT; from [`Perturb` (R3.7.D1)](CRPT_OMEGA_TOWER_R3.md#ρ_m-perturbation) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient).
 
-*Novelty Note.* **Basis (credited):** [`Perturb` (R3.7.D1)](CRPT_OMEGA_TOWER_R3.md#ρ_m-perturbation) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient). **New:** A substrate has the Coherent Perturbation Existence Property (CPEP) if every ρ_M-perturbation leaves the persistent canonical orbit invariant CNF∞ unchanged — i.e. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Novelty Note.* **Basis (credited):** [`Perturb` (R3.7.D1)](CRPT_OMEGA_TOWER_R3.md#ρ_m-perturbation) + [`CNF∞-Def` (R2.3.D6)](CRPT_OMEGA_TOWER_R2.md#canonical-orbit-invariant-cnf_m-ω-limit-quotient). **New:** A substrate has the Coherent Perturbation Existence Property (CPEP) if every convergent non-fixpoint element admits a coherent ρ_M-perturbation into the persistent aspect whose CNF∞ matches its convergent canonical form CFix. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
 
 A substrate (𝒰_M, →_ρ, →_σ) satisfies the
-*Coherent Perturbation Existence Property* (CPEP) if for every ρ_M-perturbation ρ'_M:
-CNF∞_{M'}(x) = CNF∞_M(x) for all x ∈ νT_{ρ,M} (the canonical orbit invariant is
-perturbation-stable).
+*Coherent Perturbation Existence Property* (CPEP) if for every x ∈ μT_{ρ,M} \ Fix(ρ_M)
+there exists a ρ_M-perturbation ρ'_M and a persistent element x' ∈ νT_{ρ,M} reached from x
+under the perturbation (x →_σ* x') with CNF∞_{M'}(x') = [CFix(ρ_M)(x)]_≈: every convergent
+non-fixpoint element admits a coherent perturbation into the persistent aspect matching its
+convergent canonical form. (Equivalently, the substrate is *reflective*, [`Refl-Abs-D` (R3.7.D3)](CRPT_OMEGA_TOWER_R3.md#reflectiveabsorbing).)
 
 ### CPEP is Independent of PA-*
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R3.7.T1 | `CPEP-Ind` |  | **Novel** | ∅ |
-**Synopsis:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. Witnessed by two instances (M_cohere satisfying CPEP, M_absorb failing it) that both satisfy all PA-* axioms.
+**Synopsis:** CPEP independence: the Coherent Perturbation Existence Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. Witnessed by two instances (M_cohere satisfying CPEP, M_absorb failing it) that both satisfy all PA-* axioms.
 
 **Source:** CRPT; from [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep); independence via the M_cohere / M_absorb counterinstances.
 
-*Novelty Note.* **Basis (credited):** [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep). **New:** CPEP independence: the Coherent Perturbation Extension Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`CPEP` (R3.7.D2)](CRPT_OMEGA_TOWER_R3.md#cpep). **New:** CPEP independence: the Coherent Perturbation Existence Property is independent of the PA-* axioms — neither CPEP nor ¬CPEP is provable from PA-WN…PA-Reach. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 CPEP is not provable from PA-WN
 through PA-Reach, and ¬CPEP is not provable from them either. There exist substrates
