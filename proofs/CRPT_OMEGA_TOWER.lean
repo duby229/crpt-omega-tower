@@ -3120,14 +3120,16 @@ theorem isPerturbation_trans {projection projection' projection'' : Carrier → 
   obtain ⟨hx₁, hx₂⟩ := notInList_append l₁ l₂ hx
   exact (hl₂ x hx₂).trans (hl₁ x hx₁)
 
-/-- A **coherent perturbation** of a convergent non-fixpoint `x` toward `x'`: a perturbed projection
-    operator `S'` (agreeing with `S` off a finite set, same bisimilarity `≈`) whose orbit carries `x` to
-    a **persistent** `x'` whose persistent canonical form `CNF∞_{M'}(x')` is bisimilar to `x`'s convergent
-    canonical form `CFix_M(x)`.  (Reachability along `S'`'s orbit is a special case of `→_σ*`, since
-    `→_ρ' ⊆ →_σ`.) -/
+/-- A **coherent perturbation** of a convergent non-fixpoint `x` toward `x'`: a perturbed strategy `S'` on
+    the **same substrate** — same reduction relation `→_ρ` and same bisimilarity `≈`, its projection agreeing
+    with `S` off a finite set (so, by C1, `ρ'(x)` is always a `→_ρ`-successor of `x`) — whose orbit carries
+    `x` to a **persistent** `x'` whose persistent canonical form `CNF∞_{M'}(x')` is bisimilar to `x`'s
+    convergent canonical form `CFix_M(x)`.  (Reachability along `S'`'s orbit is a special case of `→_σ*`,
+    since `→_ρ ⊆ →_σ`.) -/
 def CoherentPerturbation (S : ProjectionOperator Carrier) (x x' : Carrier) : Prop :=
   ∃ S' : ProjectionOperator Carrier,
-    IsPerturbation S.projection S'.projection ∧ (∀ a b, S'.bisimilar a b ↔ S.bisimilar a b) ∧
+    IsPerturbation S.projection S'.projection ∧ (∀ a b, S'.reduction a b ↔ S.reduction a b) ∧
+    (∀ a b, S'.bisimilar a b ↔ S.bisimilar a b) ∧
     (∃ n, iterate S'.projection n x = x') ∧ IsPersistent S'.projection x' ∧
     ∃ c f, IsCanonicalOrbitInvariant S' x' c ∧ ReachesFixpoint S.projection x f ∧ S.bisimilar c f
 

@@ -2800,7 +2800,8 @@ Qed.
    is bisimilar to x's convergent canonical form CFix_M(x). *)
 Definition CoherentPerturbation (S : ProjectionOperator) (x x' : Carrier) : Prop :=
   exists S' : ProjectionOperator,
-    IsPerturbation (po_projection S) (po_projection S') /\ (forall a b, po_bisimilar S' a b <-> po_bisimilar S a b) /\
+    IsPerturbation (po_projection S) (po_projection S') /\ (forall a b, po_reduction S' a b <-> po_reduction S a b) /\
+    (forall a b, po_bisimilar S' a b <-> po_bisimilar S a b) /\
     (exists n, iterate (po_projection S') n x = x') /\ IsPersistent (po_projection S') x' /\
     exists c f, IsCanonicalOrbitInvariant S' x' c /\ ReachesFixpoint (po_projection S) x f /\ po_bisimilar S c f.
 

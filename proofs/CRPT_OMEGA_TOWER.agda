@@ -2653,6 +2653,7 @@ CoherentPerturbation : {Carrier : Set} → ProjectionOperator Carrier → Carrie
 CoherentPerturbation {Carrier} S x x' =
   Σ (ProjectionOperator Carrier) (λ S' →
     IsPerturbation (po-projection S) (po-projection S')
+    × ((a b : Carrier) → (po-reduction S' a b ↔ po-reduction S a b))
     × ((a b : Carrier) → (po-bisimilar S' a b ↔ po-bisimilar S a b))
     × (Σ Nat (λ n → iterate (po-projection S') n x ≡ x'))
     × IsPersistent (po-projection S') x'
