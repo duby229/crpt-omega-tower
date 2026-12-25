@@ -231,6 +231,8 @@ These are repair options, not edits to the specifications. The selected directio
 
 **Preferred direction:** A plus C: preserve the useful local equivalence, make its quotient reading local, and add a separate global universal-property theorem. Formalize the global map through the canonical-form representatives of `Conv(π)` and state their bijection with the quotient classes. This keeps the local theorem proved in all three existing files while making the broader claim explicit and testable.
 
+**RF2 status:** The spec revision narrows T1(c) to the local theorem and adds T4 for global factorization through canonical-form representatives. Lean, Rocq, and Agda statements are synchronized in their monolithic files. The Lean and Agda checkers and Rocq 9.2.1 all completed successfully on the RF2 proof files after correcting the Agda pair projection name.
+
 ### B5-02 — RF reified reduction
 
 - **Option A:** Define the reduction edge as deletion of exactly one final atom, matching `ρ_FMA` and the stated word depth.

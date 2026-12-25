@@ -229,6 +229,26 @@ Lemma fiber_completeness_c : forall (S : Type) projection (I : Carrier -> S) x,
   Observable projection I x <-> (forall z, InFiber projection x z -> I z = I x).
 Proof. intros. split; intro H; exact H. Qed.
 
+(* R0.1.T4 (Global-Quot-Fact): global observability on Conv(π) is equivalent
+   to factorization through the canonical-form representatives. *)
+Lemma global_quotient_factorization : forall (S : Type) projection (I : Carrier -> S),
+  (forall x, IsConvergent projection x -> Observable projection I x) <->
+  exists g : Carrier -> S, forall x f, ReachesFixpoint projection x f -> I x = g f.
+Proof.
+  intros S projection I. split.
+  - intros Hall. exists I. intros x f Hxf.
+    assert (Hx : IsConvergent projection x) by (exists f; exact Hxf).
+    destruct Hxf as [Hfix Hsteps].
+    assert (Hff : ReachesFixpoint projection f f).
+    { split; [exact Hfix | exists 0; reflexivity]. }
+    specialize (Hall x Hx f (ex_intro _ f (conj Hff (conj Hfix Hsteps)))).
+    symmetry. exact Hall.
+  - intros [g Hfactor] x Hx z Hz.
+    destruct Hz as [f [Hzf Hxf]].
+    rewrite (Hfactor z f Hzf).
+    symmetry. exact (Hfactor x f Hxf).
+Qed.
+
 (* R0.1.T2 (Reify-Mono): fibers monotone under refinement.
    π₁ finer than π₂ (≃_{π₁} ⊆ ≃_{π₂})  ⟹  L_{π₁}(x) ⊆ L_{π₂}(x). *)
 Lemma reify_monotone : forall (pi1 pi2 : Carrier -> Carrier),
@@ -493,6 +513,8 @@ Print Assumptions reaches_unique.
 Print Assumptions observableEquivalence_trans.
 Print Assumptions fiber_completeness_a.
 Print Assumptions fiber_completeness_b.
+Print Assumptions fiber_completeness_c.
+Print Assumptions global_quotient_factorization.
 Print Assumptions reify_monotone.
 Print Assumptions convergentInSteps_iff_convergent.
 Print Assumptions convergent_closed.

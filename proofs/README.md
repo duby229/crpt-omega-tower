@@ -22,7 +22,7 @@ Rust engine (which *checks* theorems on finite instances), the proof assistants
 | File | Assistant | No-axiom certificate |
 |---|---|---|
 | `CRPT_OMEGA_TOWER.lean` | Lean 4.29 | `#print axioms` blocks (R0.1: **0 axioms**) |
-| `CRPT_OMEGA_TOWER.v`    | Rocq 9.1  | `Print Assumptions` → *Closed under the global context* |
+| `CRPT_OMEGA_TOWER.v`    | Rocq 9.2.1 | `Print Assumptions` → *Closed under the global context* |
 | `CRPT_OMEGA_TOWER.agda` | Agda 2.6.4.3 | checked under `{-# OPTIONS --safe #-}` |
 
 When the spec states something a faithful formalization cannot prove as written,
@@ -32,7 +32,7 @@ it is **flagged** (a `SPEC-FLAG` comment) and resolved in the spec — not stubb
 
 ```sh
 lean  CRPT_OMEGA_TOWER.lean      # Lean: prints the axiom audit, no errors
-coqc  CRPT_OMEGA_TOWER.v         # Rocq: prints "Closed under the global context"
+rocq compile CRPT_OMEGA_TOWER.v  # Rocq: prints "Closed under the global context"
 agda  CRPT_OMEGA_TOWER.agda      # Agda: type-checks under --safe
 ```
 
@@ -40,11 +40,14 @@ agda  CRPT_OMEGA_TOWER.agda      # Agda: type-checks under --safe
 
 Built rank by rank, each compiling green in all three before advancing.
 
-- **R0.1 — Projection Systems and Fibers:** complete and proven in all three
+- **R0.1 — Projection Systems and Fibers:** the RC9 proof set formalizes
   (`ProjSys`, `Fix`, `CNF_π` with single-valuedness, `≃_π`/`L_π`, `Obs_π`,
-  `Fiber-Compl` T1(a–c), `Reify-Mono` T2). `Fiber-InfoComp` (remark) and
-  `CRPT-Fiber` (the `π:=ρ_M` instance bridge) are authored in the R1 block, as
-  the engine defers them.
+  `Fiber-Compl` T1(a–c) as local fiber results, `Global-Quot-Fact` T4 for
+  global factorization through canonical-form representatives, and `Reify-Mono`
+  T2). In this RF2 revision, T1(c) and T4 were updated together. Lean, Agda,
+  and Rocq 9.2.1 successfully checked the updated monoliths.
+  `Fiber-InfoComp` (remark) and `CRPT-Fiber` (the `π:=ρ_M` instance bridge)
+  remain authored in the R1 block, as the engine defers them.
 
 Inconsistencies found during formalization are resolved in the spec; see the
 spec's rc9 history (e.g. the R0.1 `≃_π`/`Fiber-Compl` scoping to `Conv(π)`).

@@ -310,6 +310,20 @@ module R0-1 {Carrier : Set} where
                   × (((z : Carrier) → InFiber projection x z → I z ≡ I x) → Observable projection I x)
   fiber-completeness-c projection I x = ((λ h → h) , (λ h → h))
 
+  -- R0.1.T4 (Global-Quot-Fact): global observability on Conv(π) is equivalent
+  -- to factorization through canonical-form representatives.
+  global-quotient-factorization-fwd : {S : Set} (projection : Carrier → Carrier) (I : Carrier → S)
+      → ((x : Carrier) → IsConvergent projection x → Observable projection I x)
+      → Σ (Carrier → S) (λ g → (x f : Carrier) → ReachesFixpoint projection x f → I x ≡ g f)
+  global-quotient-factorization-fwd projection I hall =
+    I , λ x f hxf → sym (hall x (f , hxf) f (f , ((fst hxf , (zero , refl)) , hxf)))
+
+  global-quotient-factorization-bwd : {S : Set} (projection : Carrier → Carrier) (I : Carrier → S)
+      → Σ (Carrier → S) (λ g → (x f : Carrier) → ReachesFixpoint projection x f → I x ≡ g f)
+      → (x : Carrier) → IsConvergent projection x → Observable projection I x
+  global-quotient-factorization-bwd projection I (g , hfactor) x (f , hxf) z (g′ , (hzf , hxf′)) =
+    trans (hfactor z g′ hzf) (sym (hfactor x g′ hxf′))
+
   -- R0.1.T2 (Reify-Mono): fibers monotone under refinement.
   reify-monotone : (pi1 pi2 : Carrier → Carrier)
              → ((a b : Carrier) → ObservableEquivalence pi1 a b → ObservableEquivalence pi2 a b)

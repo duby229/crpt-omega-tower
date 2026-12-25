@@ -90,18 +90,18 @@ An invariant I : 𝒰 → S (for any set S) is:
 ```
 π-observable at x      :⟺  ∀z ∈ L_π(x) : I(z) = I(x)
 π-unobservable at x    :⟺  ∃z ∈ L_π(x) : I(z) ≠ I(x)
-globally π-observable  :⟺  π-observable at every x ∈ 𝒰
+globally π-observable on Conv(π) :⟺  π-observable at every x ∈ Conv(π)
 ```
 
 ### Fiber Completeness
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Theorem** | R0.1.T1 | `Fiber-Compl` | | **Novel** | ∅ |
-**Synopsis:** The Fiber Completeness theorem establishes the exact equivalence between three things: x and y being in the same fiber, the invariant f failing to be π-observable at x, and the projection factoring through the quotient 𝒰/≃_π. These are not merely related — they are logically equivalent. Fiber membership, observability failure, and quotient factoring are the same phenomenon viewed differently.
+**Synopsis:** For a convergent x, the Fiber Completeness theorem characterizes observability locally: x has a singleton fiber exactly when every invariant is observable at x; a non-singleton fiber exactly when some invariant is unobservable there; and an invariant is observable at x exactly when it is constant on that fiber. Global factorization through the quotient is stated separately in R0.1.T4.
 
 **Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability).
 
-*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability). **New:** The Fiber Completeness theorem establishes the exact equivalence between three things: x and y being in the same fiber, the invariant f failing to be π-observable at x, and the projection factoring through the quotient 𝒰/≃_π. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
+*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability). **New:** The Fiber Completeness theorem characterizes when a fiber is trivial and when an invariant is constant on the fiber. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
 *For any projection system Π = (𝒰, π, →_σ) and any convergent x ∈ Conv(π) (where
 CNF_π(x) is defined, so x ∈ L_π(x) and |L_π(x)| ≥ 1; for persistent x ∈ Pers(π),
@@ -113,9 +113,10 @@ L_π(x) = ∅ and (a)/(b) do not apply):*
 *(b) Non-trivial-fiber existence:* |L_π(x)| > 1 iff there exists an invariant
 that is π-unobservable at x.
 
-*(c) Completeness:* An invariant I is π-observable at x iff I is constant on
-L_π(x), iff I factors through the quotient 𝒰/≃_π. The fiber L_π(x) is the
-complete and exact certificate of the observability boundary at x.
+*(c) Local completeness:* An invariant I is π-observable at x iff I is constant
+on L_π(x). The fiber L_π(x) is the complete and exact certificate of the
+observability boundary at x. The global quotient-factorization criterion is
+R0.1.T4; local constancy on one fiber alone does not imply global factorization.
 
 *(d) Boundary:* Every invariant witnessing unobservability at x varies within
 L_π(x). No invariant outside L_π(x) witnesses unobservability at x.
@@ -130,12 +131,11 @@ Then P_z(x) = ⊥ and P_z(z) = ⊤, so P_z is π-unobservable at x.
 (⟸) If I is π-unobservable at x, then ∃z ∈ L_π(x) with I(z) ≠ I(x), so z ≠ x,
 giving |L_π(x)| > 1.
 
-(c) (⟹) I π-observable at x means ∀z ∈ L_π(x) : I(z) = I(x), i.e., I is constant
-on [x]_{≃_π}, so I factors through the quotient. (⟸) If I factors through 𝒰/≃_π,
-then I(z) is determined by [z]_{≃_π}, so z ≃_π x ⟹ I(z) = I(x). ∎
+(c) Both directions are the definition of π-observability at x: it is exactly
+constancy of I on L_π(x). ∎
 
-(d) Follows from (c): any I witnessing unobservability at x fails to be constant on
-L_π(x), so the witness must be in L_π(x). ∎
+(d) By definition, an unobservability witness is an element z ∈ L_π(x) with
+I(z) ≠ I(x); hence it varies within that fiber. ∎
 
 ### Reification Monotonicity
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -173,6 +173,30 @@ H_I, H_O (R0.3.D1) and the six-class partition (R0.4.T1).*
 *Cross-reference: the normal-form fiber (R1.12.D1); CFix (R1.11.D1).*
 
 *Proof.* Instantiate Π := (𝒰, ρ_M, →_σ) with π := ρ_M: π is a deterministic projection by C1–C2 ([`ρ_M` (R1.8.D1)](CRPT_OMEGA_TOWER_R1.md#projection-operator-ρ_m)), and →_ρ ⊆ →_σ holds by [`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate). For f ∈ Fix(ρ_M) the universal fiber L_π(f) collects the elements whose π-orbit lands at f — exactly the normal-form fiber NFC_M(f) ([`NFC-NM` (R1.12.D1)](CRPT_OMEGA_TOWER_R1.md#normal-form-fiber--native-form)); for general x the orbit lands at CNF_M(x), giving L_{ρ_M}(x) = NFC_M(CNF_M(x)). Each clause of [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) is witnessed by the corresponding R1 construct. ∎
+
+### Global Quotient Factorization
+| Type | Label | Tag | Notation | Status | Sameness |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Theorem** | R0.1.T4 | `Global-Quot-Fact` | | **Derived** | ≅∘ |
+**Synopsis:** An invariant factors through the quotient of convergent elements exactly when it is globally constant on every convergent fiber. The quotient classes are represented canonically by their unique reached fixpoints.
+
+**Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) + [`Obs_π` (R0.1.D3)](CRPT_OMEGA_TOWER_R0.md#π-observability).
+
+For an invariant I : 𝒰 → S, define factorization through the canonical-form quotient by the equivalent representative condition:
+```
+∃g : 𝒰 → S : ∀x ∈ Conv(π) : I(x) = g(CNF_π(x))
+```
+Only values of g on Fix(π) matter; values elsewhere are immaterial. Since
+`≃_π` on Conv(π) is equality of canonical forms, this is the quotient's
+factorization property. Then:
+```
+I is globally π-observable on Conv(π)
+  ⟺ ∃g : 𝒰 → S : ∀x ∈ Conv(π) : I(x) = g(CNF_π(x)).
+```
+*Proof.* (⇒) Choose g = I. For convergent x, CNF_π(x) lies in L_π(x), so
+observability gives I(CNF_π(x)) = I(x). (⇐) If x,z are in the same convergent
+fiber, they share a canonical form f; both I(x) and I(z) equal g(f). Thus I is
+constant on every convergent fiber. ∎
 
 ---
 

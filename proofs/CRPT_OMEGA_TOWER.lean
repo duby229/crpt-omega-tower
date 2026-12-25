@@ -227,11 +227,30 @@ theorem fiber_completeness_b {projection : Carrier → Carrier} {x : Carrier} :
   · rintro ⟨S, I, z, hz, hIzx⟩
     exact ⟨z, hz, fun h => hIzx (by rw [h])⟩
 
-/-- **R0.1.T1(c) (`Fiber-Compl`)** — completeness: projection-observability at `x` is
-    exactly constancy on the fiber `L_π(x)` (definitional; the "factors through
-    `𝒰/≃_π`" reading is the same statement via the quotient). -/
+/-- **R0.1.T1(c) (`Fiber-Compl`)** — local completeness: projection-observability
+    at `x` is exactly constancy on the fiber `L_π(x)`. -/
 theorem fiber_completeness_c {S : Type u} {projection : Carrier → Carrier} {I : Carrier → S} {x : Carrier} :
     Observable projection I x ↔ (∀ z, InFiber projection x z → I z = I x) := Iff.rfl
+
+/-- **R0.1.T4 (`Global-Quot-Fact`)** — global observability on the convergent
+    domain is equivalent to factoring through its canonical-form representatives.
+    The witness `g` is used only at reached fixpoints. -/
+theorem global_quotient_factorization {S : Type u} {projection : Carrier → Carrier} {I : Carrier → S} :
+    (∀ x, IsConvergent projection x → Observable projection I x) ↔
+      ∃ g : Carrier → S, ∀ x f, ReachesFixpoint projection x f → I x = g f := by
+  constructor
+  · intro h
+    refine ⟨I, ?_⟩
+    intro x f hxf
+    have hx : IsConvergent projection x := ⟨f, hxf⟩
+    have hff : ReachesFixpoint projection f f := ⟨hxf.1, 0, rfl⟩
+    have hfiber : InFiber projection x f := ⟨f, hff, hxf⟩
+    exact (h x hx f hfiber).symm
+  · rintro ⟨g, hg⟩ x hx z hz
+    rcases hz with ⟨f, hzf, hxf⟩
+    calc
+      I z = g f := hg z f hzf
+      _ = I x := (hg x f hxf).symm
 
 /-- **R0.1.T2 (`Reify-Mono`)** — fibers are monotone under refinement.
     If `projection₁` is finer than `projection₂` (`≃_{projection₁} ⊆ ≃_{projection₂}`), then `L_{projection₁}(x) ⊆ L_{projection₂}(x)`. -/
@@ -270,6 +289,8 @@ section R0_1_axiom_audit
 #print axioms observableEquivalence_trans
 #print axioms fiber_completeness_a
 #print axioms fiber_completeness_b
+#print axioms fiber_completeness_c
+#print axioms global_quotient_factorization
 #print axioms reify_monotone
 end R0_1_axiom_audit
 
