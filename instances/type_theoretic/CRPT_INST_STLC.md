@@ -294,14 +294,12 @@ the canonical set-theoretic model. ∎
 ### Reify(λ→) and the Pure-WF Reflector Base
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | λτ.9.T1 | `λτ-Reify` | Reify(λ→), Collapse(λ→) | **Specialized** | ↪ |
-**Synopsis:** Reifying λ→ builds the free monoidal algebra over its βη-NF classes; Collapse(λ→) is the discrete instance of those classes. Since λ→ is already pure-WF, it sits at the reflector base of the tower — the ascent adds no persistent infinity.
+| **Theorem** | λτ.9.T1 | `λτ-Reify` | Reify(λ→), Collapse(λ→) | **Under review** | ↪ |
+**Synopsis:** The proposed reified carrier is the free semigroup `Q_λτ⁺` of nonempty words over βη-normal-form classes, and the selected finite-word projection is well-founded. Any reflector or unit interpretation is outside the established Reify–Collapse result and is not asserted here.
 
-**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (legacy tag, R6.4.L1), `Collapse` (R6.1). The instance-level Reify domain and compatibility remain under review.
 
-`Reify(λ→) = FMA(Q_λτ)` (length-reducing projection, pure-WF). `Collapse(λ→)` is discrete on `Q_λτ`; the
-unit `η_{λ→}` is an iso onto the βη-NF classes — λ→ is already at the pure-WF base. Unlike untyped λ, the
-tower adds no σ-horizontal infinity to lift (Inf-Dual is trivial here). ∎
+`Reify(λ→) = Q_λτ⁺` is the proposed finite-word carrier; `Collapse(λ→)` is discrete on `Q_λτ`. No unit map or adjunction follows from these definitions. Because the base is pure-WF, the word projection itself has finite depth. Claims that this is a reflector base or that it resolves a duality with untyped λ remain under audit. ∎
 
 ---
 
@@ -366,13 +364,13 @@ more expressive total systems (System Fω) regain self-interpretation — λ→ 
 | 6 | abstractions + SC + types | d | CNF=βη-NF (total, decidable); SC/orbit types empty |
 | 7 | observer + AOI | d | (PV,HC,AD), decidable; AOI empty |
 | 8 | objects | d | term model / CCC / Henkin models; Q∞ empty |
-| 9 | higher substrate | d | Reify(λ→)=FMA(Q); pure-WF reflector base |
+| 9 | higher substrate | d | Reify(λ→)=Q_λτ⁺; free truncation adjunction core (full instance integration under review) |
 | 10 | closure | d | λ→ ⊧ T_CRPT; **faithful embedding Φ_λτ (iso/saturated)**; type-erasure sub-instance; **self-application obstructed** |
 
 **Summary.** The defining data `(𝒰_λτ, π_λτ=LO-β, d_λτ total+decidable, →_σ, 𝒯_disc, LA_λτ)` makes λ→ a
 **Pure-WF** CRPT instance; the universal machinery yields its faithful structure — the convergent
 six-class E/B/C with the entire persistent half **provably empty**, the decidable βη-NF fibers and term
-model, the FMA reflector base. The load-bearing result is the **faithful embedding** Φ_λτ (λτ.10.T2),
+model, and the proposed finite-word reification over βη-normal-form classes (under audit). The load-bearing result is the **faithful embedding** Φ_λτ (λτ.10.T2),
 here a *saturated isomorphism* onto the (whole) convergent structure. The two sharp contrasts with
 untyped λ: the **PA-FixNF fork collapses** (Ω untypable ⟹ Fix=NF, no choice), and λ→ is **decidable but
 not self-interpreting** (Rω external). CRPT makes no foundational claim about λ→ — only this faithful

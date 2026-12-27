@@ -78,12 +78,12 @@ Each construct has a stable label `R⟨rank⟩.⟨section⟩.⟨kind⟩⟨n⟩`.
 | R6.1 | Abstraction as Epimorphism / Collapse | 19 | 5 | 10 | 4 |  | 0–6 | ∅ |
 | R6.2 | CRPT's Own Structure is Categorical | 11 | 5 | 4 | 2 |  | 0–6 | ∅ |
 | R6.3 | The CRPT Functor and Tower Structure | 8 | 2 | 5 | 1 |  | 2–5 | ∅ |
-| R6.4 | Free Monoidal Algebra and Canonical Projection | 5 | 2 | 3 | 0 |  | 0–1 | ≅ |
+| R6.4 | Free Semigroup A⁺ and Canonical Projection | 5 | 2 | 3 | 0 |  | 0–1 | ≅ |
 | R6.5 | The Reification Operator | 10 | 3 | 3 | 4 |  | 1–5 | ∅ |
 | R6.6 | PA-* Preservation under Reification | 5 | 0 | 4 | 1 |  | 1–2 | ∅ |
 | R6.7 | Tower Sequence and Faithful Embedding | 6 | 1 | 4 | 1 |  | 0–4 | ∅ |
 | R6.8 | NWF-Extended Reify* | 4 | 2 | 2 | 0 |  | 2–6 | ∅ |
-| R6.9 | Horizontal-Vertical Duality | 15 | 2 | 7 | 6 |  | 1–5 | ∅ |
+| R6.9 | Reification Geometry and Information Loss | 15 | 2 | 7 | 6 |  | 1–5 | ∅ |
 | R6.10 | The Tower as a Strict ω-Category | 6 | 2 | 2 | 2 |  | 0–3 | ∅ |
 | R6.11 | Native Framework Validation and WF Specialization | 5 | 0 | 4 | 1 |  | 1–5 | ∅ |
 | R6.12 | Fractal Structure of the CRPT Tower | 5 | 2 | 2 | 1 |  | 0–6 | ∅ |

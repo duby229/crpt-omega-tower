@@ -277,15 +277,12 @@ sheaves / abelian groups / compact-Hausdorff spaces — the reflective subcatego
 ### Reify(Loc): Collapse = the Reflector
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Loc.9.T1 | `Loc-Reify` | Reify(Loc), Collapse(Loc) | **Specialized** | ↪ |
-**Synopsis:** The instance's own adjunction L ⊣ ι is the same shape as the tower's Reify ⊣ Collapse: Collapse(Loc) is the reflective subcategory D (the local objects), with collapse map κ = L. So for this instance the tower's Collapse *is* the reflector, and the universal Reify ⊣ Collapse restricts to the instance's own L ⊣ ι. Localization is self-reflective.
+| **Theorem** | Loc.9.T1 | `Loc-Reify` | Reify(Loc), Collapse(Loc) | **Under review** | ↪ |
+**Synopsis:** Localization has its own reflector `L ⊣ ι`, and its local-object quotient may match the discrete Collapse object. Its proposed relationship to the tower-level Reify ⊣ Collapse adjunction is retained and being aligned with R6.2.T4 and the typed core adjunction R6.4.T2.
 
-**Source:** `Reify-Def` (R6.5.D2), the adjunction `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
+**Source:** `Reify-Def` (R6.5.D2), `Collapse` (R6.1), and the localization reflector defined in this instance. Compatibility between them remains under review.
 
-`Collapse(Loc) =` the discrete instance on `Ob(D)/≅` = the local objects, with `κ = L`. Thus **Collapse
-for this instance is the reflector**, and `Reify ⊣ Collapse` restricts to `L ⊣ ι`. `Reify(Loc)=FMA(Q_Loc)`
-over `D`; `η_{Loc}` is the localization unit. Localization is the instance whose projection operator and
-the tower's reflector are *one adjunction*. ∎
+`Collapse(Loc)` is the candidate discrete instance on `Ob(D)/≅`, with quotient map related to `L`. `Reify(Loc)=Q_Loc⁺` is the candidate free-semigroup carrier over local-object classes. The localization adjunction `L ⊣ ι` remains a separate theorem; identifying its unit with a Reify structure map requires independent type and universal-property proofs. ∎
 
 ---
 

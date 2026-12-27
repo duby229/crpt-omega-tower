@@ -11,7 +11,7 @@ This is the canonical multi-file specification for the CRPT ω-indexed tower. Ea
   *The substrate definition (R1.1.D1), the nine PA-\* axioms (R1.2–R1.4), and the six axiom profiles (Pure-WF through NWF-Full). Includes WF-Canon (R1.7.T1) and Nat-CC (R1.4.T2).*
 
 - [# R1 — Projection, Aspect, Depth, Canonical Form, and Fibers](CRPT_OMEGA_TOWER_R1.md)
-  *The projection operator ρ_M (R1.8.D1), the two-aspect partition ↓_M / ∞_M (R1.9.D4–D2), derivation height d_M (R1.10.D2), the canonical form map CFix(ρ_M) (R1.11.D1), and NFC fibers (R1.12.D1). Includes Inf-Dual (R1.9.T7) and Asp-Exh (R1.9.T8).*
+  *The projection operator ρ_M (R1.8.D1), the two-aspect partition ↓_M / ∞_M (R1.9.D4–D2), derivation height d_M (R1.10.D2), the canonical form map CFix(ρ_M) (R1.11.D1), and NFC fibers (R1.12.D1). R1.9.T7's infinity duality remains under proof audit; Asp-Exh is R1.9.T8.*
 
 - [# R2 — Horizon, Classification, and Persistent Canonical Invariants](CRPT_OMEGA_TOWER_R2.md)
   *Horizon predicates H_S, H_I, H_O (R2.1.D1–D4), orbit signature sig_M (R2.1.D5), H_I-WD kernel theorem (R2.1.T2), the six-class partition (R2.2.D2, R2.2.T1), the twelve-class native extension (R2.4), and CNF∞_M (R2.3.D6) with SC-1 through SC-4 (R2.3.D2–D5).*
@@ -28,8 +28,8 @@ This is the canonical multi-file specification for the CRPT ω-indexed tower. Ea
 - [# R6 — Categorical Collapse, Functoriality, and Instance-Theory Fibration](CRPT_OMEGA_TOWER_R6.md)
   *Abstraction as epimorphism / Galois insertion (R6.1), CRPT's own structure shown categorical by self-application (R6.2), and the CRPT functor (R6.3).*
 
-- [# R6 — Tower, Horizontal-Vertical Duality, Fractality, and Strict Omega-Categories](CRPT_OMEGA_TOWER_R6.md)
-  *The Tower construction (R6.4), HV-Duality (R6.9), Strict ω-Category structure (R6.10), CRPT-Fractal definition and Twr-Fractal theorem (R6.8), and Native Framework Validation (R6.11).*
+- [# R6 — Reification Tower, Geometry, Fractality, and Category Proposals](CRPT_OMEGA_TOWER_R6.md)
+  *The nonempty-word free semigroup and Reification construction (R6.4–6), tower and quotient-to-atom recurrence (R6.7), reification geometry and information-loss audit (R6.9), higher-category proposals under review (R6.10), validation scope (R6.11), and combinatorial fractal interpretation (R6.12).*
 
 - [# Rω — Meta-CRPT: The Theory Applied to Itself](CRPT_OMEGA_TOWER_Rω.md)
   *Self-substrate definition 𝒰_CRPT (Rω.1), Self-Horizon classification (Rω.2), rank function m_CRPT (Rω.3), Tower-of-Towers (Rω.4), Self-FP fixed-point uniqueness theorem (Rω.5), Anchor-Fractal closure (Rω.6), and the Notation Index (LR.32).*
@@ -57,8 +57,8 @@ Rω          ← R0–R6 (all prior levels)
 
 See each file for the full details of that rank.
 
-- [# R6 — Tower Construction, Horizontal-Vertical Duality, and Fractality](CRPT_OMEGA_TOWER_R6.md)
-  *The Free Monoidal Algebra FMA(Q_M) (R6.4), the Reification operator (R6.5), Fixpoints-to-Basics (R6.5), horizon inheritance (R6.5), PA-* preservation (R6.6), the Tower sequence (R6.7), faithful embedding (R6.7), NWF-extended Reify* (R6.8), Horizontal-Vertical Duality (R6.9), discriminability (R6.9), tower ω-category (R6.10), axiom consistency (R6.11), tail self-similarity and CRPT-Fractal theorem (R6.8). **CRPT additions:** R6.9 supplementary lemmas (`Prop-σ-Reify`, `Reify-Red-Struc`, `Reify-Pure-WF`, `Tower-Inf`, `Q_M-Card`).*
+- [# R6 — Tower Construction, Reification Geometry, and Fractality](CRPT_OMEGA_TOWER_R6.md)
+  *The free semigroup `Q_M⁺` of nonempty words (R6.4), the Reification operator (R6.5), fixed atoms and quotient-class transfer, PA-* output profile (R6.6), quotient-to-atom recurrence and tower sequence (R6.7), NWF-extended Reify* (R6.8, under audit), reification geometry and information loss (R6.9), the established strict ω-category construction (R6.10), validation scope (R6.11), and tail self-similarity with the combinatorial CRPT-Fractal theorem (R6.12). Legacy FMA tags remain cross-reference identifiers, not the carrier's mathematical name.*
 
 - [# Rω — Meta-CRPT: CRPT Applied to Itself](CRPT_OMEGA_TOWER_Rω.md)
   *Self-substrate 𝒰_CRPT (Rω.1), self-horizon classification (Rω.2), rank function m_CRPT (Rω.3), tower of towers (Rω.4), self-consistency fixed point (Rω.5), anchor fractality (Rω.6). **CRPT additions:** Rω.7 supplementary lemmas (`CRPT-Acyclic`, `Self-CRPT-Finite`, `CRPT-WF`, `Rω-FixedPt-Unique`).*

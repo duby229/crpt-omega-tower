@@ -430,16 +430,12 @@ Reify-tower (Λ.9) is an analogy, stated as such. ∎
 ### Reify(Λ), the Tower of Towers, Fractality
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Λ.9.T1 | `Λ-Reify` | Reify(Λ), Collapse(Λ) | **Specialized** | ↪ |
-**Synopsis:** λ's objects, as the alphabet of a free monoidal algebra with a length-reducing projection, form a pure-WF higher substrate; the chain recurses on it; iterating gives λ's tower of towers, with λ's Böhm-tree (σ-horizontal) infinity reappearing as the next level's vertical infinity.
+| **Theorem** | Λ.9.T1 | `Λ-Reify` | Reify(Λ), Collapse(Λ) | **Under review** | ↪ |
+**Synopsis:** The candidate finite-word carrier over convergent λ semantic classes is a free semigroup with a well-founded word projection. The current Reify functor is scoped to `Inst_CRPT^WF`, while this λ instance is Mixed; its application and any transfer of Böhm-tree paths require a separately typed construction.
 
-**Source:** specialized from `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Tower-of-Towers` (Rω.4.T1), `Inf-Dual` (R1.9.T7), fractality `Twr-Fractal` (R6.12.T2).
+**Source:** specialized from `Reify-Def` (R6.5.D2), `FMA-WF` (legacy tag, R6.4.L1), `Tower-of-Towers` (Rω.4.T1), and `Twr-Fractal` (R6.12.T2). The current instance's domain fit and integration with the Reify–Collapse adjunction and infinity-duality interpretation remain under review.
 
-*Proof.* `Reify(Λ):=FMA(Q_Λ)` (length-reducing projection; well-founded, FMA-WF) is a pure-WF CRPT
-instance; the chain runs on it. `Collapse(Λ)` = discrete on `Q_Λ`. Tower `Λ⟶Reify(Λ)⟶⋯`; by Inf-Dual
-λ's unbounded Böhm-tree depth becomes the next level's vertical infinity. λ's self-similar Böhm trees
-and self-encoding make the tail fractally self-similar (`Twr-Fractal`). *(The Scott `D∞` inverse limit
-is an order-theoretic fixed point of an analogous reflexive ascent — noted as analogy, Λ.8.D1.)* ∎
+*Audit note.* The candidate carrier `Q_Λ⁺` has finite-word projection depth. The previously proposed transfer of Böhm-tree horizontal infinity to next-level vertical depth remains a candidate interpretation; it needs the typed map required by the current mixed-instance domain. λ's self-similar Böhm trees and the Scott `D∞` inverse limit remain part of the model analogy (Λ.8.D1). ∎
 
 ---
 
@@ -574,14 +570,14 @@ is a faithful **self**-embedding `(𝒰_Λ,π_Λ) ↪ (⌜Λ⌝,ρ̂_Λ)` — di
 | 6 | abstractions + SC + types | d | β-NF / BT; SC-4⟺regular BT; P/EP/AP (corrected witnesses) |
 | 7 | observer + AOI | d | (PV,HC,AD); OT/OS/OC = Böhm-tree symbolic dynamics; 𝓗\* |
 | 8 | objects | d | term model / Böhm model 𝓑; D∞ (Th=𝓗\*), caveated |
-| 9 | higher substrate | d | Reify(Λ)=FMA(Q_Λ); tower; D∞ analogy |
+| 9 | higher substrate | d | candidate Q_Λ⁺ over convergent classes; mixed-input port and D∞ relation under review |
 | 10 | closure | d | λ ⊧ T_CRPT; **faithful embedding Φ_Λ (Λ.10.T2, the load-bearing claim)**; the `(strategy × theory)` family of faithful embeddings (Λ.10.D1, explicit); CL/βη algebra; Mogensen self-embedding; ↪ |
 
 **Summary.** The defining data `(𝒰_Λ, π_Λ=LO-β, d_Λ, →_σ, 𝒯_BT, obs, LA_Λ)` makes Λ a Native-Stratified
 (Mixed) CRPT instance; the universal machinery then yields λ's faithful structure — the solvability
 three-stratum aspect, Böhm-separable fibers across the λ-theory lattice (`≈=𝓑 ⊆ ≃=𝓗*`), the kernel
 horizons and twelve-class, the β-NF/Böhm-tree abstractions with `SC-4 ⟺ regular Böhm tree` and the
-corrected P/EP/AP orbit types, the term/Böhm-tree models and D∞ (caveated), the FMA higher substrate.
+corrected P/EP/AP orbit types, the term/Böhm-tree models and D∞ (caveated), and a candidate finite-word higher substrate whose mixed-input port is under review.
 **The load-bearing result is the Faithful Embedding theorem (Λ.10.T2):** the embedding map
 Φ_Λ is an injective, structure-preserving, structure-reflecting embedding — the CRPT-derived constructs
 *coincide with* the classical λ notions (β-NF, 𝓗\*, Böhm trees, solvability) and *reflect* exactly λ's

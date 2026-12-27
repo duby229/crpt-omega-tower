@@ -307,13 +307,12 @@ Q∞_Col := ℕ⁺/~tail   (eventual-cycle classes ∪ {divergence})    Sem(Col)
 ### Reify(Col)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Col.9.T1 | `Col-Reify` | Reify(Col) | **Specialized** | ↪ |
-**Synopsis:** Reifying Col builds the free monoidal algebra over the parity observable {0,1}; the persistent dynamics make Reify(Col) genuinely Mixed, and the complete observable abstraction records the orbit cycles.
+| **Theorem** | Col.9.T1 | `Col-Reify` | Reify(Col) | **Under review** | ↪ |
+**Synopsis:** If the convergent quotient is the parity class set `Q_Col={0,1}`, the proposed core carrier is `Q_Col⁺`, the free semigroup of finite nonempty words. Core Reify has a well-founded word projection and fixed output profile; it does not inherit the base persistent dynamics or encode orbit cycles without a separate typed extension.
 
-**Source:** `Reify-Def` (R6.5.D2), `FMA` (R6.4.D1), `Sem` (R2.3.D9).
+**Source:** `Reify-Def` (R6.5.D2), `Free-Sgp` (R6.4.D1), `Sem` (R2.3.D9). The parity quotient identification and any cycle-recording extension remain under review.
 
-`Reify(Col) = FMA({0,1})` (parity words); the persistent abstraction `Q∞` records the cycles, so
-`Sem(Col) = Q ⊔ Q∞` is the parity coding plus the asymptotic cycle data. ∎
+`Reify(Col) = Q_Col⁺` is the proposed finite-word carrier. `Q∞` and `Sem(Col)` are separate persistent-observer structures; they are not silently included in core Reify. ∎
 
 ---
 
@@ -374,7 +373,7 @@ meta-obstruction behind the open conjecture. ∎
 | 6 | abstractions + SC + types | d | CNF∞ = eventual cycle; **SC-4 ⟺ bounded orbit**; **Collatz ⟺ uniform Tier-2 CPD-3** |
 | 7 | observer + AOI | d | parity word / stopping time; AOI = Collatz symbolic dynamics |
 | 8 | objects | d | cycle classes (∪ divergence); Q empty |
-| 9 | higher substrate | d | Reify(Col) = parity FMA; Mixed |
+| 9 | higher substrate | d | Reify(Col) = Q_Col⁺ proposed; fixed WF output profile (under audit) |
 | 10 | closure | d | Col ⊧ T_CRPT; **faithful embedding Φ_Col**; shortcut A-Iso; FRACTRAN self-application |
 
 **Summary.** The defining data `(ℕ⁺, T, Fix=NF=∅, 𝒯_∞, LA_Col)` makes Col a **Pure-NWF** CRPT instance;

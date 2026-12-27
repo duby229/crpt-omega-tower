@@ -1065,7 +1065,7 @@ Horizontal infinity:  σ-branching within a normal-form fiber (H_S / H_I structu
 Vertical infinity:    ρ-orbit non-termination (persistent dynamics)
 ```
 
-The two exchange roles across tower levels ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality), [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#σ-paths-within-_m-fibers-are-not-a-third-aspect)): horizontal within-fiber structure at level Mₙ becomes vertical composition depth at Mₙ₊₁, and conversely. This *directional* duality is neither the aspect dichotomy (↓_M / ∞_M) nor the recurrence/convergence mode distinction ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)); identifying it with either is a category error.
+The two exchange roles across tower levels ([`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality), [`σ-Not3rd` (R6.9.T4)](CRPT_OMEGA_TOWER_R6.md#within-fiber-structural-paths-are-not-transported)): horizontal within-fiber structure at level Mₙ becomes vertical composition depth at Mₙ₊₁, and conversely. This *directional* duality is neither the aspect dichotomy (↓_M / ∞_M) nor the recurrence/convergence mode distinction ([`Mode` (R1.4.D1)](CRPT_OMEGA_TOWER_R1.md#aspects-and-canonicalization-modes)); identifying it with either is a category error.
 
 ## R1.5 — Instance Axiom Profiles
 
@@ -2736,16 +2736,14 @@ Elements can be:
 ### Horizontal-Vertical Infinity Duality
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R1.9.T7 | `Inf-Dual` | | **Novel** | ∅ |
-**Synopsis:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. An instance with no persistent elements necessarily has trivial fiber structure.
+| **Theorem under review** | R1.9.T7 | `Inf-Dual` | | **Under review** | — |
+**Synopsis:** The infinity-duality claim is retained as a candidate theorem. Fiber cardinality, persistence, and path transport require sharper hypotheses and typed maps; the displayed examples establish cases of independence that the repaired statement must address.
 
 **Source:** CRPT; from [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
 *Novelty Note.* **Basis (credited):** [`∞_M` (R1.9.D5)](CRPT_OMEGA_TOWER_R1.md#persistent-aspect-_m) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** The Infinity Duality theorem establishes that horizontal infinity (having infinitely many elements in a fiber, H_S = ⊤ at every level) and vertical infinity (having an infinite projection orbit, ∞_M ≠ ∅) are dual in CRPT: each implies the other in any non-degenerate instance. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Three homes of the duality.* This is the **instance-level statement**; its universal
-template is R0.6, and its tower-level theory is R6.9 — three distinct constructs in
-three strata, ι-related across levels, each owned by its stratum's section.
+*Audit note.* The displayed proof identifies elements in one quotient fiber as distinct next-level atoms, although the quotient identifies them; it also treats projection-orbit edges as reified structural edges without a defined transport map. Keep the theorem and its intended duality under review while specifying the equivalence domain, fiber assumptions, and edge map. Word-reversal is a separate symmetry and does not replace this proof.
 
 Let M satisfy PA-WN + PA-Conf, and let Reify(M) be its free reification ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)). Then:
 
@@ -2772,9 +2770,9 @@ regardless of whether elements within f had infinite σ-structure. The entire ho
 - **The mapping:** Horizontal σ-structure of fiber f in Mₙ ↦ Horizontal σ-structure among fiber-atoms {ι_Mₙ(f) · ι_Mₙ(f')} in Mₙ₊₁
 - **Net effect:** The σ-infinity of ONE fiber at level Mₙ becomes the (potentially infinite) depth of multi-fiber compositions at level Mₙ₊₁
 
-*Proof.* (Parts (i) and (iv) reference the Reification construction of R6.4; see [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) for the free monoidal algebra FMA(Q_M) and the last-atom-strip reduction ρ_{Reify(M)} (strip the rightmost atom each step).)
+*Proof.* (Parts (i) and (iv) reference the Reification construction in R6; see [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m) for the free semigroup Q_M⁺ of nonempty words and the one-step strip-final-atom reduction ρ_{Reify(M)}.)
 
-(i) Let y ∈ G(f): a σ-path from y visits infinitely many distinct ≃_M-classes [a₁], [a₂], … (the hypothesis). By construction of Reify(M) ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)), each visited class maps to an atom ι_M([aᵢ]) ∈ FMA(Q_M), and distinct classes yield distinct atoms — so the σ-path supplies an infinite atom stock. For any n ∈ ℕ form the n-fold composition t_n := ι_M([a₁]) · ι_M([a₂]) · ... · ι_M([aₙ]) ∈ FMA(Q_M) from the first n classes visited. The reduction ρ_{Reify(M)} removes the last atom at each step: ρ_{Reify(M)}(t_n) = ι_M([a₁]) · ... · ι_M([a_{n−1}]), so d_{Reify(M)}(t_n) = n − 1. As n → ∞, d_{Reify(M)}(t_n) → ∞: the supremum of the depths is ∞. ✓
+(i) Let y ∈ G(f): a σ-path from y visits infinitely many distinct ≃_M-classes [a₁], [a₂], … (the hypothesis). By construction of Reify(M) ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)), each visited class maps to an atom ι_M([aᵢ]) ∈ Q_M⁺, and distinct classes yield distinct atoms — so the σ-path supplies an infinite atom stock. For any n ∈ ℕ form the n-fold composition t_n := ι_M([a₁]) · ι_M([a₂]) · ... · ι_M([aₙ]) ∈ Q_M⁺ from the first n classes visited. The reduction ρ_{Reify(M)} removes the last atom at each step: ρ_{Reify(M)}(t_n) = ι_M([a₁]) · ... · ι_M([a_{n−1}]), so d_{Reify(M)}(t_n) = n − 1. As n → ∞, d_{Reify(M)}(t_n) → ∞: the supremum of the depths is ∞. ✓
 
 (ii) By [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant): Q_{Mₙ₊₁} = Q_{Mₙ} (abstraction quotient invariant), so the fixpoint stock is tower-invariant. An element reaching no fixpoint at level Mₙ reaches none at level Mₙ₊₁; hence x ∈ ∞_M lies in ∞_{Mₙ} at every level — the persistent aspect persists up the tower. ✓
 
@@ -2786,8 +2784,8 @@ regardless of whether elements within f had infinite σ-structure. The entire ho
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R1.9.R7 | `Infinity-Cycle` | | **Novel** | ∅ |
-**Synopsis:** Horizontal (σ-branching within a fiber) and vertical (unbounded composition depth) infinity are dual facets of one phenomenon, transformed into one another at successive tower levels.
+| **Remark under review** | R1.9.R7 | `Infinity-Cycle` | | **Under review** | — |
+**Synopsis:** The proposed cycle from horizontal fiber structure to vertical depth and back is retained as an interpretation candidate. Its correspondence maps and coherence across levels remain proof obligations under R1.9.T7.
 
 **Source:** CRPT; from [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality).
 

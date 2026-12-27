@@ -749,33 +749,28 @@ idempotence/C1 hypothesis at either level.*
 
 ---
 
-## R0.5 — Universal Inf-Dual: Reification and Tower Meta-Theorem
+## R0.5 — Universal Reification Construction (Infinity Duality Withdrawn)
 
-*The projection map π and its associated fiber structure interact with the
-tower construction through a precise duality: horizontal infinity (non-trivial
-branching within fibers) and vertical infinity (non-termination of orbits) are
-dual manifestations of the same underlying structure, exchanging roles at
-consecutive tower levels. This section states and proves the universal version
-of this duality.*
+*This section records the universal finite-word reification candidate and the proposed infinity-exchange interpretation. The carrier and quotient types are being aligned; the interpretation remains part of the theory under audit.*
 
 ### Tower Reification of a Projection System
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Definition** | R0.5.D1 | `TowerReify` | Reify(Π) | **Novel** | ∅ |
-**Synopsis:** The Universal Tower Reification construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. This is the universal template for the CRPT Reification operator defined concretely in R6.
+| **Definition** | R0.5.D1 | `TowerReify` | Reify(Π) | **Under review** | ∅ |
+**Synopsis:** Given a well-defined nonempty convergent quotient `Q_π = ↓_π/≃_π`, the carrier candidate is its free semigroup `Q_π⁺` of finite nonempty words. Right-strip removes the final atom; left-strip is its mirror under word reversal. The target projection system, topology, and structural relation require separate specifications, so this is not yet a universal CRPT construction.
 
-**Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence); free-monoid left-strip construction.
+**Source:** CRPT; from [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence) and the free-semigroup construction. This definition does not transport the source `→σ` relation.
 
-*Novelty Note.* **Basis (credited):** [`Fiber` (R0.1.D2)](CRPT_OMEGA_TOWER_R0.md#fiber-and-observable-equivalence). **New:** The Universal Tower Reification construction builds a new projection system from an existing one by taking the free monoidal algebra over the fiber-equivalence classes of the original. **Why it does not follow:** the basis supplies the ingredients; the notion assembled from them, and the role it is defined to play in the theory, is introduced here rather than entailed.
+*Audit note.* The word carrier and strip maps are defined, but the former all-element quotient may include points outside the convergent domain, and the proposed consecutive-representative `→σ'` relation is not induced by a map on quotient classes. The definition is therefore a carrier/projection candidate, not a completed universal projection-system construction.
 
 Given Π = (𝒰, π, →_σ), the *tower reification* Reify(Π) = (𝒰', π', →_{σ'}) is:
 ```
-𝒰'       :=  { a₁ · a₂ · … · aₙ | n ≥ 1, aᵢ ∈ 𝒰/≃_π }   [finite non-empty
+𝒰'       :=  { a₁ · a₂ · … · aₙ | n ≥ 1, aᵢ ∈ Q_π }   [finite non-empty
                                                                words over fiber
                                                                representatives]
-π'(a₁ · a₂ · … · aₙ)  :=  a₂ · … · aₙ    for n ≥ 2        [left-strip projection]
+π'(a₁ · a₂ · … · aₙ)  :=  a₁ · … · aₙ₋₁  for n ≥ 2       [strip-final-atom projection]
 π'(a₁)                 :=  a₁              [atomic fiber representatives are fixpoints]
-→_{σ'}  :=  the →_σ-induced relation on consecutive fiber representatives
+→_{σ'}  :=  not defined by this carrier construction; requires a separately typed relation
 ```
 The fixpoints of π' are exactly the atomic fiber representatives 𝒰/≃_π.
 The orbit depth d_{π'}(a₁ · … · aₙ) = n − 1.
@@ -783,14 +778,16 @@ The orbit depth d_{π'}(a₁ · … · aₙ) = n − 1.
 ### Universal Inf-Dual
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T1 | `Inf-Dual-U` | | **Novel** | ∅ |
-**Synopsis:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. This is the universal form of the CRPT tower's horizontal-vertical duality.
+| **Theorem under review** | R0.5.T1 | `Inf-Dual-U` | | **Under review** | — |
+**Synopsis:** The universal horizontal/vertical infinity duality is retained as a candidate theorem. Its persistent-orbit clause and fiber-to-word construction need a type-aligned proof, including explicit semantic domains and a structure-preserving map.
 
 **Source:** CRPT; from [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system).
 
 *Novelty Note.* **Basis (credited):** [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system). **New:** The Universal Infinity Duality theorem establishes that horizontal infinity (non-trivial fibers, H_S^π = ⊤ throughout) and vertical infinity (non-terminating orbits, persistent aspect) are dual in any projection system: each implies structural complexity in the other. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Let Π have a tower reification Reify(Π). Then:*
+*Withdrawal note.* The proof's (a) can be reconsidered as a separate unbounded-depth claim after its hypotheses and witness construction are corrected. Parts (b) and (c) require a typed persistent abstraction and a structure-preserving map; the current quotient and Reify definitions do not provide either. The submitted theorem is not established as a duality.
+
+*Candidate statement under review:*
 
 *(a) Horizontal → Vertical: If x ∈ 𝒰 has |L_π(π(x))| = ∞ (infinite horizontal
 branching in the fiber), then in Reify(Π), formal compositions over x's fiber
@@ -840,15 +837,15 @@ structure by construction of π'. ∎
 ### CRPT Inf-Dual Instance
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | R0.5.T3 | `CRPT-InfDual` | | **Novel** | ∅ |
+| **Theorem under review** | R0.5.T3 | `CRPT-InfDual` | | **Under review** | — |
 **Synopsis:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality.
 
 **Source:** CRPT; from [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m).
 
 *Novelty Note.* **Basis (credited):** [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) + [`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m). **New:** Instance theorem: the CRPT horizontal-vertical duality proved in R6.9 is the CRPT instantiation of the Universal Infinity Duality. **Why it does not follow:** the statement is not an unfolding of the basis; the proof in the body supplies the argument that connects them.
 
-*Proof.* The CRPT Reification construction ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)) with free monoid algebra
-FMA(Q_M), projection ρ_{Reify(M)}, and embedding ι_M is the canonical realization of
+*Candidate proof retained for audit.* The CRPT Reification construction ([`Reify-Def` (R6.5.D2)](CRPT_OMEGA_TOWER_R6.md#free-reification-of-m)) with free semigroup of nonempty words
+Q_M⁺, projection ρ_{Reify(M)}, and embedding ι_M is the canonical realization of
 [`TowerReify` (R0.5.D1)](CRPT_OMEGA_TOWER_R0.md#tower-reification-of-a-projection-system) for the CRPT substrate. [`Inf-Dual` (R1.9.T7)](CRPT_OMEGA_TOWER_R1.md#horizontal-vertical-infinity-duality) is the
 CRPT instance of [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual); [`NFC-TInv` (R6.7.T2)](CRPT_OMEGA_TOWER_R6.md#nfc-partition-is-a-tower-invariant) is the
 CRPT instance of [`Reify-Quot-Inv` (R0.5.T2)](CRPT_OMEGA_TOWER_R0.md#reification-quotient-invariant). ∎
@@ -901,20 +898,10 @@ position (the horizontal record differs). ∎
 
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Remark** | R0.6.R1 | `HVDual-InfDual` | | **Derived** | ≅∘ |
-**Synopsis:** How the static HV-duality (R0.6.T1) relates to the dynamic Inf-Dual.
+| **Remark** | R0.6.R1 | `HVDual-InfDual` | | **Under review** | ≅∘ |
+**Synopsis:** The static relation between projection and structural directions is distinct from the dynamic infinity-exchange candidate, whose relationship to it remains under review.
 
-**Source:** CRPT; from [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual).
-
-*Derivation:* composed from [`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) + [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual); no content beyond the composition.
-
-[`HV-Dual-Static` (R0.6.T1)](CRPT_OMEGA_TOWER_R0.md#static-horizontal-vertical-duality) is the
-static version: horizontal = unobservable, vertical = observable, at a fixed tower
-level. [`Inf-Dual-U` (R0.5.T1)](CRPT_OMEGA_TOWER_R0.md#universal-inf-dual) is the dynamic version: the two kinds of infinity
-exchange roles across consecutive tower levels. Both are needed. R0.6.T1 grounds
-the two-relation design of the CRPT substrate (R1.1.D1) — the split between the reduction relation
-(vertical, observable) and the structural relation (horizontal, unobservable). R0.5.T1 grounds the
-full categorical HV-Duality theorem of R6 (R6.9.T1).
+R0.6.T1 describes a static relationship within one projection system. R0.5.T1 proposes a dynamic exchange across levels; its proof and relation to class-level transfer remain under audit. R6.7 and R6.9 specify the quotient-class-to-atom correspondence and information loss that the candidate must respect.
 
 ### CRPT HV Duality Instance
 | Type | Label | Tag | Notation | Status | Sameness |
@@ -930,8 +917,7 @@ full categorical HV-Duality theorem of R6 (R6.9.T1).
 the structural relation governs the horizontal (structural, unobservable) dimension. The inclusion
 →_ρ ⊆ →_σ ([`Sub` (R1.1.D1)](CRPT_OMEGA_TOWER_R1.md#substrate), inclusion constraint) is the substrate-level expression
 of vertical ⊆ horizontal: every observable change is a structural change, not
-conversely. The full categorical proof of HV-Duality ([`HV-Dual` (R6.9.T1)](CRPT_OMEGA_TOWER_R6.md#horizontal-vertical-duality)) is
-the CRPT instance of R0.6.T1 at the tower level. ∎
+conversely. This is an instance-level static relation only; it does not assert a tower-level transformation of infinity or within-fiber paths. ∎
 
 ---
 

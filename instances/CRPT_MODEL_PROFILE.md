@@ -163,10 +163,10 @@ persistent) — `OTC` R5.2.D1. Which types are realized.
 
 | field | what it is | spec |
 |:---|:---|:---|
-| `Reify(M)` | the reified higher substrate (FMA over the objects) — pure-WF | `Reify-Def` R6.5.D2, `FMA` R6.4.D1 |
+| `Reify(M)` | reified substrate over the free semigroup `Q_M⁺` of nonempty words — fixed output profile | `Reify-Def` R6.5.D2, `Free-Sgp` R6.4.D1 |
 | `Collapse(M)` | the maximal abstraction (discrete object instance) | `Collapse` R6.1 |
-| adjunction | `Reify ⊣ Collapse` placement | `Reify⊣Coll` R6.2.T4 |
-| tower of towers | the iterate `M ⟶ Reify(M) ⟶ Reify²(M) ⟶ ⋯`; HV ascent | `Tower` R6.7.D1, `Inf-Dual` R1.9.T7 |
+| adjunction | `FreeTrunc ⊣ Fix` is the typed semantic-to-syntax core; full CRPT integration is recorded at R6.2.T4 | `Reify-Collapse-Core` R6.4.T2, `Reify⊣Coll` R6.2.T4 |
+| tower of towers | the ω-indexed iterate with the established ω-category structure | `Tower` R6.7.D1, `Twr-ωCat-T` R6.10.T1; R1.9.T7 remains under proof audit |
 | fractality | tail self-similar to whole | `Twr-Fractal` R6.12.T2 |
 
 ---

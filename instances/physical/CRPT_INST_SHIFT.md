@@ -317,15 +317,12 @@ Sem(Σ) := Q_Σ ⊔ Q∞_Σ
 ### Reify(Σ) and the Higher Block Shifts
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | Σ.9.T1 | `Σ-Reify` | Reify(Σ), Collapse(Σ) | **Specialized** | ↪ |
-**Synopsis:** Reifying the shift builds the free monoidal algebra over its symbols, whose length-reducing projection is realized by the **higher block presentations** of the shift (recoding A^ω to (A^N)^ω); the chain recurses, and the persistent dynamics make Reify(Σ) genuinely Mixed.
+| **Theorem** | Σ.9.T1 | `Σ-Reify` | Reify(Σ), Collapse(Σ) | **Under review** | ↪ |
+**Synopsis:** The free-semigroup word construction would give a well-founded finite-word projection over the chosen convergent quotient. The current RF2 Reify functor is scoped to `Inst_CRPT^WF`, while the shift instance is mixed; its application and the proposed higher-block interpretation are therefore not established. Core Reify would not inherit the shift's persistent dynamics.
 
-**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Tower-of-Towers` (Rω.4.T1), `Inf-Dual` (R1.9.T7).
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (legacy tag, R6.4.L1), `Tower-of-Towers` (Rω.4.T1). The input-domain fit and integration with the Reify–Collapse adjunction and infinity-duality interpretation remain under review.
 
-`Reify(Σ) = FMA(A)` (words over the alphabet), the N-block recoding `A^ω → (A^N)^ω` realizing the
-length-reduction; `Collapse(Σ)` discrete on the symbols. By Inf-Dual the shift's σ-horizontal infinity
-(the unbounded tail structure) becomes the next level's vertical infinity. Unlike pure-WF instances,
-Reify(Σ) carries genuine persistent dynamics. ∎
+The legacy equation `Reify(Σ)=A⁺` and the higher-block recoding `A^ω → (A^N)^ω` are retained as candidate constructions. Their induced maps must preserve the selected quotient, projection, and structural relation. The proposed persistent-dynamics transfer and Mixed output remain interpretation claims under review pending those maps. ∎
 
 ---
 
@@ -387,7 +384,7 @@ shift's self-application is **geometric** (self-similar), and unlike λ→ it is
 | 6 | abstractions + SC + types | d | eventual constant / germ; **SC-4 ⟺ eventually periodic**; EP/AP |
 | 7 | observer + AOI | d | (PV,HC,AD); AOI = symbolic dynamics (trace = the sequence) |
 | 8 | objects | d | eventual-constant classes / germs at infinity |
-| 9 | higher substrate | d | Reify(Σ) = block shifts; Mixed ascent |
+| 9 | higher substrate | d | Reify on mixed shift input is outside the current WF functor scope; block-shift port under review |
 | 10 | closure | d | Σ ⊧ T_CRPT; **faithful embedding Φ_Σ**; universal for subshifts; geometric self-similarity |
 
 **Summary.** The defining data `(A^ω, σ, d_Σ partial, 𝒯_C, LA_Σ)` makes the shift a **Mixed,

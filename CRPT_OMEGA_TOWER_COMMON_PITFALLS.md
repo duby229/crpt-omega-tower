@@ -148,8 +148,8 @@ The observable triple reveals the **inherent observability architecture** of M a
 **Pitfall:** Treating Reify(M) as "taking one step" in M, as ρ_M does, or as a quotient that collapses M.
 
 **What Reification does** (R6.4.2):  
-`Reify(M) := (FMA(Q_M), →_ρ^{Reify}, →_σ^{Reify}, ρ_{Reify(M)})`  
-Reification **constructs a brand-new CRPT instance** whose universe is the free monoidal algebra FMA(Q_M) — an entirely different mathematical object from 𝒰_M.
+`Reify(M) := (Q_M⁺, →_ρ^{Reify}, →_σ^{Reify}, 𝒯_{Reify(M)}, ρ_{Reify(M)})`
+Reification **constructs a brand-new CRPT instance** whose universe is the free semigroup `Q_M⁺` of nonempty words — an entirely different mathematical object from 𝒰_M. The historical symbol `FMA` is deprecated for this carrier because it suggests a monoidal unit that is absent.
 
 **What Reification does NOT do:**
 - Reify(M) is NOT ρ_M applied to M (not a single step in M's evolution).
@@ -157,10 +157,10 @@ Reification **constructs a brand-new CRPT instance** whose universe is the free 
 - Reify(M) is NOT a sub-instance of M.
 
 **The tower context:**  
-Think of Reification as an *ascent* operator: it builds a new level above M. The tower M₀, Reify(M₀), Reify²(M₀), ... is a sequence of distinct instances, each containing the previous level's observables as its atoms.
+Think of Reification as an *ascent* operator: it builds a new level above M. The tower M₀, Reify(M₀), Reify²(M₀), ... is a sequence of instances, with each previous-level semantic class represented by an atom at the next level. This does not embed the whole previous instance.
 
 **The adjunction:**  
-Reify ⊣ Collapse (proved in R6.2.4, `Reify-Endo` R6.2, and `Coll-Adj` R6.2). Reification and Collapse are adjoint: Collapse is the "inverse" direction (quotient), and the two together form a Galois connection between M and its abstraction.
+The Reify ⊣ Collapse construction is retained as a required categorical result. R6.4.T2 proves the typed core adjunction `FreeTrunc ⊣ Fix`; R6.2.T4 records the full CRPT-level adjunction and its integration obligations. The counit is word evaluation, so it does not choose representatives.
 
 **Where this matters:** R6 (tower construction), R6.9 (`Reify-Pure-WF`, `Tower-Inf`), Rω (self-application).
 
@@ -235,10 +235,10 @@ The projection operator ρ_M selects *one* successor deterministically (C1, C2).
 ```
 Q_{Reify(M)}  ≅  Q_M   (as sets)
 ```
-The query signature is exactly preserved by Reification. The atoms of FMA(Q_M) are precisely the query signature — Reification does not add new atomic observables.
+The query signature is exactly preserved by Reification. The atoms of `Q_M⁺` are precisely the query signature — Reification does not add new atomic observables.
 
 **What does grow:**  
-The *universe* 𝒰_{Reify(M)} = FMA(Q_M) grows: it contains all finite formal compositions of the query signature elements, not just the query signature itself. So Reify(M) has strictly more elements (when |the query signature| ≥ 2), but the *generator set* stays the same.
+The *universe* 𝒰_{Reify(M)} = `Q_M⁺` contains all finite nonempty formal compositions of the query signature elements, not just the query signature itself. It strictly contains the atom set whenever `Q_M` is nonempty, but its cardinality need not exceed that of `Q_M` for infinite generators. The *generator set* stays the same.
 
 **Intuition:**  
 Reify(M) can ask all the same queries as M (same the query signature), but it does so about more complex *combinations* of observables. The observational vocabulary is fixed; only the syntactic complexity of what is observed grows.

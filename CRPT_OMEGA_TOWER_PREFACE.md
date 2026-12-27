@@ -162,7 +162,7 @@ Moreover, Collapse has a **left adjoint** – and that adjoint is (roughly) the 
 R6 defines **Reify(M)**, the operator that takes an instance M and produces a "reified" version with more structure:
 
 1. Extract the set the query signature of all observable queries (abstract the instance)
-2. Build FMA(Q_M), the free monoidal algebra over the query signature (free structure with no constraint except monoidal laws)
+2. Build `Q_M⁺`, the free semigroup of nonempty words over the query signature. This carrier has associative concatenation and no empty word or unit; the older “FMA/free monoidal algebra” wording is deprecated.
 3. Relax the constraints to get Reify(M): a new CRPT instance where all queries become first-class elements, accessible as part of the next level
 
 The **tower sequence** is: M_0, M_1 = Reify(M_0), M_2 = Reify(M_1), ...

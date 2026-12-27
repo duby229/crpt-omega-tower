@@ -187,7 +187,7 @@ The ω-tower covers:
 - **L3–L4** — Horizon predicates (H_S, H_I, H_O), orbit signature, the six-class partition, observer triple 𝒪_M, gateway GW, projection valuation, five duality theorems, self-projection, and coherent perturbation.
 - **L5–L6** — Model algebra (∘, ∩, ×, /, ∪), model homomorphisms, the formal theory T_CRPT / Σ_CRPT, persistent orbit classification (AP/EP/P), AOI impossibility, NWF horizons (Classes A*–F*), regime-type determinacy, and degeneracy.
 - **L7** — Categorical collapse, Galois insertion, the quotient projection π_M, kernel fibration, abstraction-collapse duality, the category Mod_CRPT, Lift as endofunctor, and the Lift ⊣ Collapse adjunction.
-- **L8** — Free monoidal algebra FMA, the Lift operator, fixpoints-to-basics theorem, horizon inheritance under Lift, PA-* axiom preservation, the Tower construction, faithful embedding, NWF-extended Lift*, horizontal-vertical duality, discriminability, tower ω-category, and fractality.
+- **L8** — Reification over the free semigroup of nonempty words `Q_M⁺`, quotient-class transfer, PA-* output profile, tower quotient-to-atom recurrence, NWF-extended reification (under audit), reification geometry and information loss, higher-category proposals (under review), and combinatorial fractal interpretation. Historical FMA tags are retained only for traceability.
 - **Lω** — Self-application: CRPT instantiated on its own anchor constructs 𝒰_CRPT as a CRPT model. Self-horizon classification, rank ordering m_CRPT, tower-of-towers, self-consistency fixed point, anchor fractality, and the formal closure of the theory on itself.
 
 ### Support Files

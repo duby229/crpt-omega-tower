@@ -329,14 +329,12 @@ sets, the final coalgebra of the powerset functor — including the non-well-fou
 ### Reify(AFA): Collapse = the Decoration
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | AFA.9.T1 | `AFA-Reify` | Reify(AFA), Collapse(AFA) | **Specialized** | ↪ |
-**Synopsis:** Reifying AFA builds the free monoidal algebra over the canonical sets; Collapse(AFA) is the discrete instance of the universe of sets, with collapse map = the decoration (bisimulation collapse). As pure-WF, AFA sits at the reflector base, its Collapse being literally the set-theoretic collapse.
+| **Theorem** | AFA.9.T1 | `AFA-Reify` | Reify(AFA), Collapse(AFA) | **Under review** | ↪ |
+**Synopsis:** The proposed reified carrier is the free semigroup `Q_AFA⁺` of nonempty words over canonical-set classes; Collapse(AFA) is the discrete quotient instance. Its semantic-to-syntax map participates in the free truncation adjunction core; the full instance reflector comparison remains under review.
 
-**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (legacy tag, R6.4.L1), `Collapse` (R6.1). Instance-level compatibility remains under review.
 
-`Reify(AFA)=FMA(Q_AFA)` over the sets; `Collapse(AFA)` discrete on `V_AFA`, with `κ = ` the
-bisimulation-collapse decoration — the tower's Collapse coincides with the instance's projection (as for
-localization, Loc.9). AFA is at the pure-WF base. ∎
+`Reify(AFA)=Q_AFA⁺` is the proposed finite-word carrier over canonical-set classes; `Collapse(AFA)` is discrete on `V_AFA`, with the decoration as its quotient map. These facts do not establish a unit or adjunction. The projection-level identification is a separate claim and remains subject to its own proof. ∎
 
 ---
 

@@ -118,8 +118,9 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 | Symbol | Meaning | First Defined | Levels Used |
 |--------|---------|---------------|-------------|
-| Reify(M) | Free reification to FMA level | R6 | R6–Rω |
-| FMA(Q_M) | Free monoidal algebra on Q_M | R6 | R6–Rω |
+| Reify(M) | Reification to the free semigroup `Q_M⁺` | R6 | R6–Rω |
+| Q_M⁺ | Free semigroup of nonempty words on Q_M | R6.4.D1 | R6–Rω |
+| A⁺ | Deprecated legacy alias for A⁺; retained in old theorem tags | R6.4.D1 | R6–Rω |
 | Q_M | Abstraction quotient (queries) | R6 | R6–Rω |
 | M_n | Tower level n = Reify^n(M_0) | R6 | R6–Rω |
 | ρ_Lift | Projection operator on Reify(M) | R6 | R6–Rω |
@@ -171,16 +172,21 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 ### Collapse & Functoriality (R6)
 
 - **R6.1.T4 [Collapse-Instance]:** Collapse(M) remains a CRPT instance
-- **R6.2.T4 [Reify⊣Coll]:** Collapse has left adjoint (Reification)
-- **R6.3.T1 [F-Func]:** F is a functor Inst_CRPT → ωCat (the tower functor)
+- **R6.2.T3 [Reify-Endo]:** Reify is an endofunctor on `Inst_CRPT^WF`
+- **R6.2.T4 [Reify⊣Coll]:** Reify–Collapse adjunction retained as a required categorical construction; its relationship to the typed core adjunction in R6.4.T2 is under integration audit
+- **R6.3.T1 [F-Func]:** the iterated Reify assignment is a functor into the product category of ω-indexed instance families
 
 ### Tower & Reification (R6)
 
-- **R6.4.T1 [Tower-Seq]:** Tower T(M_0) = {M_n | M_{n+1} = Reify(M_n)}
-- **R6.4.T2 [Query-Stabil]:** Q_{M_n} = Q_{M_0} (query signature invariant)
-- **R6.13.T2 [Tower-Inf]:** Tower is infinite in height
-- **R6.5.T1 [Reification-Mech]:** Reification operator mechanics and properties
-- **R6.6.T1 [HV-Duality]:** Horizontal-vertical duality (width vs. depth in tower)
+- **R6.4.T1 [FMA-UP]:** free-semigroup universal property on `Set ↔ Sgp`
+- **R6.4.T2 [Reify-Collapse-Core]:** `FreeTrunc ⊣ Fix` on nonempty sets and well-founded truncation semigroups; its unit and counit use atoms and word evaluation
+- **R6.4.T3 [Strip-Dual]:** left and right free-truncation adjunctions are conjugate under word reversal (anti-isomorphic semigroup orientations)
+- **R6.5.D2 [Reify-Def]:** semantic quotient classes become atoms in nonempty-word syntax
+- **R6.6.T4 [Reify-Compat]:** fixed CRPT output profile and instance validity
+- **R6.7.T2 [NFC-TInv]:** semantic quotient invariant under iteration
+- **R6.7.T3 [Sem-Syn]:** injective semantic-quotient-to-next-level-atom map
+- **R6.7.T4 [Twr-Growth]:** proper generator inclusion and eventual output-type stabilization
+- **R6.10.T1 [Twr-ωCat-T]:** established strict ω-category construction for the reification tower, with the stated realizable horizontal fragment
 
 ### Meta-Application (Rω)
 
@@ -246,7 +252,7 @@ This is **not** a substitute for reading the tower itself—it's a **navigation 
 
 | Definition | Notation | First Use |
 |-----------|----------|-----------|
-| Free monoidal algebra | FMA(A) | R6.4.D1 |
+| Free semigroup of nonempty words | A⁺ | R6.4.D1 |
 | Abstraction quotient | Q_M | R6.4.D2 |
 | Reification operator | Reify(M) | R6.5.D1 |
 | Tower sequence | M_n, T(M_0) | R6.4.D3 |

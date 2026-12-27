@@ -47,12 +47,12 @@
    - R5.1–R5.2: Quotients, free constructions
 6. **R6** (30 min) – Collapse and functoriality
    - R6.1–R6.2: Collapse operator definition and properties
-   - R6.T1–T3: Collapse is functor, has adjoint (sketch of Reification connection)
+   - R6.1–R6.4: Collapse, functoriality, the Reify–Collapse core adjunction, and the word carrier
 7. **R6** (45 min) – Tower and Reification
-   - R6.4: Free monoidal algebra (FMA) and tower definition
+   - R6.4: Free semigroup `A⁺` of nonempty words and tower definition (legacy FMA notation is deprecated)
    - R6.5: Reification operator mechanics
    - R6.T1–T3: Tower properties (infinite height, invariant queries, mechanics)
-   - R6.6: Horizontal-vertical duality
+   - R6.9: Reification geometry, quotient-class transfer, and information loss
 8. **Rω** (30 min) – Meta-application
    - Rω.1: Self-substrate definition (𝒰_CRPT)
    - Rω.T1–T5: Self-instance, acyclicity, well-foundedness, fixed-point, uniqueness

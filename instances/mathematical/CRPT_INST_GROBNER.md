@@ -305,13 +305,12 @@ R/I; `V(I)` (the affine variety) is the geometric dual via the Nullstellensatz. 
 ### Reify(GB)
 | Type | Label | Tag | Notation | Status | Sameness |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Theorem** | GB.9.T1 | `GB-Reify` | Reify(GB), Collapse(GB) | **Specialized** | ↪ |
-**Synopsis:** Reifying GB builds the free monoidal algebra over the standard monomials; Collapse(GB) is the discrete instance R/I. As pure-WF, GB sits at the reflector base.
+| **Theorem** | GB.9.T1 | `GB-Reify` | Reify(GB), Collapse(GB) | **Under review** | ↪ |
+**Synopsis:** The proposed reified carrier is the free semigroup `Q_GB⁺` of nonempty words over standard-monomial classes; Collapse(GB) is the discrete quotient instance R/I. Its reflector-base relationship is retained as a candidate and is being aligned with the Reify–Collapse adjunction in R6.2.T4 and its typed core in R6.4.T2.
 
-**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (R6.4.L1), `Reify⊣Coll` (R6.2.T4), `Collapse` (R6.1).
+**Source:** `Reify-Def` (R6.5.D2), `FMA-WF` (legacy tag, R6.4.L1), `Collapse` (R6.1). Instance-level compatibility remains under review.
 
-`Reify(GB)=FMA(Q_GB)` over the standard monomials; `Collapse(GB)` discrete on R/I; `η_{GB}` iso onto
-R/I — GB at the pure-WF base. ∎
+`Reify(GB)=Q_GB⁺` is the proposed finite-word carrier over standard-monomial classes; `Collapse(GB)` is discrete on R/I. No unit or adjunction is established by these definitions. ∎
 
 ---
 
@@ -373,7 +372,7 @@ Gröbner instance onto the smaller — a self-similar embedding (Sameness ↪). 
 | 6 | abstractions + SC + types | d | CNF = normal form mod G (total, decidable); membership = CNF=0; SC/types empty |
 | 7 | observer + AOI | d | (PV,HC,AD) — **computes R/I**; AOI empty |
 | 8 | objects | d | R/I (+ variety V(I)); Q∞ empty |
-| 9 | higher substrate | d | Reify(GB)=FMA(standard monomials); pure-WF base |
+| 9 | higher substrate | d | Reify(GB)=standard monomials⁺; pure-WF base |
 | 10 | closure | d | GB ⊧ T_CRPT; **faithful embedding Φ_GB (iso/saturated)**; ideal lattice; elimination self-similarity |
 
 **Summary.** The defining data `(R, ≤, I, G, π_G, d_G total+decidable, 𝒯_disc, LA_GB)` makes GB a
